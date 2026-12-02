@@ -6,12 +6,15 @@ so the output is never a silently wrong connectivity truth.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-IR_VERSION = "0.1"
+from .roles import net_roles
+
+IR_VERSION = "0.2"
 
 # first letter -> (device type, ordered pin names)
 DEVICE_TABLE = {
@@ -32,6 +35,33 @@ _DOLLAR_COMMENT = re.compile(r"(^|\s)\$.*$")
 VALUE_REQUIRED = {"resistor", "capacitor", "inductor"}
 
 
+# SPICE scale suffixes (case-insensitive; "m" is milli, "meg" is mega)
+_SCALE = {"t": 1e12, "g": 1e9, "meg": 1e6, "k": 1e3, "m": 1e-3, "u": 1e-6,
+          "\u00b5": 1e-6, "n": 1e-9, "p": 1e-12, "f": 1e-15}
+_NUMBER = re.compile(r"^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(meg|[tgkmunpf\u00b5])?([a-z\u03a9\u2126]*)$", re.I)
+
+
+def spice_number(token: str) -> float | None:
+    """'1k' -> 1000.0, '10fF' -> 1e-14, '2kΩ' -> 2000.0; None if not a number.
+
+    Unit letters after the scale are ignored (values never change connectivity).
+    """
+    m = _NUMBER.match(token)
+    if not m:
+        return None
+    num, scale, _unit = m.groups()
+    return float(num) * (_SCALE[scale.lower()] if scale else 1.0)
+
+
+def _value(tokens: list[str]) -> dict:
+    """Raw text plus the first numeric token (skipping a leading DC keyword)."""
+    raw = " ".join(tokens)
+    rest = tokens[1:] if tokens and tokens[0].upper() == "DC" else tokens
+    if not rest:
+        return {"raw": raw, "number": 0.0}  # SPICE: a source without value is 0
+    return {"raw": raw, "number": spice_number(rest[0])}
+
+
 class ParseError(Exception):
     """Netlist cannot be parsed safely (-> parse_failed)."""
 
@@ -45,7 +75,7 @@ class Device:
     id: str
     type: str
     pins: dict[str, str]
-    value: list[str] = field(default_factory=list)
+    value: dict = field(default_factory=dict)
     line: int = 0
 
 
@@ -77,6 +107,7 @@ def _logical_lines(text: str):
 
 
 def parse_text(text: str, source: str = "<string>") -> dict:
+    warnings: list[dict] = []
     devices: list[Device] = []
     seen: dict[str, int] = {}
     ended_at: int | None = None
@@ -109,12 +140,14 @@ def parse_text(text: str, source: str = "<string>") -> dict:
                 raise ParseError(f"cannot interpret {name!r} (contains {''.join(sorted(bad))})", no)
         if dtype in VALUE_REQUIRED and len(tokens) < 2 + len(pin_names):
             raise ParseError(f"{head}: missing value", no)
+        if "." in head:
+            raise ParseError(f"{head}: '.' is reserved for hierarchical ids", no)
         devices.append(
             Device(
                 id=head,
                 type=dtype,
                 pins=dict(zip(pin_names, nodes)),
-                value=tokens[1 + len(pin_names) :],
+                value=_value(tokens[1 + len(pin_names) :]),
                 line=no,
             )
         )
@@ -143,21 +176,38 @@ def parse_text(text: str, source: str = "<string>") -> dict:
     for members in nets.values():
         members.sort()
 
+    for d in devices:
+        if d.value["number"] is None:
+            warnings.append({"code": "value_not_numeric", "line": d.line, "device": d.id,
+                             "message": f"{d.id}: value {d.value['raw']!r} is not a plain number"})
+
+    ports: list[str] = []  # flat file: no top cell, no ports
+    roles = net_roles(nets, ports)
+
     return {
         "ir_version": IR_VERSION,
-        "source": source,
+        "source": {"file": source, "sha256": hashlib.sha256(text.encode()).hexdigest()},
         "title": text.splitlines()[0] if text else "",
+        "dialect": {"name": "spice", "gnd_is_0": False},
+        "top": None,  # flat file: no subckt is the top cell
+        "ports": ports,
+        "globals": ["0"] if "0" in nets else [],
         "devices": [
-            {"id": d.id, "type": d.type, "pins": d.pins, "value": d.value, "line": d.line}
+            {"id": d.id, "type": d.type, "pins": d.pins, "value": d.value,
+             "params": {}, "line": d.line, "subckt": None}
             for d in devices
         ],
-        "nets": dict(sorted(nets.items())),
+        "nets": {
+            name: {"pins": nets[name], **({"role": roles[name]} if name in roles else {})}
+            for name in sorted(nets)
+        },
+        "warnings": warnings,
     }
 
 
 def parse_file(path: str | Path) -> dict:
     path = Path(path)
-    return parse_text(path.read_text(), source=path.name)
+    return parse_text(path.read_text(encoding="utf-8"), source=path.name)
 
 
 def dump(ir: dict, out: str | Path) -> None:

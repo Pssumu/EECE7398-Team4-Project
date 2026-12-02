@@ -19,7 +19,8 @@ def test_rc_divider_matches_expected():
     got_devices = {d["id"]: (d["type"], d["pins"]) for d in ir["devices"]}
     exp_devices = {d["id"]: (d["type"], d["pins"]) for d in expected["devices"]}
     assert got_devices == exp_devices
-    assert _canon_nets(ir["nets"]) == _canon_nets(expected["nets"])
+    got_nets = {name: n["pins"] for name, n in ir["nets"].items()}
+    assert _canon_nets(got_nets) == _canon_nets(expected["nets"])
 
 
 def test_continuation_and_comments():
