@@ -1,0 +1,13 @@
+{
+  "devices": [
+    {"id": "V1", "type": "vsource",   "pins": {"p": "in",  "n": "0"}},
+    {"id": "R1", "type": "resistor",  "pins": {"p": "in",  "n": "out"}},
+    {"id": "R2", "type": "resistor",  "pins": {"p": "out", "n": "0"}},
+    {"id": "C1", "type": "capacitor", "pins": {"p": "out", "n": "0"}}
+  ],
+  "nets": {
+    "0":   [["C1", "n"], ["R2", "n"], ["V1", "n"]],
+    "in":  [["R1", "p"], ["V1", "p"]],
+    "out": [["C1", "p"], ["R1", "n"], ["R2", "p"]]
+  }
+}
