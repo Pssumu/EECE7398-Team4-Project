@@ -9,7 +9,7 @@ Shared repository for the EECE7398 Team 4 final project. It holds our plans and 
 ├── plans-and-ideas/      proposal, reviews, meeting notes, project guide
 ├── references/           papers and other reference material
 └── members/              one folder per member
-    ├── Pssumu/
+    ├── Zhaoting-Zhou/      (Zhaoting Zhou, @Pssumu)
     ├── alemarefanim/
     ├── Jan-Zhao11/
     └── Yeyaohui11/
