@@ -33,8 +33,13 @@ One netlist through the formal flow (2026-12-03: 0.2 truth -> adapter -> stages 
     python -m acceptance netlist.json layout.json [--svg drawing.svg] -o report.json   # final check, both layers
     python scripts/integration_ir_half.py                     # SHARED_WORK item 4, first half (ag-1605 + samples)
 
-or from Python, `agents.pipeline.run_from_spice` (see its docstring). The old stand-in reader stays for the
-dataset scripts:
+or from Python, `agents.pipeline.run_from_spice` (see its docstring).
+
+When `run_from_spice` renders a `.svg` through its `picture` argument and no explicit `svg` was supplied,
+the report checks that exact generated SVG as well as the exported layout. Inspect both statuses; a
+generated picture is not automatically an accepted drawing.
+
+The old stand-in reader stays for the dataset scripts:
 
     python -m agents.spice data/verified93/spice/ag-142.sp -o netlist.json
 

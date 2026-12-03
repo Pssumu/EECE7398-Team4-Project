@@ -1,5 +1,23 @@
 # Yaohui's changes and current results
 
+## Shared project integration (2026-12-03)
+
+- `formal_svg.py` and `SchemdrawEnv(formal_svg=True)` produce a Schemdraw SVG
+  with the shared project's grid, IDs, roles and junction rule; the original
+  experimental renderer remains available. Two-terminal symbols use explicit
+  angle and length so their displayed pins reach the intended anchors.
+- The shared `run_from_spice` now checks the SVG it actually generated when no
+  separate SVG was supplied. This is a final-acceptance change, not a claim
+  that every routing candidate is valid.
+- Both shared reference layouts pass the current layout and SVG checks.
+  Real inputs `ag-1605` and `ag-1635` pass both checks (13/13 and 15/15 nets);
+  each report retains four dangling rail-end warnings. One bounded L1/L2 run
+  on `ag-1605` accepted no edits and is not evidence of improvement.
+- `tapx4d26wf` is rejected before final acceptance because the drawn junctions
+  would connect different nets. See `figures/formal-integration/` for the
+  pictures, reports, reproduction script and failure record. These are not a
+  held-out benchmark; team review and broader evaluation remain necessary.
+
 ## Changes
 
 - `circuitviz/alessio.py`: adapter for Alessio's `Env` interface with Schemdraw

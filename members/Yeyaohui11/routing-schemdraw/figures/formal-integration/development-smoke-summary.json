@@ -1,0 +1,227 @@
+{
+  "scope": "development sample smoke run; no L1/L2 and not held out",
+  "total": 12,
+  "passed": 8,
+  "cases": [
+    {
+      "source": "ag-1605.spi",
+      "ir_status": "pass",
+      "svg_status": "pass",
+      "ir_metrics": {
+        "nets_total": 13,
+        "nets_matched": 13,
+        "net_match_rate": 1.0
+      },
+      "svg_metrics": {
+        "nets_total": 13,
+        "nets_matched": 13,
+        "net_match_rate": 1.0,
+        "text_measure": {
+          "font": "DejaVu Sans",
+          "file": "DejaVuSans.ttf",
+          "font_version": "Version 2.35",
+          "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+          "tool_version": "matplotlib 3.11.2"
+        }
+      },
+      "error_count": 0,
+      "warning_count": 4,
+      "status": "pass"
+    },
+    {
+      "source": "ag-1635.spi",
+      "ir_status": "pass",
+      "svg_status": "pass",
+      "ir_metrics": {
+        "nets_total": 15,
+        "nets_matched": 15,
+        "net_match_rate": 1.0
+      },
+      "svg_metrics": {
+        "nets_total": 15,
+        "nets_matched": 15,
+        "net_match_rate": 1.0,
+        "text_measure": {
+          "font": "DejaVu Sans",
+          "file": "DejaVuSans.ttf",
+          "font_version": "Version 2.35",
+          "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+          "tool_version": "matplotlib 3.11.2"
+        }
+      },
+      "error_count": 0,
+      "warning_count": 4,
+      "status": "pass"
+    },
+    {
+      "source": "amsnet-749.spi",
+      "ir_status": "pass",
+      "svg_status": "pass",
+      "ir_metrics": {
+        "nets_total": 5,
+        "nets_matched": 5,
+        "net_match_rate": 1.0
+      },
+      "svg_metrics": {
+        "nets_total": 5,
+        "nets_matched": 5,
+        "net_match_rate": 1.0,
+        "text_measure": {
+          "font": "DejaVu Sans",
+          "file": "DejaVuSans.ttf",
+          "font_version": "Version 2.35",
+          "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+          "tool_version": "matplotlib 3.11.2"
+        }
+      },
+      "error_count": 0,
+      "warning_count": 0,
+      "status": "pass"
+    },
+    {
+      "source": "amsnet-771.spi",
+      "ir_status": "pass",
+      "svg_status": "pass",
+      "ir_metrics": {
+        "nets_total": 4,
+        "nets_matched": 4,
+        "net_match_rate": 1.0
+      },
+      "svg_metrics": {
+        "nets_total": 4,
+        "nets_matched": 4,
+        "net_match_rate": 1.0,
+        "text_measure": {
+          "font": "DejaVu Sans",
+          "file": "DejaVuSans.ttf",
+          "font_version": "Version 2.35",
+          "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+          "tool_version": "matplotlib 3.11.2"
+        }
+      },
+      "error_count": 0,
+      "warning_count": 2,
+      "status": "pass"
+    },
+    {
+      "source": "ar-3919.spi",
+      "ir_status": "pass",
+      "svg_status": "pass",
+      "ir_metrics": {
+        "nets_total": 7,
+        "nets_matched": 7,
+        "net_match_rate": 1.0
+      },
+      "svg_metrics": {
+        "nets_total": 7,
+        "nets_matched": 7,
+        "net_match_rate": 1.0,
+        "text_measure": {
+          "font": "DejaVu Sans",
+          "file": "DejaVuSans.ttf",
+          "font_version": "Version 2.35",
+          "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+          "tool_version": "matplotlib 3.11.2"
+        }
+      },
+      "error_count": 0,
+      "warning_count": 8,
+      "status": "pass"
+    },
+    {
+      "source": "ar-3999.spi",
+      "status": "failed_before_acceptance",
+      "error": "XQ1 (line 5, subckt dut): 4-pin BJT (substrate pin s); v1 draws only C B E"
+    },
+    {
+      "source": "dtdv69ap92.spi",
+      "ir_status": "pass",
+      "svg_status": "pass",
+      "ir_metrics": {
+        "nets_total": 13,
+        "nets_matched": 13,
+        "net_match_rate": 1.0
+      },
+      "svg_metrics": {
+        "nets_total": 13,
+        "nets_matched": 13,
+        "net_match_rate": 1.0,
+        "text_measure": {
+          "font": "DejaVu Sans",
+          "file": "DejaVuSans.ttf",
+          "font_version": "Version 2.35",
+          "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+          "tool_version": "matplotlib 3.11.2"
+        }
+      },
+      "error_count": 0,
+      "warning_count": 4,
+      "status": "pass"
+    },
+    {
+      "source": "i2n-1040.spi",
+      "status": "failed_before_acceptance",
+      "error": "J1 (line 6, subckt dut): JFET; not in the v1 device set"
+    },
+    {
+      "source": "i2n-236.spi",
+      "status": "failed_before_acceptance",
+      "error": "F1 (line 3, subckt dut): CCCS (F); not in the v1 device set"
+    },
+    {
+      "source": "kcenscf4hr.spi",
+      "ir_status": "pass",
+      "svg_status": "pass",
+      "ir_metrics": {
+        "nets_total": 8,
+        "nets_matched": 8,
+        "net_match_rate": 1.0
+      },
+      "svg_metrics": {
+        "nets_total": 8,
+        "nets_matched": 8,
+        "net_match_rate": 1.0,
+        "text_measure": {
+          "font": "DejaVu Sans",
+          "file": "DejaVuSans.ttf",
+          "font_version": "Version 2.35",
+          "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+          "tool_version": "matplotlib 3.11.2"
+        }
+      },
+      "error_count": 0,
+      "warning_count": 4,
+      "status": "pass"
+    },
+    {
+      "source": "pazc8qrrzy.spi",
+      "ir_status": "pass",
+      "svg_status": "pass",
+      "ir_metrics": {
+        "nets_total": 8,
+        "nets_matched": 8,
+        "net_match_rate": 1.0
+      },
+      "svg_metrics": {
+        "nets_total": 8,
+        "nets_matched": 8,
+        "net_match_rate": 1.0,
+        "text_measure": {
+          "font": "DejaVu Sans",
+          "file": "DejaVuSans.ttf",
+          "font_version": "Version 2.35",
+          "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+          "tool_version": "matplotlib 3.11.2"
+        }
+      },
+      "error_count": 0,
+      "warning_count": 4,
+      "status": "pass"
+    },
+    {
+      "source": "tapx4d26wf.spi",
+      "status": "failed_before_acceptance",
+      "error": "junction would visually connect different nets: [((9, -2), ['hold_a', 'hold_b']), ((40, -2), ['net0', 'net5']), ((76, -2), ['net0', 'net2', 'net4', 'vcm']), ((86, -2), ['net0', 'net1', 'net2', 'net4']), ((89, -2), ['net1', 'net2', 'net4']), ((94, -2), ['net1', 'net2', 'net4', 'vcm']), ((107, -2), ['net1', 'net2', 'net4', 'vcm']), ((110, -2), ['net1', 'net4', 'vcm']), ((116, -2), ['net1', 'net4', 'vcm']), ((132, -2), ['net1', 'net4']), ((139, -2), ['net1', 'net3']), ((139, 2), ['net3', 'vcm'])]"
+    }
+  ]
+}

@@ -24,6 +24,10 @@ Entry template:
 
 ## Log
 
+### 2026-12-03 · Yaohui Ye: inspect the generated SVG in the formal flow
+- When `run_from_spice` generates an SVG and no other SVG was supplied, pass that exact file to final acceptance; previously the picture was generated while the SVG layer was not requested.
+- Files: `agents/pipeline.py`, `tests/test_formal_picture.py`, `README.md`.
+
 ### 2026-12-03 · Zhaoting Zhou (done by Claude): SHARED_WORK summary and known issues
 - `change_logs/2026-12-03_shared_work/SUMMARY_CN.md` / `SUMMARY_EN.md`: what the shared part does, the conventions,
   and each person's next steps. Reports gain a "known issues" section: the 2 findings left from Codex's round-7

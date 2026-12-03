@@ -10,6 +10,7 @@ from html import escape
 from pathlib import Path
 import copy
 import hashlib
+import math
 import warnings
 
 import schemdraw
@@ -98,7 +99,9 @@ def _symbol(drawing, device, placement):
     }
     if kind in two:
         cls, start, end = two[kind]
-        _add(drawing, cls().at(pos(start)).to(pos(end)), f'device-{_device_token(device.id)}')
+        a, b = pos(start), pos(end)
+        angle = math.degrees(math.atan2(b[1]-a[1], b[0]-a[0]))
+        _add(drawing, cls().at(a).theta(angle).length(math.dist(a, b)), f'device-{_device_token(device.id)}')
         return
     mos = kind in (DeviceType.NMOS, DeviceType.PMOS)
     bjt = kind in (DeviceType.NPN, DeviceType.PNP)
@@ -146,6 +149,13 @@ def _symbol(drawing, device, placement):
 
 def _junctions(n, layout):
     """Visible same-net T junctions, including symbol terminals and rails."""
+    try:
+        from agents.junctions import junctions
+    except ModuleNotFoundError as exc:
+        if exc.name != 'agents.junctions':
+            raise
+    else:
+        return junctions(n, layout)
     segments = {}
     for w in layout.wires:
         segments.setdefault(w.net, []).extend((a, b) for a, b in zip(w.points, w.points[1:]) if a != b)
@@ -246,11 +256,12 @@ def _four_terminal_issues(n, layout):
 
 class SchemdrawEnv:
     """Env adapter with conservative route improvement and Schemdraw rendering."""
-    def __init__(self, *, router='maze', require_mos_bodies=False):
+    def __init__(self, *, router='maze', require_mos_bodies=False, formal_svg=False):
         if router != 'maze':
             raise ValueError('optimized adapter currently requires router=maze')
         self.backend = MockEnv(text='placed', router=router)
         self.require_mos_bodies = require_mos_bodies
+        self.formal_svg = formal_svg
         self.last_route_report = {}
 
     def route(self, n, layout):
@@ -287,6 +298,9 @@ class SchemdrawEnv:
             issues = _four_terminal_issues(n, layout)
             if issues:
                 raise ValueError(f'four-terminal MOS requirement failed: {issues}')
+        if self.formal_svg and ext == '.svg':
+            from circuitviz.formal_svg import render_svg
+            return render_svg(n, layout, path)
         unattached = _unattached_labels(n, layout)
         if unattached:
             raise ValueError(f'net labels lack a visible attachment: {unattached}')

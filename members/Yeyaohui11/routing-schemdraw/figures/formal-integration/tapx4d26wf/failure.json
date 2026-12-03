@@ -1,0 +1,5 @@
+{
+  "source": "tapx4d26wf.spi",
+  "status": "failed_before_final_acceptance",
+  "error": "junction would visually connect different nets: [((9, -2), ['hold_a', 'hold_b']), ((40, -2), ['net0', 'net5']), ((76, -2), ['net0', 'net2', 'net4', 'vcm']), ((86, -2), ['net0', 'net1', 'net2', 'net4']), ((89, -2), ['net1', 'net2', 'net4']), ((94, -2), ['net1', 'net2', 'net4', 'vcm']), ((107, -2), ['net1', 'net2', 'net4', 'vcm']), ((110, -2), ['net1', 'net4', 'vcm']), ((116, -2), ['net1', 'net4', 'vcm']), ((132, -2), ['net1', 'net4']), ((139, -2), ['net1', 'net3']), ((139, 2), ['net3', 'vcm'])]"
+}

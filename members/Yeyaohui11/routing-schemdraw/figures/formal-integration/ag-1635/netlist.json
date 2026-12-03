@@ -1,0 +1,403 @@
+{
+  "schema_version": "0.1",
+  "name": "dut",
+  "devices": [
+    {
+      "id": "XQ1",
+      "type": "pnp",
+      "pins": {
+        "C": "VSS",
+        "B": "VSS",
+        "E": "X"
+      },
+      "params": {
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pnp_05v5_W0p68L0p68"
+    },
+    {
+      "id": "XQ2",
+      "type": "pnp",
+      "pins": {
+        "C": "VSS",
+        "B": "VSS",
+        "E": "net0"
+      },
+      "params": {
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pnp_05v5_W0p68L0p68"
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "P": "Vout",
+        "N": "X"
+      },
+      "params": {
+        "value": "1k"
+      },
+      "model": null
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "pins": {
+        "P": "Vout",
+        "N": "Y"
+      },
+      "params": {
+        "value": "1k"
+      },
+      "model": null
+    },
+    {
+      "id": "R3",
+      "type": "resistor",
+      "pins": {
+        "P": "Y",
+        "N": "net0"
+      },
+      "params": {
+        "value": "1k"
+      },
+      "model": null
+    },
+    {
+      "id": "X1.XM1",
+      "type": "nmos",
+      "pins": {
+        "D": "X1.net2",
+        "G": "Y",
+        "S": "X1.net0",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "X1.XM10",
+      "type": "nmos",
+      "pins": {
+        "D": "X1.net1",
+        "G": "X1.net1",
+        "S": "X1.net5",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "X1.XM11",
+      "type": "nmos",
+      "pins": {
+        "D": "X1.net4",
+        "G": "X1.net1",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "X1.XM12",
+      "type": "pmos",
+      "pins": {
+        "D": "X1.net4",
+        "G": "X1.net4",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "X1.XM13",
+      "type": "pmos",
+      "pins": {
+        "D": "X1.VB2",
+        "G": "X1.net4",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "X1.XM14",
+      "type": "nmos",
+      "pins": {
+        "D": "X1.VB2",
+        "G": "X1.VB2",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "X1.XM15",
+      "type": "nmos",
+      "pins": {
+        "D": "X1.VB1",
+        "G": "X1.VB2",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "X1.XM16",
+      "type": "pmos",
+      "pins": {
+        "D": "X1.VB1",
+        "G": "X1.VB1",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "X1.XM2",
+      "type": "nmos",
+      "pins": {
+        "D": "X1.net3",
+        "G": "X",
+        "S": "X1.net0",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "X1.XM3",
+      "type": "pmos",
+      "pins": {
+        "D": "X1.net2",
+        "G": "X1.net2",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "X1.XM4",
+      "type": "pmos",
+      "pins": {
+        "D": "X1.net3",
+        "G": "X1.net3",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "X1.XM5",
+      "type": "pmos",
+      "pins": {
+        "D": "X1.VX",
+        "G": "X1.net2",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "X1.XM6",
+      "type": "pmos",
+      "pins": {
+        "D": "Vout",
+        "G": "X1.net3",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "X1.XM7",
+      "type": "nmos",
+      "pins": {
+        "D": "X1.VX",
+        "G": "X1.VX",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "X1.XM8",
+      "type": "nmos",
+      "pins": {
+        "D": "Vout",
+        "G": "X1.VX",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "X1.XM9",
+      "type": "nmos",
+      "pins": {
+        "D": "X1.net0",
+        "G": "X1.VB2",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "X1.R1",
+      "type": "resistor",
+      "pins": {
+        "P": "VDD",
+        "N": "X1.net1"
+      },
+      "params": {
+        "value": "1k"
+      },
+      "model": null
+    },
+    {
+      "id": "X1.R2",
+      "type": "resistor",
+      "pins": {
+        "P": "X1.net5",
+        "N": "VSS"
+      },
+      "params": {
+        "value": "1k"
+      },
+      "model": null
+    }
+  ],
+  "ports": [
+    "VDD",
+    "VSS",
+    "Vout"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "ag-1635.spi",
+  "hierarchy": [
+    {
+      "path": "X1",
+      "subckt": "opamp",
+      "ports": {},
+      "devices": [
+        "X1.XM1",
+        "X1.XM10",
+        "X1.XM11",
+        "X1.XM12",
+        "X1.XM13",
+        "X1.XM14",
+        "X1.XM15",
+        "X1.XM16",
+        "X1.XM2",
+        "X1.XM3",
+        "X1.XM4",
+        "X1.XM5",
+        "X1.XM6",
+        "X1.XM7",
+        "X1.XM8",
+        "X1.XM9",
+        "X1.R1",
+        "X1.R2"
+      ]
+    }
+  ]
+}

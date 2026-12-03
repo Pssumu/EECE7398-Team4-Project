@@ -110,4 +110,9 @@ def run_from_spice(path, env, top: str | None = None, svg: str | None = None, **
     if picture:
         env.render(n, exported, picture)
         result.picture = picture
+        # If this entry point produced an SVG, acceptance must inspect that
+        # exact output unless the caller explicitly supplied another SVG.
+        if svg is None and str(picture).lower().endswith('.svg'):
+            from pathlib import Path
+            svg = Path(picture).read_text(encoding='utf-8')
     return FormalResult(truth, n, result, exported, merged, verify_layout(truth, exported, svg=svg, n=n))
