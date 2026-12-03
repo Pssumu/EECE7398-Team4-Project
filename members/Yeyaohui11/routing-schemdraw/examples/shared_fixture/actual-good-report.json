@@ -1,0 +1,32 @@
+{
+  "report_version": "0.1",
+  "ir_status": "pass",
+  "svg_status": "unverifiable",
+  "svg_reason": "SVG layer not implemented yet (needs geometry conventions, M1-B)",
+  "exact_match": true,
+  "nets_total": 4,
+  "nets_matched": 4,
+  "net_match_rate": 1.0,
+  "errors": [],
+  "warnings": [
+    {
+      "type": "dangling_wire_end",
+      "wire": "rail0",
+      "message": "wire rail0 ends on nothing",
+      "at": [
+        8,
+        -8
+      ]
+    },
+    {
+      "type": "dangling_wire_end",
+      "wire": "rail1",
+      "message": "wire rail1 ends on nothing",
+      "at": [
+        8,
+        12
+      ]
+    }
+  ],
+  "summary": "PASS: 4/4 nets match exactly, 0 error(s), 2 warning(s)."
+}

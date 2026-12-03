@@ -9,6 +9,7 @@ from __future__ import annotations
 from html import escape
 from pathlib import Path
 import copy
+import hashlib
 import warnings
 
 import schemdraw
@@ -20,6 +21,37 @@ from agents.loop.text_place import FONT
 from circuitviz.quality import labels, net_label_leaders, metrics as quality_metrics
 from circuitviz.optimized_router import route_best
 
+
+
+class _IdentifiedDrawing(schemdraw.Drawing):
+    """Tag visible SVG primitives; pinned to Schemdraw 0.23 and tested."""
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._element_ids = {}
+
+    def add_tagged(self, element, identifier):
+        self.add(element)
+        self._element_ids[id(element)] = identifier
+
+    def _drawelements(self):
+        if not hasattr(self.fig, 'svgelements'):
+            return super()._drawelements()
+        for element in self.elements:
+            start = len(self.fig.svgelements)
+            element._draw(self.fig)
+            ident = self._element_ids.get(id(element))
+            if ident is not None:
+                for index, (_, node) in enumerate(self.fig.svgelements[start:]):
+                    node.set('id', f'cv-{ident}-{index}')
+
+
+def _add(drawing, element, identifier):
+    if isinstance(drawing, _IdentifiedDrawing): drawing.add_tagged(element, identifier)
+    else: drawing.add(element)
+
+
+def _device_token(ident):
+    return hashlib.sha256(ident.encode('utf-8')).hexdigest()[:20]
 
 def _xy(p):
     return p[0], -p[1]
@@ -66,7 +98,7 @@ def _symbol(drawing, device, placement):
     }
     if kind in two:
         cls, start, end = two[kind]
-        drawing.add(cls().at(pos(start)).to(pos(end)))
+        _add(drawing, cls().at(pos(start)).to(pos(end)), f'device-{_device_token(device.id)}')
         return
     mos = kind in (DeviceType.NMOS, DeviceType.PMOS)
     bjt = kind in (DeviceType.NPN, DeviceType.PNP)
@@ -107,9 +139,9 @@ def _symbol(drawing, device, placement):
     symbol = symbol.anchor('center').at(centre).theta(angle)
     if reversed_:
         symbol = symbol.reverse()
-    drawing.add(symbol)
+    _add(drawing, symbol, f'device-{_device_token(device.id)}')
     for pin, anchor in anchor_names.items():
-        drawing.add(elm.Line().at(symbol.absanchors[anchor]).to(pos(pin)))
+        _add(drawing, elm.Line().at(symbol.absanchors[anchor]).to(pos(pin)), f'pin-{_device_token(device.id)}-{pin.lower()}')
 
 
 def _junctions(n, layout):
@@ -231,7 +263,16 @@ class SchemdrawEnv:
         return quality_metrics(n, layout)
 
     def verify(self, n, layout):
-        return self.backend.verify(n, layout)
+        result = self.backend.verify(n, layout)
+        if self.require_mos_bodies:
+            issues = _four_terminal_issues(n, layout)
+            if issues:
+                # L1/L2 gates consume `ok`; a hidden body must be rejected
+                # there, not only at the final render step.
+                result.ok = False
+                result.exact = False
+                result.differences.extend(f'four-terminal MOS: {issue}' for issue in issues)
+        return result
 
     def render(self, n, layout, path):
         path = Path(path)
@@ -252,14 +293,14 @@ class SchemdrawEnv:
         hidden = _hidden_distinct_bodies(n, layout)
         if hidden:
             warnings.warn(f'MOS body terminals with distinct nets are hidden and not verified: {hidden}', UserWarning, stacklevel=2)
-        drawing = schemdraw.Drawing(canvas='svg' if ext == '.svg' else 'matplotlib', show=False)
+        drawing = _IdentifiedDrawing(canvas='svg' if ext == '.svg' else 'matplotlib', show=False)
         drawing.config(unit=1, inches_per_unit=0.5, lw=1.2, font='sans-serif', fontsize=FONT * 36)
-        for rail in layout.rails:
-            drawing.add(elm.Line().at(_xy((rail.x_min, rail.y))).to(_xy((rail.x_max, rail.y))).linewidth(2))
-        for wire in layout.wires:
-            for a, b in zip(wire.points, wire.points[1:]):
+        for i, rail in enumerate(layout.rails):
+            _add(drawing, elm.Line().at(_xy((rail.x_min, rail.y))).to(_xy((rail.x_max, rail.y))).linewidth(2), f'rail-{i}')
+        for i, wire in enumerate(layout.wires):
+            for j, (a, b) in enumerate(zip(wire.points, wire.points[1:])):
                 if a != b:
-                    drawing.add(elm.Line().at(_xy(a)).to(_xy(b)))
+                    _add(drawing, elm.Line().at(_xy(a)).to(_xy(b)), f'wire-{i}-{j}')
         devices = {device.id: device for device in n.devices}
         if len(devices) != len(n.devices):
             raise ValueError('duplicate device identifiers')
@@ -276,17 +317,17 @@ class SchemdrawEnv:
         conflicts = _junction_conflicts(n, layout, set(points) | label_points)
         if conflicts:
             raise ValueError(f'junction dot would visually connect different nets: {conflicts}')
-        for point in sorted(set(points) | label_points):
-            drawing.add(elm.Dot(radius=0.15).at(_xy(point)))
-        for port in layout.ports:
-            drawing.add(elm.Dot(radius=0.22, open=port.style is not PortStyle.FILLED).at(_xy((port.x,port.y))))
+        for i, point in enumerate(sorted(set(points) | label_points)):
+            _add(drawing, elm.Dot(radius=0.15).at(_xy(point)), f'junction-{i}')
+        for i, port in enumerate(layout.ports):
+            _add(drawing, elm.Dot(radius=0.22, open=port.style is not PortStyle.FILLED).at(_xy((port.x,port.y))), f'port-{i}')
         texts, text_clashes = labels(n, layout)
         if any(any('leader' in hit for hit in findings) for _, findings in text_clashes):
             raise ValueError('cannot render an unambiguous net-label leader')
-        for _, anchor, end in net_label_leaders(layout, texts):
-            drawing.add(elm.Line().at(_xy(anchor)).to(_xy(end)))
-        for text in texts:
-            drawing.add(elm.Label().at(_xy(text.centre)).label(escape(text.text), loc='center', ofst=0))
+        for i, (_, anchor, end) in enumerate(net_label_leaders(layout, texts)):
+            _add(drawing, elm.Line().at(_xy(anchor)).to(_xy(end)), f'label-leader-{i}')
+        for i, text in enumerate(texts):
+            _add(drawing, elm.Label().at(_xy(text.centre)).label(escape(text.text), loc='center', ofst=0), f'text-{i}')
         data = drawing.get_imagedata('svg' if ext == '.svg' else 'png')
         path.write_bytes(data)
         return str(path)

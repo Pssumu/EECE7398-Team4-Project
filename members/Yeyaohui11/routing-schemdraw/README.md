@@ -69,8 +69,8 @@ are no worse. `metrics` uses this prototype's geometry and text estimates;
 A failed baseline may still be returned when no better candidate is found.
 
 Limitations: final SVG is not independently verified; the team's MOS body-pin
-visibility convention needs agreement; new metrics and Alessio's existing
-recommendations currently use different definitions; text bounds are estimates;
+visibility convention needs agreement; the optional unified recommendations
+still require team agreement and are not the default; text bounds are estimates;
 unsupported symbols raise errors. Seven alternative orders also increase runtime.
 Do not treat this as a drop-in production replacement before team review.
 
@@ -128,7 +128,8 @@ v.render(netlist, routed, 'result.svg')
 ```
 
 `require_mos_bodies=True` refuses to render a MOS with a missing or hidden body;
-it does **not** itself check the final SVG or guarantee that routing passed.
+it also rejects such candidates in the layout verifier used by L1/L2 gates. It
+does **not** itself check the final SVG or guarantee that routing passed.
 The example script requires an exact layout match before writing an SVG:
 
 ```bash
@@ -140,3 +141,19 @@ python examples/alessio/benchmark_label_repair.py "$TEAM_CODE/data/subsets/proto
 The optional `--repair-short-labels` explicitly changes presentation labels and
 should only be used when permitted by the team workflow. See the updated
 [review](ROUTING_RENDERING_REVIEW.md) for the four-terminal results and gaps.
+
+## Work for team review
+
+- [Geometry contract draft](GEOMETRY_CONTRACT_DRAFT.md) and
+  [shared fixture and fault cases](examples/shared_fixture/README.md) are for
+  discussion with Zhaoting, not an approved SVG validation contract.
+- [Metric contract draft](METRIC_CONTRACT_DRAFT.md) documents the optional
+  `circuitviz.recommend.recommend` function, whose findings share the geometry
+  counted by `circuitviz.quality.metrics`. The team defaults are unchanged.
+- [Example drawings](figures/delivery-draft/README.md),
+  [Chinese task status](review-material/STATUS_CN.md), and
+  [English report draft](review-material/REPORT_DRAFT_EN.md) state the current
+  verification limits and the remaining joint work.
+- `examples/alessio/make_blind_pilot.py` builds an internal A/B pilot from
+  previously used circuits; keep its answer key separate from the shared
+  images. It is not an independent evaluation.

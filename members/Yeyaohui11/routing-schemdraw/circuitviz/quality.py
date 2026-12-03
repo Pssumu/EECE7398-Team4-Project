@@ -7,6 +7,7 @@ from __future__ import annotations
 from collections import defaultdict
 from html import escape
 from itertools import combinations
+from circuitviz.metric_config import ISSUE_CONFIG
 from schemdraw.backends.svg import text_size as svg_text_size
 from agents.ir import SYMBOLS
 from agents.loop.mocks import _boxes, _on, _through, _cross, _contact, _segments, visible_pins
@@ -151,8 +152,8 @@ def _merged(layout):
     return out
 
 
-def metrics(n,layout):
-    """Level-1 counts independent of splitting collinear wire segments."""
+def measure(n,layout, *, include_findings=False):
+    """One source of Level-1 metrics and their optional grounded findings."""
     segs=_merged(layout); boxes=_boxes(n,layout); crossings=set(); contacts=set()
     for (na,a,b),(nb,c,d) in combinations(segs,2):
         if na==nb:continue
@@ -174,7 +175,8 @@ def metrics(n,layout):
        'wire_length':float(sum(abs(b[0]-a[0])+abs(b[1]-a[1]) for _,a,b in segs)), 'bends':0.0}
     tags=[(x.net,(x.x,x.y)) for x in [*layout.labels,*layout.ports]]
     pins=[(net,pos) for net,ps in visible_pins(n,layout).items() for _,_,pos in ps]
-    m['label_clashes']=float(len({(tuple(sorted((net,o))),pos) for net,pos in tags for o,q in tags+pins if q==pos and o!=net}))
+    label_contacts={(tuple(sorted((net,o))),pos) for net,pos in tags for o,q in tags+pins if q==pos and o!=net}
+    m['label_clashes']=float(len(label_contacts))
     for w in layout.wires:
         dirs=[]
         for a,b in zip(w.points,w.points[1:]):
@@ -186,4 +188,23 @@ def metrics(n,layout):
     if ext:
         m['area']=float((max(b[2] for b in ext)-min(b[0] for b in ext))*(max(b[3] for b in ext)-min(b[1] for b in ext)))
     else:m['area']=0.0
-    return m
+    if not include_findings:
+        return m
+    findings=[]
+    def add(metric, targets, where):
+        findings.append({'metric':metric, 'kind':ISSUE_CONFIG[metric][0], 'targets':list(targets), 'where':where})
+    for pair,point in sorted(crossings,key=repr): add('crossings',pair,point)
+    for contact in sorted(contacts,key=repr): add('net_contacts',contact[0],contact[1:])
+    for net,a,b in segs:
+        for dev,box in boxes:
+            if _through(a,b,box): add('through_symbols',(dev,net),(a,b))
+    for (da,p),(db,q) in combinations(boxes,2):
+        if max(p[0],q[0])<min(p[2],q[2]) and max(p[1],q[1])<min(p[3],q[3]):
+            add('device_overlaps',(da,db),(max(p[0],q[0]),max(p[1],q[1])))
+    for pair,point in sorted(label_contacts,key=repr): add('label_clashes',pair,point)
+    for text,hits_ in clashes: add('text_clashes',(text.owner,),{'box':text.box,'causes':hits_})
+    return m,findings
+
+
+def metrics(n,layout):
+    return measure(n,layout)

@@ -1,0 +1,139 @@
+{
+  "purpose": "illustrations, not held-out evaluation",
+  "cases": [
+    {
+      "case": "ota-success",
+      "source": "five_t_ota",
+      "stage": "initial",
+      "devices": 5,
+      "visible_mos_bodies": true,
+      "layout_exact": true,
+      "shorts": 0,
+      "svg_status": "unverifiable",
+      "differences": [],
+      "metrics": {
+        "crossings": 1.0,
+        "net_contacts": 0.0,
+        "through_symbols": 0.0,
+        "device_overlaps": 0.0,
+        "wire_length": 108.0,
+        "bends": 8.0,
+        "label_clashes": 0.0,
+        "text_clashes": 0.0,
+        "area": 508.7515667625001
+      }
+    },
+    {
+      "case": "ag1006-not-accepted",
+      "source": "ag_1006",
+      "stage": "after optional label repair",
+      "devices": 23,
+      "visible_mos_bodies": true,
+      "layout_exact": false,
+      "shorts": 1,
+      "svg_status": "unverifiable",
+      "differences": [
+        "short (VDD, VOUT1, net24, net40, net43) at (72, 8): a wire of VDD runs over the pin M4.D of net24; re-route it, or move M4 so the path is free [routing]"
+      ],
+      "metrics": {
+        "crossings": 39.0,
+        "net_contacts": 8.0,
+        "through_symbols": 0.0,
+        "device_overlaps": 0.0,
+        "wire_length": 928.0,
+        "bends": 96.0,
+        "label_clashes": 0.0,
+        "text_clashes": 0.0,
+        "area": 2557.817814
+      },
+      "label_repairs": [
+        {
+          "net": "VOUT2",
+          "removed_wire": [
+            [
+              0,
+              10
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              2,
+              16
+            ],
+            [
+              15,
+              16
+            ]
+          ],
+          "label_anchors": [
+            [
+              15,
+              16
+            ]
+          ],
+          "short_pairs_before": 11,
+          "short_pairs_after": 10
+        }
+      ]
+    },
+    {
+      "case": "ag749-l1",
+      "source": "ag_749",
+      "stage": "L1",
+      "devices": 7,
+      "visible_mos_bodies": true,
+      "layout_exact": true,
+      "shorts": 0,
+      "svg_status": "unverifiable",
+      "differences": [],
+      "metrics": {
+        "crossings": 7.0,
+        "net_contacts": 0.0,
+        "through_symbols": 0.0,
+        "device_overlaps": 0.0,
+        "wire_length": 251.0,
+        "bends": 19.0,
+        "label_clashes": 0.0,
+        "text_clashes": 0.0,
+        "area": 1042.8931661625002
+      },
+      "rubric_score": 0.7215667311411993
+    },
+    {
+      "case": "ag749-l2",
+      "source": "ag_749",
+      "stage": "L2",
+      "devices": 7,
+      "visible_mos_bodies": true,
+      "layout_exact": true,
+      "shorts": 0,
+      "svg_status": "unverifiable",
+      "differences": [],
+      "metrics": {
+        "crossings": 6.0,
+        "net_contacts": 0.0,
+        "through_symbols": 0.0,
+        "device_overlaps": 0.0,
+        "wire_length": 249.0,
+        "bends": 20.0,
+        "label_clashes": 0.0,
+        "text_clashes": 0.0,
+        "area": 1042.8931661625002
+      },
+      "rubric_score": 0.8451462765957447,
+      "accepted_edits": [
+        {
+          "op": "ALIGN",
+          "devices": [
+            "M3",
+            "M0"
+          ],
+          "axis": "column",
+          "ref": "M3"
+        }
+      ]
+    }
+  ]
+}

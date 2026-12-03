@@ -1,0 +1,90 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "fixture.sp",
+    "sha256": "22717d7b5a800d442019b75042723e391fa853d0c89cdd74ed7693eb211b81d8"
+  },
+  "title": "Four-terminal MOS fixture",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": null,
+  "ports": [],
+  "globals": [
+    "0"
+  ],
+  "devices": [
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "p": "VDD",
+        "n": "OUT"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "line": 2,
+      "subckt": null
+    },
+    {
+      "id": "M1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos",
+      "pins": {
+        "d": "OUT",
+        "g": "IN",
+        "s": "0",
+        "b": "0"
+      },
+      "line": 3,
+      "subckt": null
+    }
+  ],
+  "nets": {
+    "0": {
+      "pins": [
+        [
+          "M1",
+          "b"
+        ],
+        [
+          "M1",
+          "s"
+        ]
+      ]
+    },
+    "IN": {
+      "pins": [
+        [
+          "M1",
+          "g"
+        ]
+      ]
+    },
+    "OUT": {
+      "pins": [
+        [
+          "M1",
+          "d"
+        ],
+        [
+          "R1",
+          "n"
+        ]
+      ]
+    },
+    "VDD": {
+      "pins": [
+        [
+          "R1",
+          "p"
+        ]
+      ]
+    }
+  },
+  "warnings": []
+}

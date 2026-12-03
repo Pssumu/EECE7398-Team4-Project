@@ -9,6 +9,7 @@ from agents.loop.rule_agents import RuleCritic, RuleRefiner
 from agents.pipeline import run_pipeline
 from agents.spice import read_spice
 from circuitviz.alessio import SchemdrawEnv
+from circuitviz.recommend import recommend
 
 p = argparse.ArgumentParser()
 p.add_argument('--spice', type=Path, help='Use a SPICE file instead of the 5T OTA')
@@ -24,7 +25,7 @@ r = run_pipeline(n, env, l1_agent=RuleL1Agent(per_problem=3),
                  l2=(RuleCritic(), RuleRefiner()),
                  l1_cfg=L1Config(max_iters=args.l1_iterations, max_candidates=3),
                  l2_cfg=LoopConfig(max_rounds=1, max_candidates=1, max_critiques=1),
-                 picture=str(args.out))
+                 picture=str(args.out), l1_recommend=recommend)
 v = env.verify(n, r.layout)
 print(f'Wrote: {r.picture}')
 print(f'Layout verify: ok={v.ok} shorts={v.shorts} exact={v.exact}')

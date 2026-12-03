@@ -84,6 +84,8 @@ class LabelRepairTests(unittest.TestCase):
         self.assertEqual(initial,previous)
         self.assertTrue(all(p.show_body for p in prepared.placements))
         env=SchemdrawEnv(require_mos_bodies=True)
+        self.assertFalse(env.verify(n,initial).ok)
+        self.assertFalse(env.verify(n,initial).exact)
         with tempfile.TemporaryDirectory() as td:
             with self.assertRaisesRegex(ValueError,'body is not visible'):
                 env.render(n,initial,Path(td)/'bad.svg')

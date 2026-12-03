@@ -70,6 +70,23 @@ Alessio-interface five-transistor OTA and pipeline examples, and before/after
 they do not change the team's default renderer or demonstrate final SVG
 connectivity verification.
 
+## Team review package (current)
+
+Strict four-terminal mode now rejects hidden MOS body pins during layout
+verification, so the existing L1/L2 gates cannot accept that edit. An explicit
+regression test attempts an otherwise higher-scoring hidden-body edit. SVG
+elements have repeatable identifiers for locating visible objects; identifiers
+alone are not evidence of connectivity. A shared hand-built fixture exercises
+Zhaoting's current geometry checker, but its SVG layer remains unverifiable.
+
+The optional unified findings and L1 recommendations use the same hard-metric
+geometry. Their definitions and weights remain a proposal, not team defaults.
+The review package also contains an explicitly marked failed drawing,
+same-renderer L1/L2 examples, a report draft, candidate source links and a
+generator for an internal blind pilot. See `review-material/STATUS_CN.md` for
+the task-by-task status. A locked independent test set, real parser-to-SVG
+integration, independent SVG verification and human ratings remain outstanding.
+
 ## Further routing and drawing work
 
 - `circuitviz/label_repair.py`: opt-in tool for replacing a shorting wire with
