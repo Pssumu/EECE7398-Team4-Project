@@ -39,6 +39,11 @@ When `run_from_spice` renders a `.svg` through its `picture` argument and no exp
 the report checks that exact generated SVG as well as the exported layout. Inspect both statuses; a
 generated picture is not automatically an accepted drawing.
 
+For the opt-in Schemdraw dual-verified delivery and isolated batch commands,
+see [中文实现与剩余工作说明](实现与剩余工作_CN.md). The tools keep failure
+reports, never select a drawing unless both layers pass, and do not imply that
+development samples are a held-out evaluation.
+
 The old stand-in reader stays for the dataset scripts:
 
     python -m agents.spice data/verified93/spice/ag-142.sp -o netlist.json

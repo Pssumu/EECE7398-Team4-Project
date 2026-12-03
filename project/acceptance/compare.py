@@ -5,7 +5,9 @@ Pins of a device type in SWAPPABLE may be drawn either way round
 """
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
+
+import networkx as nx
 
 SWAPPABLE = {"resistor": ("p", "n"), "capacitor": ("p", "n"), "inductor": ("p", "n")}
 
@@ -119,7 +121,85 @@ def swappable_relabel(ir: dict, groups: list[dict]) -> dict:
             a, b = SWAPPABLE[d["type"]]
             if swap_wins(d["id"], a, b)[0]:
                 relabel[(d["id"], a)], relabel[(d["id"], b)] = (d["id"], b), (d["id"], a)
-    return relabel
+    # A local vote can fail when a whole chain is reversed. When it does not
+    # already explain the complete pin partition, search for an exact global
+    # match with fixed device identities and only R/C/L ends interchangeable.
+    # The bounded fallback keeps the previous conservative diagnostics when
+    # the graph is too large, is genuinely different, or is too ambiguous.
+    expected = Counter(frozenset(map(tuple, n['pins'])) for n in ir['nets'].values() if n['pins'])
+    actual = Counter(frozenset(relabel.get(p, p) for p in g['pins']) for g in groups if g['pins'])
+    if actual == expected:
+        return relabel
+    exact = _global_swappable_relabel(ir, groups)
+    return exact if exact is not None else relabel
+
+
+def _global_swappable_relabel(ir: dict, groups: list[dict]) -> dict | None:
+    """Find an exact pin-partition match without swapping polarized pins.
+
+    A drawn net may map to a truth net only if all of its known net-name
+    labels agree. Search is bounded; lack of a proof never grants a pass.
+    """
+    types = {d['id']: d['type'] for d in ir['devices']}
+    if sum(t in SWAPPABLE for t in types.values()) < 2:
+        return None
+    truth = nx.Graph()
+    drawn = nx.Graph()
+
+    def add_pin(graph, dev, pin, net_node):
+        dn, pn = ('device', dev), ('pin', dev, pin)
+        role = 'swappable-end' if pin in SWAPPABLE.get(types.get(dev), ()) else pin
+        graph.add_node(dn, kind='device', device=dev)
+        graph.add_node(pn, kind='pin', device=dev, role=role, pin=pin)
+        graph.add_edge(dn, pn)
+        graph.add_edge(pn, net_node)
+
+    for name, net in ir['nets'].items():
+        if not net['pins']:
+            continue
+        node = ('net', name)
+        truth.add_node(node, kind='net', name=name)
+        for dev, pin in net['pins']:
+            add_pin(truth, dev, pin, node)
+    for i, group in enumerate(groups):
+        if not group['pins']:
+            continue
+        node = ('group', i)
+        drawn.add_node(node, kind='net', labels=group['labels'] & set(ir['nets']))
+        for dev, pin in group['pins']:
+            add_pin(drawn, dev, pin, node)
+    if len(truth) != len(drawn) or len(truth) > 300:
+        return None
+
+    def same(a, b):
+        if a['kind'] != b['kind']:
+            return False
+        if a['kind'] == 'device':
+            return a['device'] == b['device']
+        if a['kind'] == 'pin':
+            return a['device'] == b['device'] and a['role'] == b['role']
+        return not a['labels'] or a['labels'] == {b['name']}
+
+    class LimitReached(Exception):
+        pass
+
+    class BoundedMatcher(nx.algorithms.isomorphism.GraphMatcher):
+        def syntactic_feasibility(self, node1, node2):
+            self.steps += 1
+            if self.steps > 10000:
+                raise LimitReached
+            return super().syntactic_feasibility(node1, node2)
+
+    matcher = BoundedMatcher(drawn, truth, node_match=same)
+    matcher.steps = 0
+    try:
+        if not matcher.is_isomorphic():
+            return None
+    except LimitReached:
+        return None
+    return {(dev, pin): (mapped[1], mapped[2])
+            for node, mapped in matcher.mapping.items() if node[0] == 'pin'
+            for _, dev, pin in [node] if (dev, pin) != (mapped[1], mapped[2])}
 
 
 def missing_crossing_dots(ir: dict, crossings: dict, groups: list[dict]) -> list[dict]:

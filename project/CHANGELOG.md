@@ -24,6 +24,12 @@ Entry template:
 
 ## Log
 
+### 2026-12-03 · Yaohui Ye: acceptance edge cases and verified delivery
+- Check label leaders against the complete visible pin segment, and use a bounded exact graph match for chains of interchangeable R/C/L pins when the local reading is insufficient. Preserve conservative failure diagnostics if the bounded search cannot establish a match.
+- Add an opt-in dual-layer delivery selector and isolated per-circuit batch runner with timeout, manifest and explicit `none` on failure; retain the existing default pipeline.
+- Document implementation, reproduction, current test results and remaining limitations in `实现与剩余工作_CN.md`.
+- Files: `acceptance/{compare,svg,delivery}.py`, `scripts/{deliver_schematic,batch_schematics}.py`, `tests/{test_remaining_acceptance,test_delivery,test_batch_delivery}.py`, `实现与剩余工作_CN.md`, `docs/contracts/verifier.md`, `README.md`.
+
 ### 2026-12-03 · Yaohui Ye: inspect the generated SVG in the formal flow
 - When `run_from_spice` generates an SVG and no other SVG was supplied, pass that exact file to final acceptance; previously the picture was generated while the SVG layer was not requested.
 - Files: `agents/pipeline.py`, `tests/test_formal_picture.py`, `README.md`.
