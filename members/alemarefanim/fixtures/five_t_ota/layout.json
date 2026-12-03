@@ -1,0 +1,99 @@
+{
+  "schema_version": "0.1",
+  "circuit": "five_t_ota",
+  "placements": [
+    {
+      "device": "M3",
+      "x": 8,
+      "y": 4,
+      "rotation": 0,
+      "mirror": "horizontal",
+      "group": "B2",
+      "show_body": null
+    },
+    {
+      "device": "M4",
+      "x": 12,
+      "y": 4,
+      "rotation": 0,
+      "mirror": "none",
+      "group": "B2",
+      "show_body": null
+    },
+    {
+      "device": "M1",
+      "x": 6,
+      "y": 10,
+      "rotation": 0,
+      "mirror": "none",
+      "group": "B1",
+      "show_body": null
+    },
+    {
+      "device": "M2",
+      "x": 14,
+      "y": 10,
+      "rotation": 0,
+      "mirror": "horizontal",
+      "group": "B1",
+      "show_body": null
+    },
+    {
+      "device": "M5",
+      "x": 9,
+      "y": 16,
+      "rotation": 0,
+      "mirror": "none",
+      "group": "B3",
+      "show_body": null
+    }
+  ],
+  "ports": [
+    {
+      "net": "INP",
+      "x": 0,
+      "y": 10,
+      "side": "left",
+      "style": null
+    },
+    {
+      "net": "INN",
+      "x": 20,
+      "y": 10,
+      "side": "right",
+      "style": null
+    },
+    {
+      "net": "VOUT",
+      "x": 20,
+      "y": 7,
+      "side": "right",
+      "style": null
+    },
+    {
+      "net": "BIAS",
+      "x": 0,
+      "y": 16,
+      "side": "left",
+      "style": null
+    }
+  ],
+  "rails": [
+    {
+      "net": "VDD",
+      "y": 0,
+      "x_min": 0,
+      "x_max": 20
+    },
+    {
+      "net": "VSS",
+      "y": 20,
+      "x_min": 0,
+      "x_max": 20
+    }
+  ],
+  "labels": [],
+  "wires": [],
+  "grid": 10,
+  "produced_by": "hand"
+}

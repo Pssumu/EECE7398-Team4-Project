@@ -1,0 +1,59 @@
+{
+  "id": "ag-1055",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-1055/netlist.cir",
+    "ports.txt": "original/ag-1055/ports.txt",
+    "figure.png": "original/ag-1055/figure.png",
+    "page.txt": "original/ag-1055/page.txt",
+    "cadence.png": "original/ag-1055/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1055/1055.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1055/Port1055.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1055/Book1055.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1055/Pagenumber1055.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1055/Cadence1055.png"
+  },
+  "page": "H. S. Bindra, C. E. Lokin, A. -J. Annema and B. Nauta, \"A 30fJ/comparison dynamic bias comparator,\" ESSCIRC 2017 - 43rd IEEE European Solid State Circuits Conference, Leuven, Belgium, 2017, pp. 71-74, doi: 10.1109/ESSCIRC.2017.8094528.\nkeywords: {Latches;Energy consumption;Delays;Signal to noise ratio;Transistors;Noise measurement;Voltage measurement;Dynamic bias;charge steering;StrongARM latch;double-tail latch-type comparator;Noise;SAR;Offset},",
+  "book": "papers / other circuits",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 688,
+    "height": 962,
+    "sha256": "6d62fbd55126780fd4a652fd87bf8944ec2b573813c8c85402d46fa2164c3187"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 8,
+      "pmos": 6,
+      "capacitor": 1
+    },
+    "core_gallery": {
+      "nmos": 8,
+      "pmos": 6,
+      "capacitor": 1
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}

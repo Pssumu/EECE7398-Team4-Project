@@ -1,0 +1,50 @@
+{
+ "circuit": "ag_394",
+ "blocks": [
+  {
+   "id": "B1",
+   "kind": "bias",
+   "devices": [
+    "C0",
+    "C1",
+    "M3",
+    "M4"
+   ],
+   "roles": {
+    "C0": "bias",
+    "C1": "bias",
+    "M3": "bias",
+    "M4": "bias"
+   }
+  }
+ ],
+ "stages": [],
+ "symmetry": [],
+ "cascode_chains": [],
+ "bias_devices": [
+  "C0",
+  "C1",
+  "M3",
+  "M4"
+ ],
+ "net_roles": {
+  "VIN1": "input",
+  "VCLK1": "clock",
+  "VSS": "ground",
+  "VCLK2": "clock",
+  "VOUT1": "output"
+ },
+ "differential": false,
+ "coupled": [
+  [
+   "M3",
+   "M4"
+  ],
+  [
+   "C1"
+  ],
+  [
+   "C0"
+  ]
+ ]
+}

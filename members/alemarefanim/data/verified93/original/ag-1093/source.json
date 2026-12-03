@@ -1,0 +1,61 @@
+{
+  "id": "ag-1093",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-1093/netlist.cir",
+    "ports.txt": "original/ag-1093/ports.txt",
+    "figure.png": "original/ag-1093/figure.png",
+    "page.txt": "original/ag-1093/page.txt",
+    "cadence.png": "original/ag-1093/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1093/1093.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1093/Port1093.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1093/Book1093.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1093/Pagenumber1093.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1093/Cadence1093.png"
+  },
+  "page": "V. Vidojkovic, J. van der Tang, A. Leeuwenburgh and A. H. M. van Roermund, \"A low-voltage folded-switching mixer in 0.18-/spl mu/m CMOS,\" in IEEE Journal of Solid-State Circuits, vol. 40, no. 6, pp. 1259-1264, June 2005, doi: 10.1109/JSSC.2005.848034. keywords: {CMOS technology;Noise figure;Noise measurement;Low voltage;Linearity;Amplitude modulation;Power measurement;Gain measurement;Energy consumption;Topology;CMOS mixers;switching mixers;folded mixers;current-reuse;low voltage;low power},",
+  "book": "papers / other circuits",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 1122,
+    "height": 1078,
+    "sha256": "d31fbbb2f2e3ab1a42ba526138c5f0548c2d09baabf5327325e826f48f748429"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 6,
+      "pmos": 2,
+      "resistor": 8,
+      "capacitor": 3
+    },
+    "core_gallery": {
+      "nmos": 6,
+      "pmos": 2,
+      "resistor": 8,
+      "capacitor": 3
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}

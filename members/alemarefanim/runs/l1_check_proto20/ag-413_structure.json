@@ -1,0 +1,101 @@
+{
+ "circuit": "ag_413",
+ "blocks": [
+  {
+   "id": "B1",
+   "kind": "other",
+   "devices": [
+    "M0",
+    "M1"
+   ],
+   "roles": {
+    "M0": "cross-coupled",
+    "M1": "cross-coupled"
+   }
+  },
+  {
+   "id": "B2",
+   "kind": "bias",
+   "devices": [
+    "C0",
+    "C1",
+    "L0",
+    "L1",
+    "M0",
+    "M1",
+    "R0",
+    "R1"
+   ],
+   "roles": {
+    "C0": "bias",
+    "C1": "bias",
+    "L0": "bias",
+    "L1": "bias",
+    "M0": "bias",
+    "M1": "bias",
+    "R0": "bias",
+    "R1": "bias"
+   }
+  }
+ ],
+ "stages": [],
+ "symmetry": [
+  {
+   "id": "AX1",
+   "pairs": [
+    [
+     "M0",
+     "M1"
+    ],
+    [
+     "R0",
+     "R1"
+    ],
+    [
+     "C0",
+     "C1"
+    ],
+    [
+     "L0",
+     "L1"
+    ]
+   ],
+   "on_axis": []
+  }
+ ],
+ "cascode_chains": [],
+ "bias_devices": [
+  "C0",
+  "C1",
+  "L0",
+  "L1",
+  "M0",
+  "M1",
+  "R0",
+  "R1"
+ ],
+ "net_roles": {
+  "VOUT1": "output",
+  "VSS": "ground",
+  "VDD": "supply"
+ },
+ "differential": false,
+ "coupled": [
+  [
+   "M1",
+   "R1",
+   "L1"
+  ],
+  [
+   "M0",
+   "R0",
+   "L0"
+  ],
+  [
+   "C1"
+  ],
+  [
+   "C0"
+  ]
+ ]
+}

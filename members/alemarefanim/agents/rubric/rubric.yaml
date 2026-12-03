@@ -1,0 +1,131 @@
+# Textbook Convention Rubric v0.2 (DEVELOPMENT_PLAN.md step 2; sources per rule in the plan).
+# checker: code | code+vision | vision. status: implemented | pending.
+# Structural correctness (symmetry SYM, grouping GRP) is not scored here: agents/rubric/structural.py,
+# enforced by the gate as "never worse".
+# Weights are all 1.0 until the validation (human drawings vs broken copies, then the human study)
+# says otherwise. The overall score is the weighted mean over the criteria that apply.
+
+- id: R1
+  name: Supply on top, ground at the bottom
+  definition: Supply symbols or the supply rail above all parts; each ground symbol at or below the ground pins it serves. A negative supply (VSS) counts as ground.
+  scope: circuit
+  checker: code
+  status: implemented
+  weight: 1.0
+
+- id: R2
+  name: MOS upright, PMOS source up, NMOS source down, PMOS above NMOS in a branch
+  definition: MOS drawn upright: drain and source on one vertical line, NMOS source down, PMOS source up; in a branch the device at the higher potential is drawn higher. Clocked pass switches may be drawn horizontally.
+  scope: device
+  checker: code
+  status: implemented
+  weight: 1.0
+
+- id: R3
+  name: Signal flow left to right; differential ports mirrored
+  definition: Signal flows left to right: single-ended inputs on the left, outputs on the right. Differential inputs and outputs are either mirrored on both sides of the axis or both on the input (left) / output (right) side; both are textbook habits.
+  scope: circuit
+  checker: code
+  status: implemented
+  weight: 1.0
+
+- id: R4
+  name: Matched structures symmetric about one axis, tail centred on the rail side
+  definition: The differential pair as mirror images with gates facing outward toward its inputs; the pairs above it (loads, cascodes) centred on the same axis, or on a second axis beside the pair (folded cascode). Those other pairs may face either way: cascode pairs fed by one bias line often have both gates on the same side (Razavi), mirror loads have their gates facing each other. The tail sits on the axis, below an NMOS pair and above a PMOS pair.
+  scope: block
+  checker: code
+  status: implemented
+  note: the mirror-image and same-row parts are structural correctness (structural.py SYM), not scored here
+  weight: 1.0
+
+- id: R5
+  name: Stages grouped and ordered left to right
+  definition: Stages in signal order from left to right (outward from the axis in fully differential circuits), drawn side by side. Compensation and coupling capacitors may sit between stages.
+  scope: stage
+  checker: code
+  status: implemented
+  note: a stage region holding another stage's device is structural correctness (structural.py GRP)
+  weight: 1.0
+
+- id: R6
+  name: Each branch stacked as one vertical column
+  definition: Each current branch (devices in series between supply and ground, cascodes included) stacked in one vertical column. Capacitors and pass switches are not part of a branch.
+  scope: branch
+  checker: code
+  status: implemented
+  weight: 1.0
+
+- id: R7
+  name: Auxiliary circuits grouped on one side, bias nets labelled
+  definition: Auxiliary circuits (bias generators, start-up, CMFB) grouped together on one side of the signal path, left or right, and the bias nets they produce labelled. A mirror half beside its signal-path partner is not auxiliary.
+  scope: stage
+  checker: code+vision
+  status: implemented
+  note: code part = free-standing bias/start-up devices all on one side; labels left to vision
+  weight: 1.0
+
+- id: R8
+  name: Feedback and compensation as a separate visible return path
+  definition: Feedback and compensation paths drawn as a visible return path outside or below the forward path, bridging the stages they span.
+  scope: stage
+  checker: vision
+  status: pending
+  note: a routing pattern (Razavi ag-276 vertical divider + return wire); no reliable code proxy
+  weight: 1.0
+
+- id: R9
+  name: Global and distant nets as labels; important nodes named
+  definition: Global and distant nets (supplies, clocks, bias lines) as symbols or matching labels instead of long wires; nodes passing one stage to the next are named (like X, Y). Tail nodes may stay unnamed.
+  scope: circuit
+  checker: code+vision
+  status: implemented
+  note: code part = stage-boundary nodes named; labels-not-long-wires is in R13
+  weight: 1.0
+
+- id: R10
+  name: Looks like a textbook figure, building blocks recognisable
+  definition: Looks like a textbook figure overall: standard building blocks (differential pair, current mirror, cascode, output stage) recognisable at a glance.
+  scope: circuit
+  checker: vision
+  status: pending
+  weight: 1.0
+
+- id: R11
+  name: Devices on one bias line share a row
+  definition: Devices on one bias line (same gate and source net: mirror outputs, current sources) on one row.
+  scope: block
+  checker: code
+  status: implemented
+  weight: 1.0
+
+- id: R12
+  name: Wiring conventions (no four-way joins, no ambiguous touches, equal input leads)
+  definition: No four-way wire joins; wires of different nets never touch; joins marked with a dot and crossings without one; equal input leads when the inputs are mirrored.
+  scope: circuit
+  checker: code
+  status: implemented
+  weight: 1.0
+
+- id: R13
+  name: Compactness (area use, spacing, no long wires, aspect ratio)
+  definition: Compact: parts use a fair share of the drawing area, neighbours close together, no wire across empty sheet, aspect ratio at most about 3.5.
+  scope: circuit
+  checker: code
+  status: implemented
+  weight: 1.0
+
+- id: R14
+  name: Port styles (open circle signal, filled dot bias)
+  definition: Signal inputs, outputs and clocks drawn as open circles; bias inputs as filled dots.
+  scope: circuit
+  checker: code
+  status: implemented
+  weight: 1.0
+
+- id: R15
+  name: Body connections drawn only when not to the rail (rail bodies may be shown for contrast)
+  definition: A body (bulk) connection drawn only when it does not go to its rail (NMOS ground, PMOS supply); when some body is off the rail, the rail bodies may be drawn too, for contrast.
+  scope: device
+  checker: code
+  status: implemented
+  weight: 1.0

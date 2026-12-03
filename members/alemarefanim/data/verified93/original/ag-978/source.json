@@ -1,0 +1,57 @@
+{
+  "id": "ag-978",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-978/netlist.cir",
+    "ports.txt": "original/ag-978/ports.txt",
+    "figure.png": "original/ag-978/figure.png",
+    "page.txt": "original/ag-978/page.txt",
+    "cadence.png": "original/ag-978/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/978/978.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/978/Port978.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/978/Book978.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/978/Pagenumber978.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/978/Cadence978.png"
+  },
+  "page": "268",
+  "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 904,
+    "height": 580,
+    "sha256": "7692e0ccc9c548690f4d2674d9bfa5944133fc8018756512960dfe9d1549b40c"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 4,
+      "pmos": 3
+    },
+    "core_gallery": {
+      "nmos": 4,
+      "pmos": 3
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "0.1",
+  "name": "five_t_ota",
+  "devices": [
+    {
+      "id": "M1",
+      "type": "nmos",
+      "pins": {
+        "D": "N1",
+        "G": "INP",
+        "S": "TAIL",
+        "B": "VSS"
+      },
+      "params": {
+        "W": "10u",
+        "L": "1u"
+      },
+      "model": "nmos_model"
+    },
+    {
+      "id": "M2",
+      "type": "nmos",
+      "pins": {
+        "D": "VOUT",
+        "G": "INN",
+        "S": "TAIL",
+        "B": "VSS"
+      },
+      "params": {
+        "W": "10u",
+        "L": "1u"
+      },
+      "model": "nmos_model"
+    },
+    {
+      "id": "M3",
+      "type": "pmos",
+      "pins": {
+        "D": "N1",
+        "G": "N1",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "W": "10u",
+        "L": "1u"
+      },
+      "model": "pmos_model"
+    },
+    {
+      "id": "M4",
+      "type": "pmos",
+      "pins": {
+        "D": "VOUT",
+        "G": "N1",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "W": "10u",
+        "L": "1u"
+      },
+      "model": "pmos_model"
+    },
+    {
+      "id": "M5",
+      "type": "nmos",
+      "pins": {
+        "D": "TAIL",
+        "G": "BIAS",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {
+        "W": "10u",
+        "L": "1u"
+      },
+      "model": "nmos_model"
+    }
+  ],
+  "ports": [
+    "INP",
+    "INN",
+    "VOUT",
+    "BIAS",
+    "VDD",
+    "VSS"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "examples.five_t_ota"
+}

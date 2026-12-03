@@ -1,0 +1,63 @@
+{
+  "id": "ag-508",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-508/netlist.cir",
+    "ports.txt": "original/ag-508/ports.txt",
+    "figure.png": "original/ag-508/figure.png",
+    "page.txt": "original/ag-508/page.txt",
+    "cadence.png": "original/ag-508/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/508/508.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/508/Port508.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/508/Book508.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/508/Pagenumber508.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/508/Cadence508.png"
+  },
+  "page": "396",
+  "book": "Razavi, RF Microelectronics, 2nd ed.",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 804,
+    "height": 536,
+    "sha256": "cf5d242470e5258ef4b3cf4678b28fa7fe316a66858406d6e06f83f856c75751"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 3,
+      "pmos": 1,
+      "resistor": 2,
+      "capacitor": 1,
+      "inductor": 1
+    },
+    "core_gallery": {
+      "nmos": 3,
+      "pmos": 1,
+      "resistor": 2,
+      "capacitor": 1,
+      "inductor": 1
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}
