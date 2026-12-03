@@ -48,32 +48,67 @@ class PipelineResult:
     picture: str | None = None     # stage 8
     verification: dict[str, Verification] | None = None    # stage 6 on each stage's output
     fallback: Fallback | None = None
+    agent_failure: str | None = None
+    failed_stage: str | None = None
+    blocked_stage: str | None = None
 
 
 def run_pipeline(n: Netlist, env, l1_agent=None, l2=None, l1_cfg: L1Config = L1Config(),
                  l2_cfg: LoopConfig = LoopConfig(), picture: str | None = None,
-                 l1_log=None, l2_log=None, l1_recommend=None) -> PipelineResult:
+                 l1_log=None, l2_log=None, l1_recommend=None, stage_callback=None,
+                 fallback_on_model_error=False, strict_stage_outputs=False) -> PipelineResult:
+    from agents.formal_support import ModelUnavailable
+    emit = stage_callback or (lambda name, value: None)
     s = analyze(n)
-    placed = env.route(n, place(n, s))
+    emit('structure', s)
+    initial = place(n, s)
+    emit('placement', initial)
+    placed = env.route(n, initial)
+    emit('baseline', placed)
     cur = placed
     checks = {"placed": verify(n, placed)}
     fb = Fallback()
     r1 = r2 = None
-    if l1_agent is not None:
-        kw = {"recommend_fn": l1_recommend} if l1_recommend is not None else {}
-        r1 = run_l1(n, cur, s, env, l1_agent, l1_cfg, log_path=l1_log, **kw)
-        checks["l1"] = verify(n, r1.layout)
-        cur_v = checks["placed"]
-        cur = fb.choose("L1", r1.layout, checks["l1"], cur, cur_v, placed)
-    if l2 is not None:
-        critic, refiner = l2
-        start, start_v = cur, verify(n, cur)
-        r2 = run(n, cur, s, env, critic, refiner, l2_cfg, log_path=l2_log)
-        checks["l2"] = verify(n, r2.layout)
-        cur = fb.choose("L2", r2.layout, checks["l2"], start, start_v, placed)
+    failure = failed_stage = blocked_stage = None
+    try:
+        if l1_agent is not None:
+            failed_stage = 'L1'
+            kw = {"recommend_fn": l1_recommend} if l1_recommend is not None else {}
+            r1 = run_l1(n, cur, s, env, l1_agent, l1_cfg, log_path=l1_log, **kw)
+            checks["l1"] = verify(n, r1.layout)
+            cur_v = checks["placed"]
+            if strict_stage_outputs and not env.verify(n, r1.layout).ok:
+                fb.log.append('L1: stage output failed formal acceptance; kept baseline')
+                cur = placed
+            else:
+                cur = fb.choose("L1", r1.layout, checks["l1"], cur, cur_v, placed)
+            emit('l1', cur)
+        if l2 is not None and strict_stage_outputs and not env.verify(n, cur).ok:
+            blocked_stage = 'L2'
+            fb.log.append('L2: skipped because its input failed formal acceptance')
+        elif l2 is not None:
+            failed_stage = 'L2'
+            critic, refiner = l2
+            start, start_v = cur, verify(n, cur)
+            r2 = run(n, cur, s, env, critic, refiner, l2_cfg, log_path=l2_log)
+            checks["l2"] = verify(n, r2.layout)
+            if strict_stage_outputs and not env.verify(n, r2.layout).ok:
+                fb.log.append('L2: stage output failed formal acceptance; kept its input')
+                cur = start
+            else:
+                cur = fb.choose("L2", r2.layout, checks["l2"], start, start_v, placed)
+            emit('l2', cur)
+        failed_stage = None
+    except ModelUnavailable as exc:
+        if not fallback_on_model_error:
+            raise
+        failure, cur = str(exc), placed
+        fb.log.append(f'{failed_stage}: {failure}; using baseline subject to final acceptance')
+        fb.fallbacks += 1
+    emit('final', cur)
     if picture:
         env.render(n, cur, picture)
-    return PipelineResult(s, placed, r1, r2, cur, picture, checks, fb)
+    return PipelineResult(s, placed, r1, r2, cur, picture, checks, fb, failure, failed_stage, blocked_stage)
 
 
 @dataclass
@@ -87,7 +122,8 @@ class FormalResult:
     acceptance: dict               # report_version 0.2: `exported` against `truth`
 
 
-def run_from_spice(path, env, top: str | None = None, svg: str | None = None, **kw) -> FormalResult:
+def run_from_spice(path, env, top: str | None = None, svg: str | None = None,
+                   trace_dir=None, strict_intermediate=False, **kw) -> FormalResult:
     """The formal flow (members/Zhaoting-Zhou/notes/SHARED_WORK_CN.md item 1, update point 1):
     SPICE -> Zhaoting's 0.2 parser -> adapter -> the stages above -> final acceptance against the
     ORIGINAL 0.2 document (never against the adapter's conversion, decision 4), after the export
@@ -98,7 +134,28 @@ def run_from_spice(path, env, top: str | None = None, svg: str | None = None, **
     from netlist_ir import parse_file
     from netlist_ir.adapter import to_netlist
     truth = parse_file(path, top=top)
+    if trace_dir is not None:
+        import json
+        from pathlib import Path
+        from agents.ir import save_json
+        trace_dir = Path(trace_dir)
+        trace_dir.mkdir(parents=True, exist_ok=True)
+        (trace_dir / 'netlist.json').write_text(json.dumps(truth, indent=2) + '\n', encoding='utf-8')
     n = to_netlist(truth)
+    if trace_dir is not None:
+        save_json(n, trace_dir / 'netlist_adapter.json')
+        def trace_stage(name, value):
+            save_json(value, trace_dir / f'{name}.json')
+            if name in ('baseline', 'l1', 'l2', 'final'):
+                from agents.formal_support import formal_report
+                rep = formal_report(env, truth, n, value)
+                (trace_dir / f'{name}.verification.json').write_text(
+                    json.dumps(rep, indent=2) + '\n', encoding='utf-8')
+        kw['stage_callback'] = trace_stage
+    if strict_intermediate:
+        from agents.formal_support import StrictFormalEnv
+        env = StrictFormalEnv(env, truth)
+        kw['strict_stage_outputs'] = True
     picture = kw.pop("picture", None)
     result = run_pipeline(n, env, **kw)
     # export: a net's overlapping collinear pieces drawn once (item 3 decision 8 allows the router

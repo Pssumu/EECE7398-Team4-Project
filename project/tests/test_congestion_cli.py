@@ -13,7 +13,7 @@ def test_recovery_is_not_used_when_normal_candidate_passes(tmp_path):
     source=project/'tests/data/netlist_ir/samples/ag-1605.spi'
     out=tmp_path/'result'
     result=subprocess.run([sys.executable,str(project/'scripts/deliver_schematic.py'),str(source),
-                           '--out',str(out),'--recover-congestion'],capture_output=True,text=True,timeout=30)
+                           '--out',str(out),'--recover-congestion','--no-optimize'],capture_output=True,text=True,timeout=30)
     assert result.returncode==0,result.stdout+result.stderr
     manifest=json.loads((out/'delivery.json').read_text())
     assert manifest['delivered_from']=='final'

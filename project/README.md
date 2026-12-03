@@ -45,8 +45,12 @@ reports, never select a drawing unless both layers pass, and do not imply that
 development samples are a held-out evaluation.
 For the opt-in, label-based fallback on congested circuits, see
 [复杂电路布线优化说明](复杂电路布线优化_CN.md).
-For the opt-in Claude L1/L2 integration, prerequisites and limitations, see
+For the Claude L1/L2 integration, prerequisites and limitations, see
 [模型对接与验证说明](模型对接与验证_CN.md).
+The formal single-circuit and batch delivery scripts now default to the Claude L1/L2 mode;
+use `--optimize` for rule agents or `--no-optimize` for the baseline. Model calls may send circuit
+data and consume account usage. Model failure falls back only to a dual-verified baseline and is
+reported in the manifest. See the linked integration note before running, especially for batch runs.
 
 The old stand-in reader stays for the dataset scripts:
 

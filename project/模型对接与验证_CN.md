@@ -1,31 +1,32 @@
-# L1/L2 模型与正式交付对接
+# 按 Proposal 对接 L1/L2 与正式交付
 
-## 做了什么
+## 对团队的接口与默认行为说明
 
-`scripts/deliver_schematic.py` 现在有三种互斥模式：默认不优化，`--optimize` 使用规则代理，`--model` 使用 Alessio 的 `ModelL1Agent`、`VisionCritic` 和 `LLMRefiner`。默认行为没有改变。模型模式使用现有 `ClaudeCLI`，而不是新的模型服务。
+2026-12-03 起，单电路和批处理交付脚本默认使用 Alessio 的 `ModelL1Agent`、`VisionCritic` 和 `LLMRefiner`。这改变了此前“默认不运行代理”的行为。`--optimize` 显式选择规则代理，`--no-optimize` 跳过代理，`--model` 可显式选择默认的模型模式。实际模型运行可能产生账户用量，并发送网表、布局和图片；运行前须确认数据可以发送。使用现有 Claude Code 账户和 `agents/llm/claude_cli.py`，默认模型、缓存和认证方式不变；本变更不等同于已验证在线模型。
 
-数据路径：SPICE → Zhaoting 的 0.2 真值解析器及适配器 → 初始布局 → Yaohui 的 SchemdrawEnv 布线和度量 → L1 模型提出几何编辑 → L1 门控 → L2 视觉检查和编辑建议 → L2 门控 → 导出 → 对原始真值做 IR 验收并检查实际 SVG → 通过才交付。模型只提出建议，不能绕过门控和最终两层验收；建议被拒绝或没有建议时，正常的回退候选仍可能通过并交付。
+批处理的 `manifest.csv` 新增 `optimization_mode` 和 `model_fallback_reason` 字段；依赖固定列的脚本应更新。`delivery.json` 中 `optimization_attempted` 表示选用了优化模式，`optimized` 表示最终选择的图与基线布局不同；后者不代表人类可读性一定提高。模型失败但基线双层验收通过时，`delivered_from=baseline`，并在 `model_run.fallback_reason` 记录原因，不能计作模型优化成功。模式与模型回退均为明确可见的结果。
 
-这使用的是 Alessio 的 `ModelL1Agent` 插拔接口，不是另一个自主运行的 `ClaudeL1` / MCP 工作台；后者目前仍使用自己的解析器和 MockEnv，不能视为已经对接。没有启用可选的 pairwise judge。
+## 五项改进
 
-## 使用
+1. **默认 L1/L2。** 默认模型模式；L1 最多 3 轮，L2 最多 2 轮，可用 `--l1-iters`、`--l2-rounds` 调整。存在提前停止条件，不保证每次都会调用或接受修改。L2 在接受修改后可能重新调用 Critic，因此调用次数不是固定值。
+2. **模型失败回退。** 单次模型请求失败默认最多尝试 3 次，每次模型调用超时 45 秒，可用 `--model-attempts` 和 `--model-timeout` 调整。请求持续失败或模型图片无法生成时退回原始布线基线；基线必须通过原始网表 IR 和实际 SVG 双层验收才交付。失败原因、阶段、请求失败记录和调用统计写入 `delivery.json`，基线无法通过则 `delivered_from=none`。批处理另有每题硬超时（默认 240 秒）；如果硬超时先到、进程被终止，不能保证有时间执行回退，会明确报告 timeout 且不交付部分图片。
+3. **统一模型与交付的图形来源。** 模型所看 PNG 由导出的正式 SVG 经 `resvg-py` 栅格化，不再通过另一套独立 PNG 绘图流程。SVG 图形一致，但不同系统的字体、缩放及查看器仍可能带来显示差别；最终以 SVG 实际验收为准。
+4. **严格中间门控。** 正式单电路交付的 L1/L2 候选需要对导出布局和实际生成 SVG 分别执行与最终交付相同的 0.2 原始真值验收；已有短路即使没有增加，也不能作为新接受的候选。基础布局可能不通过验收，若能生成模型所需 SVG 则允许 L1 尝试修复；如果 SVG 无法生成，模型模式会回退并报告失败。若 L2 输入仍不通过，则阻止 L2 并标记 blocked，最终依然必须双层验收。旧 `run_pipeline` 的通用调用没有静默改变；正式入口显式启用严格模式。
+5. **阶段产物。** 输出 `stages/netlist.json`、`netlist_adapter.json`、`structure.json`、`placement.json`（未布线）、`baseline.json`、`l1.json`、`l2.json` 和 `final.json`；未执行或失败阶段不会伪造文件，`stages/index.json` 标注 completed、failed 或 skipped。completed 只说明阶段已执行；已运行的布线阶段另有 `*.verification.json`，应检查两个验收状态。迭代候选和门控决定记录在 `l1.jsonl`、`l2.jsonl`。输出最终文件和逐候选报告仍由双层交付决定。
 
-从仓库根目录进入 `project`，在已安装 `project/requirements.txt` 和 `members/Yeyaohui11/routing-schemdraw/requirements-integration.txt` 的虚拟环境中：
+真实电路仍可能由于不支持的器件、布线问题或严格检查失败而无法交付。SVG 验收有白名单，指标和人类阅读体验仍需独立评估。
+
+## 本机运行
+
+在仓库根目录的 `project/` 中安装依赖，准备 Claude Code 并使用个人账户登录：
 
 ```bash
-cd project
+python -m pip install -r requirements.txt
+python -m pip install -r ../members/Yeyaohui11/routing-schemdraw/requirements-integration.txt
 python scripts/claude_account.py login
-python scripts/deliver_schematic.py tests/data/netlist_ir/samples/ag-1605.spi --out /tmp/schematic-model-result --model
+python scripts/deliver_schematic.py tests/data/netlist_ir/samples/ag-1605.spi --out /tmp/schematic-model-result
 ```
 
-输出目录必须不存在或为空。先安装 Claude Code，并使用自己的账户登录；默认模型和 effort 沿用 `agents/llm/claude_cli.py`，可以用 `--model-name` 指定模型标识。真实调用可能消耗账户额度，并会将提示中的电路和布局信息以及 L1/L2 的 PNG 发送给模型；现有客户端会在 `project/runs/llm_cache/` 缓存提示和回复，并记入用量日志。确认输入可发送后再运行。
+输出目录必须不存在或为空。可加 `--model-name 模型标识`；`--model-offline` 只读取客户端已有缓存，未命中后会尝试安全回退，不发起模型调用。要明确运行规则代理或仅验证基线，分别加 `--optimize` 或 `--no-optimize`。复杂布线的实验性标签回退仍需显式加 `--recover-congestion`。
 
-`--model --model-offline` 只使用已有缓存，不发起实时调用；缓存不命中会失败，不能当作已测试真实模型。正常无模型的规则模式仍是 `--optimize`。`--model` 和 `--optimize` 不能同时指定；`--recover-congestion` 可按原条件另行开启。
-
-模型模式设置 L1 最多一轮、每轮最多尝试一个候选；L2 最多一轮、每次最多尝试一个批评和一个候选，但 L2 在接受修改后会重新检查，因此模型调用次数不保证为固定值。修改数和调用情况见输出目录的 `delivery.json` 中 `model_run`，门控记录见 `l1.jsonl` 和 `l2.jsonl`；accepted 是接受的编辑数量，不是质量保证。`delivered_from`、`ir_status`、`svg_status` 和每个候选的报告决定是否交付。模型不可用、离线缓存缺失、超时或格式校验失败时报告失败，不假装规则模式已经运行了模型。
-
-## 已验证与仍需确认
-
-- `tests/test_model_delivery.py` 注入假的模型客户端，保留真实的 L1、L2、SchemdrawEnv、SPICE 0.2 解析和双层验收；测试检查三种模型接口收到预期数据、实际尝试编辑、输出 PNG、产出 IR 和 SVG 验收通过的结果，以及模型出错时不交付。这个测试不访问真实模型，不能证明账号、模型名称或在线服务可用，也不能证明模型比规则模式更好。
-- 模型看到的 PNG 是当前 Schemdraw 绘图后端，最终交付的 SVG 是正式 SVG 后端；字体、符号和几何可能不同。部分 MOS 体端在 PNG 中可能隐藏并给出警告；正式交付按照团队 B + M1 规则验收，不应把模型对 PNG 的观察当作最终 SVG 的电气验收。
-- 还需要用有效账户做真实调用，并在独立测试电路上比较无优化、规则、模型三组的验收率、错误、交叉、线长、耗时和人工可读性；目前不能给出模型效果或泛化成功率。
+正式交付仍使用可插拔 `ModelL1Agent`，并未接入独立的 `ClaudeL1` / MCP 工作台；没有启用可选 pairwise judge。真实在线 L1/L2 的可用性、质量提升、独立测试集和人工 A/B 仍需团队验证。

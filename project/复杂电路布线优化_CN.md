@@ -23,7 +23,7 @@
 ```bash
 RUN_DIR="$(mktemp -d)/tapx"
 python scripts/deliver_schematic.py tests/data/netlist_ir/samples/tapx4d26wf.spi \
-  --out "$RUN_DIR" --recover-congestion
+  --out "$RUN_DIR" --recover-congestion --no-optimize
 cat "$RUN_DIR/delivery.json"
 ```
 
@@ -32,7 +32,7 @@ cat "$RUN_DIR/delivery.json"
 ```bash
 BATCH_DIR="$(mktemp -d)/complex-batch"
 python scripts/batch_schematics.py tests/data/netlist_ir/samples \
-  --out "$BATCH_DIR" --timeout 60 --recover-congestion
+  --out "$BATCH_DIR" --timeout 60 --recover-congestion --no-optimize
 cat "$BATCH_DIR/manifest.csv"
 ```
 

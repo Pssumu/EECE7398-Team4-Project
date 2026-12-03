@@ -43,3 +43,23 @@ def test_timeout_removes_partial_svg_and_records_none(tmp_path,monkeypatch):
     assert batch.main([str(inputs),'--out',str(out),'--timeout','0.01'])==1
     assert not (out/'slow/drawing.svg').exists()
     assert json.loads((out/'slow/delivery.json').read_text())['delivered_from']=='none'
+
+
+def test_batch_reports_when_model_falls_back_to_baseline(tmp_path,monkeypatch):
+    inputs=tmp_path/'in';inputs.mkdir();(inputs/'a.sp').write_text('test')
+    def fake(command,**kw):
+        assert '--no-optimize' not in command and '--optimize' not in command
+        out=Path(command[4]);out.mkdir()
+        (out/'delivery.json').write_text(json.dumps({
+            'delivered_from':'baseline','ir_status':'pass','svg_status':'pass',
+            'optimization_mode':'model','model_run':{'fallback_reason':'model unavailable'},
+            'attempts':[{'origin':'baseline','report':'report.json'}]}))
+        (out/'report.json').write_text(json.dumps({'ir_status':'pass','svg_status':'pass'}))
+        for name in ('drawing.svg','layout.json','truth.json'): (out/name).write_text('present')
+        return subprocess.CompletedProcess(command,0,stdout='',stderr='')
+    monkeypatch.setattr(batch.subprocess,'run',fake)
+    out=tmp_path/'out'
+    assert batch.main([str(inputs),'--out',str(out)])==0
+    with (out/'manifest.csv').open(newline='') as f: row=next(csv.DictReader(f))
+    assert row['delivered_from']=='baseline' and row['optimization_mode']=='model'
+    assert row['model_fallback_reason']=='model unavailable'

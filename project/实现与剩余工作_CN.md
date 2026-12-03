@@ -4,6 +4,8 @@
 
 **后续更新：** `tapx4d26wf` 已可通过实验性标签回退完成两层验收；原有默认布线仍失败。使用方式、成本和限制见[复杂电路布线优化说明](复杂电路布线优化_CN.md)。
 
+**模型流程更新：** 正式交付现在默认运行模型 L1/L2，并保存阶段 JSON；旧版文中关于默认模式和一轮优化的叙述以[模型对接与验证说明](模型对接与验证_CN.md)为准。运行可能发送电路信息并消耗模型账户额度；使用 `--no-optimize` 可复现基线模式。
+
 ## 1. 输入到交付图的流程
 
 ```text
@@ -60,7 +62,7 @@ SPICE 文件
 3. 两层都 `pass` 时，保存 `drawing.svg`、对应 `layout.json`、`truth.json` 和报告，记录 `delivered_from`。
 4. 失败、无法验证或绘图报错时保留该次报告／原因，删除临时图并继续尝试下一候选；都失败则 `delivered_from=none`，不留下可误认为成功的 `drawing.svg`。
 
-[`scripts/deliver_schematic.py`](scripts/deliver_schematic.py) 是单题入口。使用 `--optimize` 时只做**一轮受限的纯规则 L1/L2 烟测**；`last_ok` 仅来自通过现有 L1 门控的阶段结果。该工具是新增的可选交付入口，不会悄悄替换原有默认流水线。
+[`scripts/deliver_schematic.py`](scripts/deliver_schematic.py) 是单题入口。默认使用模型 L1/L2；`--optimize` 使用多轮受限的规则代理，`--no-optimize` 使用基线。`last_ok` 仅来自通过阶段门控与正式验收的 L1 结果；完整模式、回退和阶段记录见[模型对接与验证说明](模型对接与验证_CN.md)。
 
 ## 5. 批处理、manifest 和分母
 
@@ -95,7 +97,7 @@ cat "$RUN_DIR/delivery.json"
 
 ```bash
 BATCH_DIR="$(mktemp -d)/team4-batch"
-python scripts/batch_schematics.py tests/data/netlist_ir/samples --out "$BATCH_DIR" --timeout 45
+python scripts/batch_schematics.py tests/data/netlist_ir/samples --out "$BATCH_DIR" --timeout 45 --no-optimize
 cat "$BATCH_DIR/summary.json"
 ```
 

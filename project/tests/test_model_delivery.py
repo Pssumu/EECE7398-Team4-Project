@@ -28,6 +28,10 @@ def test_model_agents_use_real_formal_pipeline(monkeypatch,tmp_path):
             calls.append(schema)
             if schema is L1_SCHEMA:
                 assert len(images)==1 and Path(images[0]).read_bytes().startswith(b'\x89PNG')
+                import resvg_py
+                svg=Path(images[0]).with_suffix('.svg')
+                assert Path(images[0]).read_bytes()==resvg_py.svg_to_bytes(
+                    svg_path=str(svg),background='#ffffff',width=1600)
                 output={'candidates':[{'why':'try moving a resistor',
                                        'edits':[{'op':'MOVE','items':['R1'],'dx':2,'dy':0}]}]}
             elif schema is CRITIQUE_SCHEMA:
@@ -56,9 +60,13 @@ def test_model_agents_use_real_formal_pipeline(monkeypatch,tmp_path):
     assert (out/'drawing.svg').is_file() and (out/'truth.json').is_file()
     assert any(json.loads(line)['event']=='attempt' for line in (out/'l1.jsonl').read_text().splitlines())
     assert any(json.loads(line)['event']=='attempt' for line in (out/'l2.jsonl').read_text().splitlines())
+    index=json.loads((out/'stages/index.json').read_text())
+    assert all(index[name]['status']=='completed' for name in ('structure','placement','baseline','l1','l2','final'))
+    assert (out/'stages/netlist.json').is_file() and (out/'stages/netlist_adapter.json').is_file()
+    assert json.loads((out/'stages/final.verification.json').read_text())['svg_status']=='pass'
 
 
-def test_model_failure_is_reported_and_never_delivered(monkeypatch,tmp_path):
+def test_model_failure_falls_back_only_to_verified_baseline(monkeypatch,tmp_path):
     class BrokenClaude:
         def __init__(self,**kwargs):
             self.stats={'live':0,'cached':0}
@@ -68,12 +76,74 @@ def test_model_failure_is_reported_and_never_delivered(monkeypatch,tmp_path):
 
     monkeypatch.setattr('agents.llm.claude_cli.ClaudeCLI',BrokenClaude)
     out=tmp_path/'delivery'
-    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model','--model-offline'])==1
+    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model','--model-offline'])==0
     manifest=json.loads((out/'delivery.json').read_text())
-    assert manifest['delivered_from']=='none' and 'offline and not cached' in manifest['failure']
-    assert not (out/'drawing.svg').exists()
+    assert manifest['delivered_from']=='baseline'
+    assert manifest['optimization_attempted'] and not manifest['optimized']
+    assert manifest['ir_status']==manifest['svg_status']=='pass'
+    assert 'offline and not cached' in manifest['model_run']['fallback_reason']
+    assert len(manifest['model_run']['request_failures'])==3
+    assert (out/'drawing.svg').exists()
+    index=json.loads((out/'stages/index.json').read_text())
+    assert index['l1']['status']=='failed' and index['l2']['status']=='skipped'
+
+
+def test_l2_failure_retries_then_falls_back_to_baseline(monkeypatch,tmp_path):
+    class L2Failure:
+        def __init__(self,**kwargs):
+            self.stats={'live':0,'cached':0}
+
+        def ask(self,prompt,schema,system='',images=()):
+            if schema is L1_SCHEMA:
+                return LLMResult({'candidates':[]},True,'fake')
+            raise LLMError('L2 model unavailable')
+
+    monkeypatch.setattr('agents.llm.claude_cli.ClaudeCLI',L2Failure)
+    out=tmp_path/'delivery'
+    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model-offline'])==0
+    manifest=json.loads((out/'delivery.json').read_text())
+    assert manifest['optimization_mode']=='model' and manifest['delivered_from']=='baseline'
+    assert manifest['model_run']['failed_stage']=='L2'
+    assert len(manifest['model_run']['request_failures'])==3
+    index=json.loads((out/'stages/index.json').read_text())
+    assert index['l1']['status']=='completed' and index['l2']['status']=='failed'
+    assert (out/'stages/final.json').read_bytes()==(out/'stages/baseline.json').read_bytes()
+
+
+def test_no_unverified_baseline_is_delivered(monkeypatch,tmp_path):
+    real_env=deliver_schematic.SchemdrawEnv
+    class BrokenRenderer(real_env):
+        def render(self,n,layout,path):
+            Path(path).write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+            return str(path)
+
+    monkeypatch.setattr(deliver_schematic,'SchemdrawEnv',BrokenRenderer)
+    out=tmp_path/'delivery'
+    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model-offline'])==1
+    manifest=json.loads((out/'delivery.json').read_text())
+    assert manifest['delivered_from']=='none' and not (out/'drawing.svg').exists()
+    assert json.loads((out/'stages/baseline.verification.json').read_text())['svg_status']!='pass'
+
+
+def test_l2_is_blocked_when_l1_input_cannot_pass_formal_gate(monkeypatch,tmp_path):
+    from agents.loop.interfaces import VerifyResult
+    class L1Only:
+        def __init__(self,**kwargs):
+            self.stats={'live':0,'cached':0}
+        def ask(self,prompt,schema,system='',images=()):
+            assert schema is L1_SCHEMA, 'L2 must not be called with an unverified input'
+            return LLMResult({'candidates':[]},True,'fake')
+
+    monkeypatch.setattr('agents.llm.claude_cli.ClaudeCLI',L1Only)
+    monkeypatch.setattr('agents.formal_support.StrictFormalEnv.verify',
+                        lambda self,n,layout: VerifyResult(False,['forced formal failure'],exact=False))
+    out=tmp_path/'delivery'
+    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model-offline'])==0
+    manifest=json.loads((out/'delivery.json').read_text())
+    assert manifest['model_run']['blocked_stage']=='L2'
+    assert json.loads((out/'stages/index.json').read_text())['l2']['status']=='blocked'
 
 
 def test_offline_requires_model(tmp_path):
     with pytest.raises(SystemExit):
-        deliver_schematic.main([str(SOURCE),'--out',str(tmp_path/'delivery'),'--model-offline'])
+        deliver_schematic.main([str(SOURCE),'--out',str(tmp_path/'delivery'),'--optimize','--model-offline'])

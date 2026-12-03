@@ -24,6 +24,12 @@ Entry template:
 
 ## Log
 
+### 2026-12-03 · Yaohui Ye: align formal delivery with proposal stages
+- Change the formal single and batch delivery defaults to Claude L1/L2; preserve explicit rule and baseline modes. Model requests have bounded retries and a clearly reported, dual-verified baseline fallback. Batch manifests add mode and fallback-reason columns; the delivery manifest distinguishes requesting optimization from selecting a changed layout.
+- Rasterize model pictures from the formal SVG; require original-truth IR plus actual SVG acceptance at intermediate gates; save stage JSON, verification reports and iteration logs. Existing generic pipeline calls keep their previous gate unless strict formal mode is selected.
+- Add tests for model and rendering failures, L2 failure, strict short/SVG rejection, retry recovery, trace files and batch fallback reporting. Document the changed defaults, model usage and remaining online evaluation.
+- Files: `agents/{pipeline,formal_support}.py`, `scripts/{deliver_schematic,batch_schematics}.py`, `tests/{test_formal_gate,test_model_delivery,test_batch_delivery,test_congestion_cli}.py`, `requirements.txt`, `README.md`, `模型对接与验证_CN.md`, `复杂电路布线优化_CN.md`, `实现与剩余工作_CN.md`.
+
 ### 2026-12-03 · Yaohui Ye: connect model L1/L2 to formal delivery
 - Add an opt-in Claude model mode to the existing formal SPICE/Schemdraw delivery, retaining the rule and no-optimization modes, stage gates and original-truth IR/SVG acceptance. Record stage attempts and model usage; report model failures rather than silently claiming model execution.
 - Exercise all three actual model-agent interfaces with a fake client and the real parser, router and delivery, including a failure case. Document the PNG/SVG difference and the remaining real-account evaluation.

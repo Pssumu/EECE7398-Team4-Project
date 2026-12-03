@@ -12,14 +12,22 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('inputs',type=Path,help='Directory of .sp, .spi or .cir files')
     p.add_argument('--out',type=Path,required=True,help='New or empty output directory')
-    p.add_argument('--timeout',type=float,default=60)
-    p.add_argument('--optimize',action='store_true',help='One bounded L1/L2 round per case')
+    p.add_argument('--timeout',type=float,default=240,help='Hard per-circuit time limit in seconds')
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument('--optimize',action='store_true',help='Use rule-based L1/L2')
+    mode.add_argument('--no-optimize',action='store_true',help='Skip L1/L2')
+    mode.add_argument('--model',action='store_true',help='Use model L1/L2 (default)')
+    p.add_argument('--model-offline',action='store_true',help='Only use cached model responses')
+    p.add_argument('--model-attempts',type=int,default=3)
+    p.add_argument('--model-timeout',type=int,default=45)
     p.add_argument('--recover-congestion',action='store_true',help='Opt in to experimental label-based recovery')
     p.add_argument('--recovery-max-crossings',type=int,default=20)
     a=p.parse_args(argv)
     if not a.inputs.is_dir(): p.error('inputs must be a directory')
     if a.out.exists() and (not a.out.is_dir() or any(a.out.iterdir())): p.error('--out must be empty')
     if a.timeout<=0: p.error('--timeout must be positive')
+    if min(a.model_attempts,a.model_timeout)<1: p.error('model attempts and timeout must be positive')
+    if a.model_offline and (a.optimize or a.no_optimize): p.error('--model-offline requires model mode')
     if a.recovery_max_crossings<0: p.error('--recovery-max-crossings must be nonnegative')
     files=sorted(x for x in a.inputs.iterdir() if x.is_file() and x.suffix.lower() in ('.sp','.spi','.cir'))
     if not files: p.error('no .sp, .spi or .cir files found')
@@ -31,6 +39,10 @@ def main(argv=None):
         case=a.out/source.stem
         command=[sys.executable,str(runner),str(source),'--out',str(case)]
         if a.optimize: command.append('--optimize')
+        if a.no_optimize: command.append('--no-optimize')
+        if a.model_offline: command.append('--model-offline')
+        if not (a.optimize or a.no_optimize):
+            command.extend(['--model-attempts',str(a.model_attempts),'--model-timeout',str(a.model_timeout)])
         if a.recover_congestion:
             command.extend(['--recover-congestion','--recovery-max-crossings',str(a.recovery_max_crossings)])
         start=time.monotonic()
@@ -83,6 +95,8 @@ def main(argv=None):
              'nets_matched':(report.get('metrics',{}).get('ir') or {}).get('nets_matched','') if status=='delivered' else '',
              'nets_total':(report.get('metrics',{}).get('ir') or {}).get('nets_total','') if status=='delivered' else '',
              'warning_count':sum(d.get('severity')=='warning' for d in report.get('diffs',[])) if status=='delivered' else '',
+             'optimization_mode':data.get('optimization_mode','unknown'),
+             'model_fallback_reason':(data.get('model_run') or {}).get('fallback_reason') or '',
              'drawing':f'{source.stem}/drawing.svg' if status=='delivered' else '',
              'elapsed_seconds':round(time.monotonic()-start,3),'failure_reason':reason}
         rows.append(row)
