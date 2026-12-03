@@ -7,6 +7,8 @@ import pytest
 
 from parser import parse_file, parse_text
 from verify import verify
+from verify.core import STAGE, exit_code
+from verify.__main__ import main as cli
 
 DATA = Path(__file__).parent / "data"
 V = DATA / "verify"
@@ -22,8 +24,12 @@ INV_IR = _load("inverter.netlist.json")
 INV_LAYOUT = _load("inverter.layout.json")
 
 
+def _errors(rep):
+    return [d for d in rep["diffs"] if d["severity"] == "error"]
+
+
 def _types(rep):
-    return sorted({e["type"] for e in rep["errors"]})
+    return sorted({d["kind"] for d in _errors(rep)})
 
 
 def _dev(layout, dev_id):
@@ -40,8 +46,8 @@ def _wire(layout, wire_id):
 def test_correct_drawing_passes(ir, layout):
     rep = verify(ir, layout)
     assert rep["ir_status"] == "pass", rep["summary"]
-    assert rep["exact_match"] and rep["net_match_rate"] == 1.0
-    assert rep["errors"] == []
+    assert rep["metrics"]["ir"]["net_match_rate"] == 1.0
+    assert _errors(rep) == []
 
 
 def test_resistor_drawn_reversed_still_passes():
@@ -121,8 +127,9 @@ def test_fault_is_caught(name):
 
 def test_wrong_pin_names_the_device():
     lay = _fault(INV_LAYOUT, lambda l: _dev(l, "XM2")["pins"].update(d=[10, -10], s=[10, 10]))
-    wp = [e for e in verify(INV_IR, lay)["errors"] if e["type"] == "wrong_pin"]
-    assert wp and wp[0]["instance"] == "XM2" and wp[0]["pins"] == ["d", "s"]
+    wp = [d for d in _errors(verify(INV_IR, lay)) if d["kind"] == "wrong_pin"]
+    assert wp and wp[0]["device"] == "XM2"
+    assert wp[0]["pins"] == [{"device": "XM2", "pin": "d"}, {"device": "XM2", "pin": "s"}]
 
 
 # ---------- crossings: split or not, the result must be the same ----------
@@ -174,27 +181,71 @@ def test_pin_on_crossing_is_error():
 def test_invalid_netlist_is_unverifiable():
     bad = copy.deepcopy(RC_IR)
     bad["nets"]["in"]["pins"].pop()
-    assert verify(bad, RC_LAYOUT)["ir_status"] == "unverifiable"
+    rep = verify(bad, RC_LAYOUT)
+    assert rep["ir_status"] == "unverifiable" and rep["ir_reason"] == "invalid_netlist"
 
 
-@pytest.mark.parametrize("mutate", [
-    lambda l: l.update(layout_version="9"),
-    lambda l: _wire(l, "w1").update({"from": [0.5, 10]}),
-    lambda l: l["wires"].append({"id": "w1", "from": [0, 0], "to": [1, 1]}),
+@pytest.mark.parametrize("mutate, reason", [
+    (lambda l: l.update(layout_version="9"), "unsupported_version"),
+    (lambda l: _wire(l, "w1").update({"from": [0.5, 10]}), "layout_unreadable"),
+    (lambda l: l["wires"].append({"id": "w1", "from": [0, 0], "to": [1, 1]}), "layout_unreadable"),
 ])
-def test_bad_layout_is_unverifiable(mutate):
+def test_bad_layout_is_unverifiable(mutate, reason):
     rep = verify(RC_IR, _fault(RC_LAYOUT, mutate))
-    assert rep["ir_status"] == "unverifiable" and not rep["exact_match"]
+    assert rep["ir_status"] == "unverifiable" and rep["ir_reason"] == reason
+    assert rep["metrics"]["ir"] is None
 
 
 def test_ports_need_labels():
     ir = copy.deepcopy(INV_IR)
     ir["top"], ir["ports"] = "inv", ["in", "out"]
     rep = verify(ir, INV_LAYOUT)
-    assert [e["net"] for e in rep["errors"] if e["type"] == "missing_port_label"] == ["in"]
+    assert [d["net"] for d in _errors(rep) if d["kind"] == "missing_port_label"] == ["in"]
 
 
 def test_report_shape():
     rep = verify(RC_IR, RC_LAYOUT)
-    assert rep["report_version"] == "0.1" and rep["svg_status"] == "unverifiable"
+    assert rep["report_version"] == "0.2"
+    assert rep["svg_status"] == "unverifiable" and rep["svg_reason"] == "not_requested"
+    assert rep["ir_reason"] is None and "exact_match" not in rep
     assert rep["summary"].startswith("PASS")
+
+
+@pytest.mark.parametrize("name", sorted(FAULTS))
+def test_every_diff_has_required_fields(name):
+    ir, base, fn, _ = FAULTS[name]
+    for d in verify(ir, _fault(base, fn))["diffs"]:
+        assert d["layer"] == "ir" and d["severity"] in ("error", "warning")
+        assert d["kind"] in STAGE, f"{d['kind']} has no default stage"
+        assert d["stage"] == STAGE[d["kind"]] and "type" not in d and "instance" not in d
+        for p in d.get("pins", []):
+            assert set(p) == {"device", "pin"}
+
+
+def test_open_lists_pieces_as_pins():
+    lay = _fault(RC_LAYOUT, lambda l: l["wires"].remove(_wire(l, "w6")))
+    opens = [d for d in _errors(verify(RC_IR, lay)) if d["kind"] == "open"]
+    assert opens and all(len(d["actual"]) > 1 for d in opens)
+    assert all(p in d["pins"] for d in opens for piece in d["actual"] for p in piece)
+
+
+def test_svg_reasons():
+    assert verify(RC_IR, RC_LAYOUT, svg="")["svg_reason"] == "missing_svg"
+    assert verify(RC_IR, RC_LAYOUT, svg="<svg/>")["svg_reason"] == "not_implemented"
+    bad = _fault(RC_LAYOUT, lambda l: l.update(layout_version="9"))
+    assert verify(RC_IR, bad, svg="<svg/>")["svg_reason"] == "layout_unreadable"
+
+
+def test_exit_codes(tmp_path):
+    ok = verify(RC_IR, RC_LAYOUT)
+    assert exit_code(ok) == 0
+    assert exit_code(ok, svg_requested=True) == 2          # SVG layer not implemented yet
+    bad = verify(RC_IR, _fault(RC_LAYOUT, lambda l: l["wires"].remove(_wire(l, "w6"))))
+    assert exit_code(bad) == 1
+    n, l = tmp_path / "n.json", tmp_path / "l.json"
+    n.write_text(json.dumps(RC_IR))
+    l.write_text(json.dumps(RC_LAYOUT))
+    assert cli([str(n), str(l)]) == 0
+    assert cli([str(n), str(l), "--svg", str(tmp_path / "none.svg")]) == 2
+    n.write_text("{not json")
+    assert cli([str(n), str(l)]) == 3

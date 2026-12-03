@@ -6,7 +6,8 @@ plus a fault set (`tests/test_verify.py`). The **layout input format is provisio
 layer is not started (it needs M1-B too).
 
 ```
-python -m verify <netlist.json> <layout.json> [-o report.json]   # exit 0 pass, 1 fail, 2 unverifiable
+python -m verify <netlist.json> <layout.json> [--svg drawing.svg] [-o report.json]
+# exit 0 requested layers pass, 1 a layer fails, 2 none fails but one is unverifiable, 3 verifier crashed
 ```
 
 ```python
@@ -85,17 +86,38 @@ the sheet is one scope.
   that names no net is `unknown_label`. Every external port (`ports`) needs a label
   (`missing_port_label`).
 
-## 5. Report (`report_version` `"0.1"`)
+## 5. Report (`report_version` `"0.2"`)
+
+Agreed 2026-12-03 (`notes/SHARED_WORK_CN.md`, item 5(a)). Used for final acceptance only
+(shared fixtures, the end-to-end run, the batch); Alessio's agent feedback loop and Yaohui's
+route-candidate gates keep their own interfaces for now.
 
 | Field | Meaning |
 |---|---|
-| `ir_status` | `pass` (no errors) / `fail` / `unverifiable` (netlist not valid IR, or layout cannot be read; `reason` says why) |
-| `svg_status` | always `unverifiable` for now, with `svg_reason` |
-| `exact_match` | true iff `ir_status == "pass"` |
-| `nets_total`, `nets_matched`, `net_match_rate` | per-net exact match: a net matches if one drawn piece has exactly its pins |
-| `errors` | `{type, message, instance?, pin(s)?, net(s)?, expected?, actual?, at?}` |
-| `warnings` | drawing issues that do not change connectivity |
+| `report_version` | `"0.2"`; frozen as `1.0` after the end-to-end run (item 4), independent of the netlist IR version |
+| `ir_status`, `svg_status` | `pass` / `fail` / `unverifiable`, each layer judged on its own: an IR failure does not stop the SVG layer |
+| `ir_reason`, `svg_reason` | machine-readable code when `unverifiable`, else `null`: `not_requested`, `missing_svg`, `not_implemented`, `invalid_netlist`, `layout_unreadable`, `unsupported_version` |
+| `metrics` | `{"ir": {nets_total, nets_matched, net_match_rate}}` (`null` when unverifiable); a net matches if one drawn piece has exactly its pins |
+| `diffs` | every finding, errors and warnings (see below); a layer fails iff it has a diff with `severity: "error"` |
 | `summary` | short text for the agent / a human, at most 20 error lines |
+
+Each diff:
+
+| Field | Required | Meaning |
+|---|---|---|
+| `kind` | yes | `open`, `short`, `wrong_pin`, `ambiguous_t`, … (table `STAGE` in `verify/core.py`); SVG layer adds `missing_junction`, `extra_junction`, `pin_misaligned`, `viewbox_clip` |
+| `layer` | yes | `ir` / `svg` |
+| `severity` | yes | `error` / `warning` |
+| `stage` | yes | the one stage that should change: `parse` / `layout` / `route` / `render` / `unknown` (Alessio's `placement`→`layout`, `routing`→`route`, `names`→`layout` or `render`) |
+| `message` | yes | what is wrong, in words |
+| `hint` | no | what to change |
+| location | by kind | flat fields: `at: [x, y]` (grid), `points`, `net` + `pins` (open), `nets` (short), `device`, `label`, `wires`, `element_ids` (SVG) |
+| `pins` | by kind | `[{"device": "M2", "pin": "D"}]` (objects, since hierarchical names contain `.`) |
+| `expected`, `actual` | by kind | e.g. `open.actual` = the drawn pieces, each a list of pins |
+
+A missing dot that causes an open is reported twice: `missing_junction` (cause, SVG layer)
+and `open` (consequence). Readers must accept unknown kinds: a new kind is a minor version,
+renaming or removing a field or changing its meaning is a major version.
 
 ## 6. Tests (`tests/test_verify.py`)
 
