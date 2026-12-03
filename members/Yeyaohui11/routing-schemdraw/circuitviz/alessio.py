@@ -1,0 +1,222 @@
+"""Adapter to Alessio's Env protocol, with Schemdraw output.
+
+Needs Alessio's `agents` package on PYTHONPATH. Routing compares improved candidates to his current router; metrics and drawing
+use this project, and verification delegates to his current verifier; the renderer consumes
+exactly the routed Layout and never re-routes it.
+"""
+from __future__ import annotations
+
+from html import escape
+from pathlib import Path
+
+import schemdraw
+import schemdraw.elements as elm
+
+from agents.ir import DeviceType, PortStyle, pin_position
+from agents.loop.mocks import MockEnv, visible_pins
+from agents.loop.text_place import FONT
+from circuitviz.quality import labels, metrics as quality_metrics
+from circuitviz.optimized_router import route_best
+
+
+def _xy(p):
+    return p[0], -p[1]
+
+
+def _rotate(p, angle):
+    x, y = p
+    for _ in range(angle // 90):
+        x, y = -y, x
+    return x, y
+
+
+def _dir(p, origin):
+    x, y = p[0] - origin[0], p[1] - origin[1]
+    if abs(x) > abs(y):
+        return (1 if x > 0 else -1, 0)
+    if abs(y) > abs(x):
+        return (0, 1 if y > 0 else -1)
+    raise ValueError(f'cannot determine terminal direction at {p}')
+
+
+def _orientation(actual, templates, ident):
+    for reversed_ in (False, True):
+        for angle in (0, 90, 180, 270):
+            expected = {key: _rotate(((-x if reversed_ else x), y), angle)
+                        for key, (x, y) in templates.items()}
+            if all(actual[key] == value for key, value in expected.items()):
+                return reversed_, angle
+    raise ValueError(f'{ident}: placement does not match Schemdraw terminal geometry')
+
+
+def _symbol(drawing, device, placement):
+    kind = device.type
+    def pos(pin):
+        return _xy(pin_position(placement, kind, pin))
+    two = {
+        DeviceType.RESISTOR: (elm.Resistor, 'P', 'N'),
+        DeviceType.CAPACITOR: (elm.Capacitor, 'P', 'N'),
+        DeviceType.INDUCTOR: (elm.Inductor, 'P', 'N'),
+        DeviceType.DIODE: (elm.Diode, 'A', 'K'),
+        # Schemdraw SourceV marks the end as '+', so P must be the end.
+        DeviceType.VSOURCE: (elm.SourceV, 'N', 'P'),
+        DeviceType.ISOURCE: (elm.SourceI, 'P', 'N'),
+    }
+    if kind in two:
+        cls, start, end = two[kind]
+        drawing.add(cls().at(pos(start)).to(pos(end)))
+        return
+    mos = kind in (DeviceType.NMOS, DeviceType.PMOS)
+    bjt = kind in (DeviceType.NPN, DeviceType.PNP)
+    if not (mos or bjt):
+        raise ValueError(f'{device.id}: unsupported device type {kind!r}; cannot safely render it')
+    if mos:
+        first, second, side = 'D', 'S', 'G'
+        anchor_names = {'D':'drain', 'S':'source', 'G':'gate'}
+        cls = elm.NFet if kind == DeviceType.NMOS else elm.PFet
+        draw_body = bool(placement.show_body)
+        if draw_body and 'B' not in device.pins:
+            raise ValueError(f'{device.id}: body requested but B is absent from netlist')
+        if draw_body:
+            anchor_names['B'] = 'bulk'
+    else:
+        first, second, side = 'C', 'E', 'B'
+        anchor_names = {'C':'collector', 'E':'emitter', 'B':'base'}
+        cls = elm.BjtNpn if kind == DeviceType.NPN else elm.BjtPnp
+        draw_body = False
+    for pin in (first, second, side):
+        if pin not in device.pins:
+            raise ValueError(f'{device.id}: missing required pin {pin}')
+    a, b = pos(first), pos(second)
+    centre = ((a[0] + b[0])/2, (a[1] + b[1])/2)
+    terminal_dirs = {pin: _dir(pos(pin), centre) for pin in (first, second, side)}
+    if mos:
+        # NFet/PFet default gate points right. The 4-terminal bulk points left.
+        template = {'D': (0, 1 if kind == DeviceType.NMOS else -1),
+                    'S': (0, -1 if kind == DeviceType.NMOS else 1), 'G': (1, 0)}
+        if draw_body:
+            terminal_dirs['B'] = _dir(pos('B'), centre)
+            template['B'] = (-1, 0)
+    else:
+        template = {'C': (0, 1 if kind == DeviceType.NPN else -1),
+                    'E': (0, -1 if kind == DeviceType.NPN else 1), 'B': (-1, 0)}
+    reversed_, angle = _orientation(terminal_dirs, template, device.id)
+    symbol = cls(bulk=draw_body) if mos else cls()
+    symbol = symbol.anchor('center').at(centre).theta(angle)
+    if reversed_:
+        symbol = symbol.reverse()
+    drawing.add(symbol)
+    for pin, anchor in anchor_names.items():
+        drawing.add(elm.Line().at(symbol.absanchors[anchor]).to(pos(pin)))
+
+
+def _junctions(n, layout):
+    """Visible same-net T junctions, including symbol terminals and rails."""
+    segments = {}
+    for w in layout.wires:
+        segments.setdefault(w.net, []).extend((a, b) for a, b in zip(w.points, w.points[1:]) if a != b)
+    for r in layout.rails:
+        if r.x_min != r.x_max:
+            segments.setdefault(r.net, []).append(((r.x_min, r.y), (r.x_max, r.y)))
+    pins = visible_pins(n, layout)
+    found = set()
+    for net, segs in segments.items():
+        terminals = [p for _, _, p in pins.get(net, [])]
+        candidates = {tuple(p) for seg in segs for p in seg} | set(terminals)
+        candidates |= {(p.x, p.y) for p in layout.ports if p.net == net}
+        candidates |= {(p.x, p.y) for p in layout.labels if p.net == net}
+        for x, y in candidates:
+            directions = set()
+            for a, b in segs:
+                if a[1] == b[1] == y and min(a[0],b[0]) <= x <= max(a[0],b[0]):
+                    if min(a[0],b[0]) < x: directions.add((-1,0))
+                    if max(a[0],b[0]) > x: directions.add((1,0))
+                elif a[0] == b[0] == x and min(a[1],b[1]) <= y <= max(a[1],b[1]):
+                    if min(a[1],b[1]) < y: directions.add((0,-1))
+                    if max(a[1],b[1]) > y: directions.add((0,1))
+            # Each visible terminal contributes its own symbol lead.
+            arms = len(directions) + sum(p == (x,y) for p in terminals)
+            if arms >= 3:
+                found.add((x,y))
+    return sorted(found)
+
+
+def _junction_conflicts(n, layout, points):
+    """A visible junction dot must never visually short two different nets."""
+    segs = [(w.net, a, b) for w in layout.wires for a, b in zip(w.points, w.points[1:]) if a != b]
+    segs += [(r.net, (r.x_min, r.y), (r.x_max, r.y)) for r in layout.rails if r.x_min != r.x_max]
+    marks = [(net, p) for net, values in visible_pins(n, layout).items() for _, _, p in values]
+    marks += [(p.net, (p.x,p.y)) for p in [*layout.ports, *layout.labels]]
+    conflicts = []
+    for x, y in points:
+        names = {net for net, p in marks if p == (x,y)}
+        for net, a, b in segs:
+            if ((a[1] == b[1] == y and min(a[0],b[0]) <= x <= max(a[0],b[0])) or
+                (a[0] == b[0] == x and min(a[1],b[1]) <= y <= max(a[1],b[1]))):
+                names.add(net)
+        if len(names) > 1:
+            conflicts.append(((x,y), sorted(names)))
+    return conflicts
+
+
+class SchemdrawEnv:
+    """Env adapter with conservative route improvement and Schemdraw rendering."""
+    def __init__(self, *, router='maze'):
+        if router != 'maze':
+            raise ValueError('optimized adapter currently requires router=maze')
+        self.backend = MockEnv(text='placed', router=router)
+        self.last_route_report = {}
+
+    def route(self, n, layout):
+        report = {}
+        result = route_best(n, layout, self.backend, report)
+        self.last_route_report = report
+        return result
+
+    def metrics(self, n, layout):
+        return quality_metrics(n, layout)
+
+    def verify(self, n, layout):
+        return self.backend.verify(n, layout)
+
+    def render(self, n, layout, path):
+        path = Path(path)
+        ext = path.suffix.lower()
+        if ext not in ('.svg', '.png'):
+            raise ValueError('SchemdrawEnv.render supports .svg or .png')
+        if ext == '.png':
+            # The adapter is called from unattended agent runs.
+            import matplotlib
+            matplotlib.use('Agg')
+        drawing = schemdraw.Drawing(canvas='svg' if ext == '.svg' else 'matplotlib', show=False)
+        drawing.config(unit=1, inches_per_unit=0.5, lw=1.2, font='sans-serif', fontsize=FONT * 36)
+        for rail in layout.rails:
+            drawing.add(elm.Line().at(_xy((rail.x_min, rail.y))).to(_xy((rail.x_max, rail.y))).linewidth(2))
+        for wire in layout.wires:
+            for a, b in zip(wire.points, wire.points[1:]):
+                if a != b:
+                    drawing.add(elm.Line().at(_xy(a)).to(_xy(b)))
+        devices = {device.id: device for device in n.devices}
+        if len(devices) != len(n.devices):
+            raise ValueError('duplicate device identifiers')
+        for placement in layout.placements:
+            if placement.device not in devices:
+                raise ValueError(f'unknown device placement {placement.device}')
+            _symbol(drawing, devices[placement.device], placement)
+        if len(layout.placements) != len(devices) or {p.device for p in layout.placements} != set(devices):
+            raise ValueError('layout must place every device exactly once')
+        points = _junctions(n, layout)
+        conflicts = _junction_conflicts(n, layout, points)
+        if conflicts:
+            raise ValueError(f'junction dot would visually connect different nets: {conflicts}')
+        for point in points:
+            drawing.add(elm.Dot(radius=0.15).at(_xy(point)))
+        for port in layout.ports:
+            drawing.add(elm.Dot(radius=0.22, open=port.style is not PortStyle.FILLED).at(_xy((port.x,port.y))))
+        # Use the existing deterministic text placement so both renderers start
+        # from the same locations. Font metrics can differ between backends.
+        for text in labels(n, layout)[0]:
+            drawing.add(elm.Label().at(_xy(text.centre)).label(escape(text.text), loc='center', ofst=0))
+        data = drawing.get_imagedata('svg' if ext == '.svg' else 'png')
+        path.write_bytes(data)
+        return str(path)

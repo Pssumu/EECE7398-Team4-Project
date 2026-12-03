@@ -1,0 +1,6 @@
+{"routing_margin":10,"label_nets":["VDD","VSS","VBIAS"],"devices":[
+{"id":"R1","type":"R","position":[4,2],"pins":[{"name":"1","net":"VDD","offset":[0,-2]},{"name":"2","net":"OUTP","offset":[0,2]}]},
+{"id":"R2","type":"R","position":[14,2],"pins":[{"name":"1","net":"VDD","offset":[0,-2]},{"name":"2","net":"OUTN","offset":[0,2]}]},
+{"id":"M1","type":"NMOS","position":[4,9],"pins":[{"name":"D","net":"OUTP","offset":[0,-2]},{"name":"G","net":"INP","offset":[-2,0]},{"name":"S","net":"TAIL","offset":[0,2]},{"name":"B","net":"VSS","offset":[2,0]}]},
+{"id":"M2","type":"NMOS","position":[14,9],"pins":[{"name":"D","net":"OUTN","offset":[0,-2]},{"name":"G","net":"INN","offset":[-2,0]},{"name":"S","net":"TAIL","offset":[0,2]},{"name":"B","net":"VSS","offset":[2,0]}]},
+{"id":"M3","type":"NMOS","position":[9,17],"pins":[{"name":"D","net":"TAIL","offset":[0,-2]},{"name":"G","net":"VBIAS","offset":[-2,0]},{"name":"S","net":"VSS","offset":[0,2]},{"name":"B","net":"VSS","offset":[2,0]}]}]}

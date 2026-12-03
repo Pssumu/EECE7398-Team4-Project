@@ -1,0 +1,56 @@
+# Yaohui's changes and current results
+
+## Changes
+
+- `circuitviz/alessio.py`: adapter for Alessio's `Env` interface with Schemdraw
+  SVG/PNG rendering. Uses the team's placement, pin, wire, rail and port data;
+  makes T junctions visible and rejects dots that would visually join two nets.
+- `circuitviz/optimized_router.py`: experimental deterministic multi-order
+  router, adapted from Alessio's `MockEnv.route` and maze implementation.
+  Rejects candidates with new verification differences or worse hard metrics;
+  keeps the original result when no acceptable candidate improves it. The
+  existing verifier is not independent of this selection process.
+- `circuitviz/quality.py`: experimental metrics that merge same-net collinear
+  segments, count actual changes of direction, estimate full area, and place
+  labels using conservative font-size estimates. Its definitions differ from the
+  current team metrics and need agreement before use in a final evaluation.
+- `tests/` and `examples/alessio/`: unit/integration tests, standalone demos,
+  a fixed-placement benchmark and a small L1 A/B smoke test. The old standalone
+  prototype remains in `core.py` / `render.py`.
+
+## Measured results (team commit `0daa6e9`)
+
+On proto20's **initial placements**, without L1/L2, applying the same new metric
+implementation to both routes:
+
+| Measure | Existing route | Experimental route |
+|---|---:|---:|
+| Crossings | 118 | 115 |
+| Different-net contacts | 8 | 6 |
+| Bends | 303 | 293 |
+| Exact layout matches under existing verifier | 17/20 | 18/20 |
+
+Four circuits changed on the reported route metrics. ag-1006's initial layout
+went from two reported shorts to zero. These are initial-placement results, not
+proof of a complete pipeline or correctness of the SVG; other short reports
+remain. Original crossing numbers reported elsewhere used different definitions.
+
+In an additional 4-circuit L1 smoke test (one iteration, up to three candidates),
+three circuits had fewer crossings; ag-734 had one short reported in both. For
+ag-1006 the original pipeline also fixed the short within that L1 iteration.
+The experimental version was slower; for ag-1006 it took approximately 3.71 s
+versus 0.37 s in one run. ag-983 had fewer crossings but more bends.
+
+Reproduction scripts and per-circuit data are in `examples/alessio/` and
+`results/`. The label-clash comparison in the CSV uses the new text-placement
+estimates on both routing outputs; `legacy_label_clashes` additionally reports
+the original text positions with the new estimate. Font estimates are not a
+pixel-level SVG measurement.
+
+## Before replacing the default
+
+1. Agree on the shared IR and independent geometric/SVG validation with Zhaoting,
+   including hidden MOS body pins, crossings and junctions.
+2. Align metric and text conventions with Alessio's recommendations and gates.
+3. Evaluate the full L1/L2 pipeline on more circuits with independent metrics,
+   runtime measurements and human inspection. Investigate the remaining shorts.

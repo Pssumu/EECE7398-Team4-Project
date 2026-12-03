@@ -1,0 +1,9 @@
+circuit,router,seconds,exact,shorts,crossings,net_contacts,text_clashes,wire_length,bends,l1_attempts,stop
+ag-142,original,0.062,True,0,4.0,0.0,0.0,259.0,10.0,3,max iterations (1)
+ag-142,optimized,0.412,True,0,3.0,0.0,0.0,253.0,8.0,3,max iterations (1)
+ag-1006,original,0.374,True,0,19.0,0.0,0.0,739.0,61.0,3,max iterations (1)
+ag-1006,optimized,3.71,True,0,17.0,0.0,0.0,723.0,57.0,3,max iterations (1)
+ag-734,original,0.187,False,1,23.0,1.0,0.0,586.0,42.0,3,max iterations (1)
+ag-734,optimized,2.27,False,1,23.0,1.0,0.0,587.0,40.0,3,max iterations (1)
+ag-983,original,0.386,True,0,32.0,0.0,0.0,786.0,51.0,3,max iterations (1)
+ag-983,optimized,4.091,True,0,27.0,0.0,0.0,780.0,55.0,3,max iterations (1)

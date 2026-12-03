@@ -1,0 +1,74 @@
+# Experimental routing and Schemdraw adapter — Yaohui Ye
+
+This is my routing, readability and rendering prototype for the team project. It
+implements Alessio's `Env` protocol using `Netlist` and `Layout` from
+`members/alemarefanim/agents`. **It is experimental and not wired into the team
+default pipeline.** It was developed against team commit `0daa6e9`.
+
+For the changes, measurements and known risks, see [CHANGES.md](CHANGES.md).
+The candidate router adapts Alessio's `MockEnv.route` and uses his maze router,
+layout objects and verification implementation; their ownership remains with him
+and the team. My code selects among alternatives, provides new metric estimates,
+and renders with Schemdraw. Verification is Alessio's current layout-level
+verifier, not Zhaoting's independent checker or final SVG verification.
+
+## Setup
+
+From this directory, with Python 3.11 or later:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-integration.txt
+export TEAM_CODE="$(cd ../../alemarefanim && pwd)"
+export PYTHONPATH="$TEAM_CODE:$PWD"
+export PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
+```
+
+The `TEAM_CODE` path points at the sibling `members/alemarefanim/` directory;
+adjust it if the project is relocated. The environment stays local and should
+not be committed.
+
+```bash
+python -m unittest discover -s tests -v
+python examples/alessio/run_five_t_ota.py
+python examples/alessio/run_pipeline.py
+python examples/alessio/benchmark.py "$TEAM_CODE/data/subsets/proto20/spice" --out result/comparison
+python examples/alessio/l1_ab.py "$TEAM_CODE/data/subsets/proto20/spice" --out result/l1_smoke.csv
+```
+
+The last two commands evaluate the fixed proto20 set. The L1 comparison is a
+small smoke test: one iteration and up to three candidates, with no L2 and no
+model calls. Scripts write only to this directory's output paths, not the team
+member's directory.
+
+The earlier standalone prototype also remains available:
+
+```bash
+python -m circuitviz examples/differential_pair.json --out result/standalone
+```
+
+## Integrating with the experimental pipeline
+
+```python
+from circuitviz.alessio import SchemdrawEnv
+from agents.pipeline import run_pipeline
+
+env = SchemdrawEnv()
+result = run_pipeline(netlist, env, picture='result.svg')
+print(env.verify(netlist, result.layout))
+print(env.last_route_report)
+```
+
+`route` preserves the original router as a baseline and evaluates alternative
+net orders; it only accepts a candidate when verification and each hard metric
+are no worse. `metrics` uses this prototype's geometry and text estimates;
+`verify` delegates to Alessio's verifier; `render` writes `.svg` or `.png`.
+`ok` alone does not prove exact connectivity: inspect `exact` and `shorts`.
+A failed baseline may still be returned when no better candidate is found.
+
+Limitations: final SVG is not independently verified; the team's MOS body-pin
+visibility convention needs agreement; new metrics and Alessio's existing
+recommendations currently use different definitions; text bounds are estimates;
+unsupported symbols raise errors. Seven alternative orders also increase runtime.
+Do not treat this as a drop-in production replacement before team review.
