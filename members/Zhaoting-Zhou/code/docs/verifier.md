@@ -41,6 +41,13 @@ and external ports.
   shared symbol library + placement/rotation/mirror (M1-B); here they are given directly.
 - `wires` are straight segments (any direction). Polylines are several wires.
 - `type` is optional; if given it must equal the netlist type.
+- `body` (MOS only, optional): `"drawn"` (default) or `"implied"` = the body is left out on
+  purpose, with no `b` anchor (rule B + M1, `notes/SHARED_WORK_CN.md` item 1 decision 2). The
+  verifier puts an implied body back on the drawn piece that carries the default rail's name
+  (NMOS → the one `ground` net, PMOS → the one `supply` net, from the truth's `role` hints).
+  If there are several ground (supply) nets it reports `body_must_be_drawn` (M1); if the
+  body's truth net is not that rail, `body_not_on_rail`. Either way the pin stays unattached,
+  so the net is also reported `open`.
 - Only `verify/layout.py` knows this format. When M1-B fixes the real one, only that
   loader changes.
 

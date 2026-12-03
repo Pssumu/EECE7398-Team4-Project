@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from ir import check as ir_check
 
-from .compare import check_devices, compare
+from .compare import check_devices, compare, implied_bodies
 from .geometry import rebuild
 from .layout import LAYOUT_VERSION, LayoutError, load
 
@@ -30,6 +30,7 @@ STAGE = {
     "missing_pin": "layout", "extra_pin": "layout", "wrong_pin": "layout",
     "label_mismatch": "layout", "unknown_label": "layout", "missing_port_label": "layout",
     "floating_label": "layout", "label_at_crossing": "layout",
+    "body_must_be_drawn": "layout", "body_not_on_rail": "layout",
     "open": "route", "short": "route", "zero_length_wire": "route", "overlap_wire": "route",
     "floating_wire": "route", "dangling_wire_end": "route", "floating_junction": "route",
     "redundant_junction": "route", "ambiguous_t": "route", "ambiguous_point": "route",
@@ -107,6 +108,7 @@ def verify(netlist: dict, layout: dict, svg=None) -> dict:
     errors = check_devices(netlist, lay.devices)
     groups, geo_errors, warnings = rebuild(lay)
     errors += geo_errors
+    errors += implied_bodies(netlist, lay.devices, groups)
     cmp_errors, stats = compare(netlist, groups)
     errors += cmp_errors
     diffs = [_to_diff(e, "error") for e in errors] + [_to_diff(w, "warning") for w in warnings]

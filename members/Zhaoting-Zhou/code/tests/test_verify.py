@@ -249,3 +249,43 @@ def test_exit_codes(tmp_path):
     assert cli([str(n), str(l), "--svg", str(tmp_path / "none.svg")]) == 2
     n.write_text("{not json")
     assert cli([str(n), str(l)]) == 3
+
+
+# ---------- MOS body: rule B + M1 (implied body put back on the default rail) ----------
+
+def _implied_inverter():
+    """Both bodies left out: remove the b anchors and the wires that drew them."""
+    lay = copy.deepcopy(INV_LAYOUT)
+    for dev in ("XM1", "XM2"):
+        d = _dev(lay, dev)
+        del d["pins"]["b"]
+        d["body"] = "implied"
+    lay["wires"] = [w for w in lay["wires"] if w["id"] not in ("vdd1", "vdd2", "gnd1", "gnd2")]
+    return lay
+
+
+def test_implied_body_on_default_rail_passes():
+    rep = verify(INV_IR, _implied_inverter())
+    assert rep["ir_status"] == "pass", rep["summary"]
+    assert rep["metrics"]["ir"]["net_match_rate"] == 1.0
+
+
+def test_body_must_be_drawn_with_two_ground_nets():
+    ir = copy.deepcopy(INV_IR)
+    ir["nets"]["in"]["role"] = {"kind": "ground", "confidence": 0.9}   # now 2 ground nets (M1)
+    kinds = _types(verify(ir, _implied_inverter()))
+    assert "body_must_be_drawn" in kinds and "open" in kinds
+
+
+def test_body_off_the_default_rail_must_be_drawn():
+    ir = copy.deepcopy(INV_IR)
+    ir["nets"]["vdd"].pop("role")
+    ir["nets"]["out"]["role"] = {"kind": "supply", "confidence": 0.9}  # default PMOS rail is now `out`
+    errs = [d for d in _errors(verify(ir, _implied_inverter())) if d["kind"] == "body_not_on_rail"]
+    assert [d["device"] for d in errs] == ["XM1"] and errs[0]["expected"] == "out"
+
+
+def test_implied_body_with_anchor_is_unverifiable():
+    lay = _implied_inverter()
+    _dev(lay, "XM1")["pins"]["b"] = [20, 30]
+    assert verify(INV_IR, lay)["ir_reason"] == "layout_unreadable"

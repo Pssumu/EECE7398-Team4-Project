@@ -27,9 +27,49 @@ def check_devices(ir: dict, layout_devices: dict) -> list[dict]:
             errors.append(_err("type_mismatch", instance=dev_id, expected=t["type"], actual=l["type"],
                                message=f"{dev_id} drawn as {l['type']}, netlist says {t['type']}"))
         for pin in sorted(set(t["pins"]) - set(l["pins"])):
+            if pin == "b" and t["type"] == "mosfet" and l.get("body") == "implied":
+                continue                    # left out on purpose: implied_bodies() checks it
             errors.append(_err("missing_pin", instance=dev_id, pin=pin, message=f"{dev_id}.{pin} has no anchor"))
         for pin in sorted(set(l["pins"]) - set(t["pins"])):
             errors.append(_err("extra_pin", instance=dev_id, pin=pin, message=f"{dev_id}.{pin} is not a pin of a {t['type']}"))
+    return errors
+
+
+DEFAULT_RAIL = {"n": "ground", "p": "supply"}
+
+
+def implied_bodies(ir: dict, layout_devices: dict, groups: list[dict]) -> list[dict]:
+    """Rule B + M1 (notes/SHARED_WORK_CN.md item 1, decision 2).
+
+    A MOS body may be left undrawn only if it is on the default rail: NMOS -> the ground
+    net, PMOS -> the supply net, taken from the parser's role hints. If the circuit has
+    more than one ground (supply) net, every NMOS (PMOS) body must be drawn (M1).
+    An implied body is put back on the drawn piece that carries the rail's name, so it is
+    compared like any drawn pin; if it may not be implied, it is left out (-> also `open`).
+    """
+    errors = []
+    rails = {kind: sorted(n for n, v in ir["nets"].items() if (v.get("role") or {}).get("kind") == kind)
+             for kind in ("ground", "supply")}
+    truth = {d["id"]: d for d in ir["devices"]}
+    for dev_id, l in sorted(layout_devices.items()):
+        t = truth.get(dev_id)
+        if l.get("body") != "implied" or t is None or t["type"] != "mosfet":
+            continue
+        kind = DEFAULT_RAIL.get(t.get("polarity"))
+        nets = rails.get(kind, [])
+        if len(nets) != 1:
+            errors.append(_err("body_must_be_drawn", instance=dev_id, nets=nets,
+                               message=f"{dev_id}: body left out, but the circuit has {len(nets)} {kind} nets "
+                                       f"{nets}; draw every body (rule M1)"))
+            continue
+        if t["pins"]["b"] != nets[0]:
+            errors.append(_err("body_not_on_rail", instance=dev_id, expected=nets[0], actual=t["pins"]["b"],
+                               message=f"{dev_id}: body is on {t['pins']['b']!r}, not the default rail "
+                                       f"{nets[0]!r}; it must be drawn"))
+            continue
+        home = next((g for g in groups if nets[0] in g["labels"]), None)
+        if home is not None:
+            home["pins"].add((dev_id, "b"))
     return errors
 
 

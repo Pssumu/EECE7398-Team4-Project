@@ -1,0 +1,20 @@
+{
+  "ir_status": "pass",
+  "svg_status": "fail",
+  "diffs": [
+    {
+      "layer": "svg",
+      "kind": "missing_junction",
+      "at": [
+        10,
+        14
+      ]
+    },
+    {
+      "layer": "svg",
+      "kind": "open",
+      "net": "TAIL"
+    }
+  ],
+  "changes": "expected.svg: junction--10--14 (TAIL, T of XM5.d and two wires) removed"
+}

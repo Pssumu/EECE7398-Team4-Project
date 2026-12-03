@@ -1,0 +1,15 @@
+{
+  "ir_status": "pass",
+  "svg_status": "fail",
+  "diffs": [
+    {
+      "layer": "svg",
+      "kind": "viewbox_clip",
+      "element_ids": [
+        "rail--VDD"
+      ]
+    }
+  ],
+  "note": "pending: font and renderer used to measure text are not agreed yet (item 2)",
+  "changes": "expected.svg: viewBox top moved to y=-0.2 grid; only the VDD rail's text is cut"
+}

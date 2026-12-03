@@ -74,6 +74,15 @@
 7. **共用样例放哪里**：建议放到仓库根目录 `shared/fixtures/`（需要团队确认）；确认之前先放在 `members/Zhaoting-Zhou/fixtures/`。你同意吗？
 8. **标签引线**：按第〇节的建议处理（不算导线、不参与连接、标 `data-kind="label-leader"`、碰到别的网就报错），可以吗？
 
+## 二点五、共用样例已经做出临时版（请复核）
+
+在 [members/Zhaoting-Zhou/fixtures/](../Zhaoting-Zhou/fixtures/README.md)，版本 0.1：
+- `five_t_ota/ok/layout.json` 是**用你的 `SchemdrawEnv.route` 布的**（Alessio 的摆放，器件 id 改为 XM1–XM5，体端按 B + M1 全部省略）。请你复核这份布线；复核过后就冻结。
+- `expected.svg` 是按约定写出的标准图（每格 10 单位，有 id、`<g>`、`data-kind`，器件画成简单框）。你的渲染器改完后，输出不用和它逐字节相同，只要通过同一套验证。可以对照它看 id 和 `data-kind` 的写法。
+- 连接点用的是你的 `_junctions`（作为共用函数）。
+- `ok_body` 是手工布线的：XM1 既镜像又旋转 90°，体端接源极要画出。用来测旋转和体端。
+- 重新生成方法见那里的 README（需要你的 `circuitviz` 和 schemdraw 0.23）。
+
 ## 三、接下来的配合
 
 - Zhaoting 这边手写 five_t_ota 和 `ok_body` 的真值、写出标准 SVG（器件画成简单框）、做 6 个坏样例。你提交布线后的 `layout.json`，并复核。

@@ -1,0 +1,175 @@
+{
+  "schema_version": "0.1",
+  "circuit": "ok_body",
+  "placements": [
+    {
+      "device": "XM1",
+      "x": 10,
+      "y": 10,
+      "rotation": 90,
+      "mirror": "horizontal",
+      "group": null,
+      "show_body": true
+    },
+    {
+      "device": "I1",
+      "x": 6,
+      "y": 17,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    }
+  ],
+  "ports": [
+    {
+      "net": "IN",
+      "x": 0,
+      "y": 14,
+      "side": "left",
+      "style": null
+    },
+    {
+      "net": "OUT",
+      "x": 20,
+      "y": 6,
+      "side": "right",
+      "style": null
+    }
+  ],
+  "rails": [
+    {
+      "net": "VDD",
+      "y": 0,
+      "x_min": 0,
+      "x_max": 20
+    },
+    {
+      "net": "VSS",
+      "y": 20,
+      "x_min": 0,
+      "x_max": 20
+    }
+  ],
+  "labels": [],
+  "wires": [
+    {
+      "net": "VDD",
+      "points": [
+        [
+          12,
+          9
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          14,
+          0
+        ]
+      ]
+    },
+    {
+      "net": "OUT",
+      "points": [
+        [
+          10,
+          8
+        ],
+        [
+          10,
+          6
+        ]
+      ]
+    },
+    {
+      "net": "OUT",
+      "points": [
+        [
+          8,
+          9
+        ],
+        [
+          6,
+          9
+        ]
+      ]
+    },
+    {
+      "net": "OUT",
+      "points": [
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          10,
+          6
+        ]
+      ]
+    },
+    {
+      "net": "OUT",
+      "points": [
+        [
+          10,
+          6
+        ],
+        [
+          20,
+          6
+        ]
+      ]
+    },
+    {
+      "net": "OUT",
+      "points": [
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          15
+        ]
+      ]
+    },
+    {
+      "net": "IN",
+      "points": [
+        [
+          0,
+          14
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          10,
+          12
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          6,
+          19
+        ],
+        [
+          6,
+          20
+        ]
+      ]
+    }
+  ],
+  "grid": 10,
+  "produced_by": "hand (shared fixture)"
+}

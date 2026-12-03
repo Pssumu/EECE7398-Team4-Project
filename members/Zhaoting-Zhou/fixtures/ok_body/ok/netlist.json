@@ -1,0 +1,114 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "netlist.sp",
+    "sha256": "b5f1fd69eb8a9f35b8fe694646b62b122d879bfc8b7d7c526d000a2d8739eeac"
+  },
+  "title": "NMOS source follower, body tied to source (shared fixture; hand-written truth)",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "ok_body",
+  "ports": [
+    "IN",
+    "OUT",
+    "VDD",
+    "VSS"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "XM1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "VDD",
+        "g": "IN",
+        "s": "OUT",
+        "b": "OUT"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1"
+      },
+      "line": 3,
+      "subckt": "ok_body"
+    },
+    {
+      "id": "I1",
+      "type": "isource",
+      "pins": {
+        "p": "OUT",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "100u",
+        "number": 0.0001
+      },
+      "params": {},
+      "line": 4,
+      "subckt": "ok_body"
+    }
+  ],
+  "nets": {
+    "IN": {
+      "pins": [
+        [
+          "XM1",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "OUT": {
+      "pins": [
+        [
+          "I1",
+          "p"
+        ],
+        [
+          "XM1",
+          "b"
+        ],
+        [
+          "XM1",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VDD": {
+      "pins": [
+        [
+          "XM1",
+          "d"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VSS": {
+      "pins": [
+        [
+          "I1",
+          "n"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    }
+  },
+  "warnings": []
+}

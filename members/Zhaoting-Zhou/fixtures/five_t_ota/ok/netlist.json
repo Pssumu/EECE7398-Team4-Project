@@ -1,0 +1,253 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "netlist.sp",
+    "sha256": "5774b859251a47437303a6e6b77bf706ddddbae3f26e13685d9fc5fc790d7237"
+  },
+  "title": "5-transistor OTA (shared fixture; hand-written truth, parser support for .subckt/XM pending)",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "five_t_ota",
+  "ports": [
+    "INP",
+    "INN",
+    "VOUT",
+    "BIAS",
+    "VDD",
+    "VSS"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "XM1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "N1",
+        "g": "INP",
+        "s": "TAIL",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "1",
+        "w": "10"
+      },
+      "line": 3,
+      "subckt": "five_t_ota"
+    },
+    {
+      "id": "XM2",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "VOUT",
+        "g": "INN",
+        "s": "TAIL",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "1",
+        "w": "10"
+      },
+      "line": 4,
+      "subckt": "five_t_ota"
+    },
+    {
+      "id": "XM3",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "N1",
+        "g": "N1",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "1",
+        "w": "10"
+      },
+      "line": 5,
+      "subckt": "five_t_ota"
+    },
+    {
+      "id": "XM4",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "VOUT",
+        "g": "N1",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "1",
+        "w": "10"
+      },
+      "line": 6,
+      "subckt": "five_t_ota"
+    },
+    {
+      "id": "XM5",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "TAIL",
+        "g": "BIAS",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "1",
+        "w": "10"
+      },
+      "line": 7,
+      "subckt": "five_t_ota"
+    }
+  ],
+  "nets": {
+    "BIAS": {
+      "pins": [
+        [
+          "XM5",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "bias",
+        "confidence": 0.7
+      }
+    },
+    "INN": {
+      "pins": [
+        [
+          "XM2",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "INP": {
+      "pins": [
+        [
+          "XM1",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "N1": {
+      "pins": [
+        [
+          "XM1",
+          "d"
+        ],
+        [
+          "XM3",
+          "d"
+        ],
+        [
+          "XM3",
+          "g"
+        ],
+        [
+          "XM4",
+          "g"
+        ]
+      ]
+    },
+    "TAIL": {
+      "pins": [
+        [
+          "XM1",
+          "s"
+        ],
+        [
+          "XM2",
+          "s"
+        ],
+        [
+          "XM5",
+          "d"
+        ]
+      ]
+    },
+    "VDD": {
+      "pins": [
+        [
+          "XM3",
+          "b"
+        ],
+        [
+          "XM3",
+          "s"
+        ],
+        [
+          "XM4",
+          "b"
+        ],
+        [
+          "XM4",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VOUT": {
+      "pins": [
+        [
+          "XM2",
+          "d"
+        ],
+        [
+          "XM4",
+          "d"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VSS": {
+      "pins": [
+        [
+          "XM1",
+          "b"
+        ],
+        [
+          "XM2",
+          "b"
+        ],
+        [
+          "XM5",
+          "b"
+        ],
+        [
+          "XM5",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    }
+  },
+  "warnings": []
+}

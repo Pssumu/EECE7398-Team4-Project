@@ -1,0 +1,97 @@
+{
+  "schema_version": "0.1",
+  "name": "five_t_ota",
+  "devices": [
+    {
+      "id": "XM1",
+      "type": "nmos",
+      "pins": {
+        "D": "N1",
+        "G": "INP",
+        "S": "TAIL",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "1",
+        "w": "10"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XM2",
+      "type": "nmos",
+      "pins": {
+        "D": "VOUT",
+        "G": "INN",
+        "S": "TAIL",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "1",
+        "w": "10"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XM3",
+      "type": "pmos",
+      "pins": {
+        "D": "N1",
+        "G": "N1",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "1",
+        "w": "10"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "XM4",
+      "type": "pmos",
+      "pins": {
+        "D": "VOUT",
+        "G": "N1",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "1",
+        "w": "10"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "XM5",
+      "type": "nmos",
+      "pins": {
+        "D": "TAIL",
+        "G": "BIAS",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "1",
+        "w": "10"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    }
+  ],
+  "ports": [
+    "INP",
+    "INN",
+    "VOUT",
+    "BIAS",
+    "VDD",
+    "VSS"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "netlist.sp",
+  "hierarchy": []
+}

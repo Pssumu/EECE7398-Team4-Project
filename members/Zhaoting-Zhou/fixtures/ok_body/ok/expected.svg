@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24.6 -22 254 233.5" data-fixture="ok_body" data-grid="10">
+<g id="rail--VDD" data-kind="rail" data-net="VDD"><line x1="0" y1="0" x2="200" y2="0" stroke="black" stroke-width="2.0" stroke-linecap="butt"/><text x="0" y="-4" font-family="sans-serif" font-size="8" text-anchor="start">VDD</text></g>
+<g id="rail--VSS" data-kind="rail" data-net="VSS"><line x1="0" y1="200" x2="200" y2="200" stroke="black" stroke-width="2.0" stroke-linecap="butt"/><text x="0" y="196" font-family="sans-serif" font-size="8" text-anchor="start">VSS</text></g>
+<g id="wire--VDD--0" data-kind="wire" data-net="VDD"><line x1="120" y1="90" x2="140" y2="90" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="wire--VDD--1" data-kind="wire" data-net="VDD"><line x1="140" y1="90" x2="140" y2="0" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="wire--OUT--0" data-kind="wire" data-net="OUT"><line x1="100" y1="80" x2="100" y2="60" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="wire--OUT--1" data-kind="wire" data-net="OUT"><line x1="80" y1="90" x2="60" y2="90" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="wire--OUT--2" data-kind="wire" data-net="OUT"><line x1="60" y1="90" x2="60" y2="60" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="wire--OUT--3" data-kind="wire" data-net="OUT"><line x1="60" y1="60" x2="100" y2="60" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="wire--OUT--4" data-kind="wire" data-net="OUT"><line x1="100" y1="60" x2="200" y2="60" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="wire--OUT--5" data-kind="wire" data-net="OUT"><line x1="60" y1="90" x2="60" y2="150" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="wire--IN--0" data-kind="wire" data-net="IN"><line x1="0" y1="140" x2="100" y2="140" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="wire--IN--1" data-kind="wire" data-net="IN"><line x1="100" y1="140" x2="100" y2="120" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="wire--VSS--0" data-kind="wire" data-net="VSS"><line x1="60" y1="190" x2="60" y2="200" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="dev--XM1" data-kind="device" data-device="XM1" data-type="nmos"><rect x="80" y="80" width="40" height="40" fill="none" stroke="black" stroke-width="1.0"/><text x="100" y="103" font-family="sans-serif" font-size="8" text-anchor="middle">XM1</text></g>
+<g id="pin--XM1--D" data-kind="pin" data-device="XM1" data-pin="D"><line x1="110" y1="90" x2="120" y2="90" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="pin--XM1--G" data-kind="pin" data-device="XM1" data-pin="G"><line x1="100" y1="110" x2="100" y2="120" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="pin--XM1--S" data-kind="pin" data-device="XM1" data-pin="S"><line x1="90" y1="90" x2="80" y2="90" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="pin--XM1--B" data-kind="pin" data-device="XM1" data-pin="B"><line x1="100" y1="90" x2="100" y2="80" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="dev--I1" data-kind="device" data-device="I1" data-type="isource"><rect x="40" y="150" width="40" height="40" fill="none" stroke="black" stroke-width="1.0"/><text x="60" y="173" font-family="sans-serif" font-size="8" text-anchor="middle">I1</text></g>
+<g id="pin--I1--P" data-kind="pin" data-device="I1" data-pin="P"><line x1="60" y1="160" x2="60" y2="150" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="pin--I1--N" data-kind="pin" data-device="I1" data-pin="N"><line x1="60" y1="180" x2="60" y2="190" stroke="black" stroke-width="1.0" stroke-linecap="butt"/></g>
+<g id="junction--6--9" data-kind="junction"><circle cx="60" cy="90" r="1.5" fill="black"/></g>
+<g id="junction--6--20" data-kind="junction"><circle cx="60" cy="200" r="1.5" fill="black"/></g>
+<g id="junction--10--6" data-kind="junction"><circle cx="100" cy="60" r="1.5" fill="black"/></g>
+<g id="junction--14--0" data-kind="junction"><circle cx="140" cy="0" r="1.5" fill="black"/></g>
+<g id="port--IN" data-kind="port" data-net="IN"><circle cx="0" cy="140" r="2.2" fill="white" stroke="black" stroke-width="1.0"/><text x="-5" y="143" font-family="sans-serif" font-size="8" text-anchor="end">IN</text></g>
+<g id="port--OUT" data-kind="port" data-net="OUT"><circle cx="200" cy="60" r="2.2" fill="white" stroke="black" stroke-width="1.0"/><text x="205" y="63" font-family="sans-serif" font-size="8" text-anchor="start">OUT</text></g>
+</svg>

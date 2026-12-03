@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1",
+  "name": "ok_body",
+  "devices": [
+    {
+      "id": "XM1",
+      "type": "nmos",
+      "pins": {
+        "D": "VDD",
+        "G": "IN",
+        "S": "OUT",
+        "B": "OUT"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "I1",
+      "type": "isource",
+      "pins": {
+        "P": "OUT",
+        "N": "VSS"
+      },
+      "params": {
+        "value": "100u"
+      },
+      "model": null
+    }
+  ],
+  "ports": [
+    "IN",
+    "OUT",
+    "VDD",
+    "VSS"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "netlist.sp",
+  "hierarchy": []
+}

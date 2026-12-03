@@ -1,0 +1,13 @@
+{
+  "ir_status": "fail",
+  "svg_status": "pass",
+  "diffs": [
+    {
+      "layer": "ir",
+      "kind": "open",
+      "net": "VOUT"
+    }
+  ],
+  "note": "expected.svg is the ok one: the drawing is still right, only layout.json lost a wire",
+  "changes": "layout.json: VOUT wire (13,6)-(13,8) between XM4.D and XM2.D removed; geometry.json re-derived"
+}

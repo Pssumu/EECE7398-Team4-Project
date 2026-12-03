@@ -19,7 +19,7 @@ SPICE 网表 → [Zhaoting] 解析 + 适配 → netlist → 结构分析 → 布
 |---|---|---|---|
 | 1 | IR 定稿 | Zhaoting（批准人） | 讨论中（规则已定，待联调后冻结） |
 | 2 | 一页几何和 SVG 约定 | 两人一起 | 讨论中（5 条已定，补充规则和字体基准待定，周三和 Yaohui 过） |
-| 3 | 共用样例 | 两人一起（依赖 2） | 讨论中（方案已定，位置和 `text_clip` 字体基准待周三确认） |
+| 3 | 共用样例 | 两人一起（依赖 2） | 临时版 0.1 已做出（`members/Zhaoting-Zhou/fixtures/`），待 Yaohui 复核 `layout.json`；位置和 `text_clip` 字体基准待确认 |
 | 4 | 真实联调一题 | 两人一起（依赖 1–3） | 未开始 |
 | 5 | 两人的接口 | Zhaoting 起草，Yaohui 确认 | 讨论中（(a) 已定，待 Yaohui 确认；(b) 放到 Z5 前） |
 
@@ -309,3 +309,4 @@ shared_fixture/
 - 2026-12-03：第 3 项记录现状核实和 8 条决定（five_t_ota + ok_body、三份 netlist 先手工、坐标表生成简单框标准 SVG、6 个坏样例、预期诊断比对、位置、分工版本、共线重叠拒收）（Claude）。
 - 2026-12-03：第 5 项 (a) 记录 9 条决定（状态 unverifiable、diffs 每条带 layer/severity/stage、两层独立、退出码、只用于最终验收等）；(b) 推迟到 Z5 前；顺序定为 5(a) → 3 → 4（4 分 IR 前半段和完整后半段）（Claude）。
 - 2026-12-03：`code/verify` 报告升到 0.2（diffs、layer/severity/stage、分层原因、退出码 0–3），测试 136 个全部通过；写了给 Yaohui 的对齐清单 [members/Yeyaohui11/YAOHUI_ALIGN_CN.md](../../Yeyaohui11/YAOHUI_ALIGN_CN.md)（Claude）。
+- 2026-12-03：第 3 项样例临时版 0.1 做出：`fixtures/`（five_t_ota ok + 5 个坏样例，ok_body ok + bad_extra_junction），`build.py` / `write_svg.py` 生成，`code/tests/test_fixtures.py` 对照；验证器补上体端 B + M1（`body: implied`、`body_must_be_drawn`、`body_not_on_rail`）。`bad_extra_junction` 放在 ok_body（five_t_ota 布线后没有异网十字）（Claude）。

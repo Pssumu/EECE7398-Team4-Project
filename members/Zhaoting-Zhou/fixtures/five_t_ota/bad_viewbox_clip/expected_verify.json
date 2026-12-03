@@ -1,0 +1,14 @@
+{
+  "ir_status": "pass",
+  "svg_status": "fail",
+  "diffs": [
+    {
+      "layer": "svg",
+      "kind": "viewbox_clip",
+      "element_ids_include": [
+        "dev--XM5"
+      ]
+    }
+  ],
+  "changes": "expected.svg: viewBox bottom moved from the table's value to y=17 grid, cutting XM5's box"
+}

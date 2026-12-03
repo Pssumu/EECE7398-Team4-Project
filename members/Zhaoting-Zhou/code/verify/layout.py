@@ -61,8 +61,14 @@ def load(doc: dict) -> Layout:
             raise LayoutError(f"{where}: needs 'id' (string) and 'pins' (object)")
         if d["id"] in devices:
             raise LayoutError(f"{where}: duplicate device id {d['id']!r}")
+        body = d.get("body", "drawn")
+        if body not in ("drawn", "implied"):
+            raise LayoutError(f"{where}: body must be 'drawn' or 'implied', got {body!r}")
+        if body == "implied" and "b" in d["pins"]:
+            raise LayoutError(f"{where}: body is 'implied' but a 'b' pin anchor is given")
         devices[d["id"]] = {
             "type": d.get("type"),
+            "body": body,
             "pins": {p: _point(v, f"{where}.pins.{p}") for p, v in d["pins"].items()},
         }
 
