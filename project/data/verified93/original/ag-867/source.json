@@ -1,0 +1,59 @@
+{
+  "id": "ag-867",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-867/netlist.cir",
+    "ports.txt": "original/ag-867/ports.txt",
+    "figure.png": "original/ag-867/figure.png",
+    "page.txt": "original/ag-867/page.txt",
+    "cadence.png": "original/ag-867/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/867/867.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/867/Port867.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/867/Book867.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/867/Pagenumber867.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/867/Cadence867.png"
+  },
+  "page": "339",
+  "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 556,
+    "height": 808,
+    "sha256": "3e8d1f27cf285941481856a58b0f2dbcd77e195960190702c8e6901d01dfee1a"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 2,
+      "pmos": 2,
+      "pnp": 2
+    },
+    "core_gallery": {
+      "nmos": 2,
+      "pmos": 2,
+      "pnp": 2
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}

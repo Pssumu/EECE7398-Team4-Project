@@ -8,6 +8,7 @@ Shared repository for the EECE7398 Team 4 final project. It holds our plans and 
 .
 ├── plans-and-ideas/      proposal, reviews, meeting notes, project guide
 ├── references/           papers and other reference material
+├── project/              shared first-version code (everyone edits; log changes in project/CHANGELOG.md)
 └── members/              one folder per member
     ├── Zhaoting-Zhou/      (Zhaoting Zhou, @Pssumu)
     ├── alemarefanim/
@@ -19,6 +20,7 @@ Shared repository for the EECE7398 Team 4 final project. It holds our plans and 
 
 - **Your own folder:** put your work in `members/<your-github-username>/`.
 - **Other members' folders:** feel free to read and download anything. To build on someone else's file, copy it into your own folder, or just ask them.
+- **Shared project:** `project/` is our team codebase, started from Alessio's work. Anyone can change it, but add an entry to [project/CHANGELOG.md](project/CHANGELOG.md) in the same commit.
 - **Shared folders:** `plans-and-ideas/` and `references/` are for everyone. Give the team a heads-up before you make big changes there.
 - **Pull and push:** run `git pull` before you start and before you push.
 

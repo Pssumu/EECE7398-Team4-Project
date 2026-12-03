@@ -1,0 +1,402 @@
+[
+ {
+  "circuit": "ag-59",
+  "placed": 0.0,
+  "default": {
+   "problems": 0.0,
+   "length": 47.0,
+   "bends": 3.0,
+   "rubric": 0.9916666666666667,
+   "seconds": 0.0,
+   "stop": "targets met: no Level 1 problem left"
+  },
+  "heuristics": {
+   "problems": 0.0,
+   "length": 47.0,
+   "bends": 3.0,
+   "rubric": 0.9916666666666667,
+   "seconds": 0.0,
+   "stop": "the agent has nothing more to propose"
+  }
+ },
+ {
+  "circuit": "ag-88",
+  "placed": 0.0,
+  "default": {
+   "problems": 0.0,
+   "length": 169.0,
+   "bends": 5.0,
+   "rubric": 0.9759795247724975,
+   "seconds": 0.0,
+   "stop": "targets met: no Level 1 problem left"
+  },
+  "heuristics": {
+   "problems": 0.0,
+   "length": 169.0,
+   "bends": 5.0,
+   "rubric": 0.9759795247724975,
+   "seconds": 0.0,
+   "stop": "targets met: no Level 1 problem left"
+  }
+ },
+ {
+  "circuit": "ag-120",
+  "placed": 0.0,
+  "default": {
+   "problems": 0.0,
+   "length": 104.0,
+   "bends": 2.0,
+   "rubric": 0.9912324718075577,
+   "seconds": 0.0,
+   "stop": "targets met: no Level 1 problem left"
+  },
+  "heuristics": {
+   "problems": 0.0,
+   "length": 104.0,
+   "bends": 2.0,
+   "rubric": 0.9912324718075577,
+   "seconds": 0.0,
+   "stop": "targets met: no Level 1 problem left"
+  }
+ },
+ {
+  "circuit": "ag-142",
+  "placed": 4.0,
+  "default": {
+   "problems": 3.0,
+   "length": 240.0,
+   "bends": 6.0,
+   "rubric": 0.8998240162776855,
+   "seconds": 4.0,
+   "stop": "the agent has nothing more to propose"
+  },
+  "heuristics": {
+   "problems": 3.0,
+   "length": 240.0,
+   "bends": 6.0,
+   "rubric": 0.8998240162776855,
+   "seconds": 4.7,
+   "stop": "the agent has nothing more to propose"
+  }
+ },
+ {
+  "circuit": "ag-148",
+  "placed": 2.0,
+  "default": {
+   "problems": 1.0,
+   "length": 85.0,
+   "bends": 5.0,
+   "rubric": 0.9937888198757764,
+   "seconds": 0.2,
+   "stop": "the agent has nothing more to propose"
+  },
+  "heuristics": {
+   "problems": 1.0,
+   "length": 85.0,
+   "bends": 5.0,
+   "rubric": 0.9937888198757764,
+   "seconds": 0.2,
+   "stop": "the agent has nothing more to propose"
+  }
+ },
+ {
+  "circuit": "ag-329",
+  "placed": 0.0,
+  "default": {
+   "problems": 0.0,
+   "length": 201.0,
+   "bends": 1.0,
+   "rubric": 0.9848735888466025,
+   "seconds": 0.0,
+   "stop": "targets met: no Level 1 problem left"
+  },
+  "heuristics": {
+   "problems": 0.0,
+   "length": 201.0,
+   "bends": 1.0,
+   "rubric": 0.9848735888466025,
+   "seconds": 0.0,
+   "stop": "targets met: no Level 1 problem left"
+  }
+ },
+ {
+  "circuit": "ag-364",
+  "placed": 0.0,
+  "default": {
+   "problems": 0.0,
+   "length": 249.0,
+   "bends": 6.0,
+   "rubric": 0.8970849802371542,
+   "seconds": 0.1,
+   "stop": "the agent has nothing more to propose"
+  },
+  "heuristics": {
+   "problems": 0.0,
+   "length": 249.0,
+   "bends": 6.0,
+   "rubric": 0.8970849802371542,
+   "seconds": 0.1,
+   "stop": "the agent has nothing more to propose"
+  }
+ },
+ {
+  "circuit": "ag-376",
+  "placed": 1.0,
+  "default": {
+   "problems": 0.0,
+   "length": 136.0,
+   "bends": 7.0,
+   "rubric": 0.9953924656527996,
+   "seconds": 0.1,
+   "stop": "targets met: no Level 1 problem left"
+  },
+  "heuristics": {
+   "problems": 0.0,
+   "length": 136.0,
+   "bends": 7.0,
+   "rubric": 0.9953924656527996,
+   "seconds": 0.1,
+   "stop": "targets met: no Level 1 problem left"
+  }
+ },
+ {
+  "circuit": "ag-389",
+  "placed": 1.0,
+  "default": {
+   "problems": 1.0,
+   "length": 68.0,
+   "bends": 0.0,
+   "rubric": 0.9503230265602635,
+   "seconds": 0.0,
+   "stop": "the agent has nothing more to propose"
+  },
+  "heuristics": {
+   "problems": 1.0,
+   "length": 68.0,
+   "bends": 0.0,
+   "rubric": 0.9503230265602635,
+   "seconds": 0.0,
+   "stop": "the agent has nothing more to propose"
+  }
+ },
+ {
+  "circuit": "ag-394",
+  "placed": 0.0,
+  "default": {
+   "problems": 0.0,
+   "length": 57.0,
+   "bends": 0.0,
+   "rubric": 0.9887793534315006,
+   "seconds": 0.0,
+   "stop": "targets met: no Level 1 problem left"
+  },
+  "heuristics": {
+   "problems": 0.0,
+   "length": 57.0,
+   "bends": 0.0,
+   "rubric": 0.9887793534315006,
+   "seconds": 0.0,
+   "stop": "targets met: no Level 1 problem left"
+  }
+ },
+ {
+  "circuit": "ag-413",
+  "placed": 1.0,
+  "default": {
+   "problems": 1.0,
+   "length": 147.0,
+   "bends": 3.0,
+   "rubric": 0.9964285714285714,
+   "seconds": 0.1,
+   "stop": "the agent has nothing more to propose"
+  },
+  "heuristics": {
+   "problems": 1.0,
+   "length": 147.0,
+   "bends": 3.0,
+   "rubric": 0.9964285714285714,
+   "seconds": 0.1,
+   "stop": "the agent has nothing more to propose"
+  }
+ },
+ {
+  "circuit": "ag-749",
+  "placed": 4.0,
+  "default": {
+   "problems": 0.0,
+   "length": 203.0,
+   "bends": 11.0,
+   "rubric": 0.8509740259740259,
+   "seconds": 1.1,
+   "stop": "targets met: no Level 1 problem left"
+  },
+  "heuristics": {
+   "problems": 0.0,
+   "length": 203.0,
+   "bends": 11.0,
+   "rubric": 0.8509740259740259,
+   "seconds": 1.6,
+   "stop": "the agent has nothing more to propose"
+  }
+ },
+ {
+  "circuit": "ag-1038",
+  "placed": 3.0,
+  "default": {
+   "problems": 2.0,
+   "length": 208.0,
+   "bends": 10.0,
+   "rubric": 0.8954986925154481,
+   "seconds": 0.6,
+   "stop": "the agent has nothing more to propose"
+  },
+  "heuristics": {
+   "problems": 2.0,
+   "length": 208.0,
+   "bends": 10.0,
+   "rubric": 0.8954986925154481,
+   "seconds": 0.6,
+   "stop": "the agent has nothing more to propose"
+  }
+ },
+ {
+  "circuit": "ag-500",
+  "placed": 2.0,
+  "default": {
+   "problems": 2.0,
+   "length": 226.0,
+   "bends": 6.0,
+   "rubric": 0.9708217686146444,
+   "seconds": 0.6,
+   "stop": "the agent has nothing more to propose"
+  },
+  "heuristics": {
+   "problems": 2.0,
+   "length": 226.0,
+   "bends": 6.0,
+   "rubric": 0.9708217686146444,
+   "seconds": 0.9,
+   "stop": "the agent has nothing more to propose"
+  }
+ },
+ {
+  "circuit": "ag-707",
+  "placed": 0.0,
+  "default": {
+   "problems": 0.0,
+   "length": 92.0,
+   "bends": 1.0,
+   "rubric": 0.9973214285714286,
+   "seconds": 0.0,
+   "stop": "targets met: no Level 1 problem left"
+  },
+  "heuristics": {
+   "problems": 0.0,
+   "length": 92.0,
+   "bends": 1.0,
+   "rubric": 0.9973214285714286,
+   "seconds": 0.0,
+   "stop": "targets met: no Level 1 problem left"
+  }
+ },
+ {
+  "circuit": "ag-740",
+  "placed": 11.0,
+  "default": {
+   "problems": 5.0,
+   "length": 338.0,
+   "bends": 14.0,
+   "rubric": 0.9775486188529666,
+   "seconds": 2.8,
+   "stop": "the agent has nothing more to propose"
+  },
+  "heuristics": {
+   "problems": 5.0,
+   "length": 338.0,
+   "bends": 14.0,
+   "rubric": 0.9775486188529666,
+   "seconds": 3.5,
+   "stop": "the agent has nothing more to propose"
+  }
+ },
+ {
+  "circuit": "ag-1041",
+  "placed": 12.0,
+  "default": {
+   "problems": 10.0,
+   "length": 821.0,
+   "bends": 35.0,
+   "rubric": 0.8448245171346899,
+   "seconds": 14.0,
+   "stop": "the agent has nothing more to propose"
+  },
+  "heuristics": {
+   "problems": 10.0,
+   "length": 821.0,
+   "bends": 35.0,
+   "rubric": 0.8448245171346899,
+   "seconds": 15.2,
+   "stop": "the agent has nothing more to propose"
+  }
+ },
+ {
+  "circuit": "ag-734",
+  "placed": 27.0,
+  "default": {
+   "problems": 22.0,
+   "length": 557.0,
+   "bends": 28.0,
+   "rubric": 0.8735726322885069,
+   "seconds": 44.4,
+   "stop": "the agent has nothing more to propose"
+  },
+  "heuristics": {
+   "problems": 22.0,
+   "length": 557.0,
+   "bends": 28.0,
+   "rubric": 0.8735726322885069,
+   "seconds": 37.4,
+   "stop": "the agent has nothing more to propose"
+  }
+ },
+ {
+  "circuit": "ag-1006",
+  "placed": 32.0,
+  "default": {
+   "problems": 20.0,
+   "length": 753.0,
+   "bends": 56.0,
+   "rubric": 0.9801167582417583,
+   "seconds": 119.4,
+   "stop": "the agent has nothing more to propose"
+  },
+  "heuristics": {
+   "problems": 20.0,
+   "length": 753.0,
+   "bends": 56.0,
+   "rubric": 0.9801167582417583,
+   "seconds": 140.0,
+   "stop": "the agent has nothing more to propose"
+  }
+ },
+ {
+  "circuit": "ag-983",
+  "placed": 61.0,
+  "default": {
+   "problems": 27.0,
+   "length": 767.0,
+   "bends": 50.0,
+   "rubric": 0.8372121753166241,
+   "seconds": 81.0,
+   "stop": "the agent has nothing more to propose"
+  },
+  "heuristics": {
+   "problems": 25.0,
+   "length": 764.0,
+   "bends": 46.0,
+   "rubric": 0.8372121753166241,
+   "seconds": 136.0,
+   "stop": "the agent has nothing more to propose"
+  }
+ }
+]

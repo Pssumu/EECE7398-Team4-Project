@@ -1,0 +1,8 @@
+# Python 3.11 or newer (developed on 3.13)
+networkx>=3.2
+matplotlib>=3.8
+numpy>=1.26
+python-docx>=1.1
+Pillow>=10.0
+jsonschema>=4.20
+resvg-py>=0.5      # only to rebuild the datasets' PNG pictures from SVG (scripts/fetch_originals.py)

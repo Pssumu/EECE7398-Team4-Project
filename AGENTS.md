@@ -16,6 +16,7 @@ Notes for AI agents (Claude Code, Codex, Cursor, Copilot, etc.) working in this 
 - **Folders:**
   - Everyone works in their own folder, `members/<github-username>/`.
   - Other members' folders are for reading and downloading. To build on someone's file, copy it into your own folder.
+  - `project/` is the shared team codebase (copied from `members/alemarefanim/`). Anyone may edit it, but every commit touching it must add an entry at the top of `project/CHANGELOG.md`.
   - `plans-and-ideas/`, `references/` and root files are maintained by Pssumu. Check with the team before changing them.
 - **Git:**
   - `git pull` before you start and before you push. Never force push.

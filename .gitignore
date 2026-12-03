@@ -3,3 +3,7 @@
 
 # Office lock/temp files
 ~$*
+
+# Python
+__pycache__/
+*.pyc

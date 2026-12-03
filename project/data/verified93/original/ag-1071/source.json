@@ -1,0 +1,57 @@
+{
+  "id": "ag-1071",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-1071/netlist.cir",
+    "ports.txt": "original/ag-1071/ports.txt",
+    "figure.png": "original/ag-1071/figure.png",
+    "page.txt": "original/ag-1071/page.txt",
+    "cadence.png": "original/ag-1071/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1071/1071.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1071/Port1071.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1071/Book1071.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1071/Pagenumber1071.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1071/Cadence1071.png"
+  },
+  "page": "J. Lu and J. Holleman, \"A Low-Power High-Precision Comparator With Time-Domain Bulk-Tuned Offset Cancellation,\" in IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 60, no. 5, pp. 1158-1167, May 2013, doi: 10.1109/TCSI.2013.2239175. keywords: {Analog-digital conversion;CMOS analog integrated circuits;Noise;Time-domain analysis;Convergence;Analog-digital conversion;bulk-tuned;CMOS analog integrated circuits;comparators;noise;offset cancellation;time-domain},",
+  "book": "papers / other circuits",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 782,
+    "height": 578,
+    "sha256": "f5d93d49403af82a1004f43f3130785ca03a0e60406766c07bf9f9a748ce0d09"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 6,
+      "pmos": 7
+    },
+    "core_gallery": {
+      "nmos": 6,
+      "pmos": 7
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}

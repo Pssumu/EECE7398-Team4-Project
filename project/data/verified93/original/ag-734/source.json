@@ -1,0 +1,63 @@
+{
+  "id": "ag-734",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-734/netlist.cir",
+    "ports.txt": "original/ag-734/ports.txt",
+    "figure.png": "original/ag-734/figure.png",
+    "page.txt": "original/ag-734/page.txt",
+    "cadence.png": "original/ag-734/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/734/734.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/734/Port734.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/734/Book734.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/734/Pagenumber734.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/734/Cadence734.png"
+  },
+  "page": "320",
+  "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 1434,
+    "height": 786,
+    "sha256": "4d2b1f43a4a9f221dc6ad5256e19c2eae52fb6fd8c38f7d77678be3665324261"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 3,
+      "pmos": 8,
+      "resistor": 4,
+      "capacitor": 2,
+      "diode": 4
+    },
+    "core_gallery": {
+      "nmos": 3,
+      "pmos": 8,
+      "resistor": 4,
+      "capacitor": 2,
+      "diode": 4
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}

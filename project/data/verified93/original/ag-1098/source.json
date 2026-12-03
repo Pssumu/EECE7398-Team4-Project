@@ -1,0 +1,61 @@
+{
+  "id": "ag-1098",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-1098/netlist.cir",
+    "ports.txt": "original/ag-1098/ports.txt",
+    "figure.png": "original/ag-1098/figure.png",
+    "page.txt": "original/ag-1098/page.txt",
+    "cadence.png": "original/ag-1098/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1098/1098.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1098/Port1098.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1098/Book1098.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1098/Pagenumber1098.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1098/Cadence1098.png"
+  },
+  "page": "H. Darabi and J. Chiu, \"A noise cancellation technique in active RF-CMOS mixers,\" in IEEE Journal of Solid-State Circuits, vol. 40, no. 12, pp. 2628-2632, Dec. 2005, doi: 10.1109/JSSC.2005.857428. keywords: {Noise cancellation;1f noise;Switches;Active noise reduction;Noise figure;RF signals;Low-frequency noise;Prototypes;Radio frequency;Transconductance;CMOS;direct conversion;flicker noise;GSM;linearity;low IF;mixer;narrowband;receiver;white noise},",
+  "book": "papers / other circuits",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 962,
+    "height": 868,
+    "sha256": "22910f9104f4014c1ea5001f2738ce63978fc2d0a0696e0c7a072839aee1637b"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 6,
+      "pmos": 3,
+      "resistor": 4,
+      "capacitor": 2
+    },
+    "core_gallery": {
+      "nmos": 6,
+      "pmos": 3,
+      "resistor": 4,
+      "capacitor": 2
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}
