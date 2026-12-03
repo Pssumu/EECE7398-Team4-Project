@@ -24,6 +24,87 @@ Entry template:
 
 ## Log
 
+### 2026-12-03 · Zhaoting Zhou (done by Claude): SHARED_WORK summary and known issues
+- `change_logs/2026-12-03_shared_work/SUMMARY_CN.md` / `SUMMARY_EN.md`: what the shared part does, the conventions,
+  and each person's next steps. Reports gain a "known issues" section: the 2 findings left from Codex's round-7
+  acceptance (label leader on another net's lead body; a whole chain of reversed resistors), not fixed for v1.
+- Files: `change_logs/2026-12-03_shared_work/*`.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude): Codex re-review round 5 fixes (round 6, plan agreed with Codex)
+- SVG role check based on the elements readers actually consumed; no nested data-kind groups; `label-leader`
+  only in label groups; one device group per device with a checkable `data-type` (polarity for MOS/BJT);
+  crossing-dot check uses the pin reading of the complete drawing; empty geometry is "not drawn".
+- Details: `change_logs/2026-12-03_shared_work/LOG_CN.md` section 19. Files: `acceptance/svg.py`,
+  `tests/test_codex_rereview_fixes.py`, docs.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude): Codex re-review round 4 fixes (round 5)
+- SVG: a painted element with no electrical role touching the circuit -> `svg_unsupported`; device polarity
+  (nmos/pmos, npn/pnp) checked (`type_mismatch`); crossing-dot check uses the swappable-pin reading; path data
+  must start with M.
+- Final acceptance: an external port reached only by legal implied bodies needs no label (decision A, same as
+  the Layout gate).
+- Details: `change_logs/2026-12-03_shared_work/LOG_CN.md` section 18. Files: `acceptance/{svg,compare}.py`,
+  `tests/test_codex_rereview_fixes.py`, docs.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude): Codex re-review round 3 fixes (round 4, SVG whitelist)
+- SVG layer reads a whitelisted subset only (listed in `acceptance/svg.py` and `docs/contracts/verifier.md`);
+  anything else -> `svg_unsupported` / `font_unmeasurable`. Strict path grammar; filled open paths closed
+  implicitly; exact painted extent (fixes false `viewbox_clip`); label anchors compared in root units;
+  missing matplotlib -> `font_unmeasurable`.
+- Layout gate: hidden-body exemption only for nets made only of implied bodies; a pin at a collinear joint
+  checked against both sides. Same-net crossing check uses the swappable-pin reading (`swappable_relabel`).
+- Parser: exact underflow check without decimal-context rounding.
+- Details: `change_logs/2026-12-03_shared_work/LOG_CN.md` section 17. Files: `acceptance/{svg,compare}.py`,
+  `agents/verify/extract.py`, `netlist_ir/parser.py`, `tests/test_codex_rereview_fixes.py`, docs.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude): Codex re-review fixes (round 3)
+- The 14 findings of Codex's re-review fixed; finding 5 kept as decided (option A). Details in
+  `change_logs/2026-12-03_shared_work/LOG_CN.md` section 16.
+- SVG layer: unique internal segment keys and document-wide unique ids; `!important`, dashes, zero-size root,
+  invalid path data handled; clipping checked for every painted element (miter joins counted); pin contact
+  against the drawn shapes; one leader per label; ambiguous rail text refused; tolerance in root units;
+  `grid_mismatch`; `font_assumed` warning and glyph-changing styles unmeasurable.
+- Both layers: same-net crossing without a dot -> `missing_junction`. Layout gate: named rails must reach
+  their net; a pin of another net on a line is reported.
+- Parser: numeric BJT model names, top-level `.global` ports, exact underflow check, both micro signs.
+- Inputs that crashed now give `layout_unreadable` / `svg_unreadable`; rails of one net get unique ids.
+- Files: `acceptance/{svg,geometry,compare,core,layout,convert,__main__}.py`, `agents/verify/extract.py`,
+  `netlist_ir/parser.py`, `tests/test_codex_rereview_fixes.py` (new), `docs/contracts/verifier.md`.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude): Codex review fixes and Yaohui's answers
+- Codex review (14 findings) and Yaohui's answers (YAOHUI_ALIGN_CN.md, commit 1ae1efc) addressed; details in
+  `change_logs/2026-12-03_shared_work/LOG_CN.md` section 15.
+- Parser: case-only spelling, port `0` / global ports, nested net-name collisions and ambiguous `Q` lines refused;
+  bad numbers (`2e`, overflow, underflow) are not numbers. Junction rule: a same-net crossing gets a dot.
+  Read-back (both `acceptance/geometry.py` and `agents/verify/extract.py`) no longer depends on how wires are
+  split; ports must reach a pin of their net; nets reached only by implied bodies are compared.
+- SVG layer rewritten: transforms, styles and visibility; unsupported features -> unverifiable; DejaVu Sans
+  text measurement; outer-end pin anchors; label leaders; all crossing dots judged together.
+- CLI input errors -> unverifiable (exit 2); formal flow renders the exported layout; R15 uses rule B + M1;
+  id encoding per Yaohui. Tests: 356 pass.
+- Files: `netlist_ir/parser.py`, `agents/junctions.py`, `agents/verify/extract.py`, `agents/pipeline.py`,
+  `agents/rubric/{checks,structure_lite}.py`, `agents/place/initial.py`, `acceptance/{svg,geometry,compare,core,convert,__main__}.py`,
+  `tests/test_codex_review_fixes.py`, `tests/test_rubric.py`, `tests/test_acceptance.py`.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude, to be reviewed)
+- SHARED_WORK_CN.md items 1-5, the parts that do not wait for Yaohui. Full log and reports (CN/EN):
+  `change_logs/2026-12-03_shared_work/`.
+- New: `netlist_ir/` (Zhaoting's 0.2 parser extended to the v1 matrix: .subckt/X flattening, sky130 XM/XQ,
+  M/Q/D/J/F, .global/.model, top detection; checker R6/R8; adapter 0.2 -> agents/ir.py), `acceptance/`
+  (Zhaoting's verifier, report 0.2, plus the new SVG layer and a Layout converter), `agents/junctions.py`
+  (shared junction rule), `agents/export.py` (merge same-net overlaps), `agents.pipeline.run_from_spice`
+  (formal flow verified against the 0.2 truth), `scripts/integration_ir_half.py` (item 4 first half),
+  `data/gallery_known_issues.json`, `docs/contracts/`, tests (316 pass).
+- Changed (Alessio update points 2-8): `agents/spice.py` (no name-based merging of local vdd/vss, undefined
+  subckt and BJT substrate refused), `agents/ir.py` (strict load_json), `agents/verify/extract.py` (T needs a
+  dot, ports must touch their net, body rule B + M1), `agents/verify/match.py` (bulk=True),
+  `agents/place/initial.py` (show_body with M1), `agents/rubric/structure_lite.py` (rails from the netlist's
+  lists only); tests updated where the old behaviour was removed on purpose.
+- Files: `netlist_ir/`, `acceptance/`, `agents/{ir,spice,pipeline,junctions,export}.py`, `agents/verify/`,
+  `agents/place/initial.py`, `agents/rubric/structure_lite.py`, `scripts/integration_ir_half.py`,
+  `data/gallery_known_issues.json`, `docs/contracts/`, `runs/integration_ir/`, `tests/`, `README.md`,
+  `change_logs/2026-12-03_shared_work/`
+
 ### 2026-12-03 · Zhaoting Zhou
 - Created `project/` as the shared first version: an exact copy of `members/alemarefanim/` at commit
   `d35ba50` (2442 files; `__pycache__` not copied).

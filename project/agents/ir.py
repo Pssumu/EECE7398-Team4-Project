@@ -25,7 +25,7 @@ from __future__ import annotations
 
 import json
 import types
-from dataclasses import dataclass, field, fields, is_dataclass
+from dataclasses import MISSING, dataclass, field, fields, is_dataclass
 from enum import Enum
 from pathlib import Path
 from typing import Any, Union, get_args, get_origin, get_type_hints
@@ -372,33 +372,74 @@ def from_dict(cls: type, data: Any) -> Any:
     return _decode(cls, data)
 
 
-def _decode(tp: Any, value: Any) -> Any:
+class IRFormatError(ValueError):
+    """A JSON file does not have the shape of the dataclass it is read into (wrong version,
+    a field of the wrong type, a point that is not [x, y], a missing or unknown field)."""
+
+
+_SCALARS = {str: "a string", int: "an integer", float: "a number", bool: "true/false"}
+
+
+def _decode(tp: Any, value: Any, where: str = "$") -> Any:
+    """Plain JSON value -> typed value. Every field is checked against its type hint, so a bad
+    file fails here with the path of the bad field instead of deep inside a later stage
+    (Alessio update point 5, members/Zhaoting-Zhou/notes/SHARED_WORK_CN.md item 1)."""
     origin = get_origin(tp)
     if origin in (Union, types.UnionType):    # Optional[X] / X | None
         if value is None:
-            return None
+            if type(None) in get_args(tp):
+                return None
+            raise IRFormatError(f"{where}: null is not allowed")
         inner = [a for a in get_args(tp) if a is not type(None)]
-        return _decode(inner[0], value)
+        errors = []
+        for a in inner:
+            try:
+                return _decode(a, value, where)
+            except IRFormatError as e:
+                errors.append(str(e))
+        raise IRFormatError(errors[0] if len(errors) == 1 else f"{where}: none of {inner} fits: {errors}")
     if origin is list:
+        if not isinstance(value, list):
+            raise IRFormatError(f"{where}: expected a list, got {type(value).__name__}")
         (arg,) = get_args(tp)
-        return [_decode(arg, v) for v in value]
+        return [_decode(arg, v, f"{where}[{i}]") for i, v in enumerate(value)]
     if origin is tuple:
+        if not isinstance(value, (list, tuple)):
+            raise IRFormatError(f"{where}: expected a list, got {type(value).__name__}")
         args = get_args(tp)
         if len(args) == 2 and args[1] is Ellipsis:
-            return tuple(_decode(args[0], v) for v in value)
-        return tuple(_decode(a, v) for a, v in zip(args, value))
+            return tuple(_decode(args[0], v, f"{where}[{i}]") for i, v in enumerate(value))
+        if len(value) != len(args):
+            raise IRFormatError(f"{where}: expected {len(args)} values, got {len(value)} ({value!r})")
+        return tuple(_decode(a, v, f"{where}[{i}]") for i, (a, v) in enumerate(zip(args, value)))
     if origin is dict:
+        if not isinstance(value, dict):
+            raise IRFormatError(f"{where}: expected an object, got {type(value).__name__}")
         k_tp, v_tp = get_args(tp)
-        return {_decode(k_tp, k): _decode(v_tp, v) for k, v in value.items()}
+        return {_decode(k_tp, k, f"{where}.<key>"): _decode(v_tp, v, f"{where}.{k}") for k, v in value.items()}
     if isinstance(tp, type) and issubclass(tp, Enum):
-        return tp(value)
+        try:
+            return tp(value)
+        except ValueError:
+            raise IRFormatError(f"{where}: {value!r} is not one of {[e.value for e in tp]}") from None
     if isinstance(tp, type) and is_dataclass(tp):
+        if not isinstance(value, dict):
+            raise IRFormatError(f"{where}: expected an object for {tp.__name__}, got {type(value).__name__}")
         hints = get_type_hints(tp)
         names = {f.name for f in fields(tp)}
         unknown = set(value) - names
         if unknown:
-            raise ValueError(f"{tp.__name__}: unknown fields {sorted(unknown)}")
-        return tp(**{k: _decode(hints[k], v) for k, v in value.items()})
+            raise IRFormatError(f"{where}: {tp.__name__}: unknown fields {sorted(unknown)}")
+        required = {f.name for f in fields(tp) if f.default is MISSING and f.default_factory is MISSING}
+        if missing := sorted(required - set(value)):
+            raise IRFormatError(f"{where}: {tp.__name__}: missing fields {missing}")
+        return tp(**{k: _decode(hints[k], v, f"{where}.{k}") for k, v in value.items()})
+    if tp in _SCALARS:
+        ok = isinstance(value, tp) and not (tp is not bool and isinstance(value, bool))
+        if tp is float and isinstance(value, int) and not isinstance(value, bool):
+            ok = True
+        if not ok:
+            raise IRFormatError(f"{where}: expected {_SCALARS[tp]}, got {value!r}")
     return value
 
 
@@ -410,8 +451,14 @@ def save_json(obj: Any, path: str | Path) -> None:
 
 
 def load_json(cls: type, path: str | Path) -> Any:
+    """Read a file written by save_json. Refuses another schema_version (or none) and any field of
+    the wrong type (IRFormatError)."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    data.pop("schema_version", None)
+    if not isinstance(data, dict):
+        raise IRFormatError(f"{path}: expected a JSON object")
+    version = data.pop("schema_version", None)
+    if version != SCHEMA_VERSION:
+        raise IRFormatError(f"{path}: schema_version {version!r}, this reader knows {SCHEMA_VERSION!r}")
     return from_dict(cls, data)
 
 

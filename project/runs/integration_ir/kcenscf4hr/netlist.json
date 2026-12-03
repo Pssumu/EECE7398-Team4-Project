@@ -1,0 +1,330 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "kcenscf4hr.spi",
+    "sha256": "123d133598db6b1b8e050f57ae5bd5eb77d7994bb371d448b1b8684c27082314"
+  },
+  "title": "",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "dut",
+  "ports": [
+    "VDD",
+    "VSS",
+    "CK",
+    "A",
+    "X"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "XM1",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "B",
+        "g": "A",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 3,
+      "subckt": "dut"
+    },
+    {
+      "id": "XM2",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "B",
+        "g": "CK",
+        "s": "net0",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 4,
+      "subckt": "dut"
+    },
+    {
+      "id": "XM3",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "C",
+        "g": "B",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 5,
+      "subckt": "dut"
+    },
+    {
+      "id": "XM4",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "X",
+        "g": "CK",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 6,
+      "subckt": "dut"
+    },
+    {
+      "id": "XM5",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "net0",
+        "g": "A",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 7,
+      "subckt": "dut"
+    },
+    {
+      "id": "XM7",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "C",
+        "g": "CK",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 8,
+      "subckt": "dut"
+    },
+    {
+      "id": "XM8",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "X",
+        "g": "C",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 9,
+      "subckt": "dut"
+    }
+  ],
+  "nets": {
+    "A": {
+      "pins": [
+        [
+          "XM1",
+          "g"
+        ],
+        [
+          "XM5",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "B": {
+      "pins": [
+        [
+          "XM1",
+          "d"
+        ],
+        [
+          "XM2",
+          "d"
+        ],
+        [
+          "XM3",
+          "g"
+        ]
+      ]
+    },
+    "C": {
+      "pins": [
+        [
+          "XM3",
+          "d"
+        ],
+        [
+          "XM7",
+          "d"
+        ],
+        [
+          "XM8",
+          "g"
+        ]
+      ]
+    },
+    "CK": {
+      "pins": [
+        [
+          "XM2",
+          "g"
+        ],
+        [
+          "XM4",
+          "g"
+        ],
+        [
+          "XM7",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VDD": {
+      "pins": [
+        [
+          "XM1",
+          "b"
+        ],
+        [
+          "XM1",
+          "s"
+        ],
+        [
+          "XM3",
+          "b"
+        ],
+        [
+          "XM3",
+          "s"
+        ],
+        [
+          "XM4",
+          "b"
+        ],
+        [
+          "XM4",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VSS": {
+      "pins": [
+        [
+          "XM2",
+          "b"
+        ],
+        [
+          "XM5",
+          "b"
+        ],
+        [
+          "XM5",
+          "s"
+        ],
+        [
+          "XM7",
+          "b"
+        ],
+        [
+          "XM7",
+          "s"
+        ],
+        [
+          "XM8",
+          "b"
+        ],
+        [
+          "XM8",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    },
+    "X": {
+      "pins": [
+        [
+          "XM4",
+          "d"
+        ],
+        [
+          "XM8",
+          "d"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "net0": {
+      "pins": [
+        [
+          "XM2",
+          "s"
+        ],
+        [
+          "XM5",
+          "d"
+        ]
+      ]
+    }
+  },
+  "warnings": []
+}

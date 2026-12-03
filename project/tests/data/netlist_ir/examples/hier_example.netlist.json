@@ -1,0 +1,316 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "hier_example.sp",
+    "sha256": "359ec0947b47b30c501499bbd6665a3ebad53648a7fe3f4aba6752bb57ecd614"
+  },
+  "title": "hand-written v0.2 example: one user subckt, sky130 MOS/BJT, .global, F + sense source",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "dut",
+  "ports": [
+    "VSS",
+    "IN",
+    "OUT"
+  ],
+  "globals": [
+    "VDD"
+  ],
+  "devices": [
+    {
+      "id": "X1.XM1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "mid",
+        "g": "IN",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "2"
+      },
+      "multiplicity": 2,
+      "line": 4,
+      "subckt": "amp"
+    },
+    {
+      "id": "X1.R1",
+      "type": "resistor",
+      "pins": {
+        "p": "VDD",
+        "n": "X1.n1"
+      },
+      "value": {
+        "raw": "10kΩ",
+        "number": 10000.0
+      },
+      "params": {},
+      "line": 5,
+      "subckt": "amp"
+    },
+    {
+      "id": "X1.R2",
+      "type": "resistor",
+      "pins": {
+        "p": "X1.n1",
+        "n": "mid"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 6,
+      "subckt": "amp"
+    },
+    {
+      "id": "X2.XM1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "OUT",
+        "g": "mid",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "2"
+      },
+      "multiplicity": 2,
+      "line": 4,
+      "subckt": "amp"
+    },
+    {
+      "id": "X2.R1",
+      "type": "resistor",
+      "pins": {
+        "p": "VDD",
+        "n": "X2.n1"
+      },
+      "value": {
+        "raw": "10kΩ",
+        "number": 10000.0
+      },
+      "params": {},
+      "line": 5,
+      "subckt": "amp"
+    },
+    {
+      "id": "X2.R2",
+      "type": "resistor",
+      "pins": {
+        "p": "X2.n1",
+        "n": "OUT"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 6,
+      "subckt": "amp"
+    },
+    {
+      "id": "XQ1",
+      "type": "bjt",
+      "polarity": "pnp",
+      "model": "sky130_fd_pr__pnp_05v5_W0p68L0p68",
+      "pins": {
+        "c": "VSS",
+        "b": "VSS",
+        "e": "mid"
+      },
+      "params": {
+        "m": "1"
+      },
+      "line": 11,
+      "subckt": "dut"
+    },
+    {
+      "id": "V__icm_sense_1",
+      "type": "vsource",
+      "role": "current_sense",
+      "pins": {
+        "p": "OUT",
+        "n": "s1"
+      },
+      "value": {
+        "raw": "0",
+        "number": 0.0
+      },
+      "params": {},
+      "line": 12,
+      "subckt": "dut"
+    },
+    {
+      "id": "F1",
+      "type": "cccs",
+      "control": "V__icm_sense_1",
+      "pins": {
+        "p": "s1",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "2",
+        "number": 2.0
+      },
+      "params": {},
+      "line": 13,
+      "subckt": "dut"
+    }
+  ],
+  "nets": {
+    "IN": {
+      "pins": [
+        [
+          "X1.XM1",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "OUT": {
+      "pins": [
+        [
+          "V__icm_sense_1",
+          "p"
+        ],
+        [
+          "X2.R2",
+          "n"
+        ],
+        [
+          "X2.XM1",
+          "d"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VDD": {
+      "pins": [
+        [
+          "X1.R1",
+          "p"
+        ],
+        [
+          "X2.R1",
+          "p"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VSS": {
+      "pins": [
+        [
+          "F1",
+          "n"
+        ],
+        [
+          "X1.XM1",
+          "b"
+        ],
+        [
+          "X1.XM1",
+          "s"
+        ],
+        [
+          "X2.XM1",
+          "b"
+        ],
+        [
+          "X2.XM1",
+          "s"
+        ],
+        [
+          "XQ1",
+          "b"
+        ],
+        [
+          "XQ1",
+          "c"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    },
+    "X1.n1": {
+      "pins": [
+        [
+          "X1.R1",
+          "n"
+        ],
+        [
+          "X1.R2",
+          "p"
+        ]
+      ]
+    },
+    "X2.n1": {
+      "pins": [
+        [
+          "X2.R1",
+          "n"
+        ],
+        [
+          "X2.R2",
+          "p"
+        ]
+      ]
+    },
+    "mid": {
+      "pins": [
+        [
+          "X1.R2",
+          "n"
+        ],
+        [
+          "X1.XM1",
+          "d"
+        ],
+        [
+          "X2.XM1",
+          "g"
+        ],
+        [
+          "XQ1",
+          "e"
+        ]
+      ]
+    },
+    "s1": {
+      "pins": [
+        [
+          "F1",
+          "p"
+        ],
+        [
+          "V__icm_sense_1",
+          "n"
+        ]
+      ]
+    }
+  },
+  "warnings": []
+}

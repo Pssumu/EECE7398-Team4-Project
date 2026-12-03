@@ -1,0 +1,74 @@
+{
+  "report_version": "0.2",
+  "ir_status": "pass",
+  "svg_status": "unverifiable",
+  "ir_reason": null,
+  "svg_reason": "not_requested",
+  "metrics": {
+    "ir": {
+      "nets_total": 7,
+      "nets_matched": 7,
+      "net_match_rate": 1.0
+    },
+    "svg": null
+  },
+  "diffs": [
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VEE2"
+      ],
+      "message": "wire rail--VEE2 ends on nothing",
+      "at": [
+        24,
+        -10
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VEE"
+      ],
+      "message": "wire rail--VEE ends on nothing",
+      "at": [
+        24,
+        -8
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VCC2"
+      ],
+      "message": "wire rail--VCC2 ends on nothing",
+      "at": [
+        24,
+        -6
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VCC"
+      ],
+      "message": "wire rail--VCC ends on nothing",
+      "at": [
+        24,
+        -4
+      ]
+    }
+  ],
+  "summary": "IR PASS: 7/7 nets match exactly; SVG UNVERIFIABLE (not_requested); 0 error(s), 4 warning(s)."
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1",
+  "name": "dut",
+  "devices": [
+    {
+      "id": "CH",
+      "type": "capacitor",
+      "pins": {
+        "P": "Vout",
+        "N": "VSS"
+      },
+      "params": {
+        "value": "1p"
+      },
+      "model": null
+    },
+    {
+      "id": "XM1",
+      "type": "nmos",
+      "pins": {
+        "D": "Vin",
+        "G": "CK",
+        "S": "Vout",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    }
+  ],
+  "ports": [
+    "VSS",
+    "Vin",
+    "Vout",
+    "CK"
+  ],
+  "supply_nets": [],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "amsnet-771.spi",
+  "hierarchy": []
+}

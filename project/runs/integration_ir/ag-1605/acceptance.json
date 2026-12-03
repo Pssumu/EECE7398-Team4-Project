@@ -1,0 +1,46 @@
+{
+  "report_version": "0.2",
+  "ir_status": "pass",
+  "svg_status": "unverifiable",
+  "ir_reason": null,
+  "svg_reason": "not_requested",
+  "metrics": {
+    "ir": {
+      "nets_total": 13,
+      "nets_matched": 13,
+      "net_match_rate": 1.0
+    },
+    "svg": null
+  },
+  "diffs": [
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VDD"
+      ],
+      "message": "wire rail--VDD ends on nothing",
+      "at": [
+        78,
+        -4
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VSS"
+      ],
+      "message": "wire rail--VSS ends on nothing",
+      "at": [
+        78,
+        22
+      ]
+    }
+  ],
+  "summary": "IR PASS: 13/13 nets match exactly; SVG UNVERIFIABLE (not_requested); 0 error(s), 2 warning(s)."
+}

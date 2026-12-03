@@ -32,10 +32,19 @@ def test_spice_reader():
     assert (m1.type, m1.pins, m1.params, m1.model) == (
         DeviceType.NMOS, {"D": "out", "G": "in", "S": "vss", "B": "vss"}, {"w": "1u", "l": "180n"}, "nmos")
     assert (r1.type, r1.pins, r1.params) == (DeviceType.RESISTOR, {"P": "vdd", "N": "out"}, {"value": "10k"})
-    q = read_spice("Q1 c b e npn\nQ2 c b e 0 pnp\nX1 a b opamp\nI1 vdd n1 dc 1u", first_line_title=False).devices
-    assert q[0].pins == {"C": "c", "B": "b", "E": "e"} and q[1].params == {"substrate": "0"}
-    assert q[2].type is DeviceType.SUBCKT and q[2].pins == {"p0": "a", "p1": "b"} and q[2].model == "opamp"
-    assert q[3].pins == {"P": "vdd", "N": "n1"} and q[3].params == {"value": "dc 1u"}
+    q = read_spice("Q1 c b e npn\nI1 vdd n1 dc 1u", first_line_title=False).devices
+    assert q[0].pins == {"C": "c", "B": "b", "E": "e"}
+    assert q[1].pins == {"P": "vdd", "N": "n1"} and q[1].params == {"value": "dc 1u"}
+    # 2026-12-03 (SHARED_WORK item 1, update points 3 and 4): a BJT substrate is refused instead of
+    # being hidden in params, and an undefined subckt is refused instead of becoming a black box
+    for bad in ("Q2 c b e 0 pnp", "X1 a b opamp"):
+        try:
+            read_spice(bad, first_line_title=False)
+            raise AssertionError(f"accepted {bad!r}")
+        except ValueError:
+            pass
+    flat = read_spice("X1 a b opamp", first_line_title=False, flatten=False).devices   # kept on request only
+    assert flat[0].type is DeviceType.SUBCKT and flat[0].pins == {"p0": "a", "p1": "b"} and flat[0].model == "opamp"
     try:
         read_spice("M1 d g s b nmos\nE1 a b c d 10", first_line_title=False)
         raise AssertionError("unsupported element accepted")

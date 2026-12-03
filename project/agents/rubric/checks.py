@@ -31,7 +31,7 @@ from pathlib import Path
 
 from agents.ir import (BlockKind, DeviceType, Layout, NetRole, Netlist, PortStyle, Structure, bbox,
                        pin_position)
-from agents.rubric.structure_lite import CHANNEL, CONTROL, MOS, rails, switches
+from agents.rubric.structure_lite import CHANNEL, CONTROL, MOS, body_shown, rails, switches
 
 RUBRIC_FILE = Path(__file__).with_name("rubric.yaml")
 
@@ -610,26 +610,28 @@ def r14_port_styles(n: Netlist, layout: Layout, s: Structure | None = None) -> C
 # ----------------------------------------------------------------------------- R15
 
 def r15_body(n: Netlist, layout: Layout, s: Structure | None = None) -> CheckResult:
-    """A body not tied to its rail (NMOS: ground, PMOS: supply) is drawn; a body on the rail is not
-    drawn (Razavi p. 9), unless the circuit also has a body off the rail: then Razavi draws the rail
-    ones too, for contrast (ag-22: M1 body to source and M2 body to VDD, both dashed)."""
+    """MOS bodies drawn by rule B + M1 (SHARED_WORK item 1), the same rule placement and acceptance
+    use (structure_lite.body_shown): a body on its default rail (NMOS: ground, PMOS: supply) is not
+    drawn when the circuit has exactly one such net; every other body is drawn.
+    Changed 2026-12-03 (Codex review, finding 9): the old rule also rewarded drawing rail bodies "for
+    contrast" when some body was off the rail (Razavi ag-22); that is no longer the team's rule."""
     g = _Geo(n, layout)
     supply, ground = rails(n)
     passed = items = 0
     bad = []
-    mos = [d for d in n.devices if d.type in MOS and "B" in d.pins]
-    on_rail = {d.id: d.pins["B"] in (ground if d.type is DeviceType.NMOS else supply) for d in mos}
-    contrast = not all(on_rail.values())
-    for d in mos:
+    for d in n.devices:
+        if d.type not in MOS or "B" not in d.pins:
+            continue
         p = g.pl.get(d.id)
         if p is None or p.show_body is None:
             continue
         items += 1
-        if p.show_body != on_rail[d.id] or (contrast and on_rail[d.id]):
+        want = body_shown(d, supply, ground)
+        if p.show_body == want:
             passed += 1
         else:
             bad.append(([d.id], f"{d.id} body to {d.pins['B']}: "
-                                f"{'drawn though it goes to the rail' if on_rail[d.id] else 'not drawn though it does not go to the rail'}"))
+                                f"{'drawn, but rule B + M1 leaves it out' if p.show_body else 'not drawn, but rule B + M1 needs it'}"))
     return _result("R15", passed, items, bad)
 
 

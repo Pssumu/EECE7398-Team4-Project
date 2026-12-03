@@ -1,0 +1,158 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "amsnet-749.spi",
+    "sha256": "d2815dfbcc30a33357ae27d419e3a3065b408b592a2ec7b580652029d6cdf18e"
+  },
+  "title": "",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "dut",
+  "ports": [
+    "VCM-VGS22",
+    "VCM-VGS21",
+    "VCM+VGS24",
+    "VCM+VGS23",
+    "Vtot"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "p": "Vtot",
+        "n": "VCM-VGS21"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 3,
+      "subckt": "dut"
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "pins": {
+        "p": "Vtot",
+        "n": "VCM-VGS22"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 4,
+      "subckt": "dut"
+    },
+    {
+      "id": "R3",
+      "type": "resistor",
+      "pins": {
+        "p": "VCM+VGS23",
+        "n": "Vtot"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 5,
+      "subckt": "dut"
+    },
+    {
+      "id": "R4",
+      "type": "resistor",
+      "pins": {
+        "p": "VCM+VGS24",
+        "n": "Vtot"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 6,
+      "subckt": "dut"
+    }
+  ],
+  "nets": {
+    "VCM+VGS23": {
+      "pins": [
+        [
+          "R3",
+          "p"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VCM+VGS24": {
+      "pins": [
+        [
+          "R4",
+          "p"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VCM-VGS21": {
+      "pins": [
+        [
+          "R1",
+          "n"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VCM-VGS22": {
+      "pins": [
+        [
+          "R2",
+          "n"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "Vtot": {
+      "pins": [
+        [
+          "R1",
+          "p"
+        ],
+        [
+          "R2",
+          "p"
+        ],
+        [
+          "R3",
+          "n"
+        ],
+        [
+          "R4",
+          "n"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    }
+  },
+  "warnings": []
+}

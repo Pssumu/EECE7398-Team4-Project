@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 from agents.eval.gallery_adapter import load_gallery  # noqa: E402
 from agents.eval.perturb import BREAKS, mirror_drawing, translate  # noqa: E402
 from agents.examples import five_t_ota  # noqa: E402
-from agents.ir import BlockKind, Layout, Mirror, Placement  # noqa: E402
+from agents.ir import BlockKind, Device, DeviceType, Layout, Mirror, Netlist, Placement  # noqa: E402
 from agents.rubric.checks import CHECKS, load_rubric, score_all  # noqa: E402
 from agents.rubric.structural import ALL_CHECKS  # noqa: E402
 from agents.rubric.structure_lite import analyze, switches  # noqa: E402
@@ -108,14 +108,23 @@ def test_r7_r9_r14_r15():
     bad = copy.deepcopy(good)
     bad.ports[1].style = PortStyle.OPEN
     assert CHECKS["R14"](n, bad, analyze(n)).score == 2 / 3
-    # R15: a body off the rail must be drawn; then rail bodies may be drawn too (Razavi ag-22)
+    # R15: rule B + M1, the same as placement (2026-12-03, Codex review finding 9): a body off the
+    # rail is drawn, a body on the single default rail is not, even beside an off-rail body
     n = read_spice("M1 vss vin out out pmos\nM2 out vb vdd vdd pmos", first_line_title=False)
     lay = lambda b1, b2: Layout("b", [Placement("M1", 0, 6, show_body=b1), Placement("M2", 0, 0, show_body=b2)])
-    assert CHECKS["R15"](n, lay(True, True), analyze(n)).score == 1      # contrast: both dashed, as in ag-22
     assert CHECKS["R15"](n, lay(True, False), analyze(n)).score == 1
+    assert CHECKS["R15"](n, lay(True, True), analyze(n)).score == 0.5     # no "contrast" bonus any more
     assert CHECKS["R15"](n, lay(False, False), analyze(n)).score == 0.5  # M1's body to its source hidden
     n2 = read_spice("M2 out vb vdd vdd pmos", first_line_title=False)
     assert CHECKS["R15"](n2, Layout("b", [Placement("M2", 0, 0, show_body=True)]), analyze(n2)).score == 0
+    # M1: two ground nets, so every NMOS body is drawn, even one on a ground net
+    n3 = Netlist("m1", [Device("M1", DeviceType.NMOS, {"D": "a", "G": "b", "S": "g1", "B": "g1"}),
+                        Device("M2", DeviceType.NMOS, {"D": "c", "G": "b", "S": "g2", "B": "g2"})],
+                 [], [], ["g1", "g2"])
+    two = Layout("m1", [Placement("M1", 0, 0, show_body=True), Placement("M2", 4, 0, show_body=True)])
+    assert CHECKS["R15"](n3, two, analyze(n3)).score == 1
+    two.placements[0].show_body = False
+    assert CHECKS["R15"](n3, two, analyze(n3)).score == 0.5
     # R7: free-standing bias network on one side (Razavi ag-344); a mirror half next to its partner
     #     is not counted (Allen & Holberg Fig. P6.3-13, ag-988)
     n, l, _ = load_gallery(ROOT / "gallery-download/entries/ag-344.json")

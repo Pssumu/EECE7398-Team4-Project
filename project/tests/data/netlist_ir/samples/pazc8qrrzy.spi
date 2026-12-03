@@ -1,0 +1,10 @@
+
+.subckt dut VDD VSS Vcont Vin Vinn Vinp Vout
+C2 Vinp VSS 1p
+CL Vout VSS 1p
+I1 net0 VSS DC 1m
+XM1 Vout Vin net0 VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1
+XM2 Vinp Vinn net0 VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1
+XM3 Vout Vcont VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1
+XM4 Vinp Vcont VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1
+.ends dut

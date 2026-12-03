@@ -1,0 +1,140 @@
+{
+  "schema_version": "0.1",
+  "name": "dut",
+  "devices": [
+    {
+      "id": "XM1",
+      "type": "pmos",
+      "pins": {
+        "D": "B",
+        "G": "A",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "XM2",
+      "type": "nmos",
+      "pins": {
+        "D": "B",
+        "G": "CK",
+        "S": "net0",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XM3",
+      "type": "pmos",
+      "pins": {
+        "D": "C",
+        "G": "B",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "XM4",
+      "type": "pmos",
+      "pins": {
+        "D": "X",
+        "G": "CK",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "XM5",
+      "type": "nmos",
+      "pins": {
+        "D": "net0",
+        "G": "A",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XM7",
+      "type": "nmos",
+      "pins": {
+        "D": "C",
+        "G": "CK",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XM8",
+      "type": "nmos",
+      "pins": {
+        "D": "X",
+        "G": "C",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    }
+  ],
+  "ports": [
+    "VDD",
+    "VSS",
+    "CK",
+    "A",
+    "X"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "kcenscf4hr.spi",
+  "hierarchy": []
+}

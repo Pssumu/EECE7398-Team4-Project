@@ -14,7 +14,7 @@ Supported (what the datasets and usual hand-written netlists contain):
     .global NETS                     global nets: never renamed inside an instance
     .end; other dot commands (.model, .param, .include, ...) are skipped
     Mxx D G S B model [k=v ...]
-    Qxx C B E [SUB] model [area] [k=v ...]   a substrate node is kept in params["substrate"]
+    Qxx C B E model [area] [k=v ...]       a 4th (substrate) node is refused: v1 draws only C B E
     Dxx A K model [area]
     Rxx / Cxx / Lxx n1 n2 [value] [k=v ...]
     Vxx / Ixx n+ n- [source spec ...]         current flows n+ -> source -> n-
@@ -25,16 +25,25 @@ to drop a device.
 Hierarchy (.subckt instances). With flatten=True (default) an instance of a .subckt defined in the
 file is replaced by that subckt's devices, recursively, in SPICE's naming: instance X1's device M1
 becomes "X1.M1", its inner net n1 becomes "X1.n1", its ports become the nets the instance ties
-them to; supply, ground and .global nets keep their names. Each instance is recorded in
+them to; node 0 and .global nets keep their names. Each instance is recorded in
 Netlist.hierarchy (path, subckt, port map, its devices), so the hierarchy survives in
-netlist.json. An instance of a subckt the file does not define stays one SUBCKT device with pins
-p0, p1, ... (a black box), as with flatten=False. A port count that does not match the .subckt
-line, or a subckt that contains itself, raises ValueError.
+netlist.json. An instance of a subckt the file does not define raises ValueError (no black box);
+only flatten=False keeps instances as SUBCKT devices on purpose. A port count that does not match
+the .subckt line, or a subckt that contains itself, raises ValueError.
+
+2026-12-03 (members/Zhaoting-Zhou/notes/SHARED_WORK_CN.md item 1, Alessio update points 1-4):
+  - the formal flow no longer reads SPICE here: it uses netlist_ir (Zhaoting's 0.2 parser) and
+    netlist_ir.adapter, and verifies against the 0.2 document (agents/pipeline.run_from_spice).
+    This reader stays for the dataset scripts and the existing tests;
+  - a subckt-local net called vdd / vss / gnd ... is NOT merged with the top-level net of the same
+    name any more: nets are the same only by port binding, node 0 and .global (decision 3);
+  - an undefined subckt is an error, not a black box; a BJT substrate node is an error, not
+    params["substrate"].
 As in SPICE, the first line is the title and is skipped (our dataset files start with a comment
 there). For a netlist snippet without a title, pass first_line_title=False.
 
-Names are kept as written. Supply and ground nets are recognised by name (VDD, VCC, AVDD... and
-0, GND, VSS, AGND...), the same lists the Analog Canvas comparison uses.
+Names are kept as written. Supply and ground nets are guessed by name (VDD, VCC, AVDD... and
+0, GND, VSS, AGND...) for supply_nets / ground_nets only: a drawing hint, never used to merge nets.
 """
 from __future__ import annotations
 
@@ -84,8 +93,7 @@ def parse_element(line: str) -> Device:
         if len(pos) == 4 or (len(pos) == 5 and _is_number(pos[4])):
             c, b, e, model = pos[:4]
         elif len(pos) >= 5:
-            c, b, e, sub, model = pos[:5]
-            params = {**params, "substrate": sub}
+            raise ValueError(f"{name}: a 4-pin BJT (substrate node {pos[3]!r}) is not supported in v1")
         else:
             raise ValueError(f"{name}: a BJT needs C B E and a model")
         ml = model.lower()
@@ -176,7 +184,7 @@ def read_spice(source: str | Path, name: str | None = None, first_line_title: bo
             ports, devices = subckts[circuit]
         else:
             raise ValueError(f"several .subckt and no top-level devices: pick one of {sorted(subckts)}")
-    keep = {n for n in globals_} | {n for d in devices for n in d.pins.values() if _is_rail(n)}
+    keep = set(globals_) | {"0"}                      # the only names shared by every scope
     hierarchy: list[Instance] = []
     if flatten:
         devices = _flatten(devices, subckts, "", keep, hierarchy, (circuit,))
@@ -199,7 +207,9 @@ def _flatten(devices: list[Device], subckts: dict, prefix: str, keep: set[str], 
     flat: list[Device] = []
     for d in devices:
         full = prefix + d.id
-        if d.type is not DeviceType.SUBCKT or d.model not in subckts:
+        if d.type is DeviceType.SUBCKT and d.model not in subckts:
+            raise ValueError(f"{full}: subckt {d.model!r} is not defined in the file (no black boxes)")
+        if d.type is not DeviceType.SUBCKT:
             flat.append(Device(full, d.type, dict(d.pins), dict(d.params), d.model))
             continue
         if d.model in stack:
@@ -214,7 +224,7 @@ def _flatten(devices: list[Device], subckts: dict, prefix: str, keep: set[str], 
         def rename(net: str, tie=tie, full=full) -> str:
             if net in tie:
                 return tie[net]
-            if net in keep or _is_rail(net):
+            if net in keep:
                 return net
             return f"{full}.{net}"
         inner = [Device(x.id, x.type, {p: rename(n) for p, n in x.pins.items()}, dict(x.params), x.model)
