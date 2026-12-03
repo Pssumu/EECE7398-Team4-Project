@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1",
+  "circuit": "dut",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "bias",
+      "devices": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "roles": {
+        "R1": "bias",
+        "R2": "bias",
+        "R3": "bias",
+        "R4": "bias"
+      }
+    }
+  ],
+  "stages": [],
+  "symmetry": [],
+  "cascode_chains": [],
+  "bias_devices": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "net_roles": {
+    "VCM-VGS21": "bias",
+    "VCM-VGS22": "bias",
+    "VCM+VGS23": "bias",
+    "VCM+VGS24": "bias"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ]
+  ]
+}

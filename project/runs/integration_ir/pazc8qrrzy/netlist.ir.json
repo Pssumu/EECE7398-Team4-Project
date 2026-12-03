@@ -1,0 +1,127 @@
+{
+  "schema_version": "0.1",
+  "name": "dut",
+  "devices": [
+    {
+      "id": "C2",
+      "type": "capacitor",
+      "pins": {
+        "P": "Vinp",
+        "N": "VSS"
+      },
+      "params": {
+        "value": "1p"
+      },
+      "model": null
+    },
+    {
+      "id": "CL",
+      "type": "capacitor",
+      "pins": {
+        "P": "Vout",
+        "N": "VSS"
+      },
+      "params": {
+        "value": "1p"
+      },
+      "model": null
+    },
+    {
+      "id": "I1",
+      "type": "isource",
+      "pins": {
+        "P": "net0",
+        "N": "VSS"
+      },
+      "params": {
+        "value": "DC 1m"
+      },
+      "model": null
+    },
+    {
+      "id": "XM1",
+      "type": "nmos",
+      "pins": {
+        "D": "Vout",
+        "G": "Vin",
+        "S": "net0",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XM2",
+      "type": "nmos",
+      "pins": {
+        "D": "Vinp",
+        "G": "Vinn",
+        "S": "net0",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XM3",
+      "type": "pmos",
+      "pins": {
+        "D": "Vout",
+        "G": "Vcont",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "XM4",
+      "type": "pmos",
+      "pins": {
+        "D": "Vinp",
+        "G": "Vcont",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    }
+  ],
+  "ports": [
+    "VDD",
+    "VSS",
+    "Vcont",
+    "Vin",
+    "Vinn",
+    "Vinp",
+    "Vout"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "pazc8qrrzy.spi",
+  "hierarchy": []
+}

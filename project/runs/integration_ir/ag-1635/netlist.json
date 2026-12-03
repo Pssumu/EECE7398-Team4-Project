@@ -1,0 +1,851 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "ag-1635.spi",
+    "sha256": "4c2f67739d4301d674441e155613d00a0d8002b3d6d91b5c242112bead953890"
+  },
+  "title": "",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "dut",
+  "ports": [
+    "VDD",
+    "VSS",
+    "Vout"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "XQ1",
+      "type": "bjt",
+      "polarity": "pnp",
+      "model": "sky130_fd_pr__pnp_05v5_W0p68L0p68",
+      "pins": {
+        "c": "VSS",
+        "b": "VSS",
+        "e": "X"
+      },
+      "params": {
+        "m": "1"
+      },
+      "line": 24,
+      "subckt": "dut"
+    },
+    {
+      "id": "XQ2",
+      "type": "bjt",
+      "polarity": "pnp",
+      "model": "sky130_fd_pr__pnp_05v5_W0p68L0p68",
+      "pins": {
+        "c": "VSS",
+        "b": "VSS",
+        "e": "net0"
+      },
+      "params": {
+        "m": "1"
+      },
+      "line": 25,
+      "subckt": "dut"
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "p": "Vout",
+        "n": "X"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 26,
+      "subckt": "dut"
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "pins": {
+        "p": "Vout",
+        "n": "Y"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 27,
+      "subckt": "dut"
+    },
+    {
+      "id": "R3",
+      "type": "resistor",
+      "pins": {
+        "p": "Y",
+        "n": "net0"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 28,
+      "subckt": "dut"
+    },
+    {
+      "id": "X1.XM1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "X1.net2",
+        "g": "Y",
+        "s": "X1.net0",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 3,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM10",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "X1.net1",
+        "g": "X1.net1",
+        "s": "X1.net5",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 4,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM11",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "X1.net4",
+        "g": "X1.net1",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 5,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM12",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "X1.net4",
+        "g": "X1.net4",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 6,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM13",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "X1.VB2",
+        "g": "X1.net4",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 7,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM14",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "X1.VB2",
+        "g": "X1.VB2",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 8,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM15",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "X1.VB1",
+        "g": "X1.VB2",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 9,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM16",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "X1.VB1",
+        "g": "X1.VB1",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 10,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM2",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "X1.net3",
+        "g": "X",
+        "s": "X1.net0",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 11,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM3",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "X1.net2",
+        "g": "X1.net2",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 12,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM4",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "X1.net3",
+        "g": "X1.net3",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 13,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM5",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "X1.VX",
+        "g": "X1.net2",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 14,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM6",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "Vout",
+        "g": "X1.net3",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 15,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM7",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "X1.VX",
+        "g": "X1.VX",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 16,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM8",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "Vout",
+        "g": "X1.VX",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 17,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.XM9",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "X1.net0",
+        "g": "X1.VB2",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 18,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.R1",
+      "type": "resistor",
+      "pins": {
+        "p": "VDD",
+        "n": "X1.net1"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 19,
+      "subckt": "opamp"
+    },
+    {
+      "id": "X1.R2",
+      "type": "resistor",
+      "pins": {
+        "p": "X1.net5",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 20,
+      "subckt": "opamp"
+    }
+  ],
+  "nets": {
+    "VDD": {
+      "pins": [
+        [
+          "X1.R1",
+          "p"
+        ],
+        [
+          "X1.XM12",
+          "b"
+        ],
+        [
+          "X1.XM12",
+          "s"
+        ],
+        [
+          "X1.XM13",
+          "b"
+        ],
+        [
+          "X1.XM13",
+          "s"
+        ],
+        [
+          "X1.XM16",
+          "b"
+        ],
+        [
+          "X1.XM16",
+          "s"
+        ],
+        [
+          "X1.XM3",
+          "b"
+        ],
+        [
+          "X1.XM3",
+          "s"
+        ],
+        [
+          "X1.XM4",
+          "b"
+        ],
+        [
+          "X1.XM4",
+          "s"
+        ],
+        [
+          "X1.XM5",
+          "b"
+        ],
+        [
+          "X1.XM5",
+          "s"
+        ],
+        [
+          "X1.XM6",
+          "b"
+        ],
+        [
+          "X1.XM6",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VSS": {
+      "pins": [
+        [
+          "X1.R2",
+          "n"
+        ],
+        [
+          "X1.XM1",
+          "b"
+        ],
+        [
+          "X1.XM10",
+          "b"
+        ],
+        [
+          "X1.XM11",
+          "b"
+        ],
+        [
+          "X1.XM11",
+          "s"
+        ],
+        [
+          "X1.XM14",
+          "b"
+        ],
+        [
+          "X1.XM14",
+          "s"
+        ],
+        [
+          "X1.XM15",
+          "b"
+        ],
+        [
+          "X1.XM15",
+          "s"
+        ],
+        [
+          "X1.XM2",
+          "b"
+        ],
+        [
+          "X1.XM7",
+          "b"
+        ],
+        [
+          "X1.XM7",
+          "s"
+        ],
+        [
+          "X1.XM8",
+          "b"
+        ],
+        [
+          "X1.XM8",
+          "s"
+        ],
+        [
+          "X1.XM9",
+          "b"
+        ],
+        [
+          "X1.XM9",
+          "s"
+        ],
+        [
+          "XQ1",
+          "b"
+        ],
+        [
+          "XQ1",
+          "c"
+        ],
+        [
+          "XQ2",
+          "b"
+        ],
+        [
+          "XQ2",
+          "c"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    },
+    "Vout": {
+      "pins": [
+        [
+          "R1",
+          "p"
+        ],
+        [
+          "R2",
+          "p"
+        ],
+        [
+          "X1.XM6",
+          "d"
+        ],
+        [
+          "X1.XM8",
+          "d"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "X": {
+      "pins": [
+        [
+          "R1",
+          "n"
+        ],
+        [
+          "X1.XM2",
+          "g"
+        ],
+        [
+          "XQ1",
+          "e"
+        ]
+      ]
+    },
+    "X1.VB1": {
+      "pins": [
+        [
+          "X1.XM15",
+          "d"
+        ],
+        [
+          "X1.XM16",
+          "d"
+        ],
+        [
+          "X1.XM16",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "bias",
+        "confidence": 0.7
+      }
+    },
+    "X1.VB2": {
+      "pins": [
+        [
+          "X1.XM13",
+          "d"
+        ],
+        [
+          "X1.XM14",
+          "d"
+        ],
+        [
+          "X1.XM14",
+          "g"
+        ],
+        [
+          "X1.XM15",
+          "g"
+        ],
+        [
+          "X1.XM9",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "bias",
+        "confidence": 0.7
+      }
+    },
+    "X1.VX": {
+      "pins": [
+        [
+          "X1.XM5",
+          "d"
+        ],
+        [
+          "X1.XM7",
+          "d"
+        ],
+        [
+          "X1.XM7",
+          "g"
+        ],
+        [
+          "X1.XM8",
+          "g"
+        ]
+      ]
+    },
+    "X1.net0": {
+      "pins": [
+        [
+          "X1.XM1",
+          "s"
+        ],
+        [
+          "X1.XM2",
+          "s"
+        ],
+        [
+          "X1.XM9",
+          "d"
+        ]
+      ]
+    },
+    "X1.net1": {
+      "pins": [
+        [
+          "X1.R1",
+          "n"
+        ],
+        [
+          "X1.XM10",
+          "d"
+        ],
+        [
+          "X1.XM10",
+          "g"
+        ],
+        [
+          "X1.XM11",
+          "g"
+        ]
+      ]
+    },
+    "X1.net2": {
+      "pins": [
+        [
+          "X1.XM1",
+          "d"
+        ],
+        [
+          "X1.XM3",
+          "d"
+        ],
+        [
+          "X1.XM3",
+          "g"
+        ],
+        [
+          "X1.XM5",
+          "g"
+        ]
+      ]
+    },
+    "X1.net3": {
+      "pins": [
+        [
+          "X1.XM2",
+          "d"
+        ],
+        [
+          "X1.XM4",
+          "d"
+        ],
+        [
+          "X1.XM4",
+          "g"
+        ],
+        [
+          "X1.XM6",
+          "g"
+        ]
+      ]
+    },
+    "X1.net4": {
+      "pins": [
+        [
+          "X1.XM11",
+          "d"
+        ],
+        [
+          "X1.XM12",
+          "d"
+        ],
+        [
+          "X1.XM12",
+          "g"
+        ],
+        [
+          "X1.XM13",
+          "g"
+        ]
+      ]
+    },
+    "X1.net5": {
+      "pins": [
+        [
+          "X1.R2",
+          "p"
+        ],
+        [
+          "X1.XM10",
+          "s"
+        ]
+      ]
+    },
+    "Y": {
+      "pins": [
+        [
+          "R2",
+          "n"
+        ],
+        [
+          "R3",
+          "p"
+        ],
+        [
+          "X1.XM1",
+          "g"
+        ]
+      ]
+    },
+    "net0": {
+      "pins": [
+        [
+          "R3",
+          "n"
+        ],
+        [
+          "XQ2",
+          "e"
+        ]
+      ]
+    }
+  },
+  "warnings": []
+}

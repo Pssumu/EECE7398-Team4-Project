@@ -26,11 +26,17 @@ on your own account. Everything else runs without it.
 `python scripts/check_l1.py --all` runs all 189 circuits (~30 min); `--old-settings` runs L1 without
 stage 4's hints, stage 6's shorts-first order and crowding, for comparison.
 
-One netlist on its own:
+One netlist through the formal flow (2026-12-03: 0.2 truth -> adapter -> stages -> final acceptance):
+
+    python -m netlist_ir parse IN.sp -o netlist.json          # Zhaoting's parser: the 0.2 connectivity truth
+    python -m netlist_ir adapt netlist.json -o netlist.ir.json  # -> agents/ir.py Netlist (refuses what v1 cannot draw)
+    python -m acceptance netlist.json layout.json [--svg drawing.svg] -o report.json   # final check, both layers
+    python scripts/integration_ir_half.py                     # SHARED_WORK item 4, first half (ag-1605 + samples)
+
+or from Python, `agents.pipeline.run_from_spice` (see its docstring). The old stand-in reader stays for the
+dataset scripts:
 
     python -m agents.spice data/verified93/spice/ag-142.sp -o netlist.json
-
-or from Python, `agents.pipeline.run_pipeline` (see its docstring).
 
 ## Tests
 
@@ -41,6 +47,12 @@ or from Python, `agents.pipeline.run_pipeline` (see its docstring).
     agents/            the pipeline: spice.py (stage 1), graph/ (2), place/ (3), loop/ (4: router, metrics,
                        evaluation; and the L2 loop), l1/ (5), verify/ (6), critic/ refiner/ judge/ (7),
                        dsl/ (the edit language), rubric/ (R1-R15, SYM/GRP), ir.py (netlist/structure/layout JSON)
+    netlist_ir/        the 0.2 truth: parser.py (SPICE -> netlist.json), check.py, roles.py, adapter.py (-> agents/ir.py)
+    acceptance/        final acceptance check, report 0.2: IR layer (layout) + SVG layer (svg.py); convert.py
+    agents/junctions.py  the one shared junction-dot rule (router, renderer, Layout-layer checks)
+    agents/export.py   export step: a net's overlapping collinear wire pieces merged
+    docs/contracts/    the agreed formats: ir_schema.md, netlist_dialects.md, verifier.md
+    change_logs/       detailed change logs and reports (per piece of work)
     scripts/           runs, pages, the report, dataset builders
     tests/             unit and integration tests (no model calls)
     data/verified93    93 human-made circuits (netlist + textbook figure), SPICE in spice/

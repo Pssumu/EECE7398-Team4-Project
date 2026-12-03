@@ -1,0 +1,199 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "ar-3919.spi",
+    "sha256": "2883f1de66c0554a15a85140865d86d3507d93f6ae7d939adf8a499ad46e11db"
+  },
+  "title": "",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "dut",
+  "ports": [
+    "VCC",
+    "VCC2",
+    "VEE2",
+    "VEE",
+    "VE",
+    "VC"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "XQ1",
+      "type": "bjt",
+      "polarity": "pnp",
+      "model": "sky130_fd_pr__pnp_05v5_W0p68L0p68",
+      "pins": {
+        "c": "VC",
+        "b": "net0",
+        "e": "VE"
+      },
+      "params": {
+        "m": "1"
+      },
+      "line": 3,
+      "subckt": "dut"
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "p": "VCC2",
+        "n": "net0"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 4,
+      "subckt": "dut"
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "pins": {
+        "p": "net0",
+        "n": "VEE2"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 5,
+      "subckt": "dut"
+    },
+    {
+      "id": "RC",
+      "type": "resistor",
+      "pins": {
+        "p": "VC",
+        "n": "VEE"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 6,
+      "subckt": "dut"
+    },
+    {
+      "id": "RE",
+      "type": "resistor",
+      "pins": {
+        "p": "VCC",
+        "n": "VE"
+      },
+      "value": {
+        "raw": "1k",
+        "number": 1000.0
+      },
+      "params": {},
+      "line": 7,
+      "subckt": "dut"
+    }
+  ],
+  "nets": {
+    "VC": {
+      "pins": [
+        [
+          "RC",
+          "p"
+        ],
+        [
+          "XQ1",
+          "c"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VCC": {
+      "pins": [
+        [
+          "RE",
+          "p"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VCC2": {
+      "pins": [
+        [
+          "R1",
+          "p"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VE": {
+      "pins": [
+        [
+          "RE",
+          "n"
+        ],
+        [
+          "XQ1",
+          "e"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VEE": {
+      "pins": [
+        [
+          "RC",
+          "n"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.6
+      }
+    },
+    "VEE2": {
+      "pins": [
+        [
+          "R2",
+          "n"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.6
+      }
+    },
+    "net0": {
+      "pins": [
+        [
+          "R1",
+          "n"
+        ],
+        [
+          "R2",
+          "p"
+        ],
+        [
+          "XQ1",
+          "b"
+        ]
+      ]
+    }
+  },
+  "warnings": []
+}

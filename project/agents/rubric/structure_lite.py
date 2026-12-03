@@ -38,12 +38,21 @@ CARRY = (DeviceType.RESISTOR, DeviceType.INDUCTOR, DeviceType.DIODE, DeviceType.
 
 
 def rails(n: Netlist) -> tuple[set[str], set[str]]:
-    """(supply nets, ground nets). A ground name (VSS, GND, 0, ...) is ground even if a drawing
-    marked it as a supply: the gallery tags every rail label "vdd", VSS rails included."""
-    nets = set(n.nets()) | set(n.supply_nets) | set(n.ground_nets)
-    ground = {x for x in nets if x.lower() in GROUND_NAMES} | set(n.ground_nets)
-    supply = ({x for x in nets if x.lower() in SUPPLY_NAMES} | set(n.supply_nets)) - ground
+    """(supply nets, ground nets), exactly as the netlist gives them: Netlist.supply_nets /
+    ground_nets, which come from the parser's role hints (netlist_ir.adapter). Since 2026-12-03 the
+    names are no longer guessed here (members/Zhaoting-Zhou/notes/SHARED_WORK_CN.md item 1, update
+    point 8); a net in both lists counts as ground (the gallery tags every rail label "vdd")."""
+    ground = set(n.ground_nets)
+    supply = set(n.supply_nets) - ground
     return supply, ground
+
+
+def body_shown(d, supply: set[str], ground: set[str]) -> bool:
+    """MOS body rule B + M1 (SHARED_WORK item 1): the body is drawn unless it is on the device's
+    default rail (NMOS: ground, PMOS: supply) and there is exactly one such net. Placement
+    (place/initial.py) and the rubric (R15) use this one rule; acceptance applies the same rule."""
+    rail = ground if d.type is DeviceType.NMOS else supply
+    return "B" in d.pins and (len(rail) != 1 or d.pins["B"] not in rail)
 
 
 def switches(n: Netlist, roles: dict[str, NetRole] | None = None) -> set[str]:

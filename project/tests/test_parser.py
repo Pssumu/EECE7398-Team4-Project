@@ -46,9 +46,24 @@ def test_flattened_hierarchy_with_spice_names():
 def test_the_root_subckt_and_black_boxes():
     only_subckts = "* t\n.subckt inv in out vdd vss\nMp out in vdd vdd pmos\n.ends\n" \
                    ".subckt top a b vdd vss\nX1 a b vdd vss inv\nX9 a b opamp\n.ends\n"
-    n = read_spice(only_subckts)
+    # 2026-12-03 (SHARED_WORK item 1, update point 3): an undefined subckt (opamp) is an error, not a black box
+    try:
+        read_spice(only_subckts)
+        raise AssertionError("undefined subckt accepted")
+    except ValueError as e:
+        assert "opamp" in str(e)
+    n = read_spice(only_subckts.replace("X9 a b opamp\n", ""))
     assert n.name == "top" and n.ports == ["a", "b", "vdd", "vss"]
-    assert {d.id: d.type for d in n.devices} == {"X1.Mp": DeviceType.PMOS, "X9": DeviceType.SUBCKT}
+    assert {d.id: d.type for d in n.devices} == {"X1.Mp": DeviceType.PMOS}
+
+
+def test_local_rail_names_are_not_merged_with_the_top():
+    """SHARED_WORK item 1, update point 2: a subckt-local vss is X1.vss, not the top-level vss."""
+    text = "* t\n.subckt cell a\nM1 a a vss vss nmos\n.ends\nX1 in cell\nR1 in vss 1k\nV1 vdd 0 1\n"
+    pins = {d.id: d.pins for d in read_spice(text).devices}
+    assert pins["X1.M1"]["S"] == "X1.vss" and pins["R1"]["N"] == "vss"
+    glob = "* t\n.global vss\n.subckt cell a\nM1 a a vss vss nmos\n.ends\nX1 in cell\nR1 in vss 1k\n"
+    assert {d.id: d.pins for d in read_spice(glob).devices}["X1.M1"]["S"] == "vss"   # .global joins scopes
 
 
 def test_errors_name_the_line():

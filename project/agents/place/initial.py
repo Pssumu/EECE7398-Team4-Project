@@ -65,7 +65,7 @@ from dataclasses import dataclass, field
 from agents.ir import (PIN_NAMES, SYMBOLS, DeviceType, Layout, Mirror, NetRole, Netlist, Placement,
                        PortPlacement, PortStyle, Rail, Side, Structure, bbox, pin_position)
 from agents.rubric.checks import HIGH_END, LOW_END, differential_port_pairs, port_roles
-from agents.rubric.structure_lite import CHANNEL, CONTROL, MOS, channel_nets, rails, switches
+from agents.rubric.structure_lite import CHANNEL, CONTROL, MOS, body_shown, channel_nets, rails, switches
 
 PITCH_Y = 6          # row spacing: a MOS is 4 tall, so 2 units of wire between stacked devices
 COLUMN_GAP = 4       # between the symbols of neighbouring columns (room for a gate lead and a name)
@@ -737,9 +737,10 @@ def _symbol(d, cx: int, y: int, p: Plan, rails_of: tuple[set[str], set[str]]) ->
     else:
         first = PIN_NAMES[d.type][0]
         q.rotation = 0 if d.pins[first] == p.upper[d.id] else 180
-    if d.type in MOS:                                      # body drawn only when not on its rail
-        supply, ground = rails_of
-        q.show_body = "B" in d.pins and d.pins["B"] not in (ground if d.type is DeviceType.NMOS else supply)
+    if d.type in MOS:                                      # body rule B + M1 (SHARED_WORK item 1)
+        # B: hidden only when on the default rail; M1: with more than one ground (supply) net,
+        # every NMOS (PMOS) body is drawn; with none, there is no default rail to imply
+        q.show_body = body_shown(d, *rails_of)
     return q
 
 

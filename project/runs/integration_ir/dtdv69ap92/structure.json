@@ -1,0 +1,199 @@
+{
+  "schema_version": "0.1",
+  "circuit": "dut",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "diff_pair",
+      "devices": [
+        "XM1",
+        "XM2"
+      ],
+      "roles": {
+        "XM1": "input",
+        "XM2": "input"
+      }
+    },
+    {
+      "id": "B2",
+      "kind": "tail_source",
+      "devices": [
+        "ISS"
+      ],
+      "roles": {
+        "ISS": "tail"
+      }
+    },
+    {
+      "id": "B3",
+      "kind": "cascode",
+      "devices": [
+        "XM3",
+        "XM1"
+      ],
+      "roles": {
+        "XM3": "cascode",
+        "XM1": "lower"
+      }
+    },
+    {
+      "id": "B4",
+      "kind": "cascode",
+      "devices": [
+        "XM4",
+        "XM2"
+      ],
+      "roles": {
+        "XM4": "cascode",
+        "XM2": "lower"
+      }
+    },
+    {
+      "id": "B5",
+      "kind": "cascode",
+      "devices": [
+        "XM5",
+        "XM7"
+      ],
+      "roles": {
+        "XM5": "cascode",
+        "XM7": "lower"
+      }
+    },
+    {
+      "id": "B6",
+      "kind": "cascode",
+      "devices": [
+        "XM6",
+        "XM8"
+      ],
+      "roles": {
+        "XM6": "cascode",
+        "XM8": "lower"
+      }
+    },
+    {
+      "id": "B7",
+      "kind": "common_source",
+      "devices": [
+        "XM7"
+      ],
+      "roles": {
+        "XM7": "gain"
+      }
+    },
+    {
+      "id": "B8",
+      "kind": "common_source",
+      "devices": [
+        "XM8"
+      ],
+      "roles": {
+        "XM8": "gain"
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "S1",
+      "order": 0,
+      "role": "input",
+      "blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8"
+      ],
+      "devices": [
+        "ISS",
+        "XM1",
+        "XM2",
+        "XM3",
+        "XM4",
+        "XM5",
+        "XM6",
+        "XM7",
+        "XM8"
+      ],
+      "input_nets": [
+        "Vinn",
+        "Vinp"
+      ],
+      "output_nets": [
+        "Voutp"
+      ]
+    }
+  ],
+  "symmetry": [
+    {
+      "id": "AX1",
+      "pairs": [
+        [
+          "XM1",
+          "XM2"
+        ],
+        [
+          "XM3",
+          "XM4"
+        ],
+        [
+          "XM5",
+          "XM6"
+        ],
+        [
+          "XM7",
+          "XM8"
+        ]
+      ],
+      "on_axis": [
+        "ISS"
+      ]
+    }
+  ],
+  "cascode_chains": [
+    [
+      "XM3",
+      "XM1"
+    ],
+    [
+      "XM4",
+      "XM2"
+    ],
+    [
+      "XM5",
+      "XM7"
+    ],
+    [
+      "XM6",
+      "XM8"
+    ]
+  ],
+  "bias_devices": [],
+  "net_roles": {
+    "VSS": "ground",
+    "Vinp": "input",
+    "Vinn": "input",
+    "VB1": "bias",
+    "Voutp": "output",
+    "VB2": "bias",
+    "VDD": "supply"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "ISS",
+      "XM1",
+      "XM2",
+      "XM3",
+      "XM4",
+      "XM5",
+      "XM6",
+      "XM7",
+      "XM8"
+    ]
+  ]
+}

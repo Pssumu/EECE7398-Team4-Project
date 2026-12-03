@@ -1,0 +1,9 @@
+
+.subckt dut VSS vout
+F1 vout net0 V__icm_sense_caa0804c44c50795 1
+R1 __icm_sense_node_caa0804c44c50795 net0 1k
+V__icm_sense_caa0804c44c50795 net1 __icm_sense_node_caa0804c44c50795 DC 0
+R2 net0 VSS 1k
+R3 vout VSS 1k
+Vin net1 VSS DC 1
+.ends dut

@@ -1,0 +1,309 @@
+[
+  {
+    "circuit": "ag-1605",
+    "result": "pass",
+    "devices": 20,
+    "nets": 13,
+    "hierarchy": [
+      "X1"
+    ],
+    "bodies_drawn": 0,
+    "ir_metrics": {
+      "nets_total": 13,
+      "nets_matched": 13,
+      "net_match_rate": 1.0
+    },
+    "errors": [],
+    "error_count": 0,
+    "warnings": [
+      "dangling_wire_end"
+    ],
+    "agents_verify": {
+      "ok": true,
+      "exact": true,
+      "shorts": 0
+    },
+    "overlaps_merged": 4,
+    "before_export": {
+      "ir_status": "fail",
+      "errors": [
+        "ambiguous_t",
+        "open",
+        "overlap_wire"
+      ]
+    },
+    "summary": "IR PASS: 13/13 nets match exactly; SVG UNVERIFIABLE (not_requested); 0 error(s), 2 warning(s)."
+  },
+  {
+    "circuit": "ag-1635",
+    "result": "pass",
+    "devices": 23,
+    "nets": 15,
+    "hierarchy": [
+      "X1"
+    ],
+    "bodies_drawn": 0,
+    "ir_metrics": {
+      "nets_total": 15,
+      "nets_matched": 15,
+      "net_match_rate": 1.0
+    },
+    "errors": [],
+    "error_count": 0,
+    "warnings": [
+      "dangling_wire_end"
+    ],
+    "agents_verify": {
+      "ok": true,
+      "exact": true,
+      "shorts": 0
+    },
+    "overlaps_merged": 4,
+    "before_export": {
+      "ir_status": "fail",
+      "errors": [
+        "ambiguous_t",
+        "open",
+        "overlap_wire"
+      ]
+    },
+    "summary": "IR PASS: 15/15 nets match exactly; SVG UNVERIFIABLE (not_requested); 0 error(s), 2 warning(s)."
+  },
+  {
+    "circuit": "amsnet-749",
+    "result": "pass",
+    "devices": 4,
+    "nets": 5,
+    "hierarchy": [],
+    "bodies_drawn": 0,
+    "ir_metrics": {
+      "nets_total": 5,
+      "nets_matched": 5,
+      "net_match_rate": 1.0
+    },
+    "errors": [],
+    "error_count": 0,
+    "warnings": [],
+    "agents_verify": {
+      "ok": true,
+      "exact": true,
+      "shorts": 0
+    },
+    "overlaps_merged": 0,
+    "before_export": {
+      "ir_status": "pass",
+      "errors": []
+    },
+    "summary": "IR PASS: 5/5 nets match exactly; SVG UNVERIFIABLE (not_requested); 0 error(s), 0 warning(s)."
+  },
+  {
+    "circuit": "amsnet-771",
+    "result": "pass",
+    "devices": 2,
+    "nets": 4,
+    "hierarchy": [],
+    "bodies_drawn": 0,
+    "ir_metrics": {
+      "nets_total": 4,
+      "nets_matched": 4,
+      "net_match_rate": 1.0
+    },
+    "errors": [],
+    "error_count": 0,
+    "warnings": [
+      "dangling_wire_end"
+    ],
+    "agents_verify": {
+      "ok": true,
+      "exact": true,
+      "shorts": 0
+    },
+    "overlaps_merged": 0,
+    "before_export": {
+      "ir_status": "pass",
+      "errors": []
+    },
+    "summary": "IR PASS: 4/4 nets match exactly; SVG UNVERIFIABLE (not_requested); 0 error(s), 1 warning(s)."
+  },
+  {
+    "circuit": "ar-3919",
+    "result": "pass",
+    "devices": 5,
+    "nets": 7,
+    "hierarchy": [],
+    "bodies_drawn": 0,
+    "ir_metrics": {
+      "nets_total": 7,
+      "nets_matched": 7,
+      "net_match_rate": 1.0
+    },
+    "errors": [],
+    "error_count": 0,
+    "warnings": [
+      "dangling_wire_end"
+    ],
+    "agents_verify": {
+      "ok": true,
+      "exact": true,
+      "shorts": 0
+    },
+    "overlaps_merged": 0,
+    "before_export": {
+      "ir_status": "pass",
+      "errors": []
+    },
+    "summary": "IR PASS: 7/7 nets match exactly; SVG UNVERIFIABLE (not_requested); 0 error(s), 4 warning(s)."
+  },
+  {
+    "circuit": "ar-3999",
+    "result": "refused",
+    "reason": "XQ1 (line 5, subckt dut): 4-pin BJT (substrate pin s); v1 draws only C B E"
+  },
+  {
+    "circuit": "dtdv69ap92",
+    "result": "pass",
+    "devices": 9,
+    "nets": 13,
+    "hierarchy": [],
+    "bodies_drawn": 0,
+    "ir_metrics": {
+      "nets_total": 13,
+      "nets_matched": 13,
+      "net_match_rate": 1.0
+    },
+    "errors": [],
+    "error_count": 0,
+    "warnings": [
+      "dangling_wire_end"
+    ],
+    "agents_verify": {
+      "ok": true,
+      "exact": true,
+      "shorts": 0
+    },
+    "overlaps_merged": 0,
+    "before_export": {
+      "ir_status": "pass",
+      "errors": []
+    },
+    "summary": "IR PASS: 13/13 nets match exactly; SVG UNVERIFIABLE (not_requested); 0 error(s), 2 warning(s)."
+  },
+  {
+    "circuit": "i2n-1040",
+    "result": "refused",
+    "reason": "J1 (line 6, subckt dut): JFET; not in the v1 device set"
+  },
+  {
+    "circuit": "i2n-236",
+    "result": "refused",
+    "reason": "F1 (line 3, subckt dut): CCCS (F); not in the v1 device set"
+  },
+  {
+    "circuit": "kcenscf4hr",
+    "result": "pass",
+    "devices": 7,
+    "nets": 8,
+    "hierarchy": [],
+    "bodies_drawn": 0,
+    "ir_metrics": {
+      "nets_total": 8,
+      "nets_matched": 8,
+      "net_match_rate": 1.0
+    },
+    "errors": [],
+    "error_count": 0,
+    "warnings": [
+      "dangling_wire_end"
+    ],
+    "agents_verify": {
+      "ok": true,
+      "exact": true,
+      "shorts": 0
+    },
+    "overlaps_merged": 3,
+    "before_export": {
+      "ir_status": "fail",
+      "errors": [
+        "ambiguous_t",
+        "open",
+        "overlap_wire"
+      ]
+    },
+    "summary": "IR PASS: 8/8 nets match exactly; SVG UNVERIFIABLE (not_requested); 0 error(s), 2 warning(s)."
+  },
+  {
+    "circuit": "pazc8qrrzy",
+    "result": "pass",
+    "devices": 7,
+    "nets": 8,
+    "hierarchy": [],
+    "bodies_drawn": 0,
+    "ir_metrics": {
+      "nets_total": 8,
+      "nets_matched": 8,
+      "net_match_rate": 1.0
+    },
+    "errors": [],
+    "error_count": 0,
+    "warnings": [
+      "dangling_wire_end"
+    ],
+    "agents_verify": {
+      "ok": true,
+      "exact": true,
+      "shorts": 0
+    },
+    "overlaps_merged": 0,
+    "before_export": {
+      "ir_status": "pass",
+      "errors": []
+    },
+    "summary": "IR PASS: 8/8 nets match exactly; SVG UNVERIFIABLE (not_requested); 0 error(s), 2 warning(s)."
+  },
+  {
+    "circuit": "tapx4d26wf",
+    "result": "fail",
+    "devices": 30,
+    "nets": 24,
+    "hierarchy": [],
+    "bodies_drawn": 12,
+    "ir_metrics": {
+      "nets_total": 24,
+      "nets_matched": 14,
+      "net_match_rate": 0.5833333333333334
+    },
+    "errors": [
+      "ambiguous_point",
+      "ambiguous_t",
+      "missing_port_label",
+      "open",
+      "overlap_wire",
+      "pin_at_crossing",
+      "short"
+    ],
+    "error_count": 78,
+    "warnings": [
+      "dangling_wire_end"
+    ],
+    "agents_verify": {
+      "ok": true,
+      "exact": false,
+      "shorts": 2
+    },
+    "overlaps_merged": 19,
+    "before_export": {
+      "ir_status": "fail",
+      "errors": [
+        "ambiguous_point",
+        "ambiguous_t",
+        "floating_wire",
+        "missing_port_label",
+        "open",
+        "overlap_wire",
+        "pin_at_crossing",
+        "short"
+      ]
+    },
+    "summary": "IR FAIL: 14/24 nets match exactly; SVG UNVERIFIABLE (not_requested); 78 error(s), 1 warning(s)."
+  }
+]

@@ -25,14 +25,22 @@ ENV = MockEnv()
 
 
 def test_mock_router_connects_every_gallery_layout():
-    count = 0
+    # data/gallery_known_issues.json: gallery drawings that disagree with their original netlist
+    # (2026-12-03, SHARED_WORK item 1 update point 7). Each must fail, and for the reason listed.
+    known = json.loads((ROOT / "data" / "gallery_known_issues.json").read_text(encoding="utf-8"))["issues"]
+    count = failed = 0
     for index in sorted((ROOT / "data").glob("*/index.json")):
         for rec in json.loads(index.read_text(encoding="utf-8"))["circuits"]:
             n, l, _ = load_gallery(ROOT / rec["gallery_entry"])
             v = ENV.verify(n, ENV.route(n, l))
-            assert v.ok, (rec["id"], v.differences)
+            if rec["id"] in known:
+                assert not v.ok and any(known[rec["id"]]["expect"] in d for d in v.differences), (rec["id"], v.differences)
+                failed += 1
+            else:
+                assert v.ok, (rec["id"], v.differences)
             count += 1
-    print(f"  {count} gallery layouts routed and verified")
+    assert failed == len(known)
+    print(f"  {count} gallery layouts routed and verified ({failed} known gallery issues)")
 
 
 def test_verify_and_metrics():

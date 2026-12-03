@@ -1,0 +1,79 @@
+{
+  "schema_version": "0.1",
+  "circuit": "dut",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "cascode",
+      "devices": [
+        "XM2",
+        "XM5"
+      ],
+      "roles": {
+        "XM2": "cascode",
+        "XM5": "lower"
+      }
+    },
+    {
+      "id": "B2",
+      "kind": "bias",
+      "devices": [
+        "XM1",
+        "XM2",
+        "XM3",
+        "XM4",
+        "XM5",
+        "XM7",
+        "XM8"
+      ],
+      "roles": {
+        "XM1": "bias",
+        "XM2": "bias",
+        "XM3": "bias",
+        "XM4": "bias",
+        "XM5": "bias",
+        "XM7": "bias",
+        "XM8": "bias"
+      }
+    }
+  ],
+  "stages": [],
+  "symmetry": [],
+  "cascode_chains": [
+    [
+      "XM2",
+      "XM5"
+    ]
+  ],
+  "bias_devices": [
+    "XM1",
+    "XM2",
+    "XM3",
+    "XM4",
+    "XM5",
+    "XM7",
+    "XM8"
+  ],
+  "net_roles": {
+    "B": "bias",
+    "VDD": "supply",
+    "CK": "clock",
+    "VSS": "ground"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "XM1",
+      "XM2",
+      "XM5"
+    ],
+    [
+      "XM3",
+      "XM7"
+    ],
+    [
+      "XM4",
+      "XM8"
+    ]
+  ]
+}

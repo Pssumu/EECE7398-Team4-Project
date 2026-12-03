@@ -11,8 +11,9 @@ The graph has a node per device (coloured by its type) and a node per net (colou
 "ground" or "net"); each device-net edge carries the device's pin roles on that net. Terminal
 identities are kept: a MOS drain is not its source, a BJT collector is not its emitter, a diode's
 anode is not its cathode, a source's + is not its -. Only the two ends of a resistor, capacitor or
-inductor are interchangeable, because they are. A MOS body is left out unless `bulk=True` (the
-drawing implies a hidden body). VF2 (networkx GraphMatcher) does the search.
+inductor are interchangeable, because they are. The MOS body is compared too (`bulk=True`, the
+default since 2026-12-03: rule B + M1, the read-back puts a hidden body on its default rail, see
+extract.py); `bulk=False` leaves it out. VF2 (networkx GraphMatcher) does the search.
 
 This differs from agents/eval/netlist_match.py, which compares our circuits with the gallery's
 (another person's netlist: drain and source swapped freely) - here both sides are the same netlist,
@@ -50,7 +51,7 @@ def _colour(n: Netlist, net: str) -> str:
     return "net"
 
 
-def typed_graph(n: Netlist, bulk: bool = False) -> nx.Graph:
+def typed_graph(n: Netlist, bulk: bool = True) -> nx.Graph:
     g = nx.Graph()
     for d in n.devices:
         dev = ("dev", d.id)
@@ -67,7 +68,7 @@ def typed_graph(n: Netlist, bulk: bool = False) -> nx.Graph:
     return g
 
 
-def typed_match(a: Netlist, b: Netlist, bulk: bool = False) -> MatchResult:
+def typed_match(a: Netlist, b: Netlist, bulk: bool = True) -> MatchResult:
     ka, kb = Counter(d.type.value for d in a.devices), Counter(d.type.value for d in b.devices)
     if ka != kb:
         return MatchResult(False, reason=f"device kinds differ: original {dict(ka - kb) or '-'}, "
