@@ -47,6 +47,13 @@ estimates on both routing outputs; `legacy_label_clashes` additionally reports
 the original text positions with the new estimate. Font estimates are not a
 pixel-level SVG measurement.
 
+## Retest on the refreshed repository
+
+Retested on `aad9d70` after the team repository was recloned. All 17 tests passed;
+the fixed-placement proto20 comparison reproduced the same totals shown above.
+The intervening upstream change adds or reorganizes project documentation and
+does not alter the agent interfaces.
+
 ## Before replacing the default
 
 1. Agree on the shared IR and independent geometric/SVG validation with Zhaoting,

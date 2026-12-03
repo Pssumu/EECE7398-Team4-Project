@@ -3,7 +3,8 @@
 This is my routing, readability and rendering prototype for the team project. It
 implements Alessio's `Env` protocol using `Netlist` and `Layout` from
 `members/alemarefanim/agents`. **It is experimental and not wired into the team
-default pipeline.** It was developed against team commit `0daa6e9`.
+default pipeline.** It was developed against team commit `0daa6e9` and retested
+on `aad9d70`; the intervening commit changes project documents, not the agent API.
 
 For the changes, measurements and known risks, see [CHANGES.md](CHANGES.md).
 The candidate router adapts Alessio's `MockEnv.route` and uses his maze router,
