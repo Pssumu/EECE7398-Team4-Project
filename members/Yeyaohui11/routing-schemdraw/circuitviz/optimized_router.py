@@ -30,7 +30,15 @@ class CandidateRouter(MockEnv):
     def _maze(self,a,b,net,boxes,routed,marks,grid):
         original=super()._maze(a,b,net,boxes,routed,marks,grid)
         hard,cross=self._path_parts(original,net,boxes,routed,marks)
-        if not hard and not cross:return original
+        if not hard and not cross:
+            return original
+        # MockEnv has already run the maze search when neither L path was
+        # obstacle-free. Searching the same grid again gives the same answer.
+        # Only explore an alternative when its fast path returned a clean L
+        # that still crosses another net.
+        l_paths = [self._clean([a, corner, b]) for corner in ((b[0], a[1]), (a[0], b[1]))]
+        if hard or original not in l_paths:
+            return original
         alt=grid.search(net,a,[b])
         if not alt:return original
         def rank(path):

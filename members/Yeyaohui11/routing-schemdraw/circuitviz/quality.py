@@ -8,10 +8,10 @@ from collections import defaultdict
 from html import escape
 from itertools import combinations
 from schemdraw.backends.svg import text_size as svg_text_size
-from agents.ir import SYMBOLS, bbox
-from agents.loop.mocks import _boxes, _on, _through, visible_pins
-from agents.loop.text_place import (FONT, GAP, PORT_GAP, PORT_ORDER, NET_ORDER,
-    Text, _around_point, _device_spots, _rail_spots, hits, obstacles, text_size, place_text)
+from agents.ir import SYMBOLS
+from agents.loop.mocks import _boxes, _on, _through, _cross, _contact, _segments, visible_pins
+from agents.loop.text_place import (FONT, GAP, PORT_GAP, PORT_ORDER,
+    Text, _around_point, _device_spots, _rail_spots, _seg_hits, hits, obstacles, text_size, place_text)
 
 
 def _text_size(text):
@@ -20,26 +20,58 @@ def _text_size(text):
     return max(mw, sw / 36), max(mh, sh / 36)
 
 
+def _leader_end(anchor, box):
+    """Nearest edge of a cardinal label box, aligned with its attachment."""
+    x, y = anchor
+    x0, y0, x1, y1 = box
+    if x0 >= x and y0 <= y <= y1: return (x0, y)
+    if x1 <= x and y0 <= y <= y1: return (x1, y)
+    if y0 >= y and x0 <= x <= x1: return (x, y0)
+    if y1 <= y and x0 <= x <= x1: return (x, y1)
+    raise ValueError('net label box must align with its anchor')
+
+
+def _leader_hits(layout, net, anchor, end, obs, texts, previous=()):
+    """Conservative leader-clearance test; never cross another net."""
+    bad = []
+    for other, a, b in [*_segments(layout), *previous]:
+        if other != net and (_contact((anchor, end), (a, b)) or _cross((anchor, end), (a, b))):
+            bad.append('foreign net')
+    for box in obs['symbol']:
+        if _seg_hits(anchor, end, box): bad.append('symbol')
+    for box in obs['dot']:
+        if box[0] <= anchor[0] <= box[2] and box[1] <= anchor[1] <= box[3]:
+            continue
+        if _seg_hits(anchor, end, box): bad.append('dot')
+    for t in texts:
+        if _seg_hits(anchor, end, t.box): bad.append('text')
+    return bad
+
+
 def labels(n, layout):
-    """Place estimated actual drawn labels, extending the search when needed."""
+    """Place labels and report text or net-label leader collisions."""
     obs = obstacles(n, layout)
-    # Alessio's original obstacle list omits T junctions involving rails or pins.
     from circuitviz.alessio import _junctions
     for x,y in _junctions(n, layout):
         obs['dot'].append((x-.15,y-.15,x+.15,y+.15))
+    for t in layout.labels:
+        obs['dot'].append((t.x-.15,t.y-.15,t.x+.15,t.y+.15))
     types = {d.id:d.type for d in n.devices}
     requests = []
     for r in sorted(layout.rails,key=lambda r:(r.y,r.x_min,r.net)):
         w,h = _text_size(r.net)
-        requests.append(('rail', r.net, r.net, _rail_spots(r,w,h)))
+        requests.append(('rail', r.net, r.net, _rail_spots(r,w,h), None))
     for p in sorted(layout.ports,key=lambda p:(p.net,p.x,p.y)):
         w,h = _text_size(p.net)
         spots=[b for extra in (0, .5, 1, 2, 3) for b in _around_point(p.x,p.y,w,h,PORT_GAP+extra,PORT_ORDER[p.side])]
-        requests.append(('port',p.net,p.net,spots))
+        requests.append(('port',p.net,p.net,spots,None))
+    for lb in sorted(layout.labels,key=lambda p:(p.net,p.x,p.y)):
+        w,h=_text_size(lb.net)
+        spots=[b for extra in (0,.5,1,2,3) for b in _around_point(lb.x,lb.y,w,h,GAP+extra,('r','l','a','b'))]
+        requests.append(('net',lb.net,lb.net,spots,(lb.x,lb.y)))
     for p in sorted(layout.placements,key=lambda p:p.device):
         if types.get(p.device) in SYMBOLS:
             w,h=_text_size(p.device); base=_device_spots(p,types[p.device],w,h)
-            # Additional candidates move away from the centre of the device.
             spots=list(base)
             for delta in (.5,1,2,3):
                 for x0,y0,x1,y1 in base:
@@ -47,24 +79,41 @@ def labels(n, layout):
                     dx=0 if abs(cx-p.x)<.01 else (delta if cx>p.x else -delta)
                     dy=0 if abs(cy-p.y)<.01 else (delta if cy>p.y else -delta)
                     spots.append((x0+dx,y0+dy,x1+dx,y1+dy))
-            requests.append(('device',p.device,p.device,spots))
-    for lb in sorted(layout.labels,key=lambda p:(p.net,p.x,p.y)):
-        w,h=_text_size(lb.net)
-        spots=[b for extra in (0,.5,1,2,3) for b in _around_point(lb.x,lb.y,w,h,GAP+extra,NET_ORDER)]
-        requests.append(('net',lb.net,lb.net,spots))
+            requests.append(('device',p.device,p.device,spots,None))
     placed=[]
-    for kind,owner,text,spots in requests:
+    leaders=[]
+    for kind,owner,text,spots,anchor in requests:
         best=None
         for box in spots:
             count=len(hits(box,obs,placed))
+            count+=sum(_seg_hits(a,b,box) for _,a,b in leaders)
+            if anchor is not None:
+                count+=len(_leader_hits(layout,owner,anchor,_leader_end(anchor,box),obs,placed,leaders))
             if best is None or count<best[0]:best=(count,box)
             if count==0:break
         placed.append(Text(kind,owner,text,best[1]))
+        if anchor is not None: leaders.append((owner,anchor,_leader_end(anchor,best[1])))
     clashes=[]
+    net_index=0
     for i,t in enumerate(placed):
         findings=hits(t.box,obs,placed[:i]+placed[i+1:])
+        if t.kind=='net':
+            own=leaders[net_index]; net_index+=1
+            findings += ['net label leader '+x for x in _leader_hits(layout,own[0],own[1],own[2],obs,placed[:i]+placed[i+1:],leaders[:net_index-1]+leaders[net_index:])]
+        for j,(_,a,b) in enumerate(leaders):
+            if t.kind=='net' and j==net_index-1: continue
+            if _seg_hits(a,b,t.box): findings.append('another net label leader')
         if findings: clashes.append((t,findings))
     return placed,clashes
+
+
+def net_label_leaders(layout, texts):
+    """Return the same anchor-to-text leaders used by placement and metrics."""
+    named=sorted(layout.labels,key=lambda p:(p.net,p.x,p.y))
+    net_texts=[t for t in texts if t.kind=='net']
+    if len(named)!=len(net_texts):raise ValueError('net label placement count mismatch')
+    return [(lb.net,(lb.x,lb.y),_leader_end((lb.x,lb.y),text.box))
+            for lb,text in zip(named,net_texts)]
 
 
 def legacy_text_clashes(n, layout):

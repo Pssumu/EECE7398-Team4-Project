@@ -8,14 +8,16 @@ from __future__ import annotations
 
 from html import escape
 from pathlib import Path
+import copy
+import warnings
 
 import schemdraw
 import schemdraw.elements as elm
 
 from agents.ir import DeviceType, PortStyle, pin_position
-from agents.loop.mocks import MockEnv, visible_pins
+from agents.loop.mocks import MockEnv, visible_pins, _on
 from agents.loop.text_place import FONT
-from circuitviz.quality import labels, metrics as quality_metrics
+from circuitviz.quality import labels, net_label_leaders, metrics as quality_metrics
 from circuitviz.optimized_router import route_best
 
 
@@ -159,12 +161,64 @@ def _junction_conflicts(n, layout, points):
     return conflicts
 
 
+def _unattached_labels(n, layout):
+    """Labels must visibly anchor to their own net, rather than float."""
+    pins = visible_pins(n, layout)
+    missing = []
+    for label in layout.labels:
+        point = (label.x, label.y)
+        attached = any(pos == point for _, _, pos in pins.get(label.net, []))
+        attached |= any(p.net == label.net and (p.x, p.y) == point for p in layout.ports)
+        attached |= any(w.net == label.net and any(_on(point, a, b) for a, b in zip(w.points, w.points[1:])) for w in layout.wires)
+        attached |= any(r.net == label.net and _on(point, (r.x_min,r.y), (r.x_max,r.y)) for r in layout.rails)
+        if not attached: missing.append((label.net, point))
+    return missing
+
+
+def _hidden_distinct_bodies(n, layout):
+    placements = {p.device:p for p in layout.placements}
+    return [(d.id, d.pins['B'], d.pins.get('S')) for d in n.devices
+            if d.type in (DeviceType.NMOS, DeviceType.PMOS) and 'B' in d.pins
+            and d.id in placements and not placements[d.id].show_body
+            and d.pins['B'] != d.pins.get('S')]
+
+
+def prepare_mos_bodies(n, layout):
+    """Return a copy with all MOS bodies visible, before calling route()."""
+    out = copy.deepcopy(layout)
+    placements = {p.device:p for p in out.placements}
+    for d in n.devices:
+        if d.type not in (DeviceType.NMOS, DeviceType.PMOS):
+            continue
+        missing = {'D', 'G', 'S', 'B'} - set(d.pins)
+        if missing:
+            raise ValueError(f'{d.id}: four-terminal mode requires pins {sorted(missing)}')
+        if d.id not in placements:
+            raise ValueError(f'{d.id}: missing placement for four-terminal MOS')
+        placements[d.id].show_body = True
+    return out
+
+
+def _four_terminal_issues(n, layout):
+    placements = {p.device:p for p in layout.placements}
+    issues = []
+    for d in n.devices:
+        if d.type not in (DeviceType.NMOS, DeviceType.PMOS):
+            continue
+        missing = {'D', 'G', 'S', 'B'} - set(d.pins)
+        if missing: issues.append(f'{d.id}: missing {sorted(missing)}')
+        if d.id not in placements or not placements[d.id].show_body:
+            issues.append(f'{d.id}: body is not visible')
+    return issues
+
+
 class SchemdrawEnv:
     """Env adapter with conservative route improvement and Schemdraw rendering."""
-    def __init__(self, *, router='maze'):
+    def __init__(self, *, router='maze', require_mos_bodies=False):
         if router != 'maze':
             raise ValueError('optimized adapter currently requires router=maze')
         self.backend = MockEnv(text='placed', router=router)
+        self.require_mos_bodies = require_mos_bodies
         self.last_route_report = {}
 
     def route(self, n, layout):
@@ -188,6 +242,16 @@ class SchemdrawEnv:
             # The adapter is called from unattended agent runs.
             import matplotlib
             matplotlib.use('Agg')
+        if self.require_mos_bodies:
+            issues = _four_terminal_issues(n, layout)
+            if issues:
+                raise ValueError(f'four-terminal MOS requirement failed: {issues}')
+        unattached = _unattached_labels(n, layout)
+        if unattached:
+            raise ValueError(f'net labels lack a visible attachment: {unattached}')
+        hidden = _hidden_distinct_bodies(n, layout)
+        if hidden:
+            warnings.warn(f'MOS body terminals with distinct nets are hidden and not verified: {hidden}', UserWarning, stacklevel=2)
         drawing = schemdraw.Drawing(canvas='svg' if ext == '.svg' else 'matplotlib', show=False)
         drawing.config(unit=1, inches_per_unit=0.5, lw=1.2, font='sans-serif', fontsize=FONT * 36)
         for rail in layout.rails:
@@ -206,16 +270,22 @@ class SchemdrawEnv:
         if len(layout.placements) != len(devices) or {p.device for p in layout.placements} != set(devices):
             raise ValueError('layout must place every device exactly once')
         points = _junctions(n, layout)
-        conflicts = _junction_conflicts(n, layout, points)
+        # Net labels need a visible electrical attachment point. A dot at a
+        # different-net crossing would visually create an unintended short.
+        label_points = {(label.x, label.y) for label in layout.labels}
+        conflicts = _junction_conflicts(n, layout, set(points) | label_points)
         if conflicts:
             raise ValueError(f'junction dot would visually connect different nets: {conflicts}')
-        for point in points:
+        for point in sorted(set(points) | label_points):
             drawing.add(elm.Dot(radius=0.15).at(_xy(point)))
         for port in layout.ports:
             drawing.add(elm.Dot(radius=0.22, open=port.style is not PortStyle.FILLED).at(_xy((port.x,port.y))))
-        # Use the existing deterministic text placement so both renderers start
-        # from the same locations. Font metrics can differ between backends.
-        for text in labels(n, layout)[0]:
+        texts, text_clashes = labels(n, layout)
+        if any(any('leader' in hit for hit in findings) for _, findings in text_clashes):
+            raise ValueError('cannot render an unambiguous net-label leader')
+        for _, anchor, end in net_label_leaders(layout, texts):
+            drawing.add(elm.Line().at(_xy(anchor)).to(_xy(end)))
+        for text in texts:
             drawing.add(elm.Label().at(_xy(text.centre)).label(escape(text.text), loc='center', ofst=0))
         data = drawing.get_imagedata('svg' if ext == '.svg' else 'png')
         path.write_bytes(data)

@@ -69,3 +69,31 @@ Alessio-interface five-transistor OTA and pipeline examples, and before/after
 `ag-142` pictures in SVG/PNG. These supplement the runnable scripts and metrics;
 they do not change the team's default renderer or demonstrate final SVG
 connectivity verification.
+
+## Further routing and drawing work
+
+- `circuitviz/label_repair.py`: opt-in tool for replacing a shorting wire with
+  connected same-net labels, with layout-level verification and hard-metric
+  guards. The default router does not edit labels. Redundant new labels are
+  removed only when the existing verifier reports no new issues.
+- `circuitviz/quality.py` and `alessio.py`: net labels use a visible anchor dot
+  and a clearance-checked leader to their text; floating labels and ambiguous
+  leaders fail instead of producing misleading pictures. The renderer warns if
+  an undrawn MOS body belongs to a net distinct from its source.
+- `optimized_router.py`: avoids a duplicate maze search on fallback paths.
+- Added tests and an opt-in 20-case benchmark. In fixed initial placements, the
+  current layout verifier reports exact matches 18/20 to 20/20 and shorts 3 to
+  0; these figures **do not validate hidden body pins or the final SVG** and
+  are not a claim about complete L1/L2 optimization. See
+  [ROUTING_RENDERING_REVIEW.md](ROUTING_RENDERING_REVIEW.md).
+
+## Four-terminal MOS support for the current team plan
+
+Added `prepare_mos_bodies()` (works on a copy), an optional strict renderer that
+rejects missing/hidden MOS body pins, a four-terminal example and regression
+checks. The source pins are shown before routing; the route protocol still edits
+wires only. The example checks the existing verifier's `exact` result before
+writing its SVG. In the proto20 initial-layout test, with all MOS bodies visible,
+the existing layout verifier reports 17/20 exact before optional label repair
+and 19/20 after; **one short remains**. This result is separate from the relaxed
+body-hidden 20/20 check. Final SVG verification is still not implemented.

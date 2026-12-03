@@ -87,3 +87,56 @@ Do not treat this as a drop-in production replacement before team review.
 
 These drawings are generated examples, not independently verified final
 schematics. See the test conditions and caveats in [CHANGES.md](CHANGES.md).
+
+## Optional short repair with explicit net labels
+
+The ordinary `Env.route` still changes wires only. For a separate, explicitly
+opted-in presentation edit, `repair_shorts_with_labels` can replace a problematic
+wire with same-net labels on its surviving attachments. It first checks the
+existing layout verifier and rejects candidates with new connection problems or
+worse hard metrics. It returns a new layout and a list of changes; it does not
+mutate the input. Check `env.verify(n, fixed).exact` and `.shorts` after calling
+it, as it may leave a short unresolved.
+
+```python
+from circuitviz.label_repair import repair_shorts_with_labels
+fixed, changes = repair_shorts_with_labels(netlist, routed_layout)
+```
+
+Example and 20-case benchmark:
+
+```bash
+python examples/alessio/repair_shorts.py "$TEAM_CODE/data/subsets/proto20/spice/ag-734.sp"
+python examples/alessio/benchmark_label_repair.py "$TEAM_CODE/data/subsets/proto20/spice" --out result/label-benchmark --render
+```
+
+See [routing and rendering review](ROUTING_RENDERING_REVIEW.md), including the
+experimental results, measured tradeoffs and remaining verification gaps.
+
+## Four-terminal MOS mode
+
+The team's current first-version plan requires MOS body pins to be shown and
+verified. Prepare them explicitly **before** routing, then use the strict renderer:
+
+```python
+from circuitviz.alessio import SchemdrawEnv, prepare_mos_bodies
+layout = prepare_mos_bodies(netlist, layout)  # copy; raises if D/G/S/B is missing
+v = SchemdrawEnv(require_mos_bodies=True)
+routed = v.route(netlist, layout)
+verdict = v.verify(netlist, routed)  # inspect exact and shorts
+v.render(netlist, routed, 'result.svg')
+```
+
+`require_mos_bodies=True` refuses to render a MOS with a missing or hidden body;
+it does **not** itself check the final SVG or guarantee that routing passed.
+The example script requires an exact layout match before writing an SVG:
+
+```bash
+python examples/alessio/render_four_terminal.py
+python examples/alessio/render_four_terminal.py --spice "$TEAM_CODE/data/subsets/proto20/spice/ag-734.sp" --repair-short-labels
+python examples/alessio/benchmark_label_repair.py "$TEAM_CODE/data/subsets/proto20/spice" --four-terminal --render
+```
+
+The optional `--repair-short-labels` explicitly changes presentation labels and
+should only be used when permitted by the team workflow. See the updated
+[review](ROUTING_RENDERING_REVIEW.md) for the four-terminal results and gaps.
