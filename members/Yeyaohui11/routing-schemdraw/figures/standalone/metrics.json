@@ -1,0 +1,9 @@
+{
+  "wire_length_grid_units": 20,
+  "route_bends_per_branch": 0,
+  "wire_crossings_between_nets": 0,
+  "device_body_overlaps": 0,
+  "wire_through_device_body": 0,
+  "label_overlaps": null,
+  "note": "Zero collision counts follow from router constraints on successfully routed inputs; label overlap is not measured. Bends count per routed branch, not a minimized net topology."
+}

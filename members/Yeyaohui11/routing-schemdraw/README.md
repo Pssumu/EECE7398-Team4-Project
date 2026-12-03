@@ -72,3 +72,17 @@ visibility convention needs agreement; new metrics and Alessio's existing
 recommendations currently use different definitions; text bounds are estimates;
 unsupported symbols raise errors. Seven alternative orders also increase runtime.
 Do not treat this as a drop-in production replacement before team review.
+
+## Included example drawings
+
+- [Standalone differential-pair SVG](figures/standalone/schematic.svg), with its
+  [routing data](figures/standalone/routes.json) and [metrics](figures/standalone/metrics.json).
+- Five-transistor OTA in [SVG](figures/ota/five_t_ota.svg) and
+  [PNG](figures/ota/five_t_ota.png); the [pipeline SVG](figures/ota/pipeline.svg)
+  is from a limited L1/L2 smoke run.
+- Circuit `ag-142` with the original router: [SVG](figures/comparison/ag-142-before.svg)
+  / [PNG](figures/comparison/ag-142-before.png); with the experimental router:
+  [SVG](figures/comparison/ag-142-after.svg) / [PNG](figures/comparison/ag-142-after.png).
+
+These drawings are generated examples, not independently verified final
+schematics. See the test conditions and caveats in [CHANGES.md](CHANGES.md).

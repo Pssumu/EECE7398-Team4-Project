@@ -54,3 +54,11 @@ pixel-level SVG measurement.
 2. Align metric and text conventions with Alessio's recommendations and gates.
 3. Evaluate the full L1/L2 pipeline on more circuits with independent metrics,
    runtime measurements and human inspection. Investigate the remaining shorts.
+
+## Generated drawing examples
+
+The `figures/` directory contains our generated standalone differential pair,
+Alessio-interface five-transistor OTA and pipeline examples, and before/after
+`ag-142` pictures in SVG/PNG. These supplement the runnable scripts and metrics;
+they do not change the team's default renderer or demonstrate final SVG
+connectivity verification.

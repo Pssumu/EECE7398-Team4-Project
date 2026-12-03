@@ -1,0 +1,525 @@
+{
+  "format": "circuitviz-routes-v1",
+  "devices": [
+    {
+      "id": "R1",
+      "type": "R",
+      "position": [
+        4,
+        2
+      ],
+      "pins": [
+        {
+          "name": "1",
+          "net": "VDD",
+          "point": [
+            4,
+            0
+          ],
+          "device": "R1"
+        },
+        {
+          "name": "2",
+          "net": "OUTP",
+          "point": [
+            4,
+            4
+          ],
+          "device": "R1"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "type": "R",
+      "position": [
+        14,
+        2
+      ],
+      "pins": [
+        {
+          "name": "1",
+          "net": "VDD",
+          "point": [
+            14,
+            0
+          ],
+          "device": "R2"
+        },
+        {
+          "name": "2",
+          "net": "OUTN",
+          "point": [
+            14,
+            4
+          ],
+          "device": "R2"
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "type": "NMOS",
+      "position": [
+        4,
+        9
+      ],
+      "pins": [
+        {
+          "name": "D",
+          "net": "OUTP",
+          "point": [
+            4,
+            7
+          ],
+          "device": "M1"
+        },
+        {
+          "name": "G",
+          "net": "INP",
+          "point": [
+            2,
+            9
+          ],
+          "device": "M1"
+        },
+        {
+          "name": "S",
+          "net": "TAIL",
+          "point": [
+            4,
+            11
+          ],
+          "device": "M1"
+        },
+        {
+          "name": "B",
+          "net": "VSS",
+          "point": [
+            6,
+            9
+          ],
+          "device": "M1"
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "type": "NMOS",
+      "position": [
+        14,
+        9
+      ],
+      "pins": [
+        {
+          "name": "D",
+          "net": "OUTN",
+          "point": [
+            14,
+            7
+          ],
+          "device": "M2"
+        },
+        {
+          "name": "G",
+          "net": "INN",
+          "point": [
+            12,
+            9
+          ],
+          "device": "M2"
+        },
+        {
+          "name": "S",
+          "net": "TAIL",
+          "point": [
+            14,
+            11
+          ],
+          "device": "M2"
+        },
+        {
+          "name": "B",
+          "net": "VSS",
+          "point": [
+            16,
+            9
+          ],
+          "device": "M2"
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "type": "NMOS",
+      "position": [
+        9,
+        17
+      ],
+      "pins": [
+        {
+          "name": "D",
+          "net": "TAIL",
+          "point": [
+            9,
+            15
+          ],
+          "device": "M3"
+        },
+        {
+          "name": "G",
+          "net": "VBIAS",
+          "point": [
+            7,
+            17
+          ],
+          "device": "M3"
+        },
+        {
+          "name": "S",
+          "net": "VSS",
+          "point": [
+            9,
+            19
+          ],
+          "device": "M3"
+        },
+        {
+          "name": "B",
+          "net": "VSS",
+          "point": [
+            11,
+            17
+          ],
+          "device": "M3"
+        }
+      ]
+    }
+  ],
+  "nets": {
+    "INN": {
+      "kind": "wire",
+      "pins": [
+        [
+          12,
+          9
+        ]
+      ],
+      "segments": []
+    },
+    "INP": {
+      "kind": "wire",
+      "pins": [
+        [
+          2,
+          9
+        ]
+      ],
+      "segments": []
+    },
+    "OUTN": {
+      "kind": "wire",
+      "pins": [
+        [
+          14,
+          4
+        ],
+        [
+          14,
+          7
+        ]
+      ],
+      "segments": [
+        [
+          [
+            14,
+            4
+          ],
+          [
+            14,
+            5
+          ]
+        ],
+        [
+          [
+            14,
+            5
+          ],
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          [
+            14,
+            6
+          ],
+          [
+            14,
+            7
+          ]
+        ]
+      ]
+    },
+    "OUTP": {
+      "kind": "wire",
+      "pins": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "segments": [
+        [
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        [
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ]
+        ]
+      ]
+    },
+    "TAIL": {
+      "kind": "wire",
+      "pins": [
+        [
+          4,
+          11
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          9,
+          15
+        ]
+      ],
+      "segments": [
+        [
+          [
+            4,
+            11
+          ],
+          [
+            5,
+            11
+          ]
+        ],
+        [
+          [
+            5,
+            11
+          ],
+          [
+            6,
+            11
+          ]
+        ],
+        [
+          [
+            6,
+            11
+          ],
+          [
+            7,
+            11
+          ]
+        ],
+        [
+          [
+            7,
+            11
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        [
+          [
+            8,
+            11
+          ],
+          [
+            9,
+            11
+          ]
+        ],
+        [
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ]
+        ],
+        [
+          [
+            9,
+            11
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        [
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ]
+        ],
+        [
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            14
+          ]
+        ],
+        [
+          [
+            9,
+            14
+          ],
+          [
+            9,
+            15
+          ]
+        ],
+        [
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            11
+          ]
+        ],
+        [
+          [
+            11,
+            11
+          ],
+          [
+            12,
+            11
+          ]
+        ],
+        [
+          [
+            12,
+            11
+          ],
+          [
+            13,
+            11
+          ]
+        ],
+        [
+          [
+            13,
+            11
+          ],
+          [
+            14,
+            11
+          ]
+        ]
+      ]
+    },
+    "VBIAS": {
+      "kind": "label",
+      "pins": [
+        [
+          7,
+          17
+        ]
+      ],
+      "segments": []
+    },
+    "VDD": {
+      "kind": "label",
+      "pins": [
+        [
+          4,
+          0
+        ],
+        [
+          14,
+          0
+        ]
+      ],
+      "segments": []
+    },
+    "VSS": {
+      "kind": "label",
+      "pins": [
+        [
+          6,
+          9
+        ],
+        [
+          16,
+          9
+        ],
+        [
+          9,
+          19
+        ],
+        [
+          11,
+          17
+        ]
+      ],
+      "segments": []
+    }
+  },
+  "metrics": {
+    "wire_length_grid_units": 20,
+    "route_bends_per_branch": 0,
+    "wire_crossings_between_nets": 0,
+    "device_body_overlaps": 0,
+    "wire_through_device_body": 0,
+    "label_overlaps": null,
+    "note": "Zero collision counts follow from router constraints on successfully routed inputs; label overlap is not measured. Bends count per routed branch, not a minimized net topology."
+  }
+}
