@@ -24,6 +24,11 @@ Entry template:
 
 ## Log
 
+### 2026-12-03 · Yaohui Ye: connect model L1/L2 to formal delivery
+- Add an opt-in Claude model mode to the existing formal SPICE/Schemdraw delivery, retaining the rule and no-optimization modes, stage gates and original-truth IR/SVG acceptance. Record stage attempts and model usage; report model failures rather than silently claiming model execution.
+- Exercise all three actual model-agent interfaces with a fake client and the real parser, router and delivery, including a failure case. Document the PNG/SVG difference and the remaining real-account evaluation.
+- Files: `scripts/deliver_schematic.py`, `tests/test_model_delivery.py`, `模型对接与验证_CN.md`, `README.md`.
+
 ### 2026-12-03 · Yaohui Ye: opt-in complex-circuit congestion recovery
 - Add an experimental fallback that widens the layout, builds verified same-net label connections, then restores safe wire routes under readability limits. It is only attempted after the normal delivery candidates fail and must pass both layout and actual SVG acceptance.
 - Expose `--recover-congestion` in the single-circuit and batch tools. Add `label_recovery` as a possible `delivered_from` value; downstream manifest readers must handle it.
