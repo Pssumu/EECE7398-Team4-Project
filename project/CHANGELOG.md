@@ -24,6 +24,11 @@ Entry template:
 
 ## Log
 
+### 2026-12-03 · Yaohui Ye: cross-computer model testing guide
+- Add English setup, live model testing, result interpretation and troubleshooting instructions for the formal L1/L2 delivery path.
+- Restore the documented `scripts/claude_account.py` entry point by delegating to the existing account helper, so its status/login commands can actually be run.
+- Files: `MODEL_TESTING_EN.md`, `scripts/claude_account.py`, `README.md`.
+
 ### 2026-12-03 · Yaohui Ye: align formal delivery with proposal stages
 - Change the formal single and batch delivery defaults to Claude L1/L2; preserve explicit rule and baseline modes. Model requests have bounded retries and a clearly reported, dual-verified baseline fallback. Batch manifests add mode and fallback-reason columns; the delivery manifest distinguishes requesting optimization from selecting a changed layout.
 - Rasterize model pictures from the formal SVG; require original-truth IR plus actual SVG acceptance at intermediate gates; save stage JSON, verification reports and iteration logs. Existing generic pipeline calls keep their previous gate unless strict formal mode is selected.
