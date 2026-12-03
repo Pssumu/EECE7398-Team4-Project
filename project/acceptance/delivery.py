@@ -1,8 +1,8 @@
 """Select only a drawing whose exported Layout and actual SVG both pass.
 
 Callers supply candidates in preference order, normally final, last_ok,
-baseline. A candidate's name describes its real origin; this module never
-invents an intermediate layout. The destination must be a new empty directory.
+baseline and optionally label_recovery. A candidate's name describes its real
+origin; this module never invents a layout. The destination must be empty.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def deliver_verified(truth, netlist, candidates, env, out_dir):
     manifest={'delivered_from':'none','drawing':None,'ir_status':'unverifiable',
               'svg_status':'unverifiable','attempts':attempts}
     for index,(origin,layout) in enumerate(candidates):
-        if origin not in ('final','last_ok','baseline'):
+        if origin not in ('final','last_ok','baseline','label_recovery'):
             raise ValueError(f'unknown delivery origin: {origin!r}')
         exported,merged=merge_overlaps(layout)
         report=verify_layout(truth,exported,n=netlist)

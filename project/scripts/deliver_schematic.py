@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 import time
+import tempfile
 
 PROJECT=Path(__file__).resolve().parents[1]
 REPO=PROJECT.parent
@@ -24,9 +25,14 @@ def main(argv=None):
     p.add_argument('spice',type=Path)
     p.add_argument('--out',type=Path,required=True,help='New or empty output directory')
     p.add_argument('--optimize',action='store_true',help='One bounded rule-based L1/L2 round')
+    p.add_argument('--recover-congestion',action='store_true',
+                   help='Opt in to wider placement and net-label fallback after normal delivery fails')
+    p.add_argument('--recovery-max-crossings',type=int,default=20,
+                   help='Maximum crossings in experimental fallback (default: 20)')
     a=p.parse_args(argv)
     if a.out.exists() and (not a.out.is_dir() or any(a.out.iterdir())):
         p.error('--out must be empty')
+    if a.recovery_max_crossings<0: p.error('--recovery-max-crossings must be nonnegative')
     start=time.monotonic()
     options={}
     if a.optimize:
@@ -45,7 +51,27 @@ def main(argv=None):
             candidates.append(('last_ok',result.pipeline.l1.layout))
         if result.pipeline.placed not in [layout for _,layout in candidates]:
             candidates.append(('baseline',result.pipeline.placed))
+        recovery=None
+        if a.recover_congestion:
+            # Only change placement / add net labels after the ordinary final,
+            # last_ok and baseline candidates have all failed dual acceptance.
+            with tempfile.TemporaryDirectory(prefix='normal-delivery-') as td:
+                ordinary=deliver_verified(result.truth,result.netlist,candidates,env,Path(td)/'check')
+            if ordinary['delivered_from']=='none':
+                from circuitviz.congestion_recovery import RecoveryUnavailable, recover_congestion
+                try:
+                    recovered,recovery=recover_congestion(result.truth,result.netlist,result.pipeline.placed,env,
+                                                          structure=result.pipeline.structure,
+                                                          max_crossings=a.recovery_max_crossings)
+                    candidates.append(('label_recovery',recovered))
+                    recovery['status']='candidate_verified'
+                except RecoveryUnavailable as exc:
+                    recovery={'status':'unavailable','reason':str(exc)}
+            else:
+                recovery={'status':'not_needed'}
         manifest=deliver_verified(result.truth,result.netlist,candidates,env,a.out)
+        if recovery is not None:
+            manifest['congestion_recovery']=recovery
     except (OSError,ValueError,RuntimeError) as exc:
         a.out.mkdir(parents=True,exist_ok=True)
         manifest={'delivered_from':'none','drawing':None,'ir_status':'unverifiable',

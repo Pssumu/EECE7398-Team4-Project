@@ -56,6 +56,12 @@ legacy `require_mos_bodies=True` option remains available when every MOS body
 must be drawn. SVG and PNG are different renderer paths; validate the exact SVG
 you plan to deliver. Current SVG acceptance has documented limitations.
 
+For congested circuits the shared delivery CLI also supports an **opt-in**
+`--recover-congestion` fallback. It can widen placement and replace some wires
+with same-name net labels, then checks both the layout and the actual SVG. See
+`project/复杂电路布线优化_CN.md` for reproduction, metrics and readability
+tradeoffs; it is not the default router or a held-out benchmark.
+
 ```bash
 python -m unittest discover -s tests -v
 python examples/alessio/run_five_t_ota.py

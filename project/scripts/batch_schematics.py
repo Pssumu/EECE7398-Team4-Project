@@ -14,10 +14,13 @@ def main(argv=None):
     p.add_argument('--out',type=Path,required=True,help='New or empty output directory')
     p.add_argument('--timeout',type=float,default=60)
     p.add_argument('--optimize',action='store_true',help='One bounded L1/L2 round per case')
+    p.add_argument('--recover-congestion',action='store_true',help='Opt in to experimental label-based recovery')
+    p.add_argument('--recovery-max-crossings',type=int,default=20)
     a=p.parse_args(argv)
     if not a.inputs.is_dir(): p.error('inputs must be a directory')
     if a.out.exists() and (not a.out.is_dir() or any(a.out.iterdir())): p.error('--out must be empty')
     if a.timeout<=0: p.error('--timeout must be positive')
+    if a.recovery_max_crossings<0: p.error('--recovery-max-crossings must be nonnegative')
     files=sorted(x for x in a.inputs.iterdir() if x.is_file() and x.suffix.lower() in ('.sp','.spi','.cir'))
     if not files: p.error('no .sp, .spi or .cir files found')
     if len({x.stem.casefold() for x in files})!=len(files): p.error('input stems must be unique')
@@ -28,6 +31,8 @@ def main(argv=None):
         case=a.out/source.stem
         command=[sys.executable,str(runner),str(source),'--out',str(case)]
         if a.optimize: command.append('--optimize')
+        if a.recover_congestion:
+            command.extend(['--recover-congestion','--recovery-max-crossings',str(a.recovery_max_crossings)])
         start=time.monotonic()
         try:
             result=subprocess.run(command,capture_output=True,text=True,timeout=a.timeout)
@@ -46,7 +51,7 @@ def main(argv=None):
                         if not isinstance(report,dict): report={}
                     except (OSError,ValueError):
                         report={}
-            accepted=(result.returncode==0 and data.get('delivered_from') in ('final','last_ok','baseline')
+            accepted=(result.returncode==0 and data.get('delivered_from') in ('final','last_ok','baseline','label_recovery')
                       and data.get('ir_status')=='pass' and data.get('svg_status')=='pass'
                       and isinstance(attempts,list) and attempts and isinstance(attempts[-1],dict)
                       and attempts[-1].get('origin')==data.get('delivered_from')

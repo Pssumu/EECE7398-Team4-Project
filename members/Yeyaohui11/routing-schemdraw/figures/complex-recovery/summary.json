@@ -1,0 +1,8 @@
+{
+  "total": 12,
+  "delivered": 9,
+  "delivery_rate": 0.75,
+  "dual_acceptance_rate": 0.75,
+  "failed_or_timed_out": 3,
+  "scope": "development batch; no independent-test or human-rating claim"
+}

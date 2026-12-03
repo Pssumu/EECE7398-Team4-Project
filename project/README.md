@@ -43,6 +43,8 @@ For the opt-in Schemdraw dual-verified delivery and isolated batch commands,
 see [中文实现与剩余工作说明](实现与剩余工作_CN.md). The tools keep failure
 reports, never select a drawing unless both layers pass, and do not imply that
 development samples are a held-out evaluation.
+For the opt-in, label-based fallback on congested circuits, see
+[复杂电路布线优化说明](复杂电路布线优化_CN.md).
 
 The old stand-in reader stays for the dataset scripts:
 

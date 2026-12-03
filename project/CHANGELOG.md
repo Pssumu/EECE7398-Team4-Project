@@ -24,6 +24,11 @@ Entry template:
 
 ## Log
 
+### 2026-12-03 · Yaohui Ye: opt-in complex-circuit congestion recovery
+- Add an experimental fallback that widens the layout, builds verified same-net label connections, then restores safe wire routes under readability limits. It is only attempted after the normal delivery candidates fail and must pass both layout and actual SVG acceptance.
+- Expose `--recover-congestion` in the single-circuit and batch tools. Add `label_recovery` as a possible `delivered_from` value; downstream manifest readers must handle it.
+- Files: `acceptance/delivery.py`, `scripts/{deliver_schematic,batch_schematics}.py`, `tests/{test_delivery,test_congestion_cli}.py`, `复杂电路布线优化_CN.md`, `README.md`; renderer and recovery tests remain under `members/Yeyaohui11/routing-schemdraw/`.
+
 ### 2026-12-03 · Yaohui Ye: acceptance edge cases and verified delivery
 - Check label leaders against the complete visible pin segment, and use a bounded exact graph match for chains of interchangeable R/C/L pins when the local reading is insufficient. Preserve conservative failure diagnostics if the bounded search cannot establish a match.
 - Add an opt-in dual-layer delivery selector and isolated per-circuit batch runner with timeout, manifest and explicit `none` on failure; retain the existing default pipeline.

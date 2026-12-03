@@ -62,6 +62,12 @@ def test_svg_failure_falls_back_to_another_verified_candidate(tmp_path,sample):
     assert (out/'drawing.svg').read_text()==(FIX/'expected.svg').read_text()
 
 
+def test_verified_label_recovery_keeps_its_origin(tmp_path,sample):
+    truth,n,layout=sample
+    result=deliver_verified(truth,n,[('label_recovery',layout)],ReferenceRenderer(),tmp_path/'result')
+    assert result['delivered_from']=='label_recovery'
+
+
 def test_existing_output_is_never_overwritten(tmp_path,sample):
     truth,n,layout=sample; (tmp_path/'drawing.svg').write_text('keep')
     with pytest.raises(ValueError,match='must be empty'):
