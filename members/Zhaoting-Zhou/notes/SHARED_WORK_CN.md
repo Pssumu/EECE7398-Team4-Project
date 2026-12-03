@@ -17,11 +17,11 @@ SPICE 网表 → [Zhaoting] 解析 + 适配 → netlist → 结构分析 → 布
 
 | # | 项目 | 主要由谁起草 | 状态 |
 |---|---|---|---|
-| 1 | IR 定稿 | Zhaoting（批准人） | 讨论中（规则已定，待联调后冻结） |
-| 2 | 一页几何和 SVG 约定 | 两人一起 | 讨论中（5 条已定，补充规则和字体基准待定，周三和 Yaohui 过） |
-| 3 | 共用样例 | 两人一起（依赖 2） | 临时版 0.1 已做出（`members/Zhaoting-Zhou/fixtures/`），待 Yaohui 复核 `layout.json`；位置和 `text_clip` 字体基准待确认 |
-| 4 | 真实联调一题 | 两人一起（依赖 1–3） | 未开始 |
-| 5 | 两人的接口 | Zhaoting 起草，Yaohui 确认 | 讨论中（(a) 已定，待 Yaohui 确认；(b) 放到 Z5 前） |
+| 1 | IR 定稿 | Zhaoting（批准人） | 已定，已实现（`project/netlist_ir/`，PR #1）；待第 4 项后半段通过后冻结 1.0 |
+| 2 | 一页几何和 SVG 约定 | 两人一起 | 讨论中（5 条已定并实现，Yaohui 的答复按首版候选实现；SVG 白名单、字体基准、标签引线规则待 Yaohui 确认） |
+| 3 | 共用样例 | 两人一起（依赖 2） | 临时版 0.1 已做出，project 的解析器和适配器重新生成结果一致，两层验证全部符合预期；待 Yaohui 复核 `layout.json`，位置待确认 |
+| 4 | 真实联调一题 | 两人一起（依赖 1–3） | 前半段完成（ag-1605 IR 层 13/13）；后半段等 Yaohui 的 Y3 |
+| 5 | 两人的接口 | Zhaoting 起草，Yaohui 确认 | (a) 已定并实现（报告 0.2，`project/acceptance/`），待 Yaohui 确认；(b) 放到 Z5 前 |
 
 顺序（2026-12-03 Zhaoting 同意）：先定 5(a) → 周三和 Yaohui 过 2 的剩余条目（至少坐标容差）和 3 的位置 → 做 3（Yaohui 同时做 Y3）→ 跑 4。第 4 项分两段：前半段在解析器（`.subckt`、`XM`）和适配器完成后，只跑到 IR 层验证；后半段在 Y3 通过第 3 项样例后跑完整流程，两段都过才冻结。5(b) 放到 Z5 批处理前。
 
@@ -221,7 +221,7 @@ shared_fixture/
 
 **通过后**：IR 冻结为 1.0（对应 `ir_schema.md` 第 1 节说的 M1-D）。之后要做破坏性改动，必须升主版本，并经 Zhaoting 批准。
 
-**选哪一题**：（待定）
+**选哪一题**：ag-1605（`.subckt` + `X1 opamp` 实例 + `.global VDD` + 15 个四端 MOS + 2 个 pnp），2026-12-03 Claude 选定，待 Zhaoting 确认。
 
 **我的想法**：
 
@@ -229,7 +229,8 @@ shared_fixture/
 
 **结果**：
 
-（待填写）
+- 前半段（2026-12-03，`project/scripts/integration_ir_half.py`，替身布线器 MockEnv）：ag-1605 IR 层 **13/13 网精确匹配**；12 个样本里 8 个通过，3 个按规则拒收（四端 npn、JFET、CCCS），tapx4d26wf 14/24 不通过（替身布线器）。
+- 后半段：等 Yaohui 的 Y3（布线 + `SchemdrawEnv` 渲染 + SVG 层）。
 
 ---
 
@@ -310,3 +311,4 @@ shared_fixture/
 - 2026-12-03：第 5 项 (a) 记录 9 条决定（状态 unverifiable、diffs 每条带 layer/severity/stage、两层独立、退出码、只用于最终验收等）；(b) 推迟到 Z5 前；顺序定为 5(a) → 3 → 4（4 分 IR 前半段和完整后半段）（Claude）。
 - 2026-12-03：`code/verify` 报告升到 0.2（diffs、layer/severity/stage、分层原因、退出码 0–3），测试 136 个全部通过；写了给 Yaohui 的对齐清单 [members/Yeyaohui11/YAOHUI_ALIGN_CN.md](../../Yeyaohui11/YAOHUI_ALIGN_CN.md)（Claude）。
 - 2026-12-03：第 3 项样例临时版 0.1 做出：`fixtures/`（five_t_ota ok + 5 个坏样例，ok_body ok + bad_extra_junction），`build.py` / `write_svg.py` 生成，`code/tests/test_fixtures.py` 对照；验证器补上体端 B + M1（`body: implied`、`body_must_be_drawn`、`body_not_on_rail`）。`bad_extra_junction` 放在 ok_body（five_t_ota 布线后没有异网十字）（Claude）。
+- 2026-12-03：第 1–5 项中不需 Yaohui 先确认的部分在 `project/` 实现并提交（PR #1）：解析器、适配器、共用连接点函数、SVG 层验证器（白名单）、正式流程 `run_from_spice`、Alessio 的 8 个更新点；431 个测试通过；Codex 7 轮验收，剩 2 个已知问题暂不修。总结和各自下一步见 [project/change_logs/2026-12-03_shared_work/SUMMARY_CN.md](../../../project/change_logs/2026-12-03_shared_work/SUMMARY_CN.md)；总览表状态已同步（Claude）。
