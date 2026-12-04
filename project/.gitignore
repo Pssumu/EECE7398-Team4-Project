@@ -6,3 +6,5 @@ runs/llm_usage.jsonl
 runs/test_*
 *_new.docx
 ~$*
+# formal batch outputs (scripts/run_batch.py): regenerated, packaged separately for submission
+runs/batch_*/

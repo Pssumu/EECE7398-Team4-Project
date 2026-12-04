@@ -1,0 +1,32 @@
+{
+  "_comment": [
+    "Final-acceptance and delivery settings (Zhaoting's Z4). Written in JSON syntax, which is valid",
+    "YAML 1.2, so it is read with the json module (no YAML library in requirements.txt).",
+    "Read by scripts/run_batch.py (batch timeouts, agents); locked into every batch. Status: DRAFT 0.1, not frozen.",
+    "Decided (SHARED_WORK / work split Z4): only a drawing that passes BOTH layers is delivered;",
+    "chain final -> last_ok -> baseline -> none; failed drawings are kept and labelled.",
+    "Pending (Yaohui, Wednesday): the svg_candidates values below; they mirror what acceptance/svg.py",
+    "does now and are recorded here, not read from here, until they are confirmed and frozen."
+  ],
+  "config_version": "0.1-draft",
+  "delivery": {
+    "_note": "fixed in agents/delivery.py, recorded here only: a drawing written and read back, both layers pass",
+    "chain": ["final", "last_ok", "baseline"],
+    "require": ["ir", "svg"]
+  },
+  "batch": {
+    "stage_timeout_s": 900,
+    "finalize_timeout_s": 180,
+    "agents": "rule"
+  },
+  "svg_candidates": {
+    "_status": "candidate values, pending Yaohui's confirmation (SUMMARY_CN section 6)",
+    "coordinate_tolerance": 1e-6,
+    "font": "DejaVu Sans (matplotlib bundled, Version 2.35)",
+    "font_assumed_is": "warning",
+    "pin_anchor": "outer end of the pin lead",
+    "label_text_max_distance_grid": 1,
+    "rail_port_text_max_distance_grid": 1,
+    "unsupported_svg_features": "unverifiable"
+  }
+}

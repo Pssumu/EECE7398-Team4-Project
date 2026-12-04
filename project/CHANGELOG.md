@@ -24,6 +24,26 @@ Entry template:
 
 ## Log
 
+### 2026-12-03 · Zhaoting Zhou (done by Claude): Z1/Z4/Z5/Z6/Z7 groundwork (not yet approved)
+- Delivery chain `final -> last_ok -> baseline -> none` (`agents/delivery.py`): the stages of `run_pipeline`
+  (same gates and Fallback; tests prove the same handed-on layout, gate rejections included), each stage
+  committed atomically as soon as it exists; every kept candidate is exported, drawn and accepted on its
+  own against the 0.2 truth. Delivery rule fixed in code: a drawing made now, read back, both layers pass,
+  sha256 unchanged. Failed drawings are kept with their reports; a timeout or crash still delivers from
+  the committed stages. Alessio's code unchanged.
+- `scripts/run_batch.py`: immutable lock (inputs copied with sha256, agents, timeouts, config snapshot,
+  code hash, Python and package versions); one permanent folder per attempt and an atomic `current/`
+  pointer; per-step subprocesses with timeouts; one call per batch at a time; draft `manifest.csv`.
+- `agents/eval/report.py`: offline metrics over the whole locked list (IR pass per candidate, delivered
+  recomputed from records, three kinds of fallback, net match with coverage, paired improvements on two
+  metrics by actual stage input/output).
+- `scripts/diff_parsers.py`: Z1 regression against Alessio's original parser (188/189 identical; ag-601
+  unused_port). `agents/eval/strict_match.py`: Z7 exact de-dup on the 0.2 truth plus variant pairs.
+- `acceptance/acceptance.yaml` (JSON syntax, draft 0.1; stage timeout 900 s, Zhaoting's decision D5);
+  `.gitignore`: `runs/batch_*/`.
+- Details: `change_logs/2026-12-03_my_tasks/LOG_CN.md`. Tests: `tests/test_stage_delivery.py` (renamed from test_delivery.py on 2026-12-04),
+  `tests/test_strict_match.py` (469 pass).
+
 ### 2026-12-03 · Zhaoting Zhou (done by Claude): SHARED_WORK summary and known issues
 - `change_logs/2026-12-03_shared_work/SUMMARY_CN.md` / `SUMMARY_EN.md`: what the shared part does, the conventions,
   and each person's next steps. Reports gain a "known issues" section: the 2 findings left from Codex's round-7
