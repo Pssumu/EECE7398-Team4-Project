@@ -19,6 +19,18 @@ report = verify(netlist, layout, svg=None)
 
 ## 1. What it checks
 
+2026-12-03 follow-up: a label leader is checked against the full visible pin
+lead of another drawn electrical piece, not just its outer endpoint. For
+interchangeable R/C/L terminals, when local orientation inference does not
+match the complete pin partition, an exact graph match is attempted with fixed
+device identities, fixed polarized pins and known net labels. The search is
+bounded (300 graph nodes and 10,000 feasibility checks); if it cannot prove a
+match, the original conservative diagnostics are retained, so some large or
+ambiguous but valid drawings may still be rejected. This is not a guarantee
+that all passive chains can be resolved within the bound.
+The leader-contact test uses line centre geometry; stroke-width clearance for
+nearby but non-intersecting strokes remains a separate readability limitation.
+
 Truth = `netlist.json` (IR v0, checked with `ir.check` first). The drawing's connectivity
 is rebuilt **only from geometry and visible text**; the verifier never reads a `net`
 field from the layout (work plan principle 3; a test plants a lying `net` field).

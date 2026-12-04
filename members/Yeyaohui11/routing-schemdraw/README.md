@@ -1,5 +1,13 @@
 # Experimental routing and Schemdraw adapter — Yaohui Ye
 
+**Shared-project update (2026-12-03):** `project/` now contains its own parser,
+shared junction rule and final SVG verifier. `SchemdrawEnv(formal_svg=True)` is
+an opt-in SVG renderer for that interface; see
+[integration results](review-material/PROJECT_INTEGRATION_CN.md). The older
+sections below describe the earlier prototype and remain useful for its legacy
+examples; their statements that the team SVG verifier does not exist are no
+longer current. The formal renderer has not replaced the team default.
+
 This is my routing, readability and rendering prototype for the team project. It
 implements Alessio's `Env` protocol using `Netlist` and `Layout` from
 `members/alemarefanim/agents`. **It is experimental and not wired into the team
@@ -29,6 +37,30 @@ export PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
 The `TEAM_CODE` path points at the sibling `members/alemarefanim/` directory;
 adjust it if the project is relocated. The environment stays local and should
 not be committed.
+
+For the current shared-project interface instead, from this directory:
+
+```bash
+export TEAM_CODE="$(cd ../../../project && pwd)"
+export PYTHONPATH="$TEAM_CODE:$PWD"
+python -m unittest discover -s tests -v
+python examples/alessio/run_formal_integration.py --optimize --out result/formal-ag1605
+```
+
+The output directory must be empty. The script writes the source truth, adapted
+netlist, exported layout, Schemdraw SVG, acceptance report and run metadata. A
+failure before acceptance is recorded in `failure.json`; it does not count as a
+passed image. The optional optimization is a bounded, rule-based smoke run.
+The experimental formal SVG uses the shared B + M1 layout and verifier; the
+legacy `require_mos_bodies=True` option remains available when every MOS body
+must be drawn. SVG and PNG are different renderer paths; validate the exact SVG
+you plan to deliver. Current SVG acceptance has documented limitations.
+
+For congested circuits the shared delivery CLI also supports an **opt-in**
+`--recover-congestion` fallback. It can widen placement and replace some wires
+with same-name net labels, then checks both the layout and the actual SVG. See
+`project/复杂电路布线优化_CN.md` for reproduction, metrics and readability
+tradeoffs; it is not the default router or a held-out benchmark.
 
 ```bash
 python -m unittest discover -s tests -v

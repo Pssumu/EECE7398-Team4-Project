@@ -1,0 +1,13 @@
+source,status,delivered_from,ir_status,svg_status,nets_matched,nets_total,warning_count,drawing,elapsed_seconds,failure_reason
+ag-1605.spi,delivered,final,pass,pass,13,13,4,ag-1605/drawing.svg,1.09,
+ag-1635.spi,delivered,final,pass,pass,15,15,4,ag-1635/drawing.svg,1.241,
+amsnet-749.spi,delivered,final,pass,pass,5,5,0,amsnet-749/drawing.svg,0.667,
+amsnet-771.spi,delivered,final,pass,pass,4,4,2,amsnet-771/drawing.svg,0.649,
+ar-3919.spi,delivered,final,pass,pass,7,7,8,ar-3919/drawing.svg,0.651,
+ar-3999.spi,failed,none,unverifiable,unverifiable,,,,,0.545,"XQ1 (line 5, subckt dut): 4-pin BJT (substrate pin s); v1 draws only C B E"
+dtdv69ap92.spi,delivered,final,pass,pass,13,13,4,dtdv69ap92/drawing.svg,0.695,
+i2n-1040.spi,failed,none,unverifiable,unverifiable,,,,,0.549,"J1 (line 6, subckt dut): JFET; not in the v1 device set"
+i2n-236.spi,failed,none,unverifiable,unverifiable,,,,,0.542,"F1 (line 3, subckt dut): CCCS (F); not in the v1 device set"
+kcenscf4hr.spi,delivered,final,pass,pass,8,8,4,kcenscf4hr/drawing.svg,0.72,
+pazc8qrrzy.spi,delivered,final,pass,pass,8,8,4,pazc8qrrzy/drawing.svg,0.728,
+tapx4d26wf.spi,delivered,label_recovery,pass,pass,24,24,2,tapx4d26wf/drawing.svg,16.229,

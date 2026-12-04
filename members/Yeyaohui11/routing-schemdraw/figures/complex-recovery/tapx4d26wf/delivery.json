@@ -1,0 +1,148 @@
+{
+  "delivered_from": "label_recovery",
+  "drawing": "drawing.svg",
+  "ir_status": "pass",
+  "svg_status": "pass",
+  "attempts": [
+    {
+      "origin": "final",
+      "overlaps_merged": 19,
+      "ir_status": "fail",
+      "svg_status": "unverifiable",
+      "reason": null,
+      "report": "attempt-00-final.json"
+    },
+    {
+      "origin": "label_recovery",
+      "overlaps_merged": 0,
+      "ir_status": "pass",
+      "svg_status": "pass",
+      "reason": null,
+      "report": "attempt-01-label_recovery.json"
+    }
+  ],
+  "congestion_recovery": {
+    "method": "label_recovery",
+    "scale": 2,
+    "crossing_limit": 20,
+    "labels": 46,
+    "wires": 94,
+    "metrics": {
+      "crossings": 19.0,
+      "net_contacts": 0.0,
+      "through_symbols": 0.0,
+      "device_overlaps": 0.0,
+      "wire_length": 2076.0,
+      "bends": 13.0,
+      "label_clashes": 0.0,
+      "text_clashes": 0.0,
+      "area": 13855.510594167426
+    },
+    "structural_before": {
+      "SYM": 0,
+      "GRP": 0
+    },
+    "structural_after": {
+      "SYM": 0,
+      "GRP": 0
+    },
+    "nets": [
+      {
+        "net": "VSS",
+        "status": "wire_restored"
+      },
+      {
+        "net": "c1a",
+        "status": "wire_restored"
+      },
+      {
+        "net": "c1b",
+        "status": "wire_restored"
+      },
+      {
+        "net": "c2a",
+        "status": "wire_restored"
+      },
+      {
+        "net": "ctrl_a",
+        "status": "wire_restored"
+      },
+      {
+        "net": "ctrl_b",
+        "status": "wire_restored"
+      },
+      {
+        "net": "hold_a",
+        "status": "wire_restored"
+      },
+      {
+        "net": "hold_b",
+        "status": "readability_rejected"
+      },
+      {
+        "net": "inn",
+        "status": "wire_restored"
+      },
+      {
+        "net": "inp",
+        "status": "wire_restored"
+      },
+      {
+        "net": "intn",
+        "status": "wire_restored"
+      },
+      {
+        "net": "intp",
+        "status": "wire_restored"
+      },
+      {
+        "net": "net0",
+        "status": "readability_rejected"
+      },
+      {
+        "net": "net1",
+        "status": "wire_restored"
+      },
+      {
+        "net": "net2",
+        "status": "readability_rejected"
+      },
+      {
+        "net": "net3",
+        "status": "readability_rejected"
+      },
+      {
+        "net": "net4",
+        "status": "readability_rejected"
+      },
+      {
+        "net": "net5",
+        "status": "wire_restored"
+      },
+      {
+        "net": "vcm",
+        "status": "readability_rejected"
+      },
+      {
+        "net": "vin",
+        "status": "wire_restored"
+      },
+      {
+        "net": "vip",
+        "status": "wire_restored"
+      },
+      {
+        "net": "vn",
+        "status": "readability_rejected"
+      },
+      {
+        "net": "vp",
+        "status": "wire_restored"
+      }
+    ],
+    "status": "candidate_verified"
+  },
+  "source": "tapx4d26wf.spi",
+  "optimized": false,
+  "elapsed_seconds": 15.702
+}

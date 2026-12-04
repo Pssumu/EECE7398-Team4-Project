@@ -4,7 +4,6 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from unittest.mock import patch
 
 try:
     from agents.examples import five_t_ota
@@ -72,16 +71,20 @@ class AlessioIntegrationTests(unittest.TestCase):
                             ET.parse(out)
 
     def test_voltage_source_positive_end_and_unsupported_device(self):
-        class FakeElement:
-            def at(self, point): self.start=point; return self
-            def to(self, point): self.end=point; return self
-        class FakeDrawing:
-            def add(self, item): self.item=item
-        drawing=FakeDrawing()
-        with patch('circuitviz.alessio.elm.SourceV', FakeElement):
-            _symbol(drawing, Device('V1',DeviceType.VSOURCE,{'P':'plus','N':'minus'}), Placement('V1',0,0))
-        self.assertEqual(drawing.item.start, (0,-2))
-        self.assertEqual(drawing.item.end, (0,2))  # positive end in Schemdraw
+        import schemdraw
+        from agents.ir import pin_position
+        for mirror in Mirror:
+            for rotation in (0,90,180,270):
+                with self.subTest(mirror=mirror,rotation=rotation):
+                    drawing=schemdraw.Drawing(show=False)
+                    device=Device('V1',DeviceType.VSOURCE,{'P':'plus','N':'minus'})
+                    placement=Placement('V1',0,0,rotation=rotation,mirror=mirror)
+                    _symbol(drawing,device,placement)
+                    anchors=drawing.elements[0].absanchors
+                    for anchor,pin in (('start','N'),('end','P')):
+                        x,y=pin_position(placement,device.type,pin)
+                        self.assertAlmostEqual(anchors[anchor][0],x)
+                        self.assertAlmostEqual(anchors[anchor][1],-y)
         n=Netlist('bad',[Device('X1',DeviceType.SUBCKT,{'P0':'a'})])
         with tempfile.TemporaryDirectory() as td:
             with self.assertRaisesRegex(ValueError, 'unsupported'):

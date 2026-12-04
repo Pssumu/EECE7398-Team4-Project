@@ -912,7 +912,7 @@ def _roleless_must_not_touch(dr, wires, dots, points) -> None:
 
 
 def read_svg(text: str, layout: Layout):
-    """SVG -> (Layout of what is drawn, errors, warnings, leaders). layout = the verifier's Layout
+    """SVG -> (drawn Layout, errors, warnings, label leaders, visible pin leads). layout is the verifier's Layout
     (pin positions after placement), used to check pin anchors."""
     dr = _Drawing(text, getattr(layout, "grid", None))
     errors, warnings = dr.errors, dr.warnings
@@ -1120,7 +1120,11 @@ def read_svg(text: str, layout: Layout):
     drawn = Layout({k: {"type": v["type"], "polarity": v.get("polarity"), "body": v["body"], "pins": v["pins"]}
                     for k, v in devices.items()},
                    wires, junctions, labels)
-    return drawn, errors, warnings, leaders
+    # Keep the complete painted lead, not only its outer anchor: a label
+    # leader can touch another net midway along the visible pin line.
+    pin_leads = [(dev, pin, eid, (x1 / G, y1 / G), (x2 / G, y2 / G))
+                 for dev, pin, eid, (x1, y1, x2, y2) in leads if dev in drawn.devices]
+    return drawn, errors, warnings, leaders, pin_leads
 
 
 def _arms(p, wires):
@@ -1155,7 +1159,7 @@ def _seg_touch(p, q, a, b) -> bool:
 
 def svg_layer(netlist: dict, layout: Layout, svg_text: str) -> tuple[list[dict], list[dict], dict]:
     """(errors, warnings, metrics) of the SVG layer; raises SVGError if it cannot be judged."""
-    drawn, errors, warnings, leaders = read_svg(svg_text, layout)
+    drawn, errors, warnings, leaders, pin_leads = read_svg(svg_text, layout)
     # a MOS or BJT with a known polarity must be drawn with it: a generic data-type cannot be checked
     # (Codex re-review round 5, finding 3)
     for d in netlist["devices"]:
@@ -1213,8 +1217,8 @@ def svg_layer(netlist: dict, layout: Layout, svg_text: str) -> tuple[list[dict],
                or any(_seg_touch(w.a, w.b, anchor, anchor) for w in drawn.wires if w.id in g["wires"])]
         own_wires = {w for g in own for w in g["wires"]}
         hit = [w.id for w in drawn.wires if w.id not in own_wires and _seg_touch(anchor, far, w.a, w.b)]
-        hit += [f"{d}.{pin}" for d, v in drawn.devices.items() for pin, at in v["pins"].items()
-                if at != anchor and _seg_touch(anchor, far, at, at)
+        hit += [f"{d}.{pin}" for d, pin, _, start, end in pin_leads
+                if _seg_touch(anchor, far, start, end)
                 and not any((d, pin) in g["pins"] for g in own)]
         hit += [f"dot {p}" for p in drawn.junctions if p != anchor and _seg_touch(anchor, far, p, p)]
         if hit:

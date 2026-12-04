@@ -33,8 +33,28 @@ One netlist through the formal flow (2026-12-03: 0.2 truth -> adapter -> stages 
     python -m acceptance netlist.json layout.json [--svg drawing.svg] -o report.json   # final check, both layers
     python scripts/integration_ir_half.py                     # SHARED_WORK item 4, first half (ag-1605 + samples)
 
-or from Python, `agents.pipeline.run_from_spice` (see its docstring). The old stand-in reader stays for the
-dataset scripts:
+or from Python, `agents.pipeline.run_from_spice` (see its docstring).
+
+When `run_from_spice` renders a `.svg` through its `picture` argument and no explicit `svg` was supplied,
+the report checks that exact generated SVG as well as the exported layout. Inspect both statuses; a
+generated picture is not automatically an accepted drawing.
+
+For the opt-in Schemdraw dual-verified delivery and isolated batch commands,
+see [中文实现与剩余工作说明](实现与剩余工作_CN.md). The tools keep failure
+reports, never select a drawing unless both layers pass, and do not imply that
+development samples are a held-out evaluation.
+For the opt-in, label-based fallback on congested circuits, see
+[复杂电路布线优化说明](复杂电路布线优化_CN.md).
+For the Claude L1/L2 integration, prerequisites and limitations, see
+[模型对接与验证说明](模型对接与验证_CN.md).
+For an English, step-by-step live model test on another computer, see
+[Model testing guide](MODEL_TESTING_EN.md).
+The formal single-circuit and batch delivery scripts now default to the Claude L1/L2 mode;
+use `--optimize` for rule agents or `--no-optimize` for the baseline. Model calls may send circuit
+data and consume account usage. Model failure falls back only to a dual-verified baseline and is
+reported in the manifest. See the linked integration note before running, especially for batch runs.
+
+The old stand-in reader stays for the dataset scripts:
 
     python -m agents.spice data/verified93/spice/ag-142.sp -o netlist.json
 

@@ -41,7 +41,7 @@ class SharedFixtureTests(unittest.TestCase):
         self.assertNotEqual(good.getroot().get('viewBox'),cropped.getroot().get('viewBox'))
         self.assertEqual(cropped.getroot().get('viewBox'),'0 0 1 1')
     def test_zhaoting_draft_geometry_verifier(self):
-        code=Path(agents.__file__).resolve().parent.parent.parent/'Zhaoting-Zhou'/'code'
+        code=Path(__file__).resolve().parents[3]/'Zhaoting-Zhou'/'code'
         if not (code/'verify').exists():self.skipTest('Zhaoting verifier not available')
         sys.path.insert(0,str(code))
         try:
@@ -51,10 +51,10 @@ class SharedFixtureTests(unittest.TestCase):
             bad=json.loads((ROOT/'fault-missing-dot.geometry.json').read_text())
             ok=verify(n,good);fault=verify(n,bad)
             self.assertEqual(ok['ir_status'],'pass')
-            self.assertEqual(ok['nets_matched'],4)
+            self.assertEqual(ok['metrics']['ir']['nets_matched'],4)
             self.assertEqual(ok['svg_status'],'unverifiable')
             self.assertEqual(fault['ir_status'],'fail')
-            self.assertTrue(any(e['type']=='ambiguous_t' for e in fault['errors']))
+            self.assertTrue(any(e['kind']=='ambiguous_t' for e in fault['diffs']))
         finally:
             sys.path.remove(str(code))
 

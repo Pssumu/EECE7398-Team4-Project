@@ -44,6 +44,37 @@ Entry template:
 - Details: `change_logs/2026-12-03_my_tasks/LOG_CN.md`. Tests: `tests/test_stage_delivery.py` (renamed from test_delivery.py on 2026-12-04),
   `tests/test_strict_match.py` (469 pass).
 
+### 2026-12-03 · Yaohui Ye: cross-computer model testing guide
+- Add English setup, live model testing, result interpretation and troubleshooting instructions for the formal L1/L2 delivery path.
+- Restore the documented `scripts/claude_account.py` entry point by delegating to the existing account helper, so its status/login commands can actually be run.
+- Files: `MODEL_TESTING_EN.md`, `scripts/claude_account.py`, `README.md`.
+
+### 2026-12-03 · Yaohui Ye: align formal delivery with proposal stages
+- Change the formal single and batch delivery defaults to Claude L1/L2; preserve explicit rule and baseline modes. Model requests have bounded retries and a clearly reported, dual-verified baseline fallback. Batch manifests add mode and fallback-reason columns; the delivery manifest distinguishes requesting optimization from selecting a changed layout.
+- Rasterize model pictures from the formal SVG; require original-truth IR plus actual SVG acceptance at intermediate gates; save stage JSON, verification reports and iteration logs. Existing generic pipeline calls keep their previous gate unless strict formal mode is selected.
+- Add tests for model and rendering failures, L2 failure, strict short/SVG rejection, retry recovery, trace files and batch fallback reporting. Document the changed defaults, model usage and remaining online evaluation.
+- Files: `agents/{pipeline,formal_support}.py`, `scripts/{deliver_schematic,batch_schematics}.py`, `tests/{test_formal_gate,test_model_delivery,test_batch_delivery,test_congestion_cli}.py`, `requirements.txt`, `README.md`, `模型对接与验证_CN.md`, `复杂电路布线优化_CN.md`, `实现与剩余工作_CN.md`.
+
+### 2026-12-03 · Yaohui Ye: connect model L1/L2 to formal delivery
+- Add an opt-in Claude model mode to the existing formal SPICE/Schemdraw delivery, retaining the rule and no-optimization modes, stage gates and original-truth IR/SVG acceptance. Record stage attempts and model usage; report model failures rather than silently claiming model execution.
+- Exercise all three actual model-agent interfaces with a fake client and the real parser, router and delivery, including a failure case. Document the PNG/SVG difference and the remaining real-account evaluation.
+- Files: `scripts/deliver_schematic.py`, `tests/test_model_delivery.py`, `模型对接与验证_CN.md`, `README.md`.
+
+### 2026-12-03 · Yaohui Ye: opt-in complex-circuit congestion recovery
+- Add an experimental fallback that widens the layout, builds verified same-net label connections, then restores safe wire routes under readability limits. It is only attempted after the normal delivery candidates fail and must pass both layout and actual SVG acceptance.
+- Expose `--recover-congestion` in the single-circuit and batch tools. Add `label_recovery` as a possible `delivered_from` value; downstream manifest readers must handle it.
+- Files: `acceptance/delivery.py`, `scripts/{deliver_schematic,batch_schematics}.py`, `tests/{test_delivery,test_congestion_cli}.py`, `复杂电路布线优化_CN.md`, `README.md`; renderer and recovery tests remain under `members/Yeyaohui11/routing-schemdraw/`.
+
+### 2026-12-03 · Yaohui Ye: acceptance edge cases and verified delivery
+- Check label leaders against the complete visible pin segment, and use a bounded exact graph match for chains of interchangeable R/C/L pins when the local reading is insufficient. Preserve conservative failure diagnostics if the bounded search cannot establish a match.
+- Add an opt-in dual-layer delivery selector and isolated per-circuit batch runner with timeout, manifest and explicit `none` on failure; retain the existing default pipeline.
+- Document implementation, reproduction, current test results and remaining limitations in `实现与剩余工作_CN.md`.
+- Files: `acceptance/{compare,svg,delivery}.py`, `scripts/{deliver_schematic,batch_schematics}.py`, `tests/{test_remaining_acceptance,test_delivery,test_batch_delivery}.py`, `实现与剩余工作_CN.md`, `docs/contracts/verifier.md`, `README.md`.
+
+### 2026-12-03 · Yaohui Ye: inspect the generated SVG in the formal flow
+- When `run_from_spice` generates an SVG and no other SVG was supplied, pass that exact file to final acceptance; previously the picture was generated while the SVG layer was not requested.
+- Files: `agents/pipeline.py`, `tests/test_formal_picture.py`, `README.md`.
+
 ### 2026-12-03 · Zhaoting Zhou (done by Claude): SHARED_WORK summary and known issues
 - `change_logs/2026-12-03_shared_work/SUMMARY_CN.md` / `SUMMARY_EN.md`: what the shared part does, the conventions,
   and each person's next steps. Reports gain a "known issues" section: the 2 findings left from Codex's round-7
