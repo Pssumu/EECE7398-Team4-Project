@@ -24,6 +24,13 @@ Entry template:
 
 ## Log
 
+### 2026-12-04 · Zhaoting Zhou (done by Claude): schemdraw in the shared requirements
+- `scripts/deliver_schematic.py` / `batch_schematics.py` load Yaohui's renderer
+  (`members/Yeyaohui11/routing-schemdraw`), which needs Schemdraw, but `requirements.txt` did not list it: a plain
+  `pip install -r requirements.txt` left the formal delivery unable to run and skipped 2 tests. Add `schemdraw==0.23`
+  (the version pinned in his `requirements-integration.txt`); README notes `pip install pytest` for the tests.
+- Files: `requirements.txt`, `README.md`.
+
 ### 2026-12-03 · Zhaoting Zhou (done by Claude): Z1/Z4/Z5/Z6/Z7 groundwork (not yet approved)
 - Delivery chain `final -> last_ok -> baseline -> none` (`agents/delivery.py`): the stages of `run_pipeline`
   (same gates and Fallback; tests prove the same handed-on layout, gate rejections included), each stage
