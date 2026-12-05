@@ -13,8 +13,9 @@ worse than in the starting layout (the Level 1 output this stage receives; compa
 layout instead would make acceptance depend on the order of edits), and either a symmetry/grouping
 fault is removed or the rubric improves. With `judge` (agents/judge/pairwise.py; None by default) a
 candidate with no rubric gain, but none lost, is also accepted when the vision judge prefers it over
-the current layout in both picture orders. The first accepted candidate becomes the current layout,
-which is always the best so far. After an acceptance the critiques are recomputed; a critique already tried is not tried again.
+the current layout in both picture orders. For each critique, compare the allowed candidates and select
+the best accepted one; `pick="first"` retains the earlier first-accepted behaviour. After an acceptance
+the critiques are recomputed; a critique already tried is not tried again.
 Rejected edit batches and gate decisions can be fed back to refiners that support
 `propose_with_feedback`; other refiners keep the original interface. Critique selection rotates
 between unsuccessful rounds, so a fixed limit does not permanently hide later critiques.
@@ -44,6 +45,7 @@ class LoopConfig:
     max_candidates: int = 4                # per critique
     max_critiques: int | None = None       # critiques tried per pass (each try is a model call with a model refiner)
     gate: GateConfig = field(default_factory=GateConfig)
+    pick: str = "best"                    # best accepted candidate per critique, or first
 
 
 @dataclass
@@ -72,6 +74,9 @@ def ground(critiques: list[Critique], n: Netlist) -> tuple[list[Critique], list[
 def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Critic, refiner: Refiner,
         cfg: LoopConfig = LoopConfig(), log_path: str | Path | None = None, score_fn=None,
         faults_fn=structural_faults, judge=None) -> LoopResult:
+    if cfg.pick not in ('best', 'first'):
+        raise ValueError("L2 pick must be 'best' or 'first'")
+
     def default_score(n_, l_, s_):
         results, total = score_all(n_, l_, s_)
         return total, {cid: r.score for cid, r in results.items()}
@@ -113,6 +118,7 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
                 propose_feedback = getattr(refiner, 'propose_with_feedback', None)
                 candidates = (propose_feedback(c, n, cur, s, list(feedback.get(key, [])))
                               if callable(propose_feedback) else refiner.propose(c, n, cur, s))
+                best = None
                 for edits in candidates[:cfg.max_candidates]:
                     attempts += 1
                     res = apply(edits, n, cur, s, atomic=True)
@@ -137,13 +143,25 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
                         rec["judge"] = judge.last.summary()
                     write({**rec, "score": cs, "faults": cf, "metrics": cm, "decision": d.reason})
                     if d.accepted:
-                        cur, v, m, sc, rules, f = cand, cv, cm, cs, crules, cf
-                        accepted += [edit_to_dict(e) for e in res.applied]
-                        feedback.clear()            # previous rejection reasons belong to the old layout
-                        cursor = 0
-                        hit = improved = True
-                        break
+                        rank = (-sum(cf.get(k, 0) for k in ('SYM', 'GRP')),
+                                cs if cs is not None else float('-inf'),
+                                -cm.get('crossings', 0), -cm.get('wire_length', 0),
+                                -cm.get('bends', 0), -cm.get('area', 0))
+                        if best is None or rank > best[0]:
+                            best = (rank, cand, cv, cm, cs, crules, cf, res.applied, d.reason)
+                        if cfg.pick == 'first':
+                            break
+                        continue
                     feedback.setdefault(key, []).append({'edits': edits, 'reason': d.reason})
+                if best is not None:
+                    _, cur, v, m, sc, rules, f, applied, reason = best
+                    chosen = [edit_to_dict(e) for e in applied]
+                    accepted += chosen
+                    write({'event': 'chosen', 'round': rnd, 'critique': asdict(c),
+                           'edits': chosen, 'decision': reason, 'score': sc, 'metrics': m})
+                    feedback.clear()            # previous rejection reasons belong to the old layout
+                    cursor = 0
+                    hit = improved = True
                 if hit:
                     break                          # recompute the critiques on the new layout
             if not hit:

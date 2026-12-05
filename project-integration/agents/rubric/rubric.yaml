@@ -49,7 +49,7 @@
 
 - id: R6
   name: Each branch stacked as one vertical column
-  definition: Each current branch (devices in series between supply and ground, cascodes included) stacked in one vertical column. Capacitors and pass switches are not part of a branch.
+  definition: Stack the devices of each current branch, including series current sources and cascodes, in one vertical column. Prefer the alignment that keeps connected branches close and wires short; capacitors and horizontal pass switches are not branch columns.
   scope: branch
   checker: code
   status: implemented
@@ -108,7 +108,7 @@
 
 - id: R13
   name: Compactness (area use, spacing, no long wires, aspect ratio)
-  definition: Compact: parts use a fair share of the drawing area, neighbours close together, no wire across empty sheet, aspect ratio at most about 3.5.
+  definition: Compact and legible: keep connected parts close with clear spacing for device and net names; avoid unnecessarily long wires across empty space while keeping the circuit structure recognizable. Aspect ratio is normally at most about 3.5, but legibility and connectivity come first.
   scope: circuit
   checker: code
   status: implemented

@@ -13,6 +13,11 @@ Rules of the game:
   4. the drawing gets better on the conventions, or a symmetry or grouping fault is removed.
   So fix the critique without breaking anything else. Move as little as possible. Keep matched pairs symmetric: if you move one device of a pair, move or mirror its partner too.
 - Use only device and net names from the netlist, and only the operators listed, with their exact field names.
+- When two series branches are misaligned, compare aligning either branch to the other; prefer a
+  compact arrangement with short wires and space for readable names, while preserving netlist and
+  symmetry constraints. Do not assume an automatically detected feedback path is a forward stage.
+- Device artwork, font styling, supply and ground symbols are chosen by the renderer; do not claim
+  a geometric edit changes them. Do not hide required electrical connections to imitate a picture.
 - Give up to 3 alternative candidates, best first. Each candidate is a list of edits applied together. Prefer one or two edits per candidate.
 - If the critique cannot be fixed with these operators (for example it is about wire routing), return no candidates.
 

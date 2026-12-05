@@ -101,3 +101,21 @@ def test_model_prompt_contains_structure_limits_and_bounded_feedback():
                                          Structure(n.name),feedback)==[]
     assert 'PLACE_BIAS is unavailable' in stub.prompt
     assert 'rejected reason 7' in stub.prompt and 'rejected reason 0' not in stub.prompt
+
+
+def test_best_candidate_is_selected_instead_of_first_acceptable():
+    class TwoMoves:
+        def propose(self,c,n,layout,s):
+            return [[{'op':'MOVE','items':['port:BIAS'],'dx':-1,'dy':0}],
+                    [{'op':'MOVE','items':['port:BIAS'],'dx':-2,'dy':0}]]
+    def score(n,layout,s):
+        x=next(p.x for p in layout.ports if p.net=='BIAS')
+        return 0.5 + max(-x,0)*0.1, {}
+    n,s,layout=five_t_ota()
+    first=run(n,layout,s,StableEnv(),OneCritic(),TwoMoves(),LoopConfig(max_rounds=1,pick='first'),
+              score_fn=score,faults_fn=no_faults)
+    best=run(n,layout,s,StableEnv(),OneCritic(),TwoMoves(),LoopConfig(max_rounds=1,pick='best'),
+             score_fn=score,faults_fn=no_faults)
+    assert next(p.x for p in first.layout.ports if p.net=='BIAS')==-1
+    assert next(p.x for p in best.layout.ports if p.net=='BIAS')==-2
+    assert best.score>first.score and best.attempts==2

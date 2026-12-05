@@ -24,6 +24,11 @@ Entry template:
 
 ## Log
 
+### 2026-12-05 · Yaohui Ye: make L2 branch selection more readable
+- Compare accepted L2 candidates per critique and select the best eligible one, favoring structural integrity, rubric score and shorter, simpler wiring; retain `pick="first"` for the previous behavior. Clarify readable branch, current-source and feedback guidance in the L2 rubric and model prompts without weakening electrical gates.
+- Add a reference-inspired circuit, real-SVG connectivity checks and comparison documentation. In a live Claude smoke test no proposed edit passed the gates; local supply/ground symbols still require renderer support. Prompt changes invalidate previous model cache keys.
+- Files: `agents/loop/loop.py`, `agents/rubric/rubric.yaml`, `agents/critic/prompts/critic_system.md`, `agents/refiner/prompts/refiner_system.md`, `tests/test_l2_feedback.py`, `tests/test_l2_reference_style.py`, `tests/data/netlist_ir/l2_reference_style.sp`, `docs/L2_REFERENCE_STYLE.md`. Tests: 499 passed.
+
 ### 2026-12-05 · Yaohui Ye: improve L2 refinement feedback and candidate handling
 - Return bounded rejection feedback to compatible model refiners, explain unavailable `PLACE_BIAS`, rotate limited critiques across unsuccessful rounds, and reject incomplete edit batches atomically without weakening verification gates. Preserve the original refiner interface.
 - Add targeted tests and a documented real-model, single-critique before/after check; mirror the changes in the reorganized `project-integration/` copy. L2 model prompt changes invalidate old response-cache keys.
