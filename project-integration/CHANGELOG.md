@@ -24,6 +24,11 @@ Entry template:
 
 ## Log
 
+### 2026-12-05 · Yaohui Ye: optional clear local ground symbols
+- Add opt-in `--local-ground` delivery: replace eligible ground rails with named local ground symbols only where there is room, retain the original layout as fallback, and require both original-netlist and actual-SVG acceptance. The existing reader checks the visible name and leader; the bars themselves are artwork, not a new verifier schema.
+- Cover multiple symbols, obstructed geometry, SVG failure fallback and CLI delivery; document the post-L2 scope and current limitations.
+- Files: `scripts/delivery/deliver_schematic.py`, `tests/test_local_ground.py`, `docs/LOCAL_GROUND_SYMBOLS.md`, and `members/Yeyaohui11/routing-schemdraw/circuitviz/{formal_svg.py,local_ground.py}`.
+
 ### 2026-12-05 · Yaohui Ye: make L2 branch selection more readable
 - Compare accepted L2 candidates per critique and select the best eligible one, favoring structural integrity, rubric score and shorter, simpler wiring; retain `pick="first"` for the previous behavior. Clarify readable branch, current-source and feedback guidance in the L2 rubric and model prompts without weakening electrical gates.
 - Add a reference-inspired circuit, real-SVG connectivity checks and comparison documentation. In a live Claude smoke test no proposed edit passed the gates; local supply/ground symbols still require renderer support. Prompt changes invalidate previous model cache keys.

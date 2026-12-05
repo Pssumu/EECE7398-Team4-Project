@@ -40,6 +40,8 @@ def main(argv=None):
     p.add_argument('--l2-rounds',type=int,default=2,help='Maximum L2 rounds')
     p.add_argument('--recover-congestion',action='store_true',
                    help='Opt in to wider placement and net-label fallback after normal delivery fails')
+    p.add_argument('--local-ground',action='store_true',
+                   help='Try clear, named local ground symbols; retain the rail if checks fail')
     p.add_argument('--recovery-max-crossings',type=int,default=20,
                    help='Maximum crossings in experimental fallback (default: 20)')
     a=p.parse_args(argv)
@@ -121,7 +123,31 @@ def main(argv=None):
                     recovery={'status':'unavailable','reason':str(exc)}
             else:
                 recovery={'status':'not_needed'}
+        if a.local_ground:
+            from circuitviz.local_ground import GroundStyleEnv, local_ground_candidate
+            styled_env=GroundStyleEnv(env)
+            expanded=[]
+            for origin, layout in candidates:
+                try:
+                    styled, points=local_ground_candidate(result.netlist,layout)
+                except (ValueError, RuntimeError):
+                    styled, points=None, frozenset()
+                if styled is not None:
+                    styled_env.register(styled,points)
+                    expanded.append((origin,styled))
+                expanded.append((origin,layout))
+            candidates=expanded
+            env=styled_env
         manifest=deliver_verified(result.truth,result.netlist,candidates,env,a.out)
+        if a.local_ground:
+            if manifest.get('drawing'):
+                from agents.ir import Layout, load_json
+                delivered=load_json(Layout,a.out/'layout.json')
+                points=styled_env.points_for(delivered)
+            else:
+                points=frozenset()
+            manifest['local_ground']={'requested':True,'applied':bool(points),
+                                      'symbols':len(points)}
         manifest['pipeline']={'blocked_stage':result.pipeline.blocked_stage,
                               'notes':list(result.pipeline.fallback.log)}
         if use_model:

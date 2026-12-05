@@ -1,5 +1,10 @@
 # Yaohui's changes and current results
 
+## Local ground symbols (2026-12-05)
+
+- Opt-in named ground symbols at visible pins, with conservative clearance checks and fallback to the original rail. The shared delivery path independently verifies the resulting IR and actual SVG. SVG acceptance reads the visible net name and leader; the ground bars are artwork rather than a newly recognized SVG schema kind.
+- Reference-inspired test: two local symbols, 6/6 nets passing in both layers; two VDD rail endpoint warnings remain. See `project-integration/docs/LOCAL_GROUND_SYMBOLS.md` for usage and limitations.
+
 ## Shared project integration (2026-12-03)
 
 - `formal_svg.py` and `SchemdrawEnv(formal_svg=True)` produce a Schemdraw SVG

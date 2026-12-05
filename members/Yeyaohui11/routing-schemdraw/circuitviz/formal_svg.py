@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from agents.ir import PortStyle, pin_position
 from agents.junctions import junctions
 from acceptance.convert import enc
-from circuitviz.quality import labels, net_label_leaders
+from circuitviz.quality import labels, net_label_leaders, _text_size
 
 SVG = 'http://www.w3.org/2000/svg'
 ET.register_namespace('', SVG)
@@ -89,7 +89,7 @@ def _symbol_art(n, layout, placement, group):
     return pins
 
 
-def render_svg(n, layout, path):
+def render_svg(n, layout, path, *, ground_symbols=frozenset()):
     """Render a layout as SVG; this function does not decide acceptance."""
     from circuitviz.alessio import _junction_conflicts, _unattached_labels
     if layout.grid <= 0:
@@ -158,8 +158,22 @@ def render_svg(n, layout, path):
     for i, lb in enumerate(sorted(layout.labels,key=lambda p:(p.net,p.x,p.y))):
         name, anchor, end = next(leaders)
         g=_group(root,f'label--{enc(name)}--{i}','label',data_net=name)
-        _line(g,anchor,end,grid,data_kind='label-leader')
-        t=text_for('net',name); _text(g,name,t.centre,grid); mark(*anchor); mark(*end)
+        t=text_for('net',name)
+        if (name, *anchor) in ground_symbols:
+            # A visible net name keeps separate ground domains unambiguous and
+            # allows the existing SVG reader to reconstruct the named net.
+            x,y=anchor; end=(x,y+1.2)
+            _line(g,anchor,end,grid,data_kind='label-leader')
+            for dy,half in ((1.2,.65),(1.5,.43),(1.8,.22)):
+                _line(g,(x-half,y+dy),(x+half,y+dy),grid)
+            width,_ = _text_size(name)
+            text_x = x + .75 + width*.55/.7/2
+            _text(g,name,(text_x,y+1.2),grid,font_size=.55)
+            mark(x-0.8,y+2); mark(text_x+width/2,y+2)
+        else:
+            _line(g,anchor,end,grid,data_kind='label-leader')
+            _text(g,name,t.centre,grid)
+        mark(*anchor); mark(*end)
     for t in texts:
         mark(t.box[0],t.box[1]); mark(t.box[2],t.box[3])
     if not extent: raise ValueError('cannot render an empty layout')
