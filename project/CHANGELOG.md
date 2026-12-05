@@ -24,6 +24,11 @@ Entry template:
 
 ## Log
 
+### 2026-12-05 · Yaohui Ye: improve L2 refinement feedback and candidate handling
+- Return bounded rejection feedback to compatible model refiners, explain unavailable `PLACE_BIAS`, rotate limited critiques across unsuccessful rounds, and reject incomplete edit batches atomically without weakening verification gates. Preserve the original refiner interface.
+- Add targeted tests and a documented real-model, single-critique before/after check; mirror the changes in the reorganized `project-integration/` copy. L2 model prompt changes invalidate old response-cache keys.
+- Files: `agents/loop/loop.py`, `agents/refiner/llm_refiner.py`, `tests/test_l2_feedback.py`, `docs/L2_OPTIMIZATION_CN.md`. Tests: 497 passed.
+
 ### 2026-12-04 · Zhaoting Zhou (done by Claude): schemdraw in the shared requirements
 - `scripts/deliver_schematic.py` / `batch_schematics.py` load Yaohui's renderer
   (`members/Yeyaohui11/routing-schemdraw`), which needs Schemdraw, but `requirements.txt` did not list it: a plain

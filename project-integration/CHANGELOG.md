@@ -24,6 +24,11 @@ Entry template:
 
 ## Log
 
+### 2026-12-05 · Yaohui Ye: improve L2 refinement feedback and candidate handling
+- Mirror the shared project's L2 rejection feedback, structural precondition hint, critique rotation and atomic candidate handling in this reorganized copy, preserving existing verification gates and the original refiner interface.
+- Add targeted tests and the same scoped real-model before/after documentation. Changed L2 prompts require new model-cache entries.
+- Files: `agents/loop/loop.py`, `agents/refiner/llm_refiner.py`, `tests/test_l2_feedback.py`, `docs/L2_OPTIMIZATION_CN.md`. Tests: 504 passed.
+
 ### 2026-12-04 · Zhaoting Zhou (done by Claude): I-04, a measuring tolerance in check_text_clearance
 - `scripts/pipeline/check_text_clearance.py`: text boxes measured on the picture are shrunk by `MEASURE_TOL`
   (0.01 grid) before the clash test. A text exactly CLEAR from a wire or dot counted as a clash on the picture

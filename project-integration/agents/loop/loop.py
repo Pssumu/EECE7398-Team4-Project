@@ -15,6 +15,9 @@ fault is removed or the rubric improves. With `judge` (agents/judge/pairwise.py;
 candidate with no rubric gain, but none lost, is also accepted when the vision judge prefers it over
 the current layout in both picture orders. The first accepted candidate becomes the current layout,
 which is always the best so far. After an acceptance the critiques are recomputed; a critique already tried is not tried again.
+Rejected edit batches and gate decisions can be fed back to refiners that support
+`propose_with_feedback`; other refiners keep the original interface. Critique selection rotates
+between unsuccessful rounds, so a fixed limit does not permanently hide later critiques.
 
 Stops: no critiques left, `patience` rounds without improvement, or `max_rounds`.
 Every attempt is one JSON line in the log.
@@ -84,6 +87,8 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
     start_m, start_sc, start_f, start_v = dict(m), sc, dict(f), v
     write({"event": "start", "score": sc, "rules": rules, "faults": f, "metrics": m, "verify": asdict(v)})
     accepted, attempts, stale, stop, rnd = [], 0, 0, f"max rounds ({cfg.max_rounds})", 0
+    feedback: dict[tuple, list[dict]] = {}
+    cursor = 0
     for rnd in range(1, cfg.max_rounds + 1):
         tried: set[tuple] = set()
         improved = False
@@ -92,6 +97,9 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
             for c in dropped:
                 write({"event": "dropped", "round": rnd, "critique": asdict(c), "why": "unknown target"})
             todo = [c for c in critiques if (c.rule, tuple(c.targets), c.message) not in tried]
+            if todo and cfg.max_critiques and not tried:
+                start_at = cursor % len(todo)
+                todo = todo[start_at:] + todo[:start_at]
             todo = todo[:cfg.max_critiques] if cfg.max_critiques else todo
             if not critiques:
                 stop = "no open violations"
@@ -100,14 +108,21 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
                 break
             hit = False
             for c in todo:
-                tried.add((c.rule, tuple(c.targets), c.message))
-                for edits in refiner.propose(c, n, cur, s)[:cfg.max_candidates]:
+                key = (c.rule, tuple(c.targets), c.message)
+                tried.add(key)
+                propose_feedback = getattr(refiner, 'propose_with_feedback', None)
+                candidates = (propose_feedback(c, n, cur, s, list(feedback.get(key, [])))
+                              if callable(propose_feedback) else refiner.propose(c, n, cur, s))
+                for edits in candidates[:cfg.max_candidates]:
                     attempts += 1
-                    res = apply(edits, n, cur, s)
+                    res = apply(edits, n, cur, s, atomic=True)
                     rec = {"event": "attempt", "round": rnd, "critique": asdict(c), "edits": edits,
                            "rejected": [why for _, why in res.rejected]}
                     if not res.applied:
-                        write({**rec, "decision": "no edit applied"})
+                        reason = ('edit batch rejected: ' + '; '.join(rec['rejected'])
+                                  if rec['rejected'] else 'no edit applied')
+                        feedback.setdefault(key, []).append({'edits': edits, 'reason': reason})
+                        write({**rec, "decision": reason})
                         continue
                     cand = env.route(n, res.layout)
                     cv, cm, (cs, crules) = env.verify(n, cand), env.metrics(n, cand), score_fn(n, cand, s)
@@ -124,11 +139,16 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
                     if d.accepted:
                         cur, v, m, sc, rules, f = cand, cv, cm, cs, crules, cf
                         accepted += [edit_to_dict(e) for e in res.applied]
+                        feedback.clear()            # previous rejection reasons belong to the old layout
+                        cursor = 0
                         hit = improved = True
                         break
+                    feedback.setdefault(key, []).append({'edits': edits, 'reason': d.reason})
                 if hit:
                     break                          # recompute the critiques on the new layout
             if not hit:
+                if cfg.max_critiques and critiques:
+                    cursor = (cursor + len(todo)) % len(critiques)
                 break
         if stop == "no open violations":
             break
