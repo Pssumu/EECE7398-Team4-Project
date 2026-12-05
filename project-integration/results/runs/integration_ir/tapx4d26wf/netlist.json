@@ -1,0 +1,1100 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "tapx4d26wf.spi",
+    "sha256": "ad50bf3aeb3beffcfcb2aee9583be4a5bc0111008fbe51f1c2b13a0ce0294e8e"
+  },
+  "title": "",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "sigma_adc",
+  "ports": [
+    "vdd",
+    "VSS",
+    "vip",
+    "vcm",
+    "vin",
+    "inp",
+    "intp",
+    "inn",
+    "intn",
+    "vp",
+    "vn",
+    "ctrl_a",
+    "ctrl_b",
+    "c1a",
+    "c2a",
+    "c1b"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "CHA",
+      "type": "capacitor",
+      "pins": {
+        "p": "hold_a",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "50fF",
+        "number": 5e-14
+      },
+      "params": {},
+      "line": 3,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "CHB",
+      "type": "capacitor",
+      "pins": {
+        "p": "hold_b",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "50fF",
+        "number": 5e-14
+      },
+      "params": {},
+      "line": 4,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "CIN",
+      "type": "capacitor",
+      "pins": {
+        "p": "intn",
+        "n": "inn"
+      },
+      "value": {
+        "raw": "400fF",
+        "number": 4e-13
+      },
+      "params": {},
+      "line": 5,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "CIP",
+      "type": "capacitor",
+      "pins": {
+        "p": "intp",
+        "n": "inp"
+      },
+      "value": {
+        "raw": "400fF",
+        "number": 4e-13
+      },
+      "params": {},
+      "line": 6,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "CSN",
+      "type": "capacitor",
+      "pins": {
+        "p": "net1",
+        "n": "net3"
+      },
+      "value": {
+        "raw": "200fF",
+        "number": 2e-13
+      },
+      "params": {},
+      "line": 7,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "CSP",
+      "type": "capacitor",
+      "pins": {
+        "p": "net2",
+        "n": "net4"
+      },
+      "value": {
+        "raw": "200fF",
+        "number": 2e-13
+      },
+      "params": {},
+      "line": 8,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMHANA",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "hold_a",
+        "g": "c1a",
+        "s": "ctrl_a",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "2",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 9,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMHANB",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "hold_b",
+        "g": "c1a",
+        "s": "ctrl_b",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "2",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 10,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMHAPA",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "hold_a",
+        "g": "c1b",
+        "s": "ctrl_a",
+        "b": "vdd"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "4",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 11,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMHAPB",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "hold_b",
+        "g": "c1b",
+        "s": "ctrl_b",
+        "b": "vdd"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "4",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 12,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMNDNH",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "net0",
+        "g": "hold_a",
+        "s": "vn",
+        "b": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 13,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMNDNL",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "net0",
+        "g": "hold_b",
+        "s": "vp",
+        "b": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 14,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMNDPH",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "net5",
+        "g": "hold_a",
+        "s": "vp",
+        "b": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 15,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMNDPL",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "net5",
+        "g": "hold_b",
+        "s": "vn",
+        "b": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 16,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMNI1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "net2",
+        "g": "c2a",
+        "s": "inp",
+        "b": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 17,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMNI2",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "net4",
+        "g": "c2a",
+        "s": "net5",
+        "b": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 18,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMNI3",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "net3",
+        "g": "c2a",
+        "s": "inn",
+        "b": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 19,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMNI4",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "net1",
+        "g": "c2a",
+        "s": "net0",
+        "b": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 20,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMNS1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "net2",
+        "g": "c1a",
+        "s": "vip",
+        "b": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 21,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMNS2",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "net4",
+        "g": "c1a",
+        "s": "vcm",
+        "b": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 22,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMNS3",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "net3",
+        "g": "c1a",
+        "s": "vin",
+        "b": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 23,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "XMNS4",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "net1",
+        "g": "c1a",
+        "s": "vcm",
+        "b": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 24,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "RCSNB",
+      "type": "resistor",
+      "pins": {
+        "p": "vcm",
+        "n": "net1"
+      },
+      "value": {
+        "raw": "100GΩ",
+        "number": 100000000000.0
+      },
+      "params": {},
+      "line": 25,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "RCSNT",
+      "type": "resistor",
+      "pins": {
+        "p": "net3",
+        "n": "vcm"
+      },
+      "value": {
+        "raw": "100GΩ",
+        "number": 100000000000.0
+      },
+      "params": {},
+      "line": 26,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "RCSPB",
+      "type": "resistor",
+      "pins": {
+        "p": "net4",
+        "n": "vcm"
+      },
+      "value": {
+        "raw": "100GΩ",
+        "number": 100000000000.0
+      },
+      "params": {},
+      "line": 27,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "RCSPT",
+      "type": "resistor",
+      "pins": {
+        "p": "vcm",
+        "n": "net2"
+      },
+      "value": {
+        "raw": "100GΩ",
+        "number": 100000000000.0
+      },
+      "params": {},
+      "line": 28,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "RDACN",
+      "type": "resistor",
+      "pins": {
+        "p": "vcm",
+        "n": "net0"
+      },
+      "value": {
+        "raw": "100GΩ",
+        "number": 100000000000.0
+      },
+      "params": {},
+      "line": 29,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "RDACP",
+      "type": "resistor",
+      "pins": {
+        "p": "net5",
+        "n": "vcm"
+      },
+      "value": {
+        "raw": "100GΩ",
+        "number": 100000000000.0
+      },
+      "params": {},
+      "line": 30,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "RHA",
+      "type": "resistor",
+      "pins": {
+        "p": "hold_a",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "100GΩ",
+        "number": 100000000000.0
+      },
+      "params": {},
+      "line": 31,
+      "subckt": "sigma_adc"
+    },
+    {
+      "id": "RHB",
+      "type": "resistor",
+      "pins": {
+        "p": "hold_b",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "100GΩ",
+        "number": 100000000000.0
+      },
+      "params": {},
+      "line": 32,
+      "subckt": "sigma_adc"
+    }
+  ],
+  "nets": {
+    "VSS": {
+      "pins": [
+        [
+          "CHA",
+          "n"
+        ],
+        [
+          "CHB",
+          "n"
+        ],
+        [
+          "RHA",
+          "n"
+        ],
+        [
+          "RHB",
+          "n"
+        ],
+        [
+          "XMHANA",
+          "b"
+        ],
+        [
+          "XMHANB",
+          "b"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    },
+    "c1a": {
+      "pins": [
+        [
+          "XMHANA",
+          "g"
+        ],
+        [
+          "XMHANB",
+          "g"
+        ],
+        [
+          "XMNS1",
+          "g"
+        ],
+        [
+          "XMNS2",
+          "g"
+        ],
+        [
+          "XMNS3",
+          "g"
+        ],
+        [
+          "XMNS4",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "c1b": {
+      "pins": [
+        [
+          "XMHAPA",
+          "g"
+        ],
+        [
+          "XMHAPB",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "c2a": {
+      "pins": [
+        [
+          "XMNI1",
+          "g"
+        ],
+        [
+          "XMNI2",
+          "g"
+        ],
+        [
+          "XMNI3",
+          "g"
+        ],
+        [
+          "XMNI4",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "ctrl_a": {
+      "pins": [
+        [
+          "XMHANA",
+          "s"
+        ],
+        [
+          "XMHAPA",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "ctrl_b": {
+      "pins": [
+        [
+          "XMHANB",
+          "s"
+        ],
+        [
+          "XMHAPB",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "hold_a": {
+      "pins": [
+        [
+          "CHA",
+          "p"
+        ],
+        [
+          "RHA",
+          "p"
+        ],
+        [
+          "XMHANA",
+          "d"
+        ],
+        [
+          "XMHAPA",
+          "d"
+        ],
+        [
+          "XMNDNH",
+          "g"
+        ],
+        [
+          "XMNDPH",
+          "g"
+        ]
+      ]
+    },
+    "hold_b": {
+      "pins": [
+        [
+          "CHB",
+          "p"
+        ],
+        [
+          "RHB",
+          "p"
+        ],
+        [
+          "XMHANB",
+          "d"
+        ],
+        [
+          "XMHAPB",
+          "d"
+        ],
+        [
+          "XMNDNL",
+          "g"
+        ],
+        [
+          "XMNDPL",
+          "g"
+        ]
+      ]
+    },
+    "inn": {
+      "pins": [
+        [
+          "CIN",
+          "n"
+        ],
+        [
+          "XMNI3",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "inp": {
+      "pins": [
+        [
+          "CIP",
+          "n"
+        ],
+        [
+          "XMNI1",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "intn": {
+      "pins": [
+        [
+          "CIN",
+          "p"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "intp": {
+      "pins": [
+        [
+          "CIP",
+          "p"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "net0": {
+      "pins": [
+        [
+          "RDACN",
+          "n"
+        ],
+        [
+          "XMNDNH",
+          "d"
+        ],
+        [
+          "XMNDNL",
+          "d"
+        ],
+        [
+          "XMNI4",
+          "s"
+        ]
+      ]
+    },
+    "net1": {
+      "pins": [
+        [
+          "CSN",
+          "p"
+        ],
+        [
+          "RCSNB",
+          "n"
+        ],
+        [
+          "XMNI4",
+          "d"
+        ],
+        [
+          "XMNS4",
+          "d"
+        ]
+      ]
+    },
+    "net2": {
+      "pins": [
+        [
+          "CSP",
+          "p"
+        ],
+        [
+          "RCSPT",
+          "n"
+        ],
+        [
+          "XMNI1",
+          "d"
+        ],
+        [
+          "XMNS1",
+          "d"
+        ]
+      ]
+    },
+    "net3": {
+      "pins": [
+        [
+          "CSN",
+          "n"
+        ],
+        [
+          "RCSNT",
+          "p"
+        ],
+        [
+          "XMNI3",
+          "d"
+        ],
+        [
+          "XMNS3",
+          "d"
+        ]
+      ]
+    },
+    "net4": {
+      "pins": [
+        [
+          "CSP",
+          "n"
+        ],
+        [
+          "RCSPB",
+          "p"
+        ],
+        [
+          "XMNI2",
+          "d"
+        ],
+        [
+          "XMNS2",
+          "d"
+        ]
+      ]
+    },
+    "net5": {
+      "pins": [
+        [
+          "RDACP",
+          "p"
+        ],
+        [
+          "XMNDPH",
+          "d"
+        ],
+        [
+          "XMNDPL",
+          "d"
+        ],
+        [
+          "XMNI2",
+          "s"
+        ]
+      ]
+    },
+    "vcm": {
+      "pins": [
+        [
+          "RCSNB",
+          "p"
+        ],
+        [
+          "RCSNT",
+          "n"
+        ],
+        [
+          "RCSPB",
+          "n"
+        ],
+        [
+          "RCSPT",
+          "p"
+        ],
+        [
+          "RDACN",
+          "p"
+        ],
+        [
+          "RDACP",
+          "n"
+        ],
+        [
+          "XMNS2",
+          "s"
+        ],
+        [
+          "XMNS4",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "bias",
+        "confidence": 0.7
+      }
+    },
+    "vdd": {
+      "pins": [
+        [
+          "XMHAPA",
+          "b"
+        ],
+        [
+          "XMHAPB",
+          "b"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "vin": {
+      "pins": [
+        [
+          "XMNS3",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "vip": {
+      "pins": [
+        [
+          "XMNS1",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "vn": {
+      "pins": [
+        [
+          "XMNDNH",
+          "b"
+        ],
+        [
+          "XMNDNH",
+          "s"
+        ],
+        [
+          "XMNDNL",
+          "b"
+        ],
+        [
+          "XMNDPH",
+          "b"
+        ],
+        [
+          "XMNDPL",
+          "b"
+        ],
+        [
+          "XMNDPL",
+          "s"
+        ],
+        [
+          "XMNI1",
+          "b"
+        ],
+        [
+          "XMNI2",
+          "b"
+        ],
+        [
+          "XMNI3",
+          "b"
+        ],
+        [
+          "XMNI4",
+          "b"
+        ],
+        [
+          "XMNS1",
+          "b"
+        ],
+        [
+          "XMNS2",
+          "b"
+        ],
+        [
+          "XMNS3",
+          "b"
+        ],
+        [
+          "XMNS4",
+          "b"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "vp": {
+      "pins": [
+        [
+          "XMNDNL",
+          "s"
+        ],
+        [
+          "XMNDPH",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    }
+  },
+  "warnings": [
+    {
+      "code": "unused_port",
+      "message": "top port 'c2b' touches no device; left out of ports"
+    }
+  ]
+}

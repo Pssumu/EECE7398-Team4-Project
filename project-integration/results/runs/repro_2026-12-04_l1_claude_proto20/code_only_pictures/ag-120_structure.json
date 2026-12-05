@@ -1,0 +1,123 @@
+{
+ "circuit": "ag_120",
+ "blocks": [
+  {
+   "id": "B1",
+   "kind": "diff_pair",
+   "devices": [
+    "M0",
+    "M2"
+   ],
+   "roles": {
+    "M0": "input",
+    "M2": "input"
+   }
+  },
+  {
+   "id": "B2",
+   "kind": "tail_source",
+   "devices": [
+    "M1"
+   ],
+   "roles": {
+    "M1": "tail"
+   }
+  },
+  {
+   "id": "B3",
+   "kind": "current_mirror",
+   "devices": [
+    "M3",
+    "M4"
+   ],
+   "roles": {
+    "M4": "output",
+    "M3": "reference"
+   }
+  },
+  {
+   "id": "B4",
+   "kind": "active_load",
+   "devices": [
+    "M4"
+   ],
+   "roles": {
+    "M4": "mirror load"
+   }
+  },
+  {
+   "id": "B5",
+   "kind": "active_load",
+   "devices": [
+    "M3"
+   ],
+   "roles": {
+    "M3": "diode load"
+   }
+  }
+ ],
+ "stages": [
+  {
+   "id": "S1",
+   "order": 0,
+   "role": "input",
+   "blocks": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5"
+   ],
+   "devices": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "input_nets": [
+    "VIN1"
+   ],
+   "output_nets": [
+    "VOUT1"
+   ]
+  }
+ ],
+ "symmetry": [
+  {
+   "id": "AX1",
+   "pairs": [
+    [
+     "M0",
+     "M2"
+    ],
+    [
+     "M3",
+     "M4"
+    ]
+   ],
+   "on_axis": [
+    "M1"
+   ]
+  }
+ ],
+ "cascode_chains": [],
+ "bias_devices": [],
+ "net_roles": {
+  "VOUT1": "output",
+  "VSS": "ground",
+  "VIN1": "input",
+  "VB1": "bias",
+  "VDD": "supply"
+ },
+ "differential": false,
+ "coupled": [
+  [
+   "M2",
+   "M0",
+   "M1",
+   "M4",
+   "M3"
+  ]
+ ]
+}

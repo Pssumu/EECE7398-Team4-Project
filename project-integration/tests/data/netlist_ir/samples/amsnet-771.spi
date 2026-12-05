@@ -1,0 +1,5 @@
+
+.subckt dut VSS Vin Vout CK
+CH Vout VSS 1p
+XM1 Vin CK Vout VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1
+.ends dut

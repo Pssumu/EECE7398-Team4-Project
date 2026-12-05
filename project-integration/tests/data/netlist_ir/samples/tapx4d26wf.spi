@@ -1,0 +1,33 @@
+
+.subckt sigma_adc vdd VSS vip vcm vin inp intp inn intn vp vn ctrl_a ctrl_b c2b c1a c2a c1b
+CHA hold_a VSS 50fF
+CHB hold_b VSS 50fF
+CIN intn inn 400fF
+CIP intp inp 400fF
+CSN net1 net3 200fF
+CSP net2 net4 200fF
+XMHANA hold_a c1a ctrl_a VSS sky130_fd_pr__nfet_01v8 l=0.15 w=2 nf=1 m=1
+XMHANB hold_b c1a ctrl_b VSS sky130_fd_pr__nfet_01v8 l=0.15 w=2 nf=1 m=1
+XMHAPA hold_a c1b ctrl_a vdd sky130_fd_pr__pfet_01v8 l=0.15 w=4 nf=1 m=1
+XMHAPB hold_b c1b ctrl_b vdd sky130_fd_pr__pfet_01v8 l=0.15 w=4 nf=1 m=1
+XMNDNH net0 hold_a vn vn sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1
+XMNDNL net0 hold_b vp vn sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1
+XMNDPH net5 hold_a vp vn sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1
+XMNDPL net5 hold_b vn vn sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1
+XMNI1 net2 c2a inp vn sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1
+XMNI2 net4 c2a net5 vn sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1
+XMNI3 net3 c2a inn vn sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1
+XMNI4 net1 c2a net0 vn sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1
+XMNS1 net2 c1a vip vn sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1
+XMNS2 net4 c1a vcm vn sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1
+XMNS3 net3 c1a vin vn sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1
+XMNS4 net1 c1a vcm vn sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1
+RCSNB vcm net1 100GΩ
+RCSNT net3 vcm 100GΩ
+RCSPB net4 vcm 100GΩ
+RCSPT vcm net2 100GΩ
+RDACN vcm net0 100GΩ
+RDACP net5 vcm 100GΩ
+RHA hold_a VSS 100GΩ
+RHB hold_b VSS 100GΩ
+.ends sigma_adc

@@ -1,0 +1,95 @@
+{
+  "schema_version": "0.1",
+  "circuit": "five_t_ota",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "diff_pair",
+      "devices": [
+        "M1",
+        "M2"
+      ],
+      "roles": {
+        "M1": "left",
+        "M2": "right"
+      }
+    },
+    {
+      "id": "B2",
+      "kind": "current_mirror",
+      "devices": [
+        "M3",
+        "M4"
+      ],
+      "roles": {
+        "M3": "reference",
+        "M4": "output"
+      }
+    },
+    {
+      "id": "B3",
+      "kind": "tail_source",
+      "devices": [
+        "M5"
+      ],
+      "roles": {}
+    }
+  ],
+  "stages": [
+    {
+      "id": "S1",
+      "order": 0,
+      "role": "input",
+      "blocks": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "devices": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "input_nets": [
+        "INP",
+        "INN"
+      ],
+      "output_nets": [
+        "VOUT"
+      ]
+    }
+  ],
+  "symmetry": [
+    {
+      "id": "AX1",
+      "pairs": [
+        [
+          "M1",
+          "M2"
+        ],
+        [
+          "M3",
+          "M4"
+        ]
+      ],
+      "on_axis": [
+        "M5"
+      ]
+    }
+  ],
+  "cascode_chains": [],
+  "bias_devices": [],
+  "net_roles": {
+    "VDD": "supply",
+    "VSS": "ground",
+    "INP": "input",
+    "INN": "input",
+    "VOUT": "output",
+    "BIAS": "bias",
+    "N1": "internal",
+    "TAIL": "internal"
+  },
+  "differential": false
+}

@@ -1,0 +1,63 @@
+{
+  "id": "i2n-1889",
+  "dataset": "Image2Net",
+  "license": "Apache-2.0",
+  "home": "https://github.com/LAD021/ci2n_datasets",
+  "note": "netlists only for the manually verified validation set (validation/golden)",
+  "files": {
+    "figure.png": "original/i2n-1889/figure.png",
+    "boxes.json": "original/i2n-1889/boxes.json",
+    "netlist.json": "original/i2n-1889/netlist.json"
+  },
+  "urls": {
+    "figure.png": "https://raw.githubusercontent.com/LAD021/ci2n_datasets/2ffd41b2255726eb1be215fa7ba1d9808c80c808/device_identification/1889.png",
+    "boxes.json": "https://raw.githubusercontent.com/LAD021/ci2n_datasets/2ffd41b2255726eb1be215fa7ba1d9808c80c808/device_identification/1889.json",
+    "netlist.json": "https://raw.githubusercontent.com/LAD021/ci2n_datasets/2ffd41b2255726eb1be215fa7ba1d9808c80c808/validation/golden/049.json"
+  },
+  "golden_match": {
+    "golden": "049",
+    "distance": 0.28,
+    "image": "https://raw.githubusercontent.com/LAD021/ci2n_datasets/2ffd41b2255726eb1be215fa7ba1d9808c80c808/validation/images/049.png"
+  },
+  "netlist_format": "image2net golden JSON: component_type + port_connection {Drain, Gate, Source, ...}",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "JPEG",
+    "width": 838,
+    "height": 600,
+    "sha256": "de15ec42a49cbed59e49cf4120026446b73cd8e122fd01b8c8e984b3b14ec3a6"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 4,
+      "pmos": 6,
+      "resistor": 1
+    },
+    "core_gallery": {
+      "nmos": 4,
+      "pmos": 6,
+      "resistor": 1
+    },
+    "sources_source": {
+      "current-source": 1
+    },
+    "sources_gallery": {
+      "current-source": 1
+    },
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}

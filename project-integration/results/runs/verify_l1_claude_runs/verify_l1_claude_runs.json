@@ -1,0 +1,1055 @@
+[
+ {
+  "circuit": "ag-59",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 5/5 nets match exactly; SVG PASS, 5/5 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 5/5 nets match exactly; SVG PASS, 5/5 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 5/5 nets match exactly; SVG PASS, 5/5 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-88",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "fail",
+   "errors": [
+    "label_detached",
+    "open"
+   ],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 2,
+   "summary": "IR PASS: 8/8 nets match exactly; SVG FAIL, 7/8 nets; 3 error(s), 6 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "fail",
+   "errors": [
+    "label_detached",
+    "open"
+   ],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 2,
+   "summary": "IR PASS: 8/8 nets match exactly; SVG FAIL, 7/8 nets; 3 error(s), 6 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "fail",
+   "errors": [
+    "label_detached",
+    "open"
+   ],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 2,
+   "summary": "IR PASS: 8/8 nets match exactly; SVG FAIL, 7/8 nets; 3 error(s), 6 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-120",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 7/7 nets match exactly; SVG PASS, 7/7 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 7/7 nets match exactly; SVG PASS, 7/7 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 7/7 nets match exactly; SVG PASS, 7/7 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-142",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 12/12 nets match exactly; SVG PASS, 12/12 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 12/12 nets match exactly; SVG PASS, 12/12 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 12/12 nets match exactly; SVG PASS, 12/12 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-148",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 4/4 nets match exactly; SVG PASS, 4/4 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 4/4 nets match exactly; SVG PASS, 4/4 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 4/4 nets match exactly; SVG PASS, 4/4 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-329",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 16/16 nets match exactly; SVG PASS, 16/16 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 16/16 nets match exactly; SVG PASS, 16/16 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 16/16 nets match exactly; SVG PASS, 16/16 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-364",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 18/18 nets match exactly; SVG PASS, 18/18 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 18/18 nets match exactly; SVG PASS, 18/18 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 18/18 nets match exactly; SVG PASS, 18/18 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-376",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 8/8 nets match exactly; SVG PASS, 8/8 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 8/8 nets match exactly; SVG PASS, 8/8 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 8/8 nets match exactly; SVG PASS, 8/8 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-389",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "fail",
+   "errors": [
+    "label_detached",
+    "missing_port_label",
+    "open"
+   ],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 6/6 nets match exactly; SVG FAIL, 5/6 nets; 4 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "fail",
+   "errors": [
+    "label_detached",
+    "missing_port_label",
+    "open"
+   ],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 6/6 nets match exactly; SVG FAIL, 5/6 nets; 4 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "fail",
+   "errors": [
+    "label_detached",
+    "missing_port_label",
+    "open"
+   ],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 6/6 nets match exactly; SVG FAIL, 5/6 nets; 4 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-394",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 6/6 nets match exactly; SVG PASS, 6/6 nets; 0 error(s), 2 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 6/6 nets match exactly; SVG PASS, 6/6 nets; 0 error(s), 2 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 6/6 nets match exactly; SVG PASS, 6/6 nets; 0 error(s), 2 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-413",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 4/4 nets match exactly; SVG PASS, 4/4 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 4/4 nets match exactly; SVG PASS, 4/4 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 4/4 nets match exactly; SVG PASS, 4/4 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-749",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 5,
+   "summary": "IR PASS: 9/9 nets match exactly; SVG PASS, 9/9 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 2,
+   "summary": "IR PASS: 9/9 nets match exactly; SVG PASS, 9/9 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 1,
+   "summary": "IR PASS: 9/9 nets match exactly; SVG PASS, 9/9 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-1038",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "fail",
+   "errors": [
+    "label_detached",
+    "missing_port_label",
+    "open"
+   ],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 2,
+   "summary": "IR PASS: 10/10 nets match exactly; SVG FAIL, 9/10 nets; 5 error(s), 7 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "fail",
+   "errors": [
+    "label_detached",
+    "missing_port_label",
+    "open"
+   ],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 2,
+   "summary": "IR PASS: 10/10 nets match exactly; SVG FAIL, 9/10 nets; 5 error(s), 7 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "fail",
+   "errors": [
+    "label_detached",
+    "missing_port_label",
+    "open"
+   ],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 3,
+   "summary": "IR PASS: 10/10 nets match exactly; SVG FAIL, 9/10 nets; 5 error(s), 7 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-500",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 2,
+   "summary": "IR PASS: 10/10 nets match exactly; SVG PASS, 10/10 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 2,
+   "summary": "IR PASS: 10/10 nets match exactly; SVG PASS, 10/10 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 2,
+   "summary": "IR PASS: 10/10 nets match exactly; SVG PASS, 10/10 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-707",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 7/7 nets match exactly; SVG PASS, 7/7 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 7/7 nets match exactly; SVG PASS, 7/7 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 0,
+   "summary": "IR PASS: 7/7 nets match exactly; SVG PASS, 7/7 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-740",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 2,
+   "summary": "IR PASS: 13/13 nets match exactly; SVG PASS, 13/13 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 2,
+   "summary": "IR PASS: 13/13 nets match exactly; SVG PASS, 13/13 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 4,
+   "summary": "IR PASS: 13/13 nets match exactly; SVG PASS, 13/13 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-1041",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 2,
+   "summary": "IR PASS: 16/16 nets match exactly; SVG PASS, 16/16 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 3,
+   "summary": "IR PASS: 16/16 nets match exactly; SVG PASS, 16/16 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 3,
+   "summary": "IR PASS: 16/16 nets match exactly; SVG PASS, 16/16 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-734",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 3,
+   "summary": "IR PASS: 11/11 nets match exactly; SVG PASS, 11/11 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 3,
+   "summary": "IR PASS: 11/11 nets match exactly; SVG PASS, 11/11 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 9,
+   "summary": "IR PASS: 11/11 nets match exactly; SVG PASS, 11/11 nets; 0 error(s), 4 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-1006",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 13,
+   "summary": "IR PASS: 21/21 nets match exactly; SVG PASS, 21/21 nets; 0 error(s), 2 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 8,
+   "summary": "IR PASS: 21/21 nets match exactly; SVG PASS, 21/21 nets; 0 error(s), 2 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 13,
+   "summary": "IR PASS: 21/21 nets match exactly; SVG PASS, 21/21 nets; 0 error(s), 2 warning(s)."
+  }
+ },
+ {
+  "circuit": "ag-983",
+  "alessio": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 9,
+   "summary": "IR PASS: 17/17 nets match exactly; SVG PASS, 17/17 nets; 0 error(s), 4 warning(s)."
+  },
+  "run1": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 8,
+   "summary": "IR PASS: 17/17 nets match exactly; SVG PASS, 17/17 nets; 0 error(s), 4 warning(s)."
+  },
+  "run2": {
+   "same_netlist_as_formal_parser": true,
+   "ir_status": "pass",
+   "svg_status": "pass",
+   "errors": [],
+   "warnings": [
+    "dangling_wire_end"
+   ],
+   "stand_in_verify": {
+    "ok": true,
+    "exact": true,
+    "shorts": 0
+   },
+   "overlaps_merged": 4,
+   "summary": "IR PASS: 17/17 nets match exactly; SVG PASS, 17/17 nets; 0 error(s), 4 warning(s)."
+  }
+ }
+]

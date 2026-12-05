@@ -1,0 +1,19 @@
+{
+  "purpose": "Gallery drawings (gallery-download/entries) that do not agree with their original netlist (data/*/spice). They are human drawings, not our output; evaluations that use the gallery as a reference should leave them out or report them apart. Alessio update point 7, members/Zhaoting-Zhou/notes/SHARED_WORK_CN.md item 1.",
+  "found": "2026-12-03: by the Layout-layer checks in agents/verify/extract.py (body rule B + M1, ports must touch their net), confirmed against data/*/spice: no original netlist uses node 0.",
+  "issues": {
+    "ag-1008": {"kind": "extra_ground_0", "detail": "drawing adds ground net 0 next to VSS (NMOS bodies on 0; original: VSS)", "expect": "rule M1"},
+    "ag-1030": {"kind": "extra_ground_0", "detail": "drawing adds ground net 0 next to VSS (load capacitor on 0; original: VSS)", "expect": "rule M1"},
+    "ag-959":  {"kind": "extra_ground_0", "detail": "drawing adds ground net 0 next to VSS", "expect": "rule M1"},
+    "ag-978":  {"kind": "extra_ground_0", "detail": "drawing adds ground net 0 next to VSS", "expect": "rule M1"},
+    "ag-979":  {"kind": "extra_ground_0", "detail": "drawing adds ground net 0 next to VSS", "expect": "rule M1"},
+    "ag-980":  {"kind": "extra_ground_0", "detail": "drawing adds ground net 0 next to VSS", "expect": "rule M1"},
+    "ag-983":  {"kind": "extra_ground_0", "detail": "drawing adds ground net 0 next to VSS", "expect": "rule M1"},
+    "ag-887":  {"kind": "extra_ground_0", "detail": "drawing adds ground net 0 next to VSS", "expect": "rule M1"},
+    "ag-990":  {"kind": "extra_ground_0", "detail": "drawing adds ground net 0 next to VSS", "expect": "rule M1"},
+    "ag-1031": {"kind": "extra_ground_0", "detail": "drawing adds ground net 0 next to VSS", "expect": "rule M1"},
+    "ag-1072": {"kind": "body", "detail": "PMOS bodies on DCout hidden, and no supply net: the bodies had to be drawn", "expect": "rule M1"},
+    "ag-413":  {"kind": "floating_port", "detail": "port Vout drawn at (30,10), off every Vout wire and pin", "expect": "touches no wire"},
+    "ag-1108": {"kind": "floating_port", "detail": "ports RFinp, RFinn drawn off their wires", "expect": "touches no wire"}
+  }
+}

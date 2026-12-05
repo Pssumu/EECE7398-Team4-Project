@@ -1,0 +1,383 @@
+{
+ "start": {
+  "problems": 32.0,
+  "metrics": {
+   "net_contacts": 2.0,
+   "crossings": 24.0,
+   "through_symbols": 0.0,
+   "device_overlaps": 0.0,
+   "label_clashes": 0.0,
+   "text_clashes": 2.0,
+   "wire_length": 779.0,
+   "bends": 63.0,
+   "area": 2600.0
+  },
+  "rubric": 0.9794142388619133,
+  "faults": {
+   "SYM": 0,
+   "GRP": 0
+  }
+ },
+ "current": {
+  "problems": 20.0,
+  "metrics": {
+   "net_contacts": 0.0,
+   "crossings": 20.0,
+   "through_symbols": 0.0,
+   "device_overlaps": 0.0,
+   "label_clashes": 0.0,
+   "text_clashes": 0.0,
+   "wire_length": 771.0,
+   "bends": 63.0,
+   "area": 2756.0
+  },
+  "rubric": 0.9761560866018122,
+  "faults": {
+   "SYM": 0,
+   "GRP": 0
+  },
+  "chain": [
+   [
+    {
+     "op": "MOVE",
+     "items": [
+      "C0"
+     ],
+     "dx": -20,
+     "dy": 0
+    },
+    {
+     "op": "MOVE",
+     "items": [
+      "C1"
+     ],
+     "dx": 20,
+     "dy": 0
+    }
+   ],
+   [
+    {
+     "op": "MOVE",
+     "items": [
+      "port:VOUT2"
+     ],
+     "dx": -6,
+     "dy": 0
+    },
+    {
+     "op": "MOVE",
+     "items": [
+      "port:VOUT1"
+     ],
+     "dx": 6,
+     "dy": 0
+    }
+   ]
+  ]
+ },
+ "kept_steps": 2,
+ "tries": 12,
+ "finished": "Moved C0/C1 out to the edges and the VOUT ports outward, which removed both placement shorts and the overlapping names (weighted problems 32 -> 20, symmetry kept). Column reorders and other port moves didn't improve on that; the remaining crossings come mostly from the cross-coupled net24/net40 bias wiring.",
+ "events": [
+  {
+   "tool": "look",
+   "args": {},
+   "result": "2 shorts, 24 problems, 9 hints"
+  },
+  {
+   "tool": "picture",
+   "args": {
+    "candidate": ""
+   },
+   "result": "<repo>/project-integration/results/runs/l1_claude_proto20/ag-1006_tries/step0.png"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "REORDER",
+      "scope": "AX1"
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c1 (from the current drawing; 1 edit(s) applied)\nweighted problems 34 (+2); parts overlapping 0, wires through parts 2 (+2), wires of two nets touching 0 (-2), name tags on another net's pin 0, crossings 26 (+2), names in the way 2\nwire length 773 (-6), bends 49 (-14), area 2600\nrubric 0.980 (+0.001); changed: R12 wiring conventions 0.90->0.92, R13 compactness 0.89->0.88\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.237 (-0.023)\nnetlist read back from the drawing: matches the original\ngrid of the placement: kept (rows, columns, edge ports)\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "SWAP",
+      "a": "M5",
+      "b": "M4"
+     },
+     {
+      "op": "SWAP",
+      "a": "M19",
+      "b": "M15"
+     },
+     {
+      "op": "SWAP",
+      "a": "M20",
+      "b": "M16"
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c2 (from the current drawing; 3 edit(s) applied)\nweighted problems 28 (-4); parts overlapping 0, wires through parts 0, wires of two nets touching 2, name tags on another net's pin 0, crossings 19 (-5), names in the way 3 (+1)\nwire length 701 (-78), bends 63, area 2600\nrubric 0.980\nsymmetry/grouping faults SYM 3, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.334 (+0.074)\nnetlist read back from the drawing: 2 difference(s): short (VOUT2, net53) at (8, 16): a wire of VOUT2 runs over the pin M16.D of net53; re-route it, or move M16 so the path is free [routing]; short (VOUT1, net55) at (72, 16): a wire of VOUT1 runs over the pin M20.D of net55; re-route it, or move M20 so the path is free [routing]\ngrid of the placement: kept (rows, columns, edge ports)\nCANNOT BE KEPT: SYM faults 0 at the start -> 3"
+  },
+  {
+   "tool": "picture",
+   "args": {
+    "candidate": "c1"
+   },
+   "result": "<repo>/project-integration/results/runs/l1_claude_proto20/ag-1006_tries/c1.png"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "C0"
+      ],
+      "dx": -20
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "C1"
+      ],
+      "dx": 20
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c3 (from the current drawing; 2 edit(s) applied)\nweighted problems 24 (-8); parts overlapping 0, wires through parts 0, wires of two nets touching 0 (-2), name tags on another net's pin 0, crossings 22 (-2), names in the way 2\nwire length 755 (-24), bends 63, area 2600\nrubric 0.976 (-0.003); changed: R12 wiring conventions 0.90->0.91, R13 compactness 0.89->0.85\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.276 (+0.016)\nnetlist read back from the drawing: matches the original\ngrid of the placement: edge: port VB2 is no longer outside the parts on the left\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "C0"
+      ],
+      "dx": -11,
+      "dy": -4
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "C1"
+      ],
+      "dx": 11,
+      "dy": -4
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c4 (from the current drawing; 2 edit(s) applied)\nweighted problems 26 (-6); parts overlapping 0, wires through parts 0, wires of two nets touching 2, name tags on another net's pin 0, crossings 20 (-4), names in the way 0 (-2)\nwire length 753 (-26), bends 57 (-6), area 2600\nrubric 0.981 (+0.001); changed: R12 wiring conventions 0.90->0.91\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.269 (+0.009)\nnetlist read back from the drawing: 2 difference(s): short (VB4, VOUT2) at (-3, 10): a wire of VB4 meets a wire of VOUT2 without a junction dot (a T without a dot is ambiguous); re-route so they do not touch [routing]; short (VB4, VOUT1) at (83, 10): a wire of VB4 meets a wire of VOUT1 without a junction dot (a T without a dot is ambiguous); re-route so they do not touch [routing]\ngrid of the placement: grid: M14, M20, C0, M12, C1, M16, M18 no longer share a row\ncorrect: can be kept"
+  },
+  {
+   "tool": "picture",
+   "args": {
+    "candidate": "c3"
+   },
+   "result": "<repo>/project-integration/results/runs/l1_claude_proto20/ag-1006_tries/c3.png"
+  },
+  {
+   "tool": "keep",
+   "args": {
+    "candidate": "c3"
+   },
+   "result": "kept c3 as step 1\nweighted problems 24 (-8); parts overlapping 0, wires through parts 0, wires of two nets touching 0 (-2), name tags on another net's pin 0, crossings 22 (-2), names in the way 2\nwire length 755 (-24), bends 63, area 2600\nrubric 0.976 (-0.003); changed: R12 wiring conventions 0.90->0.91, R13 compactness 0.89->0.85\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.276 (+0.016)\nnetlist read back from the drawing: matches the original\ngrid of the placement: edge: port VB2 is no longer outside the parts on the left"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "port:VB2",
+       "port:VB4"
+      ],
+      "dx": -3
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "port:VOUT2"
+      ],
+      "dx": -6
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "port:VOUT1"
+      ],
+      "dx": 6
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c5 (from the current drawing; 3 edit(s) applied)\nweighted problems 21 (-3); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 21 (-1), names in the way 0 (-2)\nwire length 771 (+16), bends 63, area 2756 (+156)\nrubric 0.977\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.266 (-0.010)\nnetlist read back from the drawing: matches the original\ngrid of the placement: edge: port VB2 is no longer outside the parts on the right\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "port:VOUT2"
+      ],
+      "dx": 2,
+      "dy": -1
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "port:VOUT1"
+      ],
+      "dx": -2,
+      "dy": -1
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c6 (from the current drawing; 2 edit(s) applied)\nweighted problems 23 (-1); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 20 (-2), names in the way 3 (+1)\nwire length 759 (+4), bends 66 (+3), area 2600\nrubric 0.976 (-0.001); changed: R12 wiring conventions 0.91->0.91\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.273 (-0.003)\nnetlist read back from the drawing: matches the original\ngrid of the placement: edge: port VB2 is no longer outside the parts on the left\ncorrect: can be kept"
+  },
+  {
+   "tool": "picture",
+   "args": {
+    "candidate": "c5"
+   },
+   "result": "<repo>/project-integration/results/runs/l1_claude_proto20/ag-1006_tries/c5.png"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "port:VOUT2"
+      ],
+      "dx": -6
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "port:VOUT1"
+      ],
+      "dx": 6
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c7 (from the current drawing; 2 edit(s) applied)\nweighted problems 20 (-4); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 20 (-2), names in the way 0 (-2)\nwire length 771 (+16), bends 63, area 2756 (+156)\nrubric 0.976\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.266 (-0.010)\nnetlist read back from the drawing: matches the original\ngrid of the placement: edge: port VB2 is no longer outside the parts on the left\ncorrect: can be kept"
+  },
+  {
+   "tool": "picture",
+   "args": {
+    "candidate": "c7"
+   },
+   "result": "<repo>/project-integration/results/runs/l1_claude_proto20/ag-1006_tries/c7.png"
+  },
+  {
+   "tool": "keep",
+   "args": {
+    "candidate": "c7"
+   },
+   "result": "kept c7 as step 2\nweighted problems 20 (-12); parts overlapping 0, wires through parts 0, wires of two nets touching 0 (-2), name tags on another net's pin 0, crossings 20 (-4), names in the way 0 (-2)\nwire length 771 (-8), bends 63, area 2756 (+156)\nrubric 0.976 (-0.003); changed: R12 wiring conventions 0.90->0.91, R13 compactness 0.89->0.85\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.266 (+0.006)\nnetlist read back from the drawing: matches the original\ngrid of the placement: edge: port VB2 is no longer outside the parts on the left"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "REORDER",
+      "scope": "AX1",
+      "swap": 3
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c8 (from the current drawing; 1 edit(s) applied)\nweighted problems 23 (+3); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 22 (+2), names in the way 1 (+1)\nwire length 755 (-16), bends 55 (-8), area 2756\nrubric 0.979 (+0.003); changed: R12 wiring conventions 0.91->0.94\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.264 (-0.002)\nnetlist read back from the drawing: matches the original\ngrid of the placement: edge: port VB2 is no longer outside the parts on the left\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "REORDER",
+      "scope": "AX1",
+      "swap": 2
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c9 (from the current drawing; 1 edit(s) applied)\nweighted problems 31 (+11); parts overlapping 0, wires through parts 2 (+2), wires of two nets touching 0, name tags on another net's pin 0, crossings 25 (+5), names in the way 0\nwire length 825 (+54), bends 51 (-12), area 2756\nrubric 0.977 (+0.001); changed: R12 wiring conventions 0.91->0.92\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.218 (-0.048)\nnetlist read back from the drawing: matches the original\ngrid of the placement: edge: port VB2 is no longer outside the parts on the left\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "REORDER",
+      "scope": "AX1",
+      "swap": 1
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c10 (from the current drawing; 1 edit(s) applied)\nweighted problems 33 (+13); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 30 (+10), names in the way 3 (+3)\nwire length 809 (+38), bends 65 (+2), area 2756\nrubric 0.977 (+0.001); changed: R12 wiring conventions 0.91->0.92\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 1 (+1), detour ratio 1.338 (+0.072)\nnetlist read back from the drawing: matches the original\ngrid of the placement: edge: port VB2 is no longer outside the parts on the left\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "port:VOUT2",
+       "port:VOUT1"
+      ],
+      "dy": 4
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c11 (from the current drawing; 1 edit(s) applied)\nweighted problems 22 (+2); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 22 (+2), names in the way 0\nwire length 767 (-4), bends 65 (+2), area 2756\nrubric 0.975 (-0.001); changed: R12 wiring conventions 0.91->0.91\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.268 (+0.002)\nnetlist read back from the drawing: matches the original\ngrid of the placement: edge: port VB2 is no longer outside the parts on the left\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "port:VB4"
+      ],
+      "dy": 3
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c12 (from the current drawing; 1 edit(s) applied)\nweighted problems 20; parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 20, names in the way 0\nwire length 777 (+6), bends 65 (+2), area 2756\nrubric 0.977 (+0.001); changed: R12 wiring conventions 0.91->0.92\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.263 (-0.003)\nnetlist read back from the drawing: matches the original\ngrid of the placement: edge: port VB2 is no longer outside the parts on the left\ncorrect: can be kept"
+  },
+  {
+   "tool": "finish",
+   "args": {
+    "summary": "Moved C0/C1 out to the edges and the VOUT ports outward, which removed both placement shorts and the overlapping names (weighted problems 32 -> 20, symmetry kept). Column reorders and other port moves didn't improve on that; the remaining crossings come mostly from the cross-coupled net24/net40 bias wiring."
+   },
+   "result": "finished at step 2\nweighted problems 20 (-12); parts overlapping 0, wires through parts 0, wires of two nets touching 0 (-2), name tags on another net's pin 0, crossings 20 (-4), names in the way 0 (-2)\nwire length 771 (-8), bends 63, area 2756 (+156)\nrubric 0.976 (-0.003); changed: R12 wiring conventions 0.90->0.91, R13 compactness 0.89->0.85\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.266 (+0.006)\nnetlist read back from the drawing: matches the original\ngrid of the placement: edge: port VB2 is no longer outside the parts on the left"
+  }
+ ]
+}

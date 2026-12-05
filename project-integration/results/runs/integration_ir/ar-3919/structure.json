@@ -1,0 +1,52 @@
+{
+  "schema_version": "0.1",
+  "circuit": "dut",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "bias",
+      "devices": [
+        "R1",
+        "R2",
+        "RC",
+        "RE",
+        "XQ1"
+      ],
+      "roles": {
+        "R1": "bias",
+        "R2": "bias",
+        "RC": "bias",
+        "RE": "bias",
+        "XQ1": "bias"
+      }
+    }
+  ],
+  "stages": [],
+  "symmetry": [],
+  "cascode_chains": [],
+  "bias_devices": [
+    "R1",
+    "R2",
+    "RC",
+    "RE",
+    "XQ1"
+  ],
+  "net_roles": {
+    "VCC": "supply",
+    "VEE2": "supply",
+    "VEE": "supply",
+    "VCC2": "supply"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "XQ1",
+      "RC",
+      "RE"
+    ],
+    [
+      "R1",
+      "R2"
+    ]
+  ]
+}

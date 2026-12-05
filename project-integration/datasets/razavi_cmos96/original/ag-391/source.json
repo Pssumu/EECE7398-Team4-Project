@@ -1,0 +1,59 @@
+{
+  "id": "ag-391",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-391/netlist.cir",
+    "ports.txt": "original/ag-391/ports.txt",
+    "figure.png": "original/ag-391/figure.png",
+    "page.txt": "original/ag-391/page.txt",
+    "cadence.png": "original/ag-391/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/391/391.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/391/Port391.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/391/Book391.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/391/Pagenumber391.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/391/Cadence391.png"
+  },
+  "page": "571",
+  "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 540,
+    "height": 538,
+    "sha256": "fe45cfdcb27d971cb423fb6e6f5b721ad1335fb012a8a37a21c0f610ee6bf119"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 3,
+      "pmos": 2,
+      "capacitor": 2
+    },
+    "core_gallery": {
+      "nmos": 3,
+      "pmos": 2,
+      "capacitor": 2
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}

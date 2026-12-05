@@ -1,0 +1,147 @@
+{
+  "report_version": "0.2",
+  "ir_status": "pass",
+  "svg_status": "fail",
+  "ir_reason": null,
+  "svg_reason": null,
+  "metrics": {
+    "ir": {
+      "nets_total": 6,
+      "nets_matched": 6,
+      "net_match_rate": 1.0
+    },
+    "svg": {
+      "nets_total": 6,
+      "nets_matched": 5,
+      "net_match_rate": 0.8333333333333334,
+      "text_measure": {
+        "font": "DejaVu Sans",
+        "file": "DejaVuSans.ttf",
+        "font_version": "Version 2.35",
+        "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+        "tool_version": "matplotlib 3.11.2"
+      }
+    }
+  },
+  "diffs": [
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VSS"
+      ],
+      "message": "wire rail--VSS ends on nothing",
+      "at": [
+        15,
+        19
+      ]
+    },
+    {
+      "kind": "label_detached",
+      "layer": "svg",
+      "severity": "error",
+      "stage": "render",
+      "element_ids": [
+        "port--VCLK1--0"
+      ],
+      "label": "VCLK1",
+      "message": "port--VCLK1--0: the port's text 'VCLK1' is more than 1 grid from its anchor"
+    },
+    {
+      "kind": "label_detached",
+      "layer": "svg",
+      "severity": "error",
+      "stage": "render",
+      "element_ids": [
+        "port--VCLK1--1"
+      ],
+      "label": "VCLK1",
+      "message": "port--VCLK1--1: the port's text 'VCLK1' is more than 1 grid from its anchor"
+    },
+    {
+      "kind": "open",
+      "layer": "svg",
+      "severity": "error",
+      "stage": "render",
+      "pins": [
+        {
+          "device": "M1",
+          "pin": "g"
+        },
+        {
+          "device": "M2",
+          "pin": "g"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "M1",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "M2",
+            "pin": "g"
+          }
+        ]
+      ],
+      "net": "VCLK1",
+      "message": "net 'VCLK1' is drawn as 2 separate pieces"
+    },
+    {
+      "kind": "missing_port_label",
+      "layer": "svg",
+      "severity": "error",
+      "stage": "render",
+      "net": "VCLK1",
+      "message": "external port 'VCLK1' has no label"
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "wire--VCLK1--0~1"
+      ],
+      "message": "wire wire--VCLK1--0~1 ends on nothing",
+      "at": [
+        0,
+        -5
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "wire--VCLK1--1~1"
+      ],
+      "message": "wire wire--VCLK1--1~1 ends on nothing",
+      "at": [
+        0,
+        7
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "rail--VSS~1"
+      ],
+      "message": "wire rail--VSS~1 ends on nothing",
+      "at": [
+        15,
+        19
+      ]
+    }
+  ],
+  "summary": "IR PASS: 6/6 nets match exactly; SVG FAIL, 5/6 nets; 4 error(s), 4 warning(s).\n- [svg] label_detached [render]: port--VCLK1--0: the port's text 'VCLK1' is more than 1 grid from its anchor\n- [svg] label_detached [render]: port--VCLK1--1: the port's text 'VCLK1' is more than 1 grid from its anchor\n- [svg] open [render]: net 'VCLK1' is drawn as 2 separate pieces\n- [svg] missing_port_label [render]: external port 'VCLK1' has no label"
+}

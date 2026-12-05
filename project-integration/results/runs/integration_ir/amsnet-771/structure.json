@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.1",
+  "circuit": "dut",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "bias",
+      "devices": [
+        "CH",
+        "XM1"
+      ],
+      "roles": {
+        "CH": "bias",
+        "XM1": "bias"
+      }
+    }
+  ],
+  "stages": [],
+  "symmetry": [],
+  "cascode_chains": [],
+  "bias_devices": [
+    "CH",
+    "XM1"
+  ],
+  "net_roles": {
+    "Vout": "output",
+    "VSS": "ground",
+    "Vin": "input",
+    "CK": "clock"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "CH"
+    ],
+    [
+      "XM1"
+    ]
+  ]
+}

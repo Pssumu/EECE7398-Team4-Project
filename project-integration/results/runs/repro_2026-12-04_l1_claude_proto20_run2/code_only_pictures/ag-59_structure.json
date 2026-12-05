@@ -1,0 +1,53 @@
+{
+ "circuit": "ag_59",
+ "blocks": [
+  {
+   "id": "B1",
+   "kind": "common_source",
+   "devices": [
+    "M1"
+   ],
+   "roles": {
+    "M1": "gain"
+   }
+  }
+ ],
+ "stages": [
+  {
+   "id": "S1",
+   "order": 0,
+   "role": "input",
+   "blocks": [
+    "B1"
+   ],
+   "devices": [
+    "M0",
+    "M1",
+    "R0"
+   ],
+   "input_nets": [
+    "VIN1"
+   ],
+   "output_nets": [
+    "VOUT1"
+   ]
+  }
+ ],
+ "symmetry": [],
+ "cascode_chains": [],
+ "bias_devices": [],
+ "net_roles": {
+  "VSS": "ground",
+  "VOUT1": "output",
+  "VIN1": "input",
+  "VDD": "supply"
+ },
+ "differential": false,
+ "coupled": [
+  [
+   "R0",
+   "M0",
+   "M1"
+  ]
+ ]
+}

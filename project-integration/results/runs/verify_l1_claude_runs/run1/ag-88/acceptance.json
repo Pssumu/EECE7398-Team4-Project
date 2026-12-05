@@ -1,0 +1,177 @@
+{
+  "report_version": "0.2",
+  "ir_status": "pass",
+  "svg_status": "fail",
+  "ir_reason": null,
+  "svg_reason": null,
+  "metrics": {
+    "ir": {
+      "nets_total": 8,
+      "nets_matched": 8,
+      "net_match_rate": 1.0
+    },
+    "svg": {
+      "nets_total": 8,
+      "nets_matched": 7,
+      "net_match_rate": 0.875,
+      "text_measure": {
+        "font": "DejaVu Sans",
+        "file": "DejaVuSans.ttf",
+        "font_version": "Version 2.35",
+        "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+        "tool_version": "matplotlib 3.11.2"
+      }
+    }
+  },
+  "diffs": [
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VDD"
+      ],
+      "message": "wire rail--VDD ends on nothing",
+      "at": [
+        40,
+        -4
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VSS"
+      ],
+      "message": "wire rail--VSS ends on nothing",
+      "at": [
+        40,
+        16
+      ]
+    },
+    {
+      "kind": "label_detached",
+      "layer": "svg",
+      "severity": "error",
+      "stage": "render",
+      "element_ids": [
+        "port--VB1--1"
+      ],
+      "label": "VB1",
+      "message": "port--VB1--1: the port's text 'VB1' is more than 1 grid from its anchor"
+    },
+    {
+      "kind": "label_detached",
+      "layer": "svg",
+      "severity": "error",
+      "stage": "render",
+      "element_ids": [
+        "port--VB1--2"
+      ],
+      "label": "VB1",
+      "message": "port--VB1--2: the port's text 'VB1' is more than 1 grid from its anchor"
+    },
+    {
+      "kind": "open",
+      "layer": "svg",
+      "severity": "error",
+      "stage": "render",
+      "pins": [
+        {
+          "device": "M1",
+          "pin": "g"
+        },
+        {
+          "device": "M5",
+          "pin": "g"
+        },
+        {
+          "device": "M6",
+          "pin": "g"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "M1",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "M5",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "M6",
+            "pin": "g"
+          }
+        ]
+      ],
+      "net": "VB1",
+      "message": "net 'VB1' is drawn as 3 separate pieces"
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "wire--VB1--2~1"
+      ],
+      "message": "wire wire--VB1--2~1 ends on nothing",
+      "at": [
+        12,
+        12
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "rail--VDD~1"
+      ],
+      "message": "wire rail--VDD~1 ends on nothing",
+      "at": [
+        40,
+        -4
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "rail--VSS~1"
+      ],
+      "message": "wire rail--VSS~1 ends on nothing",
+      "at": [
+        40,
+        16
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "wire--VB1--1~1"
+      ],
+      "message": "wire wire--VB1--1~1 ends on nothing",
+      "at": [
+        42,
+        0
+      ]
+    }
+  ],
+  "summary": "IR PASS: 8/8 nets match exactly; SVG FAIL, 7/8 nets; 3 error(s), 6 warning(s).\n- [svg] label_detached [render]: port--VB1--1: the port's text 'VB1' is more than 1 grid from its anchor\n- [svg] label_detached [render]: port--VB1--2: the port's text 'VB1' is more than 1 grid from its anchor\n- [svg] open [render]: net 'VB1' is drawn as 3 separate pieces"
+}

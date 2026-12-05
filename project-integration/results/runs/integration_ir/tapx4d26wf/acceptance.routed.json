@@ -1,0 +1,2078 @@
+{
+  "report_version": "0.2",
+  "ir_status": "fail",
+  "svg_status": "unverifiable",
+  "ir_reason": null,
+  "svg_reason": "not_requested",
+  "metrics": {
+    "ir": {
+      "nets_total": 24,
+      "nets_matched": 10,
+      "net_match_rate": 0.4166666666666667
+    },
+    "svg": null
+  },
+  "diffs": [
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--c1a--0",
+        "wire--c1a--1"
+      ],
+      "message": "wires wire--c1a--0 and wire--c1a--1 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--c1a--6",
+        "wire--c1a--15"
+      ],
+      "message": "wires wire--c1a--6 and wire--c1a--15 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--c1a--7",
+        "wire--c1a--14"
+      ],
+      "message": "wires wire--c1a--7 and wire--c1a--14 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--c1a--13",
+        "wire--c1a--17"
+      ],
+      "message": "wires wire--c1a--13 and wire--c1a--17 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--c1a--16",
+        "wire--c1a--21"
+      ],
+      "message": "wires wire--c1a--16 and wire--c1a--21 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--c1b--0",
+        "wire--c1b--1"
+      ],
+      "message": "wires wire--c1b--0 and wire--c1b--1 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--c2a--0",
+        "wire--c2a--6"
+      ],
+      "message": "wires wire--c2a--0 and wire--c2a--6 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--c2a--1",
+        "wire--c2a--10"
+      ],
+      "message": "wires wire--c2a--1 and wire--c2a--10 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--c2a--5",
+        "wire--c2a--11"
+      ],
+      "message": "wires wire--c2a--5 and wire--c2a--11 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--hold_a--1",
+        "wire--hold_a--4"
+      ],
+      "message": "wires wire--hold_a--1 and wire--hold_a--4 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--hold_a--4",
+        "wire--hold_b--1"
+      ],
+      "message": "wires wire--hold_a--4 and wire--hold_b--1 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--hold_a--4",
+        "wire--hold_b--4"
+      ],
+      "message": "wires wire--hold_a--4 and wire--hold_b--4 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--hold_b--1",
+        "wire--hold_b--4"
+      ],
+      "message": "wires wire--hold_b--1 and wire--hold_b--4 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--hold_b--4",
+        "wire--net0--0"
+      ],
+      "message": "wires wire--hold_b--4 and wire--net0--0 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--hold_b--10",
+        "wire--hold_b--11"
+      ],
+      "message": "wires wire--hold_b--10 and wire--hold_b--11 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--inn--2",
+        "wire--net3--5"
+      ],
+      "message": "wires wire--inn--2 and wire--net3--5 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net0--4",
+        "wire--net1--0"
+      ],
+      "message": "wires wire--net0--4 and wire--net1--0 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net0--4",
+        "wire--net1--1"
+      ],
+      "message": "wires wire--net0--4 and wire--net1--1 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net0--4",
+        "wire--net2--4"
+      ],
+      "message": "wires wire--net0--4 and wire--net2--4 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net0--4",
+        "wire--net3--1"
+      ],
+      "message": "wires wire--net0--4 and wire--net3--1 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net0--4",
+        "wire--net4--2"
+      ],
+      "message": "wires wire--net0--4 and wire--net4--2 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net0--4",
+        "wire--net5--0"
+      ],
+      "message": "wires wire--net0--4 and wire--net5--0 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net0--4",
+        "wire--net5--4"
+      ],
+      "message": "wires wire--net0--4 and wire--net5--4 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net0--4",
+        "wire--vcm--0"
+      ],
+      "message": "wires wire--net0--4 and wire--vcm--0 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net1--0",
+        "wire--net2--4"
+      ],
+      "message": "wires wire--net1--0 and wire--net2--4 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net1--0",
+        "wire--net4--2"
+      ],
+      "message": "wires wire--net1--0 and wire--net4--2 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net1--1",
+        "wire--net2--4"
+      ],
+      "message": "wires wire--net1--1 and wire--net2--4 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net1--1",
+        "wire--net4--2"
+      ],
+      "message": "wires wire--net1--1 and wire--net4--2 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net1--2",
+        "wire--net2--1"
+      ],
+      "message": "wires wire--net1--2 and wire--net2--1 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net1--2",
+        "wire--net2--4"
+      ],
+      "message": "wires wire--net1--2 and wire--net2--4 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net1--2",
+        "wire--net3--0"
+      ],
+      "message": "wires wire--net1--2 and wire--net3--0 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net1--2",
+        "wire--net4--0"
+      ],
+      "message": "wires wire--net1--2 and wire--net4--0 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net1--2",
+        "wire--net4--1"
+      ],
+      "message": "wires wire--net1--2 and wire--net4--1 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net1--2",
+        "wire--net4--2"
+      ],
+      "message": "wires wire--net1--2 and wire--net4--2 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net1--2",
+        "wire--vcm--1"
+      ],
+      "message": "wires wire--net1--2 and wire--vcm--1 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net1--2",
+        "wire--vcm--12"
+      ],
+      "message": "wires wire--net1--2 and wire--vcm--12 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net1--2",
+        "wire--vcm--13"
+      ],
+      "message": "wires wire--net1--2 and wire--vcm--13 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net2--1",
+        "wire--net4--2"
+      ],
+      "message": "wires wire--net2--1 and wire--net4--2 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net2--1",
+        "wire--vcm--1"
+      ],
+      "message": "wires wire--net2--1 and wire--vcm--1 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net2--1",
+        "wire--vcm--12"
+      ],
+      "message": "wires wire--net2--1 and wire--vcm--12 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net2--4",
+        "wire--net3--1"
+      ],
+      "message": "wires wire--net2--4 and wire--net3--1 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net2--4",
+        "wire--net4--2"
+      ],
+      "message": "wires wire--net2--4 and wire--net4--2 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net2--4",
+        "wire--vcm--0"
+      ],
+      "message": "wires wire--net2--4 and wire--vcm--0 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net2--4",
+        "wire--vcm--12"
+      ],
+      "message": "wires wire--net2--4 and wire--vcm--12 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net3--1",
+        "wire--net4--2"
+      ],
+      "message": "wires wire--net3--1 and wire--net4--2 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net3--1",
+        "wire--vcm--0"
+      ],
+      "message": "wires wire--net3--1 and wire--vcm--0 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net3--6",
+        "wire--vcm--4"
+      ],
+      "message": "wires wire--net3--6 and wire--vcm--4 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net4--1",
+        "wire--vcm--13"
+      ],
+      "message": "wires wire--net4--1 and wire--vcm--13 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net4--2",
+        "wire--vcm--0"
+      ],
+      "message": "wires wire--net4--2 and wire--vcm--0 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net4--2",
+        "wire--vcm--1"
+      ],
+      "message": "wires wire--net4--2 and wire--vcm--1 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net4--2",
+        "wire--vcm--12"
+      ],
+      "message": "wires wire--net4--2 and wire--vcm--12 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--net4--2",
+        "wire--vcm--13"
+      ],
+      "message": "wires wire--net4--2 and wire--vcm--13 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--vn--3",
+        "wire--vn--12"
+      ],
+      "message": "wires wire--vn--3 and wire--vn--12 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--vn--4",
+        "wire--vn--13"
+      ],
+      "message": "wires wire--vn--4 and wire--vn--13 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--vn--7",
+        "wire--vn--8"
+      ],
+      "message": "wires wire--vn--7 and wire--vn--8 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--vn--14",
+        "wire--vn--30"
+      ],
+      "message": "wires wire--vn--14 and wire--vn--30 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--vn--17",
+        "wire--vn--33"
+      ],
+      "message": "wires wire--vn--17 and wire--vn--33 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--vn--27",
+        "wire--vn--28"
+      ],
+      "message": "wires wire--vn--27 and wire--vn--28 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--vn--34",
+        "wire--vn--39"
+      ],
+      "message": "wires wire--vn--34 and wire--vn--39 overlap"
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        -3,
+        0
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        -3,
+        6
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        0,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        5,
+        2
+      ]
+    },
+    {
+      "kind": "pin_at_crossing",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XMHANB",
+          "pin": "d"
+        }
+      ],
+      "message": "pin anchored where wires cross without a dot",
+      "at": [
+        8,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "4 arms meet without a junction dot",
+      "at": [
+        13,
+        -2
+      ]
+    },
+    {
+      "kind": "pin_at_crossing",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XMNDNH",
+          "pin": "d"
+        }
+      ],
+      "message": "pin anchored where wires cross without a dot",
+      "at": [
+        16,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "4 arms meet without a junction dot",
+      "at": [
+        21,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        25,
+        0
+      ]
+    },
+    {
+      "kind": "pin_at_crossing",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XMNDPH",
+          "pin": "d"
+        }
+      ],
+      "message": "pin anchored where wires cross without a dot",
+      "at": [
+        32,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        37,
+        0
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "4 arms meet without a junction dot",
+      "at": [
+        41,
+        2
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "4 arms meet without a junction dot",
+      "at": [
+        42,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        47,
+        0
+      ]
+    },
+    {
+      "kind": "pin_at_crossing",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XMNI1",
+          "pin": "d"
+        }
+      ],
+      "message": "pin anchored where wires cross without a dot",
+      "at": [
+        50,
+        -2
+      ]
+    },
+    {
+      "kind": "pin_at_crossing",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XMNI1",
+          "pin": "s"
+        }
+      ],
+      "message": "pin anchored where wires cross without a dot",
+      "at": [
+        50,
+        2
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        51,
+        0
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        61,
+        0
+      ]
+    },
+    {
+      "kind": "pin_at_crossing",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XMNI2",
+          "pin": "d"
+        }
+      ],
+      "message": "pin anchored where wires cross without a dot",
+      "at": [
+        64,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        65,
+        0
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        69,
+        0
+      ]
+    },
+    {
+      "kind": "pin_at_crossing",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XMNI3",
+          "pin": "d"
+        }
+      ],
+      "message": "pin anchored where wires cross without a dot",
+      "at": [
+        72,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "9 arms meet without a junction dot",
+      "at": [
+        73,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "10 arms meet without a junction dot",
+      "at": [
+        74,
+        -2
+      ]
+    },
+    {
+      "kind": "pin_at_crossing",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "RDACP",
+          "pin": "p"
+        }
+      ],
+      "message": "pin anchored where wires cross without a dot",
+      "at": [
+        76,
+        2
+      ]
+    },
+    {
+      "kind": "pin_at_crossing",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "CSN",
+          "pin": "p"
+        }
+      ],
+      "message": "pin anchored where wires cross without a dot",
+      "at": [
+        79,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "4 arms meet without a junction dot",
+      "at": [
+        79,
+        5
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        87,
+        0
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "8 arms meet without a junction dot",
+      "at": [
+        88,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "8 arms meet without a junction dot",
+      "at": [
+        90,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        91,
+        0
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "8 arms meet without a junction dot",
+      "at": [
+        108,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "6 arms meet without a junction dot",
+      "at": [
+        121,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        133,
+        0
+      ]
+    },
+    {
+      "kind": "pin_at_crossing",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "RCSPB",
+          "pin": "p"
+        }
+      ],
+      "message": "pin anchored where wires cross without a dot",
+      "at": [
+        135,
+        -2
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "4 arms meet without a junction dot",
+      "at": [
+        139,
+        4
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "4 arms meet without a junction dot",
+      "at": [
+        139,
+        5
+      ]
+    },
+    {
+      "kind": "ambiguous_point",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "4 arms meet without a junction dot",
+      "at": [
+        142,
+        0
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        143,
+        0
+      ]
+    },
+    {
+      "kind": "pin_at_crossing",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XMNS3",
+          "pin": "d"
+        }
+      ],
+      "message": "pin anchored where wires cross without a dot",
+      "at": [
+        146,
+        -2
+      ]
+    },
+    {
+      "kind": "floating_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--c1a--15",
+        "wire--c1a--6"
+      ],
+      "message": "wires ['wire--c1a--15', 'wire--c1a--6'] touch no pin or label"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XMHANA",
+          "pin": "g"
+        },
+        {
+          "device": "XMHANB",
+          "pin": "g"
+        },
+        {
+          "device": "XMNS2",
+          "pin": "g"
+        },
+        {
+          "device": "XMNS4",
+          "pin": "g"
+        },
+        {
+          "device": "XMNS1",
+          "pin": "g"
+        },
+        {
+          "device": "XMNS3",
+          "pin": "g"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "XMHANA",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "XMHANB",
+            "pin": "g"
+          },
+          {
+            "device": "XMNS2",
+            "pin": "g"
+          },
+          {
+            "device": "XMNS4",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "XMNS1",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "XMNS3",
+            "pin": "g"
+          }
+        ]
+      ],
+      "net": "c1a",
+      "message": "net 'c1a' is drawn as 4 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XMHAPA",
+          "pin": "g"
+        },
+        {
+          "device": "XMHAPB",
+          "pin": "g"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "XMHAPA",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "XMHAPB",
+            "pin": "g"
+          }
+        ]
+      ],
+      "net": "c1b",
+      "message": "net 'c1b' is drawn as 2 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XMNI1",
+          "pin": "g"
+        },
+        {
+          "device": "XMNI2",
+          "pin": "g"
+        },
+        {
+          "device": "XMNI3",
+          "pin": "g"
+        },
+        {
+          "device": "XMNI4",
+          "pin": "g"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "XMNI1",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "XMNI2",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "XMNI3",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "XMNI4",
+            "pin": "g"
+          }
+        ]
+      ],
+      "net": "c2a",
+      "message": "net 'c2a' is drawn as 4 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "CHA",
+          "pin": "p"
+        },
+        {
+          "device": "XMNDNH",
+          "pin": "g"
+        },
+        {
+          "device": "XMNDPH",
+          "pin": "g"
+        },
+        {
+          "device": "RHA",
+          "pin": "p"
+        },
+        {
+          "device": "XMHAPA",
+          "pin": "d"
+        },
+        {
+          "device": "XMHANA",
+          "pin": "d"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "CHA",
+            "pin": "p"
+          },
+          {
+            "device": "XMNDNH",
+            "pin": "g"
+          },
+          {
+            "device": "XMNDPH",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "RHA",
+            "pin": "p"
+          },
+          {
+            "device": "XMHAPA",
+            "pin": "d"
+          }
+        ],
+        [
+          {
+            "device": "XMHANA",
+            "pin": "d"
+          }
+        ]
+      ],
+      "net": "hold_a",
+      "message": "net 'hold_a' is drawn as 3 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "CHB",
+          "pin": "p"
+        },
+        {
+          "device": "XMNDNL",
+          "pin": "g"
+        },
+        {
+          "device": "RHB",
+          "pin": "p"
+        },
+        {
+          "device": "XMHAPB",
+          "pin": "d"
+        },
+        {
+          "device": "XMHANB",
+          "pin": "d"
+        },
+        {
+          "device": "XMNDPL",
+          "pin": "g"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "CHB",
+            "pin": "p"
+          },
+          {
+            "device": "XMNDNL",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "RHB",
+            "pin": "p"
+          },
+          {
+            "device": "XMHAPB",
+            "pin": "d"
+          }
+        ],
+        [
+          {
+            "device": "XMHANB",
+            "pin": "d"
+          }
+        ],
+        [
+          {
+            "device": "XMNDPL",
+            "pin": "g"
+          }
+        ]
+      ],
+      "net": "hold_b",
+      "message": "net 'hold_b' is drawn as 4 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "CIP",
+          "pin": "n"
+        },
+        {
+          "device": "XMNI1",
+          "pin": "s"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "CIP",
+            "pin": "n"
+          }
+        ],
+        [
+          {
+            "device": "XMNI1",
+            "pin": "s"
+          }
+        ]
+      ],
+      "net": "inp",
+      "message": "net 'inp' is drawn as 2 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "RDACN",
+          "pin": "n"
+        },
+        {
+          "device": "XMNI4",
+          "pin": "s"
+        },
+        {
+          "device": "XMNDNH",
+          "pin": "d"
+        },
+        {
+          "device": "XMNDNL",
+          "pin": "d"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "RDACN",
+            "pin": "n"
+          },
+          {
+            "device": "XMNI4",
+            "pin": "s"
+          }
+        ],
+        [
+          {
+            "device": "XMNDNH",
+            "pin": "d"
+          }
+        ],
+        [
+          {
+            "device": "XMNDNL",
+            "pin": "d"
+          }
+        ]
+      ],
+      "net": "net0",
+      "message": "net 'net0' is drawn as 3 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "CSN",
+          "pin": "p"
+        },
+        {
+          "device": "RCSNB",
+          "pin": "n"
+        },
+        {
+          "device": "XMNI4",
+          "pin": "d"
+        },
+        {
+          "device": "XMNS4",
+          "pin": "d"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "CSN",
+            "pin": "p"
+          }
+        ],
+        [
+          {
+            "device": "RCSNB",
+            "pin": "n"
+          },
+          {
+            "device": "XMNI4",
+            "pin": "d"
+          },
+          {
+            "device": "XMNS4",
+            "pin": "d"
+          }
+        ]
+      ],
+      "net": "net1",
+      "message": "net 'net1' is drawn as 2 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "CSP",
+          "pin": "p"
+        },
+        {
+          "device": "RCSPT",
+          "pin": "n"
+        },
+        {
+          "device": "XMNI1",
+          "pin": "d"
+        },
+        {
+          "device": "XMNS1",
+          "pin": "d"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "CSP",
+            "pin": "p"
+          },
+          {
+            "device": "RCSPT",
+            "pin": "n"
+          }
+        ],
+        [
+          {
+            "device": "XMNI1",
+            "pin": "d"
+          }
+        ],
+        [
+          {
+            "device": "XMNS1",
+            "pin": "d"
+          }
+        ]
+      ],
+      "net": "net2",
+      "message": "net 'net2' is drawn as 3 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "CSN",
+          "pin": "n"
+        },
+        {
+          "device": "RCSNT",
+          "pin": "p"
+        },
+        {
+          "device": "XMNI3",
+          "pin": "d"
+        },
+        {
+          "device": "XMNS3",
+          "pin": "d"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "CSN",
+            "pin": "n"
+          }
+        ],
+        [
+          {
+            "device": "RCSNT",
+            "pin": "p"
+          }
+        ],
+        [
+          {
+            "device": "XMNI3",
+            "pin": "d"
+          }
+        ],
+        [
+          {
+            "device": "XMNS3",
+            "pin": "d"
+          }
+        ]
+      ],
+      "net": "net3",
+      "message": "net 'net3' is drawn as 4 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "CSP",
+          "pin": "n"
+        },
+        {
+          "device": "XMNS2",
+          "pin": "d"
+        },
+        {
+          "device": "RCSPB",
+          "pin": "p"
+        },
+        {
+          "device": "XMNI2",
+          "pin": "d"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "CSP",
+            "pin": "n"
+          },
+          {
+            "device": "XMNS2",
+            "pin": "d"
+          }
+        ],
+        [
+          {
+            "device": "RCSPB",
+            "pin": "p"
+          }
+        ],
+        [
+          {
+            "device": "XMNI2",
+            "pin": "d"
+          }
+        ]
+      ],
+      "net": "net4",
+      "message": "net 'net4' is drawn as 3 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "RDACP",
+          "pin": "p"
+        },
+        {
+          "device": "XMNDPH",
+          "pin": "d"
+        },
+        {
+          "device": "XMNDPL",
+          "pin": "d"
+        },
+        {
+          "device": "XMNI2",
+          "pin": "s"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "RDACP",
+            "pin": "p"
+          }
+        ],
+        [
+          {
+            "device": "XMNDPH",
+            "pin": "d"
+          }
+        ],
+        [
+          {
+            "device": "XMNDPL",
+            "pin": "d"
+          }
+        ],
+        [
+          {
+            "device": "XMNI2",
+            "pin": "s"
+          }
+        ]
+      ],
+      "net": "net5",
+      "message": "net 'net5' is drawn as 4 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "RCSNB",
+          "pin": "p"
+        },
+        {
+          "device": "RCSNT",
+          "pin": "n"
+        },
+        {
+          "device": "RCSPB",
+          "pin": "n"
+        },
+        {
+          "device": "RCSPT",
+          "pin": "p"
+        },
+        {
+          "device": "RDACN",
+          "pin": "p"
+        },
+        {
+          "device": "RDACP",
+          "pin": "n"
+        },
+        {
+          "device": "XMNS2",
+          "pin": "s"
+        },
+        {
+          "device": "XMNS4",
+          "pin": "s"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "RCSNB",
+            "pin": "p"
+          },
+          {
+            "device": "RCSNT",
+            "pin": "n"
+          },
+          {
+            "device": "RCSPB",
+            "pin": "n"
+          },
+          {
+            "device": "RCSPT",
+            "pin": "p"
+          },
+          {
+            "device": "RDACN",
+            "pin": "p"
+          },
+          {
+            "device": "RDACP",
+            "pin": "n"
+          },
+          {
+            "device": "XMNS2",
+            "pin": "s"
+          }
+        ],
+        [
+          {
+            "device": "XMNS4",
+            "pin": "s"
+          }
+        ]
+      ],
+      "net": "vcm",
+      "message": "net 'vcm' is drawn as 2 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XMNDNH",
+          "pin": "b"
+        },
+        {
+          "device": "XMNDNH",
+          "pin": "s"
+        },
+        {
+          "device": "XMNDPH",
+          "pin": "b"
+        },
+        {
+          "device": "XMNDPL",
+          "pin": "s"
+        },
+        {
+          "device": "XMNDNL",
+          "pin": "b"
+        },
+        {
+          "device": "XMNDPL",
+          "pin": "b"
+        },
+        {
+          "device": "XMNI3",
+          "pin": "b"
+        },
+        {
+          "device": "XMNS1",
+          "pin": "b"
+        },
+        {
+          "device": "XMNS3",
+          "pin": "b"
+        },
+        {
+          "device": "XMNS4",
+          "pin": "b"
+        },
+        {
+          "device": "XMNI1",
+          "pin": "b"
+        },
+        {
+          "device": "XMNI2",
+          "pin": "b"
+        },
+        {
+          "device": "XMNI4",
+          "pin": "b"
+        },
+        {
+          "device": "XMNS2",
+          "pin": "b"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "XMNDNH",
+            "pin": "b"
+          },
+          {
+            "device": "XMNDNH",
+            "pin": "s"
+          },
+          {
+            "device": "XMNDPH",
+            "pin": "b"
+          },
+          {
+            "device": "XMNDPL",
+            "pin": "s"
+          }
+        ],
+        [
+          {
+            "device": "XMNDNL",
+            "pin": "b"
+          }
+        ],
+        [
+          {
+            "device": "XMNDPL",
+            "pin": "b"
+          },
+          {
+            "device": "XMNI3",
+            "pin": "b"
+          },
+          {
+            "device": "XMNS1",
+            "pin": "b"
+          },
+          {
+            "device": "XMNS3",
+            "pin": "b"
+          },
+          {
+            "device": "XMNS4",
+            "pin": "b"
+          }
+        ],
+        [
+          {
+            "device": "XMNI1",
+            "pin": "b"
+          }
+        ],
+        [
+          {
+            "device": "XMNI2",
+            "pin": "b"
+          }
+        ],
+        [
+          {
+            "device": "XMNI4",
+            "pin": "b"
+          }
+        ],
+        [
+          {
+            "device": "XMNS2",
+            "pin": "b"
+          }
+        ]
+      ],
+      "net": "vn",
+      "message": "net 'vn' is drawn as 7 separate pieces"
+    },
+    {
+      "kind": "short",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "nets": [
+        "hold_a",
+        "hold_b",
+        "net0",
+        "net1",
+        "net2",
+        "net3",
+        "net4",
+        "net5",
+        "vcm"
+      ],
+      "message": "nets ['hold_a', 'hold_b', 'net0', 'net1', 'net2', 'net3', 'net4', 'net5', 'vcm'] are connected in the drawing"
+    },
+    {
+      "kind": "missing_port_label",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "layout",
+      "net": "vdd",
+      "message": "external port 'vdd' has no label"
+    },
+    {
+      "kind": "missing_port_label",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "layout",
+      "net": "vcm",
+      "message": "external port 'vcm' has no label"
+    },
+    {
+      "kind": "missing_port_label",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "layout",
+      "net": "ctrl_b",
+      "message": "external port 'ctrl_b' has no label"
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VSS"
+      ],
+      "message": "wire rail--VSS ends on nothing",
+      "at": [
+        181,
+        16
+      ]
+    }
+  ],
+  "summary": "IR FAIL: 10/24 nets match exactly; SVG UNVERIFIABLE (not_requested); 118 error(s), 1 warning(s).\n- [ir] overlap_wire [route]: wires wire--c1a--0 and wire--c1a--1 overlap\n- [ir] overlap_wire [route]: wires wire--c1a--6 and wire--c1a--15 overlap\n- [ir] overlap_wire [route]: wires wire--c1a--7 and wire--c1a--14 overlap\n- [ir] overlap_wire [route]: wires wire--c1a--13 and wire--c1a--17 overlap\n- [ir] overlap_wire [route]: wires wire--c1a--16 and wire--c1a--21 overlap\n- [ir] overlap_wire [route]: wires wire--c1b--0 and wire--c1b--1 overlap\n- [ir] overlap_wire [route]: wires wire--c2a--0 and wire--c2a--6 overlap\n- [ir] overlap_wire [route]: wires wire--c2a--1 and wire--c2a--10 overlap\n- [ir] overlap_wire [route]: wires wire--c2a--5 and wire--c2a--11 overlap\n- [ir] overlap_wire [route]: wires wire--hold_a--1 and wire--hold_a--4 overlap\n- [ir] overlap_wire [route]: wires wire--hold_a--4 and wire--hold_b--1 overlap\n- [ir] overlap_wire [route]: wires wire--hold_a--4 and wire--hold_b--4 overlap\n- [ir] overlap_wire [route]: wires wire--hold_b--1 and wire--hold_b--4 overlap\n- [ir] overlap_wire [route]: wires wire--hold_b--4 and wire--net0--0 overlap\n- [ir] overlap_wire [route]: wires wire--hold_b--10 and wire--hold_b--11 overlap\n- [ir] overlap_wire [route]: wires wire--inn--2 and wire--net3--5 overlap\n- [ir] overlap_wire [route]: wires wire--net0--4 and wire--net1--0 overlap\n- [ir] overlap_wire [route]: wires wire--net0--4 and wire--net1--1 overlap\n- [ir] overlap_wire [route]: wires wire--net0--4 and wire--net2--4 overlap\n- [ir] overlap_wire [route]: wires wire--net0--4 and wire--net3--1 overlap\n- ... 98 more"
+}

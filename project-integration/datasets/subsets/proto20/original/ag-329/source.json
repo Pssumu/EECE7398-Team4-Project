@@ -1,0 +1,57 @@
+{
+  "id": "ag-329",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-329/netlist.cir",
+    "ports.txt": "original/ag-329/ports.txt",
+    "figure.png": "original/ag-329/figure.png",
+    "page.txt": "original/ag-329/page.txt",
+    "cadence.png": "original/ag-329/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/329/329.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/329/Port329.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/329/Book329.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/329/Pagenumber329.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/329/Cadence329.png"
+  },
+  "page": "403",
+  "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 906,
+    "height": 574,
+    "sha256": "3a56452021a830789e01235051c8f9ef55167e53138d6dab388055d700631b88"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 7,
+      "pmos": 4
+    },
+    "core_gallery": {
+      "nmos": 7,
+      "pmos": 4
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}

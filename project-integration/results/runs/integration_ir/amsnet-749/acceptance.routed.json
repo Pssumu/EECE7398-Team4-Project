@@ -1,0 +1,17 @@
+{
+  "report_version": "0.2",
+  "ir_status": "pass",
+  "svg_status": "unverifiable",
+  "ir_reason": null,
+  "svg_reason": "not_requested",
+  "metrics": {
+    "ir": {
+      "nets_total": 5,
+      "nets_matched": 5,
+      "net_match_rate": 1.0
+    },
+    "svg": null
+  },
+  "diffs": [],
+  "summary": "IR PASS: 5/5 nets match exactly; SVG UNVERIFIABLE (not_requested); 0 error(s), 0 warning(s)."
+}

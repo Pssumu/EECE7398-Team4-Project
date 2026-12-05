@@ -1,0 +1,3272 @@
+{
+ "circuits": 20,
+ "subset": "proto20",
+ "objective": "problems",
+ "seconds": 211,
+ "router": "maze",
+ "text": "placed",
+ "totals": {
+  "gallery": {
+   "metrics": {
+    "net_contacts": 0,
+    "crossings": 53,
+    "through_symbols": 0,
+    "device_overlaps": 0,
+    "label_clashes": 0,
+    "text_clashes": 3,
+    "wire_length": 3356,
+    "bends": 257,
+    "area": 24253,
+    "SYM": 10,
+    "GRP": 11
+   },
+   "problems": 56.0,
+   "circuits_without_problems": 8,
+   "rubric_mean": 0.9317,
+   "verify_ok": 18
+  },
+  "placed": {
+   "metrics": {
+    "net_contacts": 8,
+    "crossings": 131,
+    "through_symbols": 0,
+    "device_overlaps": 0,
+    "label_clashes": 0,
+    "text_clashes": 6,
+    "wire_length": 5765,
+    "bends": 303,
+    "area": 26358,
+    "SYM": 0,
+    "GRP": 0
+   },
+   "problems": 161.0,
+   "circuits_without_problems": 7,
+   "rubric_mean": 0.9428,
+   "verify_ok": 20
+  },
+  "l1": {
+   "metrics": {
+    "net_contacts": 0,
+    "crossings": 90,
+    "through_symbols": 0,
+    "device_overlaps": 0,
+    "label_clashes": 0,
+    "text_clashes": 0,
+    "wire_length": 5498,
+    "bends": 253,
+    "area": 26288,
+    "SYM": 0,
+    "GRP": 0
+   },
+   "problems": 90.0,
+   "circuits_without_problems": 9,
+   "rubric_mean": 0.9447,
+   "verify_ok": 20
+  },
+  "l2": {
+   "metrics": {
+    "net_contacts": 0,
+    "crossings": 90,
+    "through_symbols": 0,
+    "device_overlaps": 0,
+    "label_clashes": 0,
+    "text_clashes": 0,
+    "wire_length": 5428,
+    "bends": 252,
+    "area": 26288,
+    "SYM": 0,
+    "GRP": 0
+   },
+   "problems": 90.0,
+   "circuits_without_problems": 9,
+   "rubric_mean": 0.9564,
+   "verify_ok": 20
+  }
+ },
+ "checks": {
+  "l1_structure_not_worse": 20,
+  "l1_problems_not_more": 20,
+  "l1_improved": 10,
+  "l2_level1_not_worse": 20,
+  "l2_rubric_not_lower": 20
+ },
+ "review": [
+  "ag-59",
+  "ag-389",
+  "ag-394",
+  "ag-707",
+  "ag-120",
+  "ag-148",
+  "ag-749",
+  "ag-88",
+  "ag-1038",
+  "ag-376",
+  "ag-413",
+  "ag-500",
+  "ag-142",
+  "ag-329",
+  "ag-740",
+  "ag-364",
+  "ag-983",
+  "ag-1041",
+  "ag-734",
+  "ag-1006"
+ ],
+ "review_simple": [],
+ "per_circuit": [
+  {
+   "circuit": "ag-59",
+   "name": "AnalogGenie #59 \u00b7 Source follower with source-driven PMOS load",
+   "set": "razavi_cmos96",
+   "devices": 3,
+   "tier": "easy",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 47.0,
+     "bends": 3.0,
+     "area": 340.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9916666666666667,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 21.0,
+     "detour_ratio": 1.476,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 47.0,
+     "bends": 3.0,
+     "area": 340.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9916666666666667,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 21.0,
+     "detour_ratio": 1.476,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l1_accepted": 0,
+   "l1_attempts": 33,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 1.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 31.0,
+     "bends": 2.0,
+     "area": 456.0
+    },
+    "problems": 1.0,
+    "rubric": 0.9892590742276117,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 31.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 47.0,
+     "bends": 3.0,
+     "area": 340.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9916666666666667,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 21.0,
+     "detour_ratio": 1.476,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 0.3
+  },
+  {
+   "circuit": "ag-389",
+   "name": "AnalogGenie #389 \u00b7 Differential sampling switches with hold capacitors",
+   "set": "razavi_cmos96",
+   "devices": 4,
+   "tier": "easy",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 1.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 68.0,
+     "bends": 0.0,
+     "area": 812.0
+    },
+    "problems": 1.0,
+    "rubric": 0.9503230265602635,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 34.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 1.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 68.0,
+     "bends": 0.0,
+     "area": 812.0
+    },
+    "problems": 1.0,
+    "rubric": 0.9503230265602635,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 34.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1_accepted": 0,
+   "l1_attempts": 33,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 1.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 64.0,
+     "bends": 8.0,
+     "area": 841.0
+    },
+    "problems": 1.0,
+    "rubric": 0.9521314941883534,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 56.0,
+     "detour_ratio": 1.143,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 1.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 68.0,
+     "bends": 0.0,
+     "area": 812.0
+    },
+    "problems": 1.0,
+    "rubric": 0.9503230265602635,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 34.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 0.0
+  },
+  {
+   "circuit": "ag-394",
+   "name": "AnalogGenie #394 \u00b7 Two-phase cascaded MOS sampling switches",
+   "set": "razavi_cmos96",
+   "devices": 4,
+   "tier": "easy",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 57.0,
+     "bends": 0.0,
+     "area": 592.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9887793534315006,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 1,
+     "congested_tiles": 0,
+     "hpwl": 27.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 57.0,
+     "bends": 0.0,
+     "area": 592.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9887793534315006,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 1,
+     "congested_tiles": 0,
+     "hpwl": 27.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1_accepted": 0,
+   "l1_attempts": 0,
+   "l1_stop": "targets met: no Level 1 problem left",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 31.0,
+     "bends": 4.0,
+     "area": 595.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9923146739120156,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 1,
+     "congested_tiles": 0,
+     "hpwl": 31.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 57.0,
+     "bends": 0.0,
+     "area": 592.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9887793534315006,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 1,
+     "congested_tiles": 0,
+     "hpwl": 27.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 0.0
+  },
+  {
+   "circuit": "ag-707",
+   "name": "AnalogGenie #707 \u00b7 Output stage with MOS-resistor Miller compensation",
+   "set": "verified93",
+   "devices": 4,
+   "tier": "easy",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 92.0,
+     "bends": 1.0,
+     "area": 462.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9973214285714286,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 44.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 92.0,
+     "bends": 1.0,
+     "area": 462.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9973214285714286,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 44.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1_accepted": 0,
+   "l1_attempts": 0,
+   "l1_stop": "targets met: no Level 1 problem left",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 51.0,
+     "bends": 4.0,
+     "area": 704.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9116087344028521,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 51.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 92.0,
+     "bends": 1.0,
+     "area": 462.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9973214285714286,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 44.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 0.0
+  },
+  {
+   "circuit": "ag-120",
+   "name": "AnalogGenie #120 \u00b7 Five-transistor OTA in unity-gain feedback",
+   "set": "razavi_cmos96",
+   "devices": 5,
+   "tier": "easy",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 106.0,
+     "bends": 3.0,
+     "area": 660.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9869589675340534,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 1,
+     "congested_tiles": 0,
+     "hpwl": 52.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 104.0,
+     "bends": 2.0,
+     "area": 660.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9912324718075577,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 50.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1_accepted": 1,
+   "l1_attempts": 5,
+   "l1_stop": "targets met: no Level 1 problem left",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 70.0,
+     "bends": 6.0,
+     "area": 720.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9812675405035401,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 52.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 104.0,
+     "bends": 2.0,
+     "area": 660.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9912324718075577,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 50.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 0.0
+  },
+  {
+   "circuit": "ag-148",
+   "name": "AnalogGenie #148 \u00b7 Supply-independent bias with resistor reference",
+   "set": "razavi_cmos96",
+   "devices": 5,
+   "tier": "easy",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 2.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 101.0,
+     "bends": 7.0,
+     "area": 336.0
+    },
+    "problems": 2.0,
+    "rubric": 0.999507365891082,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 39.0,
+     "detour_ratio": 1.205,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 1.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 85.0,
+     "bends": 5.0,
+     "area": 294.0
+    },
+    "problems": 1.0,
+    "rubric": 0.9937888198757764,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 29.0,
+     "detour_ratio": 1.069,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1_accepted": 6,
+   "l1_attempts": 232,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 2.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 83.0,
+     "bends": 8.0,
+     "area": 432.0
+    },
+    "problems": 2.0,
+    "rubric": 0.9674603174603175,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 49.0,
+     "detour_ratio": 1.082,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 1.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 85.0,
+     "bends": 5.0,
+     "area": 294.0
+    },
+    "problems": 1.0,
+    "rubric": 0.9937888198757764,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 29.0,
+     "detour_ratio": 1.069,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 0.2
+  },
+  {
+   "circuit": "ag-749",
+   "name": "AnalogGenie #749 \u00b7 CMOS inverter comparator with offset cancellation",
+   "set": "verified93",
+   "devices": 7,
+   "tier": "easy",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 4.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 213.0,
+     "bends": 14.0,
+     "area": 1040.0
+    },
+    "problems": 4.0,
+    "rubric": 0.8476010101010101,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 113.0,
+     "detour_ratio": 1.088,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 202.0,
+     "bends": 12.0,
+     "area": 1040.0
+    },
+    "problems": 0.0,
+    "rubric": 0.8545454545454545,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 98.0,
+     "detour_ratio": 1.143,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l1_accepted": 4,
+   "l1_attempts": 440,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 68.0,
+     "bends": 7.0,
+     "area": 882.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9453515999688891,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 1,
+     "congested_tiles": 0,
+     "hpwl": 68.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 202.0,
+     "bends": 12.0,
+     "area": 1040.0
+    },
+    "problems": 0.0,
+    "rubric": 0.8545454545454545,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 98.0,
+     "detour_ratio": 1.143,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 1.1
+  },
+  {
+   "circuit": "ag-88",
+   "name": "AnalogGenie #88 \u00b7 Differential pair with diode and current-source PMOS loads",
+   "set": "razavi_cmos96",
+   "devices": 7,
+   "tier": "easy",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 171.0,
+     "bends": 6.0,
+     "area": 1120.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9721751769464105,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 73.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 169.0,
+     "bends": 5.0,
+     "area": 1120.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9759795247724975,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 71.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1_accepted": 1,
+   "l1_attempts": 7,
+   "l1_stop": "targets met: no Level 1 problem left",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 93.0,
+     "bends": 7.0,
+     "area": 920.0
+    },
+    "problems": 0.0,
+    "rubric": 0.980473602484472,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 63.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 169.0,
+     "bends": 5.0,
+     "area": 1120.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9759795247724975,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 71.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 0.0
+  },
+  {
+   "circuit": "ag-1038",
+   "name": "AnalogGenie #1038 \u00b7 Latched comparator with input sampling switches",
+   "set": "verified93",
+   "devices": 8,
+   "tier": "easy",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 2.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 1.0,
+     "wire_length": 210.0,
+     "bends": 12.0,
+     "area": 1300.0
+    },
+    "problems": 3.0,
+    "rubric": 0.887053301662197,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 118.0,
+     "detour_ratio": 1.102,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 2.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 208.0,
+     "bends": 10.0,
+     "area": 1300.0
+    },
+    "problems": 2.0,
+    "rubric": 0.8954986925154481,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 3,
+     "congested_tiles": 0,
+     "hpwl": 114.0,
+     "detour_ratio": 1.105,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1_accepted": 3,
+   "l1_attempts": 253,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 7.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 167.0,
+     "bends": 19.0,
+     "area": 1088.0
+    },
+    "problems": 7.0,
+    "rubric": 0.9098291685894755,
+    "faults": {
+     "SYM": 4,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 163.0,
+     "detour_ratio": 1.025,
+     "symmetry_score": 0.6,
+     "axis_offsets": 2,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "symmetry": 6
+     }
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 2.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 208.0,
+     "bends": 10.0,
+     "area": 1300.0
+    },
+    "problems": 2.0,
+    "rubric": 0.8954986925154481,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 3,
+     "congested_tiles": 0,
+     "hpwl": 114.0,
+     "detour_ratio": 1.105,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 0.5
+  },
+  {
+   "circuit": "ag-376",
+   "name": "AnalogGenie #376 \u00b7 Self-biased PTAT current reference with output mirror",
+   "set": "razavi_cmos96",
+   "devices": 8,
+   "tier": "easy",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 1.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 150.0,
+     "bends": 11.0,
+     "area": 702.0
+    },
+    "problems": 1.0,
+    "rubric": 0.9955840455840455,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 64.0,
+     "detour_ratio": 1.25,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 136.0,
+     "bends": 7.0,
+     "area": 702.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9953924656527996,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 58.0,
+     "detour_ratio": 1.138,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1_accepted": 2,
+   "l1_attempts": 58,
+   "l1_stop": "targets met: no Level 1 problem left",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 102.0,
+     "bends": 8.0,
+     "area": 812.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9816091954022989,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 59.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 136.0,
+     "bends": 7.0,
+     "area": 702.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9953924656527996,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 58.0,
+     "detour_ratio": 1.138,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 0.1
+  },
+  {
+   "circuit": "ag-413",
+   "name": "AnalogGenie #413 \u00b7 Two cross-coupled tuned NMOS stages (LC oscillator)",
+   "set": "razavi_cmos96",
+   "devices": 8,
+   "tier": "easy",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 1.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 147.0,
+     "bends": 3.0,
+     "area": 630.0
+    },
+    "problems": 1.0,
+    "rubric": 0.9964285714285714,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 45.0,
+     "detour_ratio": 1.044,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 1.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 147.0,
+     "bends": 3.0,
+     "area": 630.0
+    },
+    "problems": 1.0,
+    "rubric": 0.9964285714285714,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 45.0,
+     "detour_ratio": 1.044,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1_accepted": 0,
+   "l1_attempts": 63,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 3.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 145.0,
+     "bends": 9.0,
+     "area": 792.0
+    },
+    "problems": 3.0,
+    "rubric": 0.9389254385964912,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": false,
+    "shorts": 0,
+    "netlist_matches": false,
+    "mismatches": [
+     "open (Vout) at (30, 10): the port Vout touches no wire, rail or pin; move it onto its net [placement]"
+    ],
+    "exact": false,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 85.0,
+     "detour_ratio": 1.024,
+     "symmetry_score": 1.0,
+     "axis_offsets": 2,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "symmetry": 2
+     }
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 1.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 147.0,
+     "bends": 3.0,
+     "area": 630.0
+    },
+    "problems": 1.0,
+    "rubric": 0.9964285714285714,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 45.0,
+     "detour_ratio": 1.044,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 0.0
+  },
+  {
+   "circuit": "ag-500",
+   "name": "AnalogGenie #500 \u00b7 Double-balanced Gilbert-cell mixer",
+   "set": "verified93",
+   "devices": 8,
+   "tier": "easy",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 2.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 230.0,
+     "bends": 8.0,
+     "area": 1240.0
+    },
+    "problems": 2.0,
+    "rubric": 0.9669756147684906,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 116.0,
+     "detour_ratio": 1.052,
+     "symmetry_score": 1.0,
+     "axis_offsets": 1,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "symmetry": 1
+     }
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 2.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 226.0,
+     "bends": 6.0,
+     "area": 1240.0
+    },
+    "problems": 2.0,
+    "rubric": 0.9708217686146444,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 112.0,
+     "detour_ratio": 1.054,
+     "symmetry_score": 1.0,
+     "axis_offsets": 1,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "symmetry": 1
+     }
+    }
+   },
+   "l1_accepted": 1,
+   "l1_attempts": 446,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 6.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 170.0,
+     "bends": 17.0,
+     "area": 1131.0
+    },
+    "problems": 6.0,
+    "rubric": 0.8810960591133005,
+    "faults": {
+     "SYM": 1,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 117.0,
+     "detour_ratio": 1.239,
+     "symmetry_score": 0.875,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "symmetry": 1,
+      "detour": 2
+     }
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 2.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 226.0,
+     "bends": 6.0,
+     "area": 1240.0
+    },
+    "problems": 2.0,
+    "rubric": 0.9708217686146444,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 112.0,
+     "detour_ratio": 1.054,
+     "symmetry_score": 1.0,
+     "axis_offsets": 1,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "symmetry": 1
+     }
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 0.5
+  },
+  {
+   "circuit": "ag-142",
+   "name": "AnalogGenie #142 \u00b7 Two-stage differential amplifier with first-stage outputs crossing to the second-stage gates",
+   "set": "razavi_cmos96",
+   "devices": 10,
+   "tier": "medium",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 4.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 260.0,
+     "bends": 10.0,
+     "area": 1260.0
+    },
+    "problems": 4.0,
+    "rubric": 0.8940358430982079,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 130.0,
+     "detour_ratio": 1.077,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 3.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 240.0,
+     "bends": 6.0,
+     "area": 1140.0
+    },
+    "problems": 3.0,
+    "rubric": 0.8998240162776855,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 116.0,
+     "detour_ratio": 1.034,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1_accepted": 3,
+   "l1_attempts": 546,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 4.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 190.0,
+     "bends": 13.0,
+     "area": 1200.0
+    },
+    "problems": 4.0,
+    "rubric": 0.9771708336566559,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 144.0,
+     "detour_ratio": 1.028,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 3.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 240.0,
+     "bends": 6.0,
+     "area": 1140.0
+    },
+    "problems": 3.0,
+    "rubric": 0.9452785617322309,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 116.0,
+     "detour_ratio": 1.034,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2_accepted": 1,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 2.6
+  },
+  {
+   "circuit": "ag-329",
+   "name": "AnalogGenie #329 \u00b7 Folded-cascode differential amplifier",
+   "set": "razavi_cmos96",
+   "devices": 11,
+   "tier": "medium",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 201.0,
+     "bends": 1.0,
+     "area": 1456.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9848735888466025,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 103.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 201.0,
+     "bends": 1.0,
+     "area": 1456.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9848735888466025,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 103.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1_accepted": 0,
+   "l1_attempts": 0,
+   "l1_stop": "targets met: no Level 1 problem left",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 2.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 98.0,
+     "bends": 7.0,
+     "area": 1085.0
+    },
+    "problems": 2.0,
+    "rubric": 0.9114551556278924,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 82.0,
+     "detour_ratio": 1.024,
+     "symmetry_score": 1.0,
+     "axis_offsets": 4,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "symmetry": 4
+     }
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 201.0,
+     "bends": 1.0,
+     "area": 1456.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9848735888466025,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 103.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 0.0
+  },
+  {
+   "circuit": "ag-740",
+   "name": "AnalogGenie #740 \u00b7 Dynamic latched comparator with triode input devices (Lewis-Gray type)",
+   "set": "verified93",
+   "devices": 12,
+   "tier": "medium",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 11.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 334.0,
+     "bends": 15.0,
+     "area": 1768.0
+    },
+    "problems": 11.0,
+    "rubric": 0.9771354030460393,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 3,
+     "congested_tiles": 0,
+     "hpwl": 186.0,
+     "detour_ratio": 1.108,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 5.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 338.0,
+     "bends": 14.0,
+     "area": 1768.0
+    },
+    "problems": 5.0,
+    "rubric": 0.9775486188529666,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 200.0,
+     "detour_ratio": 1.05,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1_accepted": 4,
+   "l1_attempts": 366,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 3.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 184.0,
+     "bends": 10.0,
+     "area": 1924.0
+    },
+    "problems": 3.0,
+    "rubric": 0.9857142857142858,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 182.0,
+     "detour_ratio": 1.011,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 5.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 338.0,
+     "bends": 14.0,
+     "area": 1768.0
+    },
+    "problems": 5.0,
+    "rubric": 0.9775486188529666,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 200.0,
+     "detour_ratio": 1.05,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 2.0
+  },
+  {
+   "circuit": "ag-364",
+   "name": "AnalogGenie #364 \u00b7 Two-stage op amp: telescopic-cascode first stage with common-source outputs",
+   "set": "razavi_cmos96",
+   "devices": 13,
+   "tier": "medium",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 249.0,
+     "bends": 6.0,
+     "area": 1792.0
+    },
+    "problems": 0.0,
+    "rubric": 0.8970849802371542,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 147.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 249.0,
+     "bends": 6.0,
+     "area": 1792.0
+    },
+    "problems": 0.0,
+    "rubric": 0.8970849802371542,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 147.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l1_accepted": 0,
+   "l1_attempts": 14,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 198.0,
+     "bends": 16.0,
+     "area": 1692.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9361740700135788,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 152.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 249.0,
+     "bends": 6.0,
+     "area": 1792.0
+    },
+    "problems": 0.0,
+    "rubric": 0.9425395256916996,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 147.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {}
+    }
+   },
+   "l2_accepted": 1,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 0.1
+  },
+  {
+   "circuit": "ag-983",
+   "name": "AnalogGenie #983 \u00b7 Two-stage op amp with a cascoded first stage",
+   "set": "verified93",
+   "devices": 20,
+   "tier": "hard",
+   "placed": {
+    "metrics": {
+     "net_contacts": 5.0,
+     "crossings": 43.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 3.0,
+     "wire_length": 923.0,
+     "bends": 61.0,
+     "area": 2574.0
+    },
+    "problems": 61.0,
+    "rubric": 0.8315689253793702,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 2,
+    "netlist_matches": false,
+    "mismatches": [
+     "short (VSS, net91, net97) at (28, 8): a wire of net97 runs over the pin M10.S of net91; re-route it, or move M10 so the path is free [routing]",
+     "short (net112, net95) at (18, 4): a wire of net95 runs over the pin M4.S of net112; re-route it, or move M4 so the path is free [routing]"
+    ],
+    "exact": false,
+    "evaluation": {
+     "congestion_max": 4,
+     "congested_tiles": 1,
+     "hpwl": 615.0,
+     "detour_ratio": 1.185,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "congestion": 1,
+      "detour": 6
+     }
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 25.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 764.0,
+     "bends": 47.0,
+     "area": 2574.0
+    },
+    "problems": 25.0,
+    "rubric": 0.8372121753166241,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 5,
+     "congested_tiles": 2,
+     "hpwl": 516.0,
+     "detour_ratio": 1.105,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "congestion": 2,
+      "detour": 5
+     }
+    }
+   },
+   "l1_accepted": 11,
+   "l1_attempts": 4964,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 12.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 493.0,
+     "bends": 29.0,
+     "area": 2280.0
+    },
+    "problems": 12.0,
+    "rubric": 0.8009189627770474,
+    "faults": {
+     "SYM": 0,
+     "GRP": 4
+    },
+    "verify": false,
+    "shorts": 0,
+    "netlist_matches": false,
+    "mismatches": [
+     "open (0): M1: body not drawn, but the circuit has 2 ground nets ['0', 'VSS']; draw every NMOS body (rule M1) [placement]",
+     "open (0): M2: body not drawn, but the circuit has 2 ground nets ['0', 'VSS']; draw every NMOS body (rule M1) [placement]",
+     "open (0): M5: body not drawn, but the circuit has 2 ground nets ['0', 'VSS']; draw every NMOS body (rule M1) [placement]",
+     "open (0): M7: body not drawn, but the circuit has 2 ground nets ['0', 'VSS']; draw every NMOS body (rule M1) [placement]",
+     "open (0): MB1: body not drawn, but the circuit has 2 ground nets ['0', 'VSS']; draw every NMOS body (rule M1) [placement]",
+     "open (0): MB2: body not drawn, but the circuit has 2 ground nets ['0', 'VSS']; draw every NMOS body (rule M1) [placement]",
+     "open (0): MB5: body not drawn, but the circuit has 2 ground nets ['0', 'VSS']; draw every NMOS body (rule M1) [placement]",
+     "open (0): MC1: body not drawn, but the circuit has 2 ground nets ['0', 'VSS']; draw every NMOS body (rule M1) [placement]",
+     "open (0): MC2: body not drawn, but the circuit has 2 ground nets ['0', 'VSS']; draw every NMOS body (rule M1) [placement]"
+    ],
+    "exact": false,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 332.0,
+     "detour_ratio": 1.06,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 0.778,
+     "stage_overlaps": 1,
+     "hints": {
+      "grouping": 5,
+      "detour": 2
+     }
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 25.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 774.0,
+     "bends": 48.0,
+     "area": 2574.0
+    },
+    "problems": 25.0,
+    "rubric": 0.9071103077227461,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 5,
+     "congested_tiles": 3,
+     "hpwl": 524.0,
+     "detour_ratio": 1.107,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "congestion": 3,
+      "detour": 5
+     }
+    }
+   },
+   "l2_accepted": 3,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 76.6
+  },
+  {
+   "circuit": "ag-1041",
+   "name": "AnalogGenie #1041 \u00b7 High-speed comparator: preamp, latch, self-biased diff amp, output driver",
+   "set": "verified93",
+   "devices": 21,
+   "tier": "hard",
+   "placed": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 12.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 828.0,
+     "bends": 39.0,
+     "area": 3874.0
+    },
+    "problems": 12.0,
+    "rubric": 0.8445745757449944,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 3,
+     "congested_tiles": 0,
+     "hpwl": 506.0,
+     "detour_ratio": 1.047,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 10.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 821.0,
+     "bends": 35.0,
+     "area": 3874.0
+    },
+    "problems": 10.0,
+    "rubric": 0.8448245171346899,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 3,
+     "congested_tiles": 0,
+     "hpwl": 503.0,
+     "detour_ratio": 1.04,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l1_accepted": 2,
+   "l1_attempts": 1404,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 6.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 368.0,
+     "bends": 26.0,
+     "area": 2220.0
+    },
+    "problems": 6.0,
+    "rubric": 0.8407584048111998,
+    "faults": {
+     "SYM": 2,
+     "GRP": 7
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 291.0,
+     "detour_ratio": 1.007,
+     "symmetry_score": 0.75,
+     "axis_offsets": 0,
+     "grouping_score": 0.65,
+     "stage_overlaps": 1,
+     "hints": {
+      "grouping": 8,
+      "symmetry": 2
+     }
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 10.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 741.0,
+     "bends": 33.0,
+     "area": 3874.0
+    },
+    "problems": 10.0,
+    "rubric": 0.918350681671147,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 421.0,
+     "detour_ratio": 1.052,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l2_accepted": 6,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 8.7
+  },
+  {
+   "circuit": "ag-734",
+   "name": "AnalogGenie #734 \u00b7 Sub-1V resistive-divider bandgap reference with power-on reset",
+   "set": "verified93",
+   "devices": 21,
+   "tier": "hard",
+   "placed": {
+    "metrics": {
+     "net_contacts": 1.0,
+     "crossings": 24.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 599.0,
+     "bends": 40.0,
+     "area": 1800.0
+    },
+    "problems": 27.0,
+    "rubric": 0.8677672002778567,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 1,
+    "netlist_matches": false,
+    "mismatches": [
+     "short (net15, net24) at (32, 4): a wire of net24 runs over the pin M7.S of net15; re-route it, or move M7 so the path is free [routing]"
+    ],
+    "exact": false,
+    "evaluation": {
+     "congestion_max": 3,
+     "congested_tiles": 0,
+     "hpwl": 325.0,
+     "detour_ratio": 1.197,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 4
+     }
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 20.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 591.0,
+     "bends": 32.0,
+     "area": 1892.0
+    },
+    "problems": 20.0,
+    "rubric": 0.8698531839940274,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 3,
+     "congested_tiles": 0,
+     "hpwl": 323.0,
+     "detour_ratio": 1.18,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 2
+     }
+    }
+   },
+   "l1_accepted": 11,
+   "l1_attempts": 3425,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 6.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 3.0,
+     "wire_length": 376.0,
+     "bends": 29.0,
+     "area": 1971.0
+    },
+    "problems": 9.0,
+    "rubric": 0.9787313608153188,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 262.0,
+     "detour_ratio": 1.137,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 1
+     }
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 20.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 591.0,
+     "bends": 32.0,
+     "area": 1892.0
+    },
+    "problems": 20.0,
+    "rubric": 0.8698531839940274,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 3,
+     "congested_tiles": 0,
+     "hpwl": 323.0,
+     "detour_ratio": 1.18,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 2
+     }
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 36.4
+  },
+  {
+   "circuit": "ag-1006",
+   "name": "AnalogGenie #1006 \u00b7 Class B folded-cascode differential-output op-amp",
+   "set": "verified93",
+   "devices": 23,
+   "tier": "hard",
+   "placed": {
+    "metrics": {
+     "net_contacts": 2.0,
+     "crossings": 24.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 2.0,
+     "wire_length": 779.0,
+     "bends": 63.0,
+     "area": 2600.0
+    },
+    "problems": 32.0,
+    "rubric": 0.9794142388619133,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 2,
+    "netlist_matches": false,
+    "mismatches": [
+     "short (VOUT2, net55) at (8, 16): a wire of VOUT2 runs over the pin M20.D of net55; re-route it, or move M20 so the path is free [routing]",
+     "short (VOUT1, net53) at (72, 16): a wire of VOUT1 runs over the pin M16.D of net53; re-route it, or move M16 so the path is free [routing]"
+    ],
+    "exact": false,
+    "evaluation": {
+     "congestion_max": 3,
+     "congested_tiles": 0,
+     "hpwl": 461.0,
+     "detour_ratio": 1.26,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 9
+     }
+    }
+   },
+   "l1": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 20.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 753.0,
+     "bends": 58.0,
+     "area": 2600.0
+    },
+    "problems": 20.0,
+    "rubric": 0.9801167582417583,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 3,
+     "congested_tiles": 0,
+     "hpwl": 435.0,
+     "detour_ratio": 1.276,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 7
+     }
+    }
+   },
+   "l1_accepted": 6,
+   "l1_attempts": 4146,
+   "l1_stop": "the agent has nothing more to propose",
+   "gallery": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 0.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 374.0,
+     "bends": 28.0,
+     "area": 2508.0
+    },
+    "problems": 0.0,
+    "rubric": 0.7709817780785523,
+    "faults": {
+     "SYM": 3,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 2,
+     "congested_tiles": 0,
+     "hpwl": 261.0,
+     "detour_ratio": 1.0,
+     "symmetry_score": 0.87,
+     "axis_offsets": 7,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "symmetry": 10
+     }
+    }
+   },
+   "l2": {
+    "metrics": {
+     "net_contacts": 0.0,
+     "crossings": 20.0,
+     "through_symbols": 0.0,
+     "device_overlaps": 0.0,
+     "label_clashes": 0.0,
+     "text_clashes": 0.0,
+     "wire_length": 753.0,
+     "bends": 58.0,
+     "area": 2600.0
+    },
+    "problems": 20.0,
+    "rubric": 0.9801167582417583,
+    "faults": {
+     "SYM": 0,
+     "GRP": 0
+    },
+    "verify": true,
+    "shorts": 0,
+    "netlist_matches": true,
+    "mismatches": [],
+    "exact": true,
+    "evaluation": {
+     "congestion_max": 3,
+     "congested_tiles": 0,
+     "hpwl": 435.0,
+     "detour_ratio": 1.276,
+     "symmetry_score": 1.0,
+     "axis_offsets": 0,
+     "grouping_score": 1.0,
+     "stage_overlaps": 0,
+     "hints": {
+      "detour": 7
+     }
+    }
+   },
+   "l2_accepted": 0,
+   "l2_stop": "no improvement for 2 rounds",
+   "seconds": 80.8
+  }
+ ]
+}

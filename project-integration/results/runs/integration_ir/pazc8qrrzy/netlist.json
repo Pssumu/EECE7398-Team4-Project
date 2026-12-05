@@ -1,0 +1,301 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "pazc8qrrzy.spi",
+    "sha256": "70965452ae9e6761533643505e6061cec17ac0381e29d2a773a686c0f37172ce"
+  },
+  "title": "",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "dut",
+  "ports": [
+    "VDD",
+    "VSS",
+    "Vcont",
+    "Vin",
+    "Vinn",
+    "Vinp",
+    "Vout"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "C2",
+      "type": "capacitor",
+      "pins": {
+        "p": "Vinp",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "1p",
+        "number": 1e-12
+      },
+      "params": {},
+      "line": 3,
+      "subckt": "dut"
+    },
+    {
+      "id": "CL",
+      "type": "capacitor",
+      "pins": {
+        "p": "Vout",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "1p",
+        "number": 1e-12
+      },
+      "params": {},
+      "line": 4,
+      "subckt": "dut"
+    },
+    {
+      "id": "I1",
+      "type": "isource",
+      "pins": {
+        "p": "net0",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "DC 1m",
+        "number": 0.001
+      },
+      "params": {},
+      "line": 5,
+      "subckt": "dut"
+    },
+    {
+      "id": "XM1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "Vout",
+        "g": "Vin",
+        "s": "net0",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 6,
+      "subckt": "dut"
+    },
+    {
+      "id": "XM2",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "Vinp",
+        "g": "Vinn",
+        "s": "net0",
+        "b": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 7,
+      "subckt": "dut"
+    },
+    {
+      "id": "XM3",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "Vout",
+        "g": "Vcont",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 8,
+      "subckt": "dut"
+    },
+    {
+      "id": "XM4",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "Vinp",
+        "g": "Vcont",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1",
+        "nf": "1",
+        "m": "1"
+      },
+      "line": 9,
+      "subckt": "dut"
+    }
+  ],
+  "nets": {
+    "VDD": {
+      "pins": [
+        [
+          "XM3",
+          "b"
+        ],
+        [
+          "XM3",
+          "s"
+        ],
+        [
+          "XM4",
+          "b"
+        ],
+        [
+          "XM4",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VSS": {
+      "pins": [
+        [
+          "C2",
+          "n"
+        ],
+        [
+          "CL",
+          "n"
+        ],
+        [
+          "I1",
+          "n"
+        ],
+        [
+          "XM1",
+          "b"
+        ],
+        [
+          "XM2",
+          "b"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    },
+    "Vcont": {
+      "pins": [
+        [
+          "XM3",
+          "g"
+        ],
+        [
+          "XM4",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "Vin": {
+      "pins": [
+        [
+          "XM1",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "Vinn": {
+      "pins": [
+        [
+          "XM2",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "Vinp": {
+      "pins": [
+        [
+          "C2",
+          "p"
+        ],
+        [
+          "XM2",
+          "d"
+        ],
+        [
+          "XM4",
+          "d"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "Vout": {
+      "pins": [
+        [
+          "CL",
+          "p"
+        ],
+        [
+          "XM1",
+          "d"
+        ],
+        [
+          "XM3",
+          "d"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "net0": {
+      "pins": [
+        [
+          "I1",
+          "p"
+        ],
+        [
+          "XM1",
+          "s"
+        ],
+        [
+          "XM2",
+          "s"
+        ]
+      ]
+    }
+  },
+  "warnings": []
+}

@@ -1,0 +1,368 @@
+{
+ "circuit": "ag_1041",
+ "blocks": [
+  {
+   "id": "B1",
+   "kind": "diff_pair",
+   "devices": [
+    "M11",
+    "M12"
+   ],
+   "roles": {
+    "M11": "input",
+    "M12": "input"
+   }
+  },
+  {
+   "id": "B2",
+   "kind": "tail_source",
+   "devices": [
+    "M19"
+   ],
+   "roles": {
+    "M19": "tail"
+   }
+  },
+  {
+   "id": "B3",
+   "kind": "diff_pair",
+   "devices": [
+    "M21",
+    "M22"
+   ],
+   "roles": {
+    "M21": "input",
+    "M22": "input"
+   }
+  },
+  {
+   "id": "B4",
+   "kind": "tail_source",
+   "devices": [
+    "M13"
+   ],
+   "roles": {
+    "M13": "tail"
+   }
+  },
+  {
+   "id": "B5",
+   "kind": "diff_pair",
+   "devices": [
+    "M5",
+    "M6"
+   ],
+   "roles": {
+    "M5": "input",
+    "M6": "input"
+   }
+  },
+  {
+   "id": "B6",
+   "kind": "tail_source",
+   "devices": [
+    "M2"
+   ],
+   "roles": {
+    "M2": "tail"
+   }
+  },
+  {
+   "id": "B7",
+   "kind": "current_mirror",
+   "devices": [
+    "M19",
+    "M20"
+   ],
+   "roles": {
+    "M20": "reference",
+    "M19": "output"
+   }
+  },
+  {
+   "id": "B8",
+   "kind": "current_mirror",
+   "devices": [
+    "M14",
+    "M16"
+   ],
+   "roles": {
+    "M16": "output",
+    "M14": "reference"
+   }
+  },
+  {
+   "id": "B9",
+   "kind": "current_mirror",
+   "devices": [
+    "M15",
+    "M17"
+   ],
+   "roles": {
+    "M17": "reference",
+    "M15": "output"
+   }
+  },
+  {
+   "id": "B10",
+   "kind": "current_mirror",
+   "devices": [
+    "M0",
+    "M1"
+   ],
+   "roles": {
+    "M1": "output",
+    "M0": "reference"
+   }
+  },
+  {
+   "id": "B11",
+   "kind": "current_mirror",
+   "devices": [
+    "M3",
+    "M4"
+   ],
+   "roles": {
+    "M3": "reference",
+    "M4": "output"
+   }
+  },
+  {
+   "id": "B12",
+   "kind": "common_source",
+   "devices": [
+    "M9"
+   ],
+   "roles": {
+    "M9": "gain"
+   }
+  },
+  {
+   "id": "B13",
+   "kind": "common_source",
+   "devices": [
+    "M23"
+   ],
+   "roles": {
+    "M23": "gain"
+   }
+  },
+  {
+   "id": "B14",
+   "kind": "active_load",
+   "devices": [
+    "M3"
+   ],
+   "roles": {
+    "M3": "diode load"
+   }
+  },
+  {
+   "id": "B15",
+   "kind": "active_load",
+   "devices": [
+    "M0"
+   ],
+   "roles": {
+    "M0": "diode load"
+   }
+  },
+  {
+   "id": "B16",
+   "kind": "bias",
+   "devices": [
+    "M20"
+   ],
+   "roles": {
+    "M20": "bias"
+   }
+  }
+ ],
+ "stages": [
+  {
+   "id": "S1",
+   "order": 0,
+   "role": "input",
+   "blocks": [
+    "B1",
+    "B2",
+    "B14",
+    "B15"
+   ],
+   "devices": [
+    "M0",
+    "M11",
+    "M12",
+    "M19",
+    "M3"
+   ],
+   "input_nets": [
+    "VIN1",
+    "VIN2"
+   ],
+   "output_nets": [
+    "net12",
+    "net20"
+   ]
+  },
+  {
+   "id": "S2",
+   "order": 1,
+   "role": "gain",
+   "blocks": [
+    "B8",
+    "B9"
+   ],
+   "devices": [
+    "M1",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M4"
+   ],
+   "input_nets": [
+    "net12",
+    "net20"
+   ],
+   "output_nets": [
+    "net19",
+    "net45"
+   ]
+  },
+  {
+   "id": "S3",
+   "order": 2,
+   "role": "gain",
+   "blocks": [
+    "B3",
+    "B4",
+    "B5",
+    "B6"
+   ],
+   "devices": [
+    "M13",
+    "M2",
+    "M21",
+    "M22",
+    "M5",
+    "M6"
+   ],
+   "input_nets": [
+    "net19",
+    "net45"
+   ],
+   "output_nets": [
+    "net39"
+   ]
+  },
+  {
+   "id": "S4",
+   "order": 3,
+   "role": "output",
+   "blocks": [
+    "B12",
+    "B13"
+   ],
+   "devices": [
+    "M23",
+    "M9"
+   ],
+   "input_nets": [
+    "net39"
+   ],
+   "output_nets": [
+    "VOUT1"
+   ]
+  }
+ ],
+ "symmetry": [
+  {
+   "id": "AX1",
+   "pairs": [
+    [
+     "M11",
+     "M12"
+    ],
+    [
+     "M0",
+     "M3"
+    ]
+   ],
+   "on_axis": [
+    "M19"
+   ]
+  },
+  {
+   "id": "AX2",
+   "pairs": [
+    [
+     "M21",
+     "M22"
+    ]
+   ],
+   "on_axis": [
+    "M13"
+   ]
+  },
+  {
+   "id": "AX3",
+   "pairs": [
+    [
+     "M5",
+     "M6"
+    ]
+   ],
+   "on_axis": [
+    "M2"
+   ]
+  }
+ ],
+ "cascode_chains": [],
+ "bias_devices": [
+  "M20"
+ ],
+ "net_roles": {
+  "VDD": "supply",
+  "VOUT1": "output",
+  "VSS": "ground",
+  "IB1": "bias",
+  "VIN2": "input",
+  "VIN1": "input"
+ },
+ "differential": false,
+ "coupled": [
+  [
+   "M3",
+   "M0",
+   "M19",
+   "M12",
+   "M11"
+  ],
+  [
+   "M9",
+   "M23"
+  ],
+  [
+   "M6",
+   "M5",
+   "M2",
+   "M22",
+   "M21",
+   "M13"
+  ],
+  [
+   "M4",
+   "M1",
+   "M18",
+   "M17",
+   "M16",
+   "M15",
+   "M14"
+  ],
+  [
+   "M20"
+  ]
+ ]
+}

@@ -1,0 +1,205 @@
+{
+  "schema_version": "0.1",
+  "circuit": "dut",
+  "placements": [
+    {
+      "device": "R1",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "R2",
+      "x": 6,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "R3",
+      "x": 12,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "R4",
+      "x": 18,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    }
+  ],
+  "ports": [
+    {
+      "net": "VCM-VGS22",
+      "x": 3,
+      "y": 2,
+      "side": "left",
+      "style": "filled"
+    },
+    {
+      "net": "VCM-VGS21",
+      "x": -3,
+      "y": 2,
+      "side": "left",
+      "style": "filled"
+    },
+    {
+      "net": "VCM+VGS24",
+      "x": 15,
+      "y": -2,
+      "side": "left",
+      "style": "filled"
+    },
+    {
+      "net": "VCM+VGS23",
+      "x": 9,
+      "y": -2,
+      "side": "left",
+      "style": "filled"
+    },
+    {
+      "net": "Vtot",
+      "x": -3,
+      "y": -2,
+      "side": "left",
+      "style": "open"
+    }
+  ],
+  "rails": [],
+  "labels": [],
+  "wires": [
+    {
+      "net": "VCM+VGS23",
+      "points": [
+        [
+          9,
+          -2
+        ],
+        [
+          12,
+          -2
+        ]
+      ]
+    },
+    {
+      "net": "VCM+VGS24",
+      "points": [
+        [
+          15,
+          -2
+        ],
+        [
+          18,
+          -2
+        ]
+      ]
+    },
+    {
+      "net": "VCM-VGS21",
+      "points": [
+        [
+          -3,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "net": "VCM-VGS22",
+      "points": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          2
+        ]
+      ]
+    },
+    {
+      "net": "Vtot",
+      "points": [
+        [
+          -3,
+          -2
+        ],
+        [
+          0,
+          -2
+        ]
+      ]
+    },
+    {
+      "net": "Vtot",
+      "points": [
+        [
+          0,
+          -2
+        ],
+        [
+          6,
+          -2
+        ]
+      ]
+    },
+    {
+      "net": "Vtot",
+      "points": [
+        [
+          12,
+          2
+        ],
+        [
+          18,
+          2
+        ]
+      ]
+    },
+    {
+      "net": "Vtot",
+      "points": [
+        [
+          6,
+          -2
+        ],
+        [
+          6,
+          -3
+        ],
+        [
+          8,
+          -3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          12,
+          2
+        ]
+      ]
+    }
+  ],
+  "grid": 10,
+  "produced_by": "baseline_placement"
+}

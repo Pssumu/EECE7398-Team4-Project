@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.1",
+  "name": "dut",
+  "devices": [
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "P": "Vtot",
+        "N": "VCM-VGS21"
+      },
+      "params": {
+        "value": "1k"
+      },
+      "model": null
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "pins": {
+        "P": "Vtot",
+        "N": "VCM-VGS22"
+      },
+      "params": {
+        "value": "1k"
+      },
+      "model": null
+    },
+    {
+      "id": "R3",
+      "type": "resistor",
+      "pins": {
+        "P": "VCM+VGS23",
+        "N": "Vtot"
+      },
+      "params": {
+        "value": "1k"
+      },
+      "model": null
+    },
+    {
+      "id": "R4",
+      "type": "resistor",
+      "pins": {
+        "P": "VCM+VGS24",
+        "N": "Vtot"
+      },
+      "params": {
+        "value": "1k"
+      },
+      "model": null
+    }
+  ],
+  "ports": [
+    "VCM-VGS22",
+    "VCM-VGS21",
+    "VCM+VGS24",
+    "VCM+VGS23",
+    "Vtot"
+  ],
+  "supply_nets": [],
+  "ground_nets": [],
+  "source_file": "amsnet-749.spi",
+  "hierarchy": []
+}

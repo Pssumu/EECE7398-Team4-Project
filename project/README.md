@@ -8,6 +8,7 @@ rule and result.
 ## Install
 
     pip install -r requirements.txt
+    pip install pytest        # only to run tests/
 
 Claude as an agent (optional) needs Claude Code installed and signed in (`claude` on the PATH); it runs
 on your own account. Everything else runs without it.

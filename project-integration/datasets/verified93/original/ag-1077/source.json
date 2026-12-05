@@ -1,0 +1,57 @@
+{
+  "id": "ag-1077",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-1077/netlist.cir",
+    "ports.txt": "original/ag-1077/ports.txt",
+    "figure.png": "original/ag-1077/figure.png",
+    "page.txt": "original/ag-1077/page.txt",
+    "cadence.png": "original/ag-1077/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1077/1077.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1077/Port1077.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1077/Book1077.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1077/Pagenumber1077.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1077/Cadence1077.png"
+  },
+  "page": "K. Krishna and N. Nambath, \"Cascode Cross-Coupled Stage High-Speed Dynamic Comparator in 65 nm CMOS,\" in IEEE Transactions on Very Large Scale Integration (VLSI) Systems, vol. 31, no. 7, pp. 1083-1086, July 2023, doi: 10.1109/TVLSI.2023.3276000. keywords: {Delays;Latches;Transistors;Preamplifiers;Topology;Tail;Very large scale integration;Cascode cross-coupled pair;dynamic comparator;high-speed analog-to-digital converters (ADCs)},",
+  "book": "papers / other circuits",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 1100,
+    "height": 1176,
+    "sha256": "c89d924e0c809f82a37d060c1ef79ff3828b198360a982877adb11dc68a6b8ab"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 9,
+      "pmos": 11
+    },
+    "core_gallery": {
+      "nmos": 9,
+      "pmos": 11
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}

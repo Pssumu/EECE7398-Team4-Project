@@ -1,0 +1,126 @@
+{
+  "schema_version": "0.1",
+  "circuit": "dut",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "diff_pair",
+      "devices": [
+        "XM1",
+        "XM2"
+      ],
+      "roles": {
+        "XM1": "input",
+        "XM2": "input"
+      }
+    },
+    {
+      "id": "B2",
+      "kind": "tail_source",
+      "devices": [
+        "I1"
+      ],
+      "roles": {
+        "I1": "tail"
+      }
+    },
+    {
+      "id": "B3",
+      "kind": "active_load",
+      "devices": [
+        "XM3"
+      ],
+      "roles": {
+        "XM3": "current-source load"
+      }
+    },
+    {
+      "id": "B4",
+      "kind": "active_load",
+      "devices": [
+        "XM4"
+      ],
+      "roles": {
+        "XM4": "current-source load"
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "S1",
+      "order": 0,
+      "role": "input",
+      "blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "devices": [
+        "C2",
+        "CL",
+        "I1",
+        "XM1",
+        "XM2",
+        "XM3",
+        "XM4"
+      ],
+      "input_nets": [
+        "Vin",
+        "Vinn"
+      ],
+      "output_nets": [
+        "Vout"
+      ]
+    }
+  ],
+  "symmetry": [
+    {
+      "id": "AX1",
+      "pairs": [
+        [
+          "XM1",
+          "XM2"
+        ],
+        [
+          "CL",
+          "C2"
+        ],
+        [
+          "XM3",
+          "XM4"
+        ]
+      ],
+      "on_axis": [
+        "I1"
+      ]
+    }
+  ],
+  "cascode_chains": [],
+  "bias_devices": [],
+  "net_roles": {
+    "Vinp": "input",
+    "VSS": "ground",
+    "Vout": "output",
+    "Vin": "input",
+    "Vinn": "input",
+    "Vcont": "bias",
+    "VDD": "supply"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "C2"
+    ],
+    [
+      "CL"
+    ],
+    [
+      "I1",
+      "XM1",
+      "XM2",
+      "XM3",
+      "XM4"
+    ]
+  ]
+}

@@ -1,0 +1,537 @@
+{
+ "start": {
+  "problems": 12.0,
+  "metrics": {
+   "net_contacts": 0.0,
+   "crossings": 12.0,
+   "through_symbols": 0.0,
+   "device_overlaps": 0.0,
+   "label_clashes": 0.0,
+   "text_clashes": 0.0,
+   "wire_length": 828.0,
+   "bends": 39.0,
+   "area": 3874.0
+  },
+  "rubric": 0.8445745757449944,
+  "faults": {
+   "SYM": 0,
+   "GRP": 0
+  }
+ },
+ "current": {
+  "problems": 10.0,
+  "metrics": {
+   "net_contacts": 0.0,
+   "crossings": 10.0,
+   "through_symbols": 0.0,
+   "device_overlaps": 0.0,
+   "label_clashes": 0.0,
+   "text_clashes": 0.0,
+   "wire_length": 713.0,
+   "bends": 31.0,
+   "area": 3250.0
+  },
+  "rubric": 0.891793056093515,
+  "faults": {
+   "SYM": 0,
+   "GRP": 0
+  },
+  "chain": [
+   [
+    {
+     "op": "SWAP",
+     "a": "M15",
+     "b": "M16"
+    }
+   ],
+   [
+    {
+     "op": "MOVE",
+     "items": [
+      "M5",
+      "M6",
+      "M2"
+     ],
+     "dx": -24,
+     "dy": 0
+    },
+    {
+     "op": "MOVE",
+     "items": [
+      "M9",
+      "M23",
+      "port:VOUT1"
+     ],
+     "dx": -20,
+     "dy": 0
+    }
+   ],
+   [
+    {
+     "op": "MOVE",
+     "items": [
+      "M21",
+      "M22",
+      "M5",
+      "M6",
+      "M2",
+      "M13"
+     ],
+     "dx": -4,
+     "dy": 0
+    }
+   ],
+   [
+    {
+     "op": "MOVE",
+     "items": [
+      "M9",
+      "M23",
+      "port:VOUT1"
+     ],
+     "dx": -4,
+     "dy": 0
+    }
+   ]
+  ]
+ },
+ "kept_steps": 3,
+ "tries": 17,
+ "finished": "I cut the crossings from 12 to 10 and made the drawing shorter and more compact. Wire length went from 828 to 713, area from 3874 to 3250, and the rubric from 0.845 to 0.892. I swapped M15 and M16 in the second stage, and in the third stage I moved the PMOS pair and M2 over their NMOS pair so each branch now sits in one column. I also moved that stage and the output stage left. Every other reorder, swap and mirror I tried gave more crossings or a short, so I stopped. The netlist read back still matches the original, with no symmetry or grouping faults. One grid break remains: M1 and M15 no longer share a column.",
+ "events": [
+  {
+   "tool": "look",
+   "args": {},
+   "result": "0 shorts, 14 problems, 1 hints"
+  },
+  {
+   "tool": "picture",
+   "args": {
+    "candidate": ""
+   },
+   "result": "<repo-copy>/project/runs/l1_claude_proto20/ag-1041_tries/step0.png"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "REORDER",
+      "scope": "S2"
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c1 (from the current drawing; 1 edit(s) applied)\nweighted problems 12; parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 12, names in the way 0\nwire length 829 (+1), bends 33 (-6), area 3874\nrubric 0.843 (-0.001); changed: R12 wiring conventions 0.97->0.96\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.031 (-0.016)\nnetlist read back from the drawing: matches the original\ngrid of the placement: kept (rows, columns, edge ports)\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "SWAP",
+      "a": "M15",
+      "b": "M16"
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c2 (from the current drawing; 1 edit(s) applied)\nweighted problems 10 (-2); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 10 (-2), names in the way 0\nwire length 813 (-15), bends 30 (-9), area 3874\nrubric 0.845\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.012 (-0.035)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M1"
+      ],
+      "dx": 8
+     }
+    ],
+    "base": "c2"
+   },
+   "result": "candidate c3 (from c2; 1 edit(s) applied)\nweighted problems 12; parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 12, names in the way 0\nwire length 829 (+1), bends 33 (-6), area 3874\nrubric 0.843 (-0.001); changed: R12 wiring conventions 0.97->0.96\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.031 (-0.016)\nnetlist read back from the drawing: matches the original\ngrid of the placement: kept (rows, columns, edge ports)\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M1"
+      ],
+      "dx": 16
+     }
+    ],
+    "base": "c2"
+   },
+   "result": "candidate c4 (from c2; 1 edit(s) applied)\nweighted problems 12; parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 12, names in the way 0\nwire length 833 (+5), bends 31 (-8), area 3874\nrubric 0.844\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.023 (-0.024)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column\ncorrect: can be kept"
+  },
+  {
+   "tool": "keep",
+   "args": {
+    "candidate": "c2"
+   },
+   "result": "kept c2 as step 1\nweighted problems 10 (-2); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 10 (-2), names in the way 0\nwire length 813 (-15), bends 30 (-9), area 3874\nrubric 0.845\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.012 (-0.035)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column"
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "result": "0 shorts, 16 problems, 1 hints"
+  },
+  {
+   "tool": "picture",
+   "args": {
+    "candidate": ""
+   },
+   "result": "<repo-copy>/project/runs/l1_claude_proto20/ag-1041_tries/step1.png"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M5",
+       "M6",
+       "M2"
+      ],
+      "dx": -24
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c5 (from the current drawing; 1 edit(s) applied)\nweighted problems 10; parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 10, names in the way 0\nwire length 741 (-72), bends 31 (+1), area 3874\nrubric 0.885 (+0.040); changed: R13 compactness 0.56->0.65, R6 branches stacked 0.60->1.00\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.042 (+0.030)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M5",
+       "M6",
+       "M2"
+      ],
+      "dx": -24
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M9",
+       "M23",
+       "port:VOUT1"
+      ],
+      "dx": -20
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c6 (from the current drawing; 2 edit(s) applied)\nweighted problems 10; parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 10, names in the way 0\nwire length 721 (-92), bends 31 (+1), area 3354 (-520)\nrubric 0.891 (+0.046); changed: R13 compactness 0.56->0.71, R6 branches stacked 0.60->1.00\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.044 (+0.032)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column\ncorrect: can be kept"
+  },
+  {
+   "tool": "picture",
+   "args": {
+    "candidate": "c6"
+   },
+   "result": "<repo-copy>/project/runs/l1_claude_proto20/ag-1041_tries/c6.png"
+  },
+  {
+   "tool": "keep",
+   "args": {
+    "candidate": "c6"
+   },
+   "result": "kept c6 as step 2\nweighted problems 10 (-2); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 10 (-2), names in the way 0\nwire length 721 (-107), bends 31 (-8), area 3354 (-520)\nrubric 0.891 (+0.046); changed: R13 compactness 0.56->0.71, R6 branches stacked 0.60->1.00\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.044 (-0.003)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M1"
+      ],
+      "dx": 8
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c7 (from the current drawing; 1 edit(s) applied)\nweighted problems 15 (+5); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 14 (+4), names in the way 1 (+1)\nwire length 741 (+20), bends 34 (+3), area 3354\nrubric 0.889 (-0.001); changed: R12 wiring conventions 0.97->0.96\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.078 (+0.034)\nnetlist read back from the drawing: matches the original\ngrid of the placement: kept (rows, columns, edge ports)\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M1"
+      ],
+      "dx": 16
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c8 (from the current drawing; 1 edit(s) applied)\nweighted problems 12 (+2); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 12 (+2), names in the way 0\nwire length 741 (+20), bends 32 (+1), area 3354\nrubric 0.889 (-0.001); changed: R12 wiring conventions 0.97->0.96\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.057 (+0.013)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "SWAP",
+      "a": "M17",
+      "b": "M16"
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c9 (from the current drawing; 1 edit(s) applied)\nweighted problems 12 (+2); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 12 (+2), names in the way 0\nwire length 736 (+15), bends 36 (+5), area 3354\nrubric 0.890 (-0.001); changed: R12 wiring conventions 0.97->0.96\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.063 (+0.019)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M4, M17, M18 no longer share a column\ncorrect: can be kept"
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "result": "0 shorts, 15 problems, 1 hints"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M14"
+      ],
+      "dx": -24
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M15"
+      ],
+      "dx": -8
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M16"
+      ],
+      "dx": 8
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M17"
+      ],
+      "dx": 24
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M1"
+      ],
+      "dx": -8
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M4"
+      ],
+      "dx": 16
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c10 (from the current drawing; 6 edit(s) applied)\nweighted problems 22 (+12); parts overlapping 0, wires through parts 0, wires of two nets touching 4 (+4), name tags on another net's pin 0, crossings 10, names in the way 0\nwire length 727 (+6), bends 29 (-2), area 3354\nrubric 0.889 (-0.002); changed: R12 wiring conventions 0.97->0.96\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.044\nnetlist read back from the drawing: 1 difference(s): short (net19, net20, net45) at (44, 2): a wire of net20 runs over the pin M1.D of net19; re-route it, or move M1 so the path is free [routing]\ngrid of the placement: grid: M4, M17, M18 no longer share a column\nCANNOT BE KEPT: shorts 0 at the start -> 1: short (net19, net20, net45) at (44, 2): a wire of net20 runs over the pin M1.D of net19; re-route it, or move M1 so the path is free [routing]"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M14"
+      ],
+      "dx": -24
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M15"
+      ],
+      "dx": -8
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M16"
+      ],
+      "dx": 8
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M17"
+      ],
+      "dx": 24
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M1"
+      ],
+      "dx": -8
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M4"
+      ],
+      "dx": 24
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c11 (from the current drawing; 6 edit(s) applied)\nweighted problems 16 (+6); parts overlapping 0, wires through parts 0, wires of two nets touching 1 (+1), name tags on another net's pin 0, crossings 13 (+3), names in the way 0\nwire length 741 (+20), bends 30 (-1), area 3354\nrubric 0.889 (-0.001); changed: R12 wiring conventions 0.97->0.96\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.057 (+0.013)\nnetlist read back from the drawing: 1 difference(s): short (net19, net20) at (44, 2): a wire of net20 runs over the pin M1.D of net19; re-route it, or move M1 so the path is free [routing]\ngrid of the placement: grid: M4, M17, M18 no longer share a column\nCANNOT BE KEPT: shorts 0 at the start -> 1: short (net19, net20) at (44, 2): a wire of net20 runs over the pin M1.D of net19; re-route it, or move M1 so the path is free [routing]"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MIRROR",
+      "a": "M5",
+      "b": "M6",
+      "gates": "inward"
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c12 (from the current drawing; 1 edit(s) applied)\nweighted problems 11 (+1); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 11 (+1), names in the way 0\nwire length 731 (+10), bends 36 (+5), area 3354\nrubric 0.878 (-0.013); changed: R12 wiring conventions 0.97->0.96, R4 symmetry 1.00->0.86\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.038 (-0.006)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M9",
+       "M23",
+       "port:VOUT1"
+      ],
+      "dx": -6
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c13 (from the current drawing; 1 edit(s) applied)\nweighted problems 11 (+1); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 11 (+1), names in the way 0\nwire length 712 (-9), bends 32 (+1), area 3198 (-156)\nrubric 0.893 (+0.003); changed: R12 wiring conventions 0.97->0.98, R13 compactness 0.71->0.74\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.045 (+0.001)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M1"
+      ],
+      "dx": 8
+     },
+     {
+      "op": "SWAP",
+      "a": "M15",
+      "b": "M14"
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c14 (from the current drawing; 2 edit(s) applied)\nweighted problems 14 (+4); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 14 (+4), names in the way 0\nwire length 745 (+24), bends 34 (+3), area 3354\nrubric 0.890\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.098 (+0.054)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M9",
+       "M23",
+       "port:VOUT1"
+      ],
+      "dx": -4
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c15 (from the current drawing; 1 edit(s) applied)\nweighted problems 11 (+1); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 11 (+1), names in the way 0\nwire length 716 (-5), bends 32 (+1), area 3250 (-104)\nrubric 0.893 (+0.002); changed: R12 wiring conventions 0.97->0.98, R13 compactness 0.71->0.73\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.045 (+0.001)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M21",
+       "M22",
+       "M5",
+       "M6",
+       "M2",
+       "M13"
+      ],
+      "dx": -4
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c16 (from the current drawing; 1 edit(s) applied)\nweighted problems 10; parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 10, names in the way 0\nwire length 717 (-4), bends 31, area 3354\nrubric 0.891\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.045 (+0.001)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M9",
+       "M23",
+       "port:VOUT1"
+      ],
+      "dx": -4
+     }
+    ],
+    "base": "c16"
+   },
+   "result": "candidate c17 (from c16; 1 edit(s) applied)\nweighted problems 10; parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 10, names in the way 0\nwire length 713 (-8), bends 31, area 3250 (-104)\nrubric 0.892 (+0.001); changed: R13 compactness 0.71->0.73\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.045 (+0.001)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column\ncorrect: can be kept"
+  },
+  {
+   "tool": "picture",
+   "args": {
+    "candidate": "c17"
+   },
+   "result": "<repo-copy>/project/runs/l1_claude_proto20/ag-1041_tries/c17.png"
+  },
+  {
+   "tool": "keep",
+   "args": {
+    "candidate": "c17"
+   },
+   "result": "kept c17 as step 3\nweighted problems 10 (-2); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 10 (-2), names in the way 0\nwire length 713 (-115), bends 31 (-8), area 3250 (-624)\nrubric 0.892 (+0.047); changed: R13 compactness 0.56->0.73, R6 branches stacked 0.60->1.00\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.045 (-0.002)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column"
+  },
+  {
+   "tool": "finish",
+   "args": {
+    "summary": "I cut the crossings from 12 to 10 and made the drawing shorter and more compact. Wire length went from 828 to 713, area from 3874 to 3250, and the rubric from 0.845 to 0.892. I swapped M15 and M16 in the second stage, and in the third stage I moved the PMOS pair and M2 over their NMOS pair so each branch now sits in one column. I also moved that stage and the output stage left. Every other reorder, swap and mirror I tried gave more crossings or a short, so I stopped. The netlist read back still matches the original, with no symmetry or grouping faults. One grid break remains: M1 and M15 no longer share a column."
+   },
+   "result": "finished at step 3\nweighted problems 10 (-2); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 10 (-2), names in the way 0\nwire length 713 (-115), bends 31 (-8), area 3250 (-624)\nrubric 0.892 (+0.047); changed: R13 compactness 0.56->0.73, R6 branches stacked 0.60->1.00\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.045 (-0.002)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M1, M15 no longer share a column"
+  }
+ ]
+}

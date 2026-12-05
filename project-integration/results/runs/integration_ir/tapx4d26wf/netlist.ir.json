@@ -1,0 +1,472 @@
+{
+  "schema_version": "0.1",
+  "name": "sigma_adc",
+  "devices": [
+    {
+      "id": "CHA",
+      "type": "capacitor",
+      "pins": {
+        "P": "hold_a",
+        "N": "VSS"
+      },
+      "params": {
+        "value": "50fF"
+      },
+      "model": null
+    },
+    {
+      "id": "CHB",
+      "type": "capacitor",
+      "pins": {
+        "P": "hold_b",
+        "N": "VSS"
+      },
+      "params": {
+        "value": "50fF"
+      },
+      "model": null
+    },
+    {
+      "id": "CIN",
+      "type": "capacitor",
+      "pins": {
+        "P": "intn",
+        "N": "inn"
+      },
+      "params": {
+        "value": "400fF"
+      },
+      "model": null
+    },
+    {
+      "id": "CIP",
+      "type": "capacitor",
+      "pins": {
+        "P": "intp",
+        "N": "inp"
+      },
+      "params": {
+        "value": "400fF"
+      },
+      "model": null
+    },
+    {
+      "id": "CSN",
+      "type": "capacitor",
+      "pins": {
+        "P": "net1",
+        "N": "net3"
+      },
+      "params": {
+        "value": "200fF"
+      },
+      "model": null
+    },
+    {
+      "id": "CSP",
+      "type": "capacitor",
+      "pins": {
+        "P": "net2",
+        "N": "net4"
+      },
+      "params": {
+        "value": "200fF"
+      },
+      "model": null
+    },
+    {
+      "id": "XMHANA",
+      "type": "nmos",
+      "pins": {
+        "D": "hold_a",
+        "G": "c1a",
+        "S": "ctrl_a",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "2",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XMHANB",
+      "type": "nmos",
+      "pins": {
+        "D": "hold_b",
+        "G": "c1a",
+        "S": "ctrl_b",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "2",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XMHAPA",
+      "type": "pmos",
+      "pins": {
+        "D": "hold_a",
+        "G": "c1b",
+        "S": "ctrl_a",
+        "B": "vdd"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "4",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "XMHAPB",
+      "type": "pmos",
+      "pins": {
+        "D": "hold_b",
+        "G": "c1b",
+        "S": "ctrl_b",
+        "B": "vdd"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "4",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "XMNDNH",
+      "type": "nmos",
+      "pins": {
+        "D": "net0",
+        "G": "hold_a",
+        "S": "vn",
+        "B": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XMNDNL",
+      "type": "nmos",
+      "pins": {
+        "D": "net0",
+        "G": "hold_b",
+        "S": "vp",
+        "B": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XMNDPH",
+      "type": "nmos",
+      "pins": {
+        "D": "net5",
+        "G": "hold_a",
+        "S": "vp",
+        "B": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XMNDPL",
+      "type": "nmos",
+      "pins": {
+        "D": "net5",
+        "G": "hold_b",
+        "S": "vn",
+        "B": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XMNI1",
+      "type": "nmos",
+      "pins": {
+        "D": "net2",
+        "G": "c2a",
+        "S": "inp",
+        "B": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XMNI2",
+      "type": "nmos",
+      "pins": {
+        "D": "net4",
+        "G": "c2a",
+        "S": "net5",
+        "B": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XMNI3",
+      "type": "nmos",
+      "pins": {
+        "D": "net3",
+        "G": "c2a",
+        "S": "inn",
+        "B": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XMNI4",
+      "type": "nmos",
+      "pins": {
+        "D": "net1",
+        "G": "c2a",
+        "S": "net0",
+        "B": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XMNS1",
+      "type": "nmos",
+      "pins": {
+        "D": "net2",
+        "G": "c1a",
+        "S": "vip",
+        "B": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XMNS2",
+      "type": "nmos",
+      "pins": {
+        "D": "net4",
+        "G": "c1a",
+        "S": "vcm",
+        "B": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XMNS3",
+      "type": "nmos",
+      "pins": {
+        "D": "net3",
+        "G": "c1a",
+        "S": "vin",
+        "B": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XMNS4",
+      "type": "nmos",
+      "pins": {
+        "D": "net1",
+        "G": "c1a",
+        "S": "vcm",
+        "B": "vn"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "8",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "RCSNB",
+      "type": "resistor",
+      "pins": {
+        "P": "vcm",
+        "N": "net1"
+      },
+      "params": {
+        "value": "100G\u03a9"
+      },
+      "model": null
+    },
+    {
+      "id": "RCSNT",
+      "type": "resistor",
+      "pins": {
+        "P": "net3",
+        "N": "vcm"
+      },
+      "params": {
+        "value": "100G\u03a9"
+      },
+      "model": null
+    },
+    {
+      "id": "RCSPB",
+      "type": "resistor",
+      "pins": {
+        "P": "net4",
+        "N": "vcm"
+      },
+      "params": {
+        "value": "100G\u03a9"
+      },
+      "model": null
+    },
+    {
+      "id": "RCSPT",
+      "type": "resistor",
+      "pins": {
+        "P": "vcm",
+        "N": "net2"
+      },
+      "params": {
+        "value": "100G\u03a9"
+      },
+      "model": null
+    },
+    {
+      "id": "RDACN",
+      "type": "resistor",
+      "pins": {
+        "P": "vcm",
+        "N": "net0"
+      },
+      "params": {
+        "value": "100G\u03a9"
+      },
+      "model": null
+    },
+    {
+      "id": "RDACP",
+      "type": "resistor",
+      "pins": {
+        "P": "net5",
+        "N": "vcm"
+      },
+      "params": {
+        "value": "100G\u03a9"
+      },
+      "model": null
+    },
+    {
+      "id": "RHA",
+      "type": "resistor",
+      "pins": {
+        "P": "hold_a",
+        "N": "VSS"
+      },
+      "params": {
+        "value": "100G\u03a9"
+      },
+      "model": null
+    },
+    {
+      "id": "RHB",
+      "type": "resistor",
+      "pins": {
+        "P": "hold_b",
+        "N": "VSS"
+      },
+      "params": {
+        "value": "100G\u03a9"
+      },
+      "model": null
+    }
+  ],
+  "ports": [
+    "vdd",
+    "VSS",
+    "vip",
+    "vcm",
+    "vin",
+    "inp",
+    "intp",
+    "inn",
+    "intn",
+    "vp",
+    "vn",
+    "ctrl_a",
+    "ctrl_b",
+    "c1a",
+    "c2a",
+    "c1b"
+  ],
+  "supply_nets": [
+    "vdd"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "tapx4d26wf.spi",
+  "hierarchy": []
+}

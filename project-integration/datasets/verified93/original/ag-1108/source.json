@@ -1,0 +1,59 @@
+{
+  "id": "ag-1108",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-1108/netlist.cir",
+    "ports.txt": "original/ag-1108/ports.txt",
+    "figure.png": "original/ag-1108/figure.png",
+    "page.txt": "original/ag-1108/page.txt",
+    "cadence.png": "original/ag-1108/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1108/1108.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1108/Port1108.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1108/Book1108.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1108/Pagenumber1108.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1108/Cadence1108.png"
+  },
+  "page": "H. Jeong, H. D. Lee, B. Park, S. Jang, S. Kong and C. Park, \"Three-Stacked CMOS Power Amplifier to Increase Output Power With Stability Enhancement for mm-Wave Beamforming Systems,\" in IEEE Transactions on Microwave Theory and Techniques, vol. 71, no. 6, pp. 2450-2464, June 2023, doi: 10.1109/TMTT.2022.3228539. keywords: {Transistors;Logic gates;Power generation;Array signal processing;Parasitic capacitance;Simulation;Load modeling;Complementary metal\u2013oxide\u2013semiconductor (CMOS);flexible access common spectrum (FACS);mm-Wave;power amplifiers (PAs);stability},",
+  "book": "papers / other circuits",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 1120,
+    "height": 808,
+    "sha256": "82e4509ad4f3fcde7bcae074911b0e19ea2e271c94c4cff9f6ce167a5a1c583e"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 6,
+      "resistor": 8,
+      "capacitor": 12
+    },
+    "core_gallery": {
+      "nmos": 6,
+      "resistor": 8,
+      "capacitor": 12
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}

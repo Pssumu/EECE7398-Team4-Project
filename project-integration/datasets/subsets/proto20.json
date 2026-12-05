@@ -1,0 +1,238 @@
+{
+ "name": "proto20",
+ "purpose": "prototyping: a full pipeline check in minutes instead of half an hour",
+ "rules": "(Alessio, 2026-12-01: \"mostly easy, 60/20/20, a lot of textbook\"):\n  - tiers as in the dataset index (AMSchem-Bench's, by device count): easy <= 9, medium 10-19,\n    hard 20-40 devices; quotas 12 / 4 / 4 (60 / 20 / 20 %)\n  - textbook figures only (no paper or web circuits), most of them from Razavi's CMOS book\n  - the circuits the review pages and the progress log already discuss (the known problem cases\n    and the model-agent cases), then one per remaining circuit family, and a few that placed\n    cleanly as regression guards",
+ "quota": {
+  "easy": 12,
+  "medium": 4,
+  "hard": 4
+ },
+ "books": {
+  "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.": 11,
+  "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.": 4,
+  "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.": 4,
+  "Razavi, RF Microelectronics, 2nd ed.": 1
+ },
+ "circuits": [
+  {
+   "id": "ag-59",
+   "set": "razavi_cmos96",
+   "tier": "easy",
+   "devices": 3,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "97",
+   "family": "amplifier_basic",
+   "name": "AnalogGenie #59 · Source follower with source-driven PMOS load",
+   "why": "smallest circuit (3 devices), cleaned up by the L1 stage; a regression guard"
+  },
+  {
+   "id": "ag-389",
+   "set": "razavi_cmos96",
+   "tier": "easy",
+   "devices": 4,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "554",
+   "family": "other",
+   "name": "AnalogGenie #389 · Differential sampling switches with hold capacitors",
+   "why": "sampling switches with hold capacitors and no supply rail: capacitors were upside down, switches upright"
+  },
+  {
+   "id": "ag-394",
+   "set": "razavi_cmos96",
+   "tier": "easy",
+   "devices": 4,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "573",
+   "family": "other",
+   "name": "AnalogGenie #394 · Two-phase cascaded MOS sampling switches",
+   "why": "a chain of two sampling switches with a capacitor to ground at each node"
+  },
+  {
+   "id": "ag-707",
+   "set": "verified93",
+   "tier": "easy",
+   "devices": 4,
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "257",
+   "family": "other",
+   "name": "AnalogGenie #707 · Output stage with MOS-resistor Miller compensation",
+   "why": "output stage with Miller compensation between the stages, cleaned up by the L1 stage"
+  },
+  {
+   "id": "ag-120",
+   "set": "razavi_cmos96",
+   "tier": "easy",
+   "devices": 5,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "151",
+   "family": "opamp_ota",
+   "name": "AnalogGenie #120 · Five-transistor OTA in unity-gain feedback",
+   "why": "the textbook five-transistor OTA; placed with no problem before, a regression guard"
+  },
+  {
+   "id": "ag-148",
+   "set": "razavi_cmos96",
+   "tier": "easy",
+   "devices": 5,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "168",
+   "family": "current_mirror_bias",
+   "name": "AnalogGenie #148 · Supply-independent bias with resistor reference",
+   "why": "supply-independent bias circuit, cleaned up by the L1 stage"
+  },
+  {
+   "id": "ag-749",
+   "set": "verified93",
+   "tier": "easy",
+   "devices": 7,
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "442",
+   "family": "comparator",
+   "name": "AnalogGenie #749 · CMOS inverter comparator with offset cancellation",
+   "why": "inverter comparator with offset cancellation; a large L1 drop among the small circuits"
+  },
+  {
+   "id": "ag-88",
+   "set": "razavi_cmos96",
+   "tier": "easy",
+   "devices": 7,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "131",
+   "family": "amplifier_basic",
+   "name": "AnalogGenie #88 · Differential pair with diode and current-source PMOS loads",
+   "why": "diff pair with diode and current-source loads: the gallery is one mirror image, ours was mirrored pair by pair"
+  },
+  {
+   "id": "ag-1038",
+   "set": "verified93",
+   "tier": "easy",
+   "devices": 8,
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "487",
+   "family": "comparator",
+   "name": "AnalogGenie #1038 · Latched comparator with input sampling switches",
+   "why": "latched comparator fed by sampling switches: switches inside a larger circuit"
+  },
+  {
+   "id": "ag-376",
+   "set": "razavi_cmos96",
+   "tier": "easy",
+   "devices": 8,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "523",
+   "family": "bandgap_reference",
+   "name": "AnalogGenie #376 · Self-biased PTAT current reference with output mirror",
+   "why": "self-biased PTAT current reference: the bandgap / reference family"
+  },
+  {
+   "id": "ag-413",
+   "set": "razavi_cmos96",
+   "tier": "easy",
+   "devices": 8,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "622",
+   "family": "oscillator",
+   "name": "AnalogGenie #413 · Two cross-coupled tuned NMOS stages (LC oscillator)",
+   "why": "cross-coupled LC oscillator: a pair whose gates face inward"
+  },
+  {
+   "id": "ag-500",
+   "set": "verified93",
+   "tier": "easy",
+   "devices": 8,
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "370",
+   "family": "rf",
+   "name": "AnalogGenie #500 · Double-balanced Gilbert-cell mixer",
+   "why": "Gilbert-cell mixer: the LO quad is stacked on the RF pair, so it stays upright"
+  },
+  {
+   "id": "ag-142",
+   "set": "razavi_cmos96",
+   "tier": "medium",
+   "devices": 10,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "166",
+   "family": "opamp_ota",
+   "name": "AnalogGenie #142 · Two-stage differential amplifier with first-stage outputs crossing to the second-stage gates",
+   "why": "model-agent check case: two-stage amplifier with cross-coupled first-stage outputs"
+  },
+  {
+   "id": "ag-329",
+   "set": "razavi_cmos96",
+   "tier": "medium",
+   "devices": 11,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "403",
+   "family": "amplifier_basic",
+   "name": "AnalogGenie #329 · Folded-cascode differential amplifier",
+   "why": "folded-cascode amplifier: the branches have their own axis beside the input pair"
+  },
+  {
+   "id": "ag-740",
+   "set": "verified93",
+   "tier": "medium",
+   "devices": 12,
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "431",
+   "family": "comparator",
+   "name": "AnalogGenie #740 · Dynamic latched comparator with triode input devices (Lewis-Gray type)",
+   "why": "dynamic latched comparator: clocked devices stacked inside the latch stay upright"
+  },
+  {
+   "id": "ag-364",
+   "set": "razavi_cmos96",
+   "tier": "medium",
+   "devices": 13,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "490",
+   "family": "opamp_ota",
+   "name": "AnalogGenie #364 · Two-stage op amp: telescopic-cascode first stage with common-source outputs",
+   "why": "model-agent check case: the model swapped the two output branches, a move the code cannot make"
+  },
+  {
+   "id": "ag-983",
+   "set": "verified93",
+   "tier": "hard",
+   "devices": 20,
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "312",
+   "family": "opamp_ota",
+   "name": "AnalogGenie #983 · Two-stage op amp with a cascoded first stage",
+   "why": "two-stage op amp with a cascoded first stage"
+  },
+  {
+   "id": "ag-1041",
+   "set": "verified93",
+   "tier": "hard",
+   "devices": 21,
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "492",
+   "family": "comparator",
+   "name": "AnalogGenie #1041 · High-speed comparator: preamp, latch, self-biased diff amp, output driver",
+   "why": "high-speed comparator: preamp, latch, self-biased amplifier and output stage"
+  },
+  {
+   "id": "ag-734",
+   "set": "verified93",
+   "tier": "hard",
+   "devices": 21,
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "320",
+   "family": "bandgap_reference",
+   "name": "AnalogGenie #734 · Sub-1V resistive-divider bandgap reference with power-on reset",
+   "why": "sub-1V bandgap reference with power-on reset"
+  },
+  {
+   "id": "ag-1006",
+   "set": "verified93",
+   "tier": "hard",
+   "devices": 23,
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "391",
+   "family": "opamp_ota",
+   "name": "AnalogGenie #1006 · Class B folded-cascode differential-output op-amp",
+   "why": "model-agent check case: class-B folded-cascode op-amp, the gallery drawing has no problem"
+  }
+ ]
+}

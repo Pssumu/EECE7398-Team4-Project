@@ -9,6 +9,7 @@ Shared repository for the EECE7398 Team 4 final project. It holds our plans and 
 ├── plans-and-ideas/      proposal, reviews, meeting notes, project guide
 ├── references/           papers and other reference material
 ├── project/              shared first-version code (everyone edits; log changes in project/CHANGELOG.md)
+├── project-integration/  reorganised copy of project/ (new layout, 2026-12-04); see its README
 └── members/              one folder per member
     ├── Zhaoting-Zhou/      (Zhaoting Zhou, @Pssumu)
     ├── alemarefanim/

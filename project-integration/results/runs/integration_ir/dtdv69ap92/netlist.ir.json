@@ -1,0 +1,171 @@
+{
+  "schema_version": "0.1",
+  "name": "dut",
+  "devices": [
+    {
+      "id": "ISS",
+      "type": "isource",
+      "pins": {
+        "P": "net5",
+        "N": "VSS"
+      },
+      "params": {
+        "value": "DC 20u"
+      },
+      "model": null
+    },
+    {
+      "id": "XM1",
+      "type": "nmos",
+      "pins": {
+        "D": "net3",
+        "G": "Vinp",
+        "S": "net5",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "2",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XM2",
+      "type": "nmos",
+      "pins": {
+        "D": "net4",
+        "G": "Vinn",
+        "S": "net5",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "2",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XM3",
+      "type": "nmos",
+      "pins": {
+        "D": "net0",
+        "G": "VB1",
+        "S": "net3",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "2",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XM4",
+      "type": "nmos",
+      "pins": {
+        "D": "Voutp",
+        "G": "VB1",
+        "S": "net4",
+        "B": "VSS"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "2",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__nfet_01v8"
+    },
+    {
+      "id": "XM5",
+      "type": "pmos",
+      "pins": {
+        "D": "net0",
+        "G": "VB2",
+        "S": "net1",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "4",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "XM6",
+      "type": "pmos",
+      "pins": {
+        "D": "Voutp",
+        "G": "VB2",
+        "S": "net2",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "4",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "XM7",
+      "type": "pmos",
+      "pins": {
+        "D": "net1",
+        "G": "net0",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "4",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    },
+    {
+      "id": "XM8",
+      "type": "pmos",
+      "pins": {
+        "D": "net2",
+        "G": "net0",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "4",
+        "nf": "1",
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pfet_01v8"
+    }
+  ],
+  "ports": [
+    "VDD",
+    "VSS",
+    "VB1",
+    "Vinp",
+    "Vinn",
+    "Voutp",
+    "VB2"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "dtdv69ap92.spi",
+  "hierarchy": []
+}

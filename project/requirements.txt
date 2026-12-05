@@ -6,3 +6,4 @@ python-docx>=1.1
 Pillow>=10.0
 jsonschema>=4.20
 resvg-py>=0.5      # model images from the actual formal SVG, and dataset PNG rebuilding
+schemdraw==0.23    # formal SVG delivery (scripts/deliver_schematic.py, batch_schematics.py) via members/Yeyaohui11/routing-schemdraw

@@ -1,0 +1,192 @@
+{
+  "report_version": "0.2",
+  "ir_status": "fail",
+  "svg_status": "unverifiable",
+  "ir_reason": null,
+  "svg_reason": "not_requested",
+  "metrics": {
+    "ir": {
+      "nets_total": 13,
+      "nets_matched": 11,
+      "net_match_rate": 0.8461538461538461
+    },
+    "svg": null
+  },
+  "diffs": [
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--X1.VX--2",
+        "wire--X1.VX--3"
+      ],
+      "message": "wires wire--X1.VX--2 and wire--X1.VX--3 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--X1.net0--0",
+        "wire--X1.net0--3"
+      ],
+      "message": "wires wire--X1.net0--0 and wire--X1.net0--3 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--X1.net3--0",
+        "wire--X1.net3--2"
+      ],
+      "message": "wires wire--X1.net3--0 and wire--X1.net3--2 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--Y--0",
+        "wire--Y--4"
+      ],
+      "message": "wires wire--Y--0 and wire--Y--4 overlap"
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        0,
+        8
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        67,
+        8
+      ]
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "X1.XM1",
+          "pin": "s"
+        },
+        {
+          "device": "X1.XM2",
+          "pin": "s"
+        },
+        {
+          "device": "X1.XM5",
+          "pin": "d"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "X1.XM1",
+            "pin": "s"
+          }
+        ],
+        [
+          {
+            "device": "X1.XM2",
+            "pin": "s"
+          },
+          {
+            "device": "X1.XM5",
+            "pin": "d"
+          }
+        ]
+      ],
+      "net": "X1.net3",
+      "message": "net 'X1.net3' is drawn as 2 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "R2",
+          "pin": "n"
+        },
+        {
+          "device": "R3",
+          "pin": "p"
+        },
+        {
+          "device": "X1.XM1",
+          "pin": "g"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "R2",
+            "pin": "n"
+          }
+        ],
+        [
+          {
+            "device": "R3",
+            "pin": "p"
+          },
+          {
+            "device": "X1.XM1",
+            "pin": "g"
+          }
+        ]
+      ],
+      "net": "Y",
+      "message": "net 'Y' is drawn as 2 separate pieces"
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VDD"
+      ],
+      "message": "wire rail--VDD ends on nothing",
+      "at": [
+        78,
+        -4
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VSS"
+      ],
+      "message": "wire rail--VSS ends on nothing",
+      "at": [
+        78,
+        22
+      ]
+    }
+  ],
+  "summary": "IR FAIL: 11/13 nets match exactly; SVG UNVERIFIABLE (not_requested); 8 error(s), 2 warning(s).\n- [ir] overlap_wire [route]: wires wire--X1.VX--2 and wire--X1.VX--3 overlap\n- [ir] overlap_wire [route]: wires wire--X1.net0--0 and wire--X1.net0--3 overlap\n- [ir] overlap_wire [route]: wires wire--X1.net3--0 and wire--X1.net3--2 overlap\n- [ir] overlap_wire [route]: wires wire--Y--0 and wire--Y--4 overlap\n- [ir] ambiguous_t [route]: three arms meet without a junction dot at (0, 8)\n- [ir] ambiguous_t [route]: three arms meet without a junction dot at (67, 8)\n- [ir] open [route]: net 'X1.net3' is drawn as 2 separate pieces\n- [ir] open [route]: net 'Y' is drawn as 2 separate pieces"
+}

@@ -1,0 +1,170 @@
+{
+ "circuit": "ag_740",
+ "blocks": [
+  {
+   "id": "B1",
+   "kind": "other",
+   "devices": [
+    "M14",
+    "M4"
+   ],
+   "roles": {
+    "M14": "cross-coupled",
+    "M4": "cross-coupled"
+   }
+  },
+  {
+   "id": "B2",
+   "kind": "cascode",
+   "devices": [
+    "M13",
+    "M12"
+   ],
+   "roles": {
+    "M13": "cascode",
+    "M12": "lower"
+   }
+  },
+  {
+   "id": "B3",
+   "kind": "cascode",
+   "devices": [
+    "M5",
+    "M9"
+   ],
+   "roles": {
+    "M5": "cascode",
+    "M9": "lower"
+   }
+  },
+  {
+   "id": "B4",
+   "kind": "common_source",
+   "devices": [
+    "M17"
+   ],
+   "roles": {
+    "M17": "gain"
+   }
+  },
+  {
+   "id": "B5",
+   "kind": "common_source",
+   "devices": [
+    "M11"
+   ],
+   "roles": {
+    "M11": "gain"
+   }
+  }
+ ],
+ "stages": [
+  {
+   "id": "S1",
+   "order": 0,
+   "role": "input",
+   "blocks": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5"
+   ],
+   "devices": [
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M3",
+    "M4",
+    "M5",
+    "M9"
+   ],
+   "input_nets": [
+    "VIN1",
+    "VIN2"
+   ],
+   "output_nets": [
+    "VOUT1",
+    "VOUT2"
+   ]
+  }
+ ],
+ "symmetry": [
+  {
+   "id": "AX1",
+   "pairs": [
+    [
+     "M14",
+     "M4"
+    ],
+    [
+     "M15",
+     "M3"
+    ],
+    [
+     "M13",
+     "M5"
+    ],
+    [
+     "M12",
+     "M9"
+    ],
+    [
+     "M17",
+     "M11"
+    ],
+    [
+     "M16",
+     "M10"
+    ]
+   ],
+   "on_axis": []
+  }
+ ],
+ "cascode_chains": [
+  [
+   "M13",
+   "M12"
+  ],
+  [
+   "M5",
+   "M9"
+  ]
+ ],
+ "bias_devices": [],
+ "net_roles": {
+  "VOUT1": "output",
+  "VLATCH1": "clock",
+  "VDD": "supply",
+  "VOUT2": "output",
+  "VIN2": "input",
+  "VSS": "ground",
+  "VREF2": "output",
+  "VIN1": "input",
+  "VREF1": "output"
+ },
+ "differential": false,
+ "coupled": [
+  [
+   "M15",
+   "M14",
+   "M17",
+   "M16",
+   "M13",
+   "M12"
+  ],
+  [
+   "M3",
+   "M4",
+   "M11",
+   "M10",
+   "M5",
+   "M9"
+  ]
+ ]
+}

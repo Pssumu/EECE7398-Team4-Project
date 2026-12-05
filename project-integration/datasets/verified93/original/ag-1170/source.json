@@ -1,0 +1,61 @@
+{
+  "id": "ag-1170",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-1170/netlist.cir",
+    "ports.txt": "original/ag-1170/ports.txt",
+    "figure.png": "original/ag-1170/figure.png",
+    "page.txt": "original/ag-1170/page.txt",
+    "cadence.png": "original/ag-1170/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1170/1170.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1170/Port1170.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1170/Book1170.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1170/Pagenumber1170.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1170/Cadence1170.png"
+  },
+  "page": "A. Buonomo and A. Lo Schiavo, \"On the Theory of Quadrature Oscillations Obtained Through Parallel $LC$ VCOs,\" in IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 57, no. 9, pp. 2509-2519, Sept. 2010, doi: 10.1109/TCSI.2010.2043166. keywords: {Voltage-controlled oscillators;Circuit stability;Frequency synchronization;Stability analysis;Signal generators;Closed-form solution;Eigenvalues and eigenfunctions;Coupling circuits;Nonlinear equations;Voltage;CMOS radio frequency integrated circuits;nonlinear oscillators;perturbation methods;quadrature oscillators;stability;synchronization},",
+  "book": "papers / other circuits",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 1188,
+    "height": 700,
+    "sha256": "12ea374d34c3e47badfaa5b715374a876b06eb704720b3da7e9ee453557add35"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 8,
+      "pmos": 8,
+      "capacitor": 2,
+      "inductor": 2
+    },
+    "core_gallery": {
+      "nmos": 8,
+      "pmos": 8,
+      "capacitor": 2,
+      "inductor": 2
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}
