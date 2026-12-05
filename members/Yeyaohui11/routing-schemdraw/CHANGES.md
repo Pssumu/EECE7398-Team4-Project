@@ -1,5 +1,10 @@
 # Yaohui's changes and current results
 
+## Local named supply symbols (2026-12-05)
+
+- Add optional local T-shaped supply symbols with names, clearance checks, independent ground/supply fallbacks and dual IR/actual-SVG acceptance. Existing verification reads the name and leader; the T-bar is artwork.
+- The reference-inspired example produces two VDD and two ground symbols, with 6/6 nets passing and no warnings; it is one test, not a general benchmark. See `project-integration/docs/LOCAL_SUPPLY_SYMBOLS.md` for limitations and use.
+
 ## Local ground symbols (2026-12-05)
 
 - Opt-in named ground symbols at visible pins, with conservative clearance checks and fallback to the original rail. The shared delivery path independently verifies the resulting IR and actual SVG. SVG acceptance reads the visible net name and leader; the ground bars are artwork rather than a newly recognized SVG schema kind.

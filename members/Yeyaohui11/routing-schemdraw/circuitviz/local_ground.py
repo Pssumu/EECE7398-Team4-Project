@@ -23,6 +23,28 @@ def _bounds(net, x, y):
     return (x-.9, y+.2, x+max(1.8, .95+width*.55/.7), y+2.1)
 
 
+def regions_clear(n, layout, points, regions, reserved=()):
+    """Conservative clearance against final text, wiring and symbol geometry."""
+    boxes = dict(_boxes(n, layout))
+    texts, _ = labels(n, layout)
+    names = {p[0] for p in points}
+    other_texts = [t.box for t in texts if not (t.kind == 'net' and t.owner in names)]
+    other_leaders = [(a, b) for net, a, b in net_label_leaders(layout, texts)
+                     if (net, *a) not in points]
+    for i, region in enumerate(regions):
+        if any(_overlap(region, box) for box in boxes.values()):
+            return False
+        if any(_overlap(region, b) for b in [*other_texts, *regions[:i], *reserved]):
+            return False
+        if any(_seg_hits(a, b, region) for _, a, b in _segments(layout)):
+            return False
+        if any(_seg_hits(a, b, region) for a, b in other_leaders):
+            return False
+        if any(region[0] <= p.x <= region[2] and region[1] <= p.y <= region[3] for p in layout.ports):
+            return False
+    return True
+
+
 def local_ground_candidate(n, layout):
     """Return (candidate, symbols) or (None, empty set) when placement is unsafe.
 
@@ -54,23 +76,8 @@ def local_ground_candidate(n, layout):
     if not points:
         return None, frozenset()
     regions = [_bounds(net, x, y) for net, x, y in sorted(points)]
-    texts, _ = labels(n, out)
-    other_texts = [t.box for t in texts if not (t.kind == 'net' and t.owner in {p[0] for p in points})]
-    other_leaders = [(a, b) for net, a, b in net_label_leaders(out, texts)
-                     if (net, *a) not in points]
-    for i, region in enumerate(regions):
-        if any(_overlap(region, box) for box in boxes.values()):
-            return None, frozenset()
-        if any(_overlap(region, b) for b in other_texts):
-            return None, frozenset()
-        if any(_overlap(region, b) for b in regions[:i]):
-            return None, frozenset()
-        if any(_seg_hits(a, b, region) for _, a, b in _segments(out)):
-            return None, frozenset()
-        if any(_seg_hits(a, b, region) for a, b in other_leaders):
-            return None, frozenset()
-        if any(region[0] <= p.x <= region[2] and region[1] <= p.y <= region[3] for p in out.ports):
-            return None, frozenset()
+    if not regions_clear(n, out, points, regions):
+        return None, frozenset()
     return out, frozenset(points)
 
 
@@ -80,20 +87,27 @@ class GroundStyleEnv:
         self.env = env
         self._registered = {}
 
-    def register(self, layout, points):
-        self._registered[_signature(layout)] = points
+    def register(self, layout, points, supply_points=frozenset()):
+        self._registered[_signature(layout)] = (points, supply_points)
 
     def points_for(self, layout):
-        points = self._registered.get(_signature(layout), frozenset())
+        points = self._registered.get(_signature(layout), (frozenset(), frozenset()))[0]
+        if any(r.net in {point[0] for point in points} for r in layout.rails):
+            return frozenset()
+        return points
+
+    def supply_points_for(self, layout):
+        points = self._registered.get(_signature(layout), (frozenset(), frozenset()))[1]
         if any(r.net in {point[0] for point in points} for r in layout.rails):
             return frozenset()
         return points
 
     def render(self, n, layout, path):
         points = self.points_for(layout)
-        if points and str(path).lower().endswith('.svg'):
+        supply_points = self.supply_points_for(layout)
+        if (points or supply_points) and str(path).lower().endswith('.svg'):
             from circuitviz.formal_svg import render_svg
-            return render_svg(n, layout, path, ground_symbols=points)
+            return render_svg(n, layout, path, ground_symbols=points, supply_symbols=supply_points)
         return self.env.render(n, layout, path)
 
     def __getattr__(self, name):

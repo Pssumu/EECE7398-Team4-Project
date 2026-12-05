@@ -24,6 +24,11 @@ Entry template:
 
 ## Log
 
+### 2026-12-05 · Yaohui Ye: optional local supply symbols
+- Add `--local-supply` to replace suitable supply rails with clear, named T-shaped symbols after L2, optionally combined with `--local-ground`. Try both, supply only, ground only and the original, with existing IR and actual-SVG gates on each; preserve separate supply names and log the selected style.
+- Add positive, name-tampering, obstruction, fallback and CLI tests; the SVG verifier reads the visible net name and leader, while the T-bar remains artwork. Document usage, scope and conservative limitations.
+- Files: `scripts/deliver_schematic.py`, `tests/test_local_supply.py`, `docs/LOCAL_SUPPLY_SYMBOLS.md`, `docs/LOCAL_GROUND_SYMBOLS.md`, and `members/Yeyaohui11/routing-schemdraw/circuitviz/{formal_svg.py,local_ground.py,local_supply.py}`.
+
 ### 2026-12-05 · Yaohui Ye: optional clear local ground symbols
 - Add opt-in `--local-ground` delivery: replace eligible ground rails with named local ground symbols only where there is room, retain the original layout as fallback, and require both original-netlist and actual-SVG acceptance. The existing reader checks the visible name and leader; the bars themselves are artwork, not a new verifier schema.
 - Cover multiple symbols, obstructed geometry, SVG failure fallback and CLI delivery; document the post-L2 scope and current limitations.

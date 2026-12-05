@@ -42,6 +42,8 @@ def main(argv=None):
                    help='Opt in to wider placement and net-label fallback after normal delivery fails')
     p.add_argument('--local-ground',action='store_true',
                    help='Try clear, named local ground symbols; retain the rail if checks fail')
+    p.add_argument('--local-supply',action='store_true',
+                   help='Try clear, named local supply symbols; retain the rail if checks fail')
     p.add_argument('--recovery-max-crossings',type=int,default=20,
                    help='Maximum crossings in experimental fallback (default: 20)')
     a=p.parse_args(argv)
@@ -123,31 +125,52 @@ def main(argv=None):
                     recovery={'status':'unavailable','reason':str(exc)}
             else:
                 recovery={'status':'not_needed'}
-        if a.local_ground:
+        if a.local_ground or a.local_supply:
             from circuitviz.local_ground import GroundStyleEnv, local_ground_candidate
+            from circuitviz.local_supply import local_supply_candidate
             styled_env=GroundStyleEnv(env)
             expanded=[]
             for origin, layout in candidates:
-                try:
-                    styled, points=local_ground_candidate(result.netlist,layout)
-                except (ValueError, RuntimeError):
-                    styled, points=None, frozenset()
-                if styled is not None:
-                    styled_env.register(styled,points)
+                variants=[]
+                ground, ground_points=None, frozenset()
+                if a.local_ground:
+                    try:
+                        ground, ground_points=local_ground_candidate(result.netlist,layout)
+                    except (ValueError, RuntimeError):
+                        pass
+                # Prefer both styles; if combined acceptance fails, try each
+                # independently before falling back to the original layout.
+                if a.local_supply:
+                    for base, gp in ([(ground,ground_points)] if ground is not None else []) + [(layout,frozenset())]:
+                        try:
+                            styled, supply_points=local_supply_candidate(result.netlist,base,gp)
+                        except (ValueError, RuntimeError):
+                            styled, supply_points=None, frozenset()
+                        if styled is not None:
+                            variants.append((styled,gp,supply_points))
+                if ground is not None:
+                    variants.append((ground,ground_points,frozenset()))
+                for styled, gp, sp in variants:
+                    styled_env.register(styled,gp,sp)
                     expanded.append((origin,styled))
                 expanded.append((origin,layout))
             candidates=expanded
             env=styled_env
         manifest=deliver_verified(result.truth,result.netlist,candidates,env,a.out)
-        if a.local_ground:
+        if a.local_ground or a.local_supply:
             if manifest.get('drawing'):
                 from agents.ir import Layout, load_json
                 delivered=load_json(Layout,a.out/'layout.json')
-                points=styled_env.points_for(delivered)
+                ground_points=styled_env.points_for(delivered)
+                supply_points=styled_env.supply_points_for(delivered)
             else:
-                points=frozenset()
-            manifest['local_ground']={'requested':True,'applied':bool(points),
-                                      'symbols':len(points)}
+                ground_points=supply_points=frozenset()
+            if a.local_ground:
+                manifest['local_ground']={'requested':True,'applied':bool(ground_points),
+                                          'symbols':len(ground_points)}
+            if a.local_supply:
+                manifest['local_supply']={'requested':True,'applied':bool(supply_points),
+                                          'symbols':len(supply_points)}
         manifest['pipeline']={'blocked_stage':result.pipeline.blocked_stage,
                               'notes':list(result.pipeline.fallback.log)}
         if use_model:

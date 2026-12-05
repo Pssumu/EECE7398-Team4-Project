@@ -89,7 +89,7 @@ def _symbol_art(n, layout, placement, group):
     return pins
 
 
-def render_svg(n, layout, path, *, ground_symbols=frozenset()):
+def render_svg(n, layout, path, *, ground_symbols=frozenset(), supply_symbols=frozenset()):
     """Render a layout as SVG; this function does not decide acceptance."""
     from circuitviz.alessio import _junction_conflicts, _unattached_labels
     if layout.grid <= 0:
@@ -170,6 +170,14 @@ def render_svg(n, layout, path, *, ground_symbols=frozenset()):
             text_x = x + .75 + width*.55/.7/2
             _text(g,name,(text_x,y+1.2),grid,font_size=.55)
             mark(x-0.8,y+2); mark(text_x+width/2,y+2)
+        elif (name, *anchor) in supply_symbols:
+            x,y=anchor; end=(x,y-1.2)
+            _line(g,anchor,end,grid,data_kind='label-leader')
+            _line(g,(x-.65,y-1.2),(x+.65,y-1.2),grid)
+            width,_ = _text_size(name)
+            text_x = x + .75 + width*.55/.7/2
+            _text(g,name,(text_x,y-1.2),grid,font_size=.55)
+            mark(x-.8,y-2); mark(text_x+width/2,y-2)
         else:
             _line(g,anchor,end,grid,data_kind='label-leader')
             _text(g,name,t.centre,grid)
