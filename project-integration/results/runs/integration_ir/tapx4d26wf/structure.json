@@ -1,0 +1,211 @@
+{
+  "schema_version": "0.1",
+  "circuit": "sigma_adc",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "common_gate",
+      "devices": [
+        "XMNI1"
+      ],
+      "roles": {
+        "XMNI1": "gain"
+      }
+    },
+    {
+      "id": "B2",
+      "kind": "common_gate",
+      "devices": [
+        "XMNI3"
+      ],
+      "roles": {
+        "XMNI3": "gain"
+      }
+    },
+    {
+      "id": "B3",
+      "kind": "common_gate",
+      "devices": [
+        "XMNS1"
+      ],
+      "roles": {
+        "XMNS1": "gain"
+      }
+    },
+    {
+      "id": "B4",
+      "kind": "common_gate",
+      "devices": [
+        "XMNS3"
+      ],
+      "roles": {
+        "XMNS3": "gain"
+      }
+    },
+    {
+      "id": "B5",
+      "kind": "bias",
+      "devices": [
+        "CHA",
+        "CHB",
+        "CIN",
+        "CIP",
+        "CSN",
+        "CSP",
+        "RCSNB",
+        "RCSNT",
+        "RCSPB",
+        "RCSPT",
+        "RDACN",
+        "RDACP",
+        "RHA",
+        "RHB",
+        "XMHANA",
+        "XMHANB",
+        "XMHAPA",
+        "XMHAPB",
+        "XMNDNH",
+        "XMNDNL",
+        "XMNDPH",
+        "XMNDPL",
+        "XMNI1",
+        "XMNI2",
+        "XMNI3",
+        "XMNI4",
+        "XMNS1",
+        "XMNS2",
+        "XMNS3",
+        "XMNS4"
+      ],
+      "roles": {
+        "CHA": "bias",
+        "CHB": "bias",
+        "CIN": "bias",
+        "CIP": "bias",
+        "CSN": "bias",
+        "CSP": "bias",
+        "RCSNB": "bias",
+        "RCSNT": "bias",
+        "RCSPB": "bias",
+        "RCSPT": "bias",
+        "RDACN": "bias",
+        "RDACP": "bias",
+        "RHA": "bias",
+        "RHB": "bias",
+        "XMHANA": "bias",
+        "XMHANB": "bias",
+        "XMHAPA": "bias",
+        "XMHAPB": "bias",
+        "XMNDNH": "bias",
+        "XMNDNL": "bias",
+        "XMNDPH": "bias",
+        "XMNDPL": "bias",
+        "XMNI1": "bias",
+        "XMNI2": "bias",
+        "XMNI3": "bias",
+        "XMNI4": "bias",
+        "XMNS1": "bias",
+        "XMNS2": "bias",
+        "XMNS3": "bias",
+        "XMNS4": "bias"
+      }
+    }
+  ],
+  "stages": [],
+  "symmetry": [],
+  "cascode_chains": [],
+  "bias_devices": [
+    "CHA",
+    "CHB",
+    "CIN",
+    "CIP",
+    "CSN",
+    "CSP",
+    "RCSNB",
+    "RCSNT",
+    "RCSPB",
+    "RCSPT",
+    "RDACN",
+    "RDACP",
+    "RHA",
+    "RHB",
+    "XMHANA",
+    "XMHANB",
+    "XMHAPA",
+    "XMHAPB",
+    "XMNDNH",
+    "XMNDNL",
+    "XMNDPH",
+    "XMNDPL",
+    "XMNI1",
+    "XMNI2",
+    "XMNI3",
+    "XMNI4",
+    "XMNS1",
+    "XMNS2",
+    "XMNS3",
+    "XMNS4"
+  ],
+  "net_roles": {
+    "VSS": "ground",
+    "intn": "input",
+    "inn": "input",
+    "intp": "input",
+    "inp": "input",
+    "vdd": "supply",
+    "vip": "input",
+    "vcm": "bias",
+    "vin": "input"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "CHA"
+    ],
+    [
+      "CHB"
+    ],
+    [
+      "CIN"
+    ],
+    [
+      "CIP"
+    ],
+    [
+      "CSN"
+    ],
+    [
+      "CSP"
+    ],
+    [
+      "XMHANA",
+      "XMHAPA",
+      "RHA"
+    ],
+    [
+      "XMHANB",
+      "XMHAPB",
+      "RHB"
+    ],
+    [
+      "XMNDNH",
+      "XMNDNL",
+      "XMNDPH",
+      "XMNDPL",
+      "XMNI1",
+      "XMNI2",
+      "XMNI3",
+      "XMNI4",
+      "XMNS1",
+      "XMNS2",
+      "XMNS3",
+      "XMNS4",
+      "RCSNB",
+      "RCSNT",
+      "RCSPB",
+      "RCSPT",
+      "RDACN",
+      "RDACP"
+    ]
+  ]
+}

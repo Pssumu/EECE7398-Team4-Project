@@ -1,0 +1,8 @@
+
+.subckt dut VCC VCC2 VEE2 VEE VE VC
+XQ1 VC net0 VE sky130_fd_pr__pnp_05v5_W0p68L0p68 m=1
+R1 VCC2 net0 1k
+R2 net0 VEE2 1k
+RC VC VEE 1k
+RE VCC VE 1k
+.ends dut

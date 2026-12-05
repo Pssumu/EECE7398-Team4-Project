@@ -1,0 +1,150 @@
+{
+ "circuit": "ag_1038",
+ "blocks": [
+  {
+   "id": "B1",
+   "kind": "other",
+   "devices": [
+    "M5",
+    "M6"
+   ],
+   "roles": {
+    "M5": "cross-coupled",
+    "M6": "cross-coupled"
+   }
+  },
+  {
+   "id": "B2",
+   "kind": "tail_source",
+   "devices": [
+    "M7"
+   ],
+   "roles": {
+    "M7": "tail"
+   }
+  },
+  {
+   "id": "B3",
+   "kind": "other",
+   "devices": [
+    "M1",
+    "M2"
+   ],
+   "roles": {
+    "M1": "cross-coupled",
+    "M2": "cross-coupled"
+   }
+  },
+  {
+   "id": "B4",
+   "kind": "tail_source",
+   "devices": [
+    "M0"
+   ],
+   "roles": {
+    "M0": "tail"
+   }
+  },
+  {
+   "id": "B5",
+   "kind": "bias",
+   "devices": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7"
+   ],
+   "roles": {
+    "M0": "bias",
+    "M1": "bias",
+    "M2": "bias",
+    "M3": "bias",
+    "M4": "bias",
+    "M5": "bias",
+    "M6": "bias",
+    "M7": "bias"
+   }
+  }
+ ],
+ "stages": [],
+ "symmetry": [
+  {
+   "id": "AX1",
+   "pairs": [
+    [
+     "M5",
+     "M6"
+    ],
+    [
+     "M1",
+     "M2"
+    ],
+    [
+     "M3",
+     "M4"
+    ]
+   ],
+   "on_axis": [
+    "M7"
+   ]
+  },
+  {
+   "id": "AX2",
+   "pairs": [
+    [
+     "M1",
+     "M2"
+    ],
+    [
+     "M5",
+     "M6"
+    ],
+    [
+     "M3",
+     "M4"
+    ]
+   ],
+   "on_axis": [
+    "M0"
+   ]
+  }
+ ],
+ "cascode_chains": [],
+ "bias_devices": [
+  "M0",
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5",
+  "M6",
+  "M7"
+ ],
+ "net_roles": {
+  "VOUT2": "output",
+  "VOUT1": "output",
+  "VDD": "supply",
+  "VLATCH2": "clock",
+  "VLATCH1": "clock",
+  "VSS": "ground",
+  "VIN1": "input",
+  "VREF1": "output"
+ },
+ "differential": false,
+ "coupled": [
+  [
+   "M2",
+   "M1",
+   "M0",
+   "M7",
+   "M6",
+   "M5",
+   "M4",
+   "M3"
+  ]
+ ]
+}

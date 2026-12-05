@@ -1,0 +1,214 @@
+# Changelog: shared project (`project/`)
+
+`project/` is the team's shared, first-version codebase. It started as a copy of Alessio's work
+(`members/alemarefanim/`, commit `d35ba50`, 2026-12-02). Anyone on the team may change it, but **every
+change must be logged here**.
+
+`members/alemarefanim/` stays as Alessio's personal original. Do not edit it to change the shared project.
+
+## Rules
+
+1. `git pull` before you start and before you push.
+2. Every commit that touches `project/` adds an entry at the **top** of the log below, in the same commit.
+3. One entry per change: date, your name, what changed and why, and the files touched.
+4. Big or breaking changes (IR format, interfaces between stages, file layout): tell the team first.
+5. Run the tests before you push: `cd project && python -m pytest tests`.
+
+Entry template:
+
+```
+### YYYY-MM-DD · Your Name
+- What changed and why.
+- Files: `agents/...`, `tests/...`
+```
+
+## Log
+
+### 2026-12-04 · Zhaoting Zhou (done by Claude): I-04, a measuring tolerance in check_text_clearance
+- `scripts/pipeline/check_text_clearance.py`: text boxes measured on the picture are shrunk by `MEASURE_TOL`
+  (0.01 grid) before the clash test. A text exactly CLEAR from a wire or dot counted as a clash on the picture
+  but not in the metric: float noise from the transform (ag-1170, 2.3 -> 2.299999999999997) and a glyph ~0.008
+  wider than `text_size` (ag-146). All 189 circuits now agree with `text_clashes`; the metric is unchanged.
+- `docs/ISSUES_CN.md`: I-04 fixed; fix options for I-02 and I-07 (both delivered by `--recover-congestion`).
+
+### 2026-12-04 · Zhaoting Zhou (done by Claude): fixes from docs/ISSUES_CN.md (I-01, I-05, I-06, I-08, I-09, I-10)
+- I-01: `agents/ye_render.py` wraps Yaohui's `SchemdrawEnv` and hands the renderer the ports in (net, x, y)
+  order, the order `circuitviz.quality.labels` places their texts in; with a net's ports in another order a
+  port got another port's text (label_detached, net read as open). ag-88, ag-389, ag-1038: SVG layer now
+  passes. Yaohui's folder is unchanged; `deliver_schematic.py` and `verify_l1_claude_runs.py` use the wrapper.
+- I-05: `fetch_originals.py` uses argparse (`--help` works). I-06: `deliver_schematic.py` resolves the SPICE
+  and `--out` paths at entry. I-08: `integration_ir_half.py --out DIR` (default unchanged; trial runs go to a
+  git-ignored `results/runs/test_*`).
+- I-09: Yaohui's three proto20 checks, which read the old `data/subsets` and are skipped here, copied to
+  `tests/test_ye_proto20_cases.py` reading `datasets/subsets` (4 tests, all pass).
+- I-10: `scripts/reports/l1_claude_spread.py`: mean, range and best of N over several Claude L1 runs
+  (3 proto20 runs: 68.7 problems on average, 63-80, best of 3: 55) -> `results/l1_claude_spread.json`.
+- Files: `agents/ye_render.py`, `scripts/delivery/deliver_schematic.py`, `scripts/pipeline/verify_l1_claude_runs.py`,
+  `scripts/datasets/fetch_originals.py`, `scripts/pipeline/integration_ir_half.py`,
+  `scripts/reports/l1_claude_spread.py`, `tests/test_ye_render.py`, `tests/test_ye_proto20_cases.py`,
+  `docs/ISSUES_CN.md`. Tests: 500 pass (7 of them new).
+
+### 2026-12-04 · Zhaoting Zhou (done by Claude): independent check of Claude's L1 drawings
+- `scripts/pipeline/verify_l1_claude_runs.py`: replays each run's kept edit chain, exports, draws the SVG with
+  Yaohui's formal renderer (or the stand-in, `--renderer mock`) and runs the final acceptance against the 0.2 truth.
+- Alessio's run and both reproductions: IR layer 60/60 pass; SVG layer 51/60 — ag-88, ag-389, ag-1038 fail identically
+  in every run and already at the placement (repeated port labels drawn >1 grid from their anchor: label_detached
+  -> open). Details: `results/runs/verify_l1_claude_runs/README_CN.md`.
+
+### 2026-12-04 · Zhaoting Zhou (done by Claude): reorganise the project-integration copy
+- Copy `project-integration/` only (the team's `project/` keeps the old layout). Inputs -> `datasets/`
+  (verified93, razavi_cmos96, subsets, gallery-download, SOURCES.md, gallery_known_issues.json); outputs ->
+  `results/` (pages, JSON, reports, report_figs; `runs/` -> `results/runs/`, including `llm_cache/`); documents ->
+  `docs/` (DEVELOPMENT_PLAN, PROGRESS, MODEL_TESTING_EN, the three Chinese guides, change_logs); `fixtures/` ->
+  `tests/fixtures/`; scripts grouped into `scripts/{pipeline,delivery,reports,datasets}/` (`claude_account.py` stays).
+- Paths fixed in 70 files (code, docstrings, README, guides, .gitignore); markdown links remapped (none newly
+  broken). `gallery_entry` in the index files is now read relative to `datasets/`. Historical records
+  (this log, `docs/PROGRESS.md`, `docs/change_logs/`, `results/`) keep the paths of their time.
+- Checked: 493 tests pass; check_l1, check_verify, integration_ir_half, check_l1_claude --offline (cache) and
+  make_subset give the same numbers as before; the report scripts and make_repo_bundle run; deliver_schematic gives
+  a byte-identical SVG. Yaohui's member tests that read `$TEAM_CODE/data/subsets/proto20` skip here (old layout).
+
+### 2026-12-04 · Zhaoting Zhou (done by Claude): schemdraw in the shared requirements
+- `scripts/deliver_schematic.py` / `batch_schematics.py` load Yaohui's renderer
+  (`members/Yeyaohui11/routing-schemdraw`), which needs Schemdraw, but `requirements.txt` did not list it: a plain
+  `pip install -r requirements.txt` left the formal delivery unable to run and skipped 2 tests. Add `schemdraw==0.23`
+  (the version pinned in his `requirements-integration.txt`); README notes `pip install pytest` for the tests.
+- Files: `requirements.txt`, `README.md`.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude): Z1/Z4/Z5/Z6/Z7 groundwork (not yet approved)
+- Delivery chain `final -> last_ok -> baseline -> none` (`agents/delivery.py`): the stages of `run_pipeline`
+  (same gates and Fallback; tests prove the same handed-on layout, gate rejections included), each stage
+  committed atomically as soon as it exists; every kept candidate is exported, drawn and accepted on its
+  own against the 0.2 truth. Delivery rule fixed in code: a drawing made now, read back, both layers pass,
+  sha256 unchanged. Failed drawings are kept with their reports; a timeout or crash still delivers from
+  the committed stages. Alessio's code unchanged.
+- `scripts/run_batch.py`: immutable lock (inputs copied with sha256, agents, timeouts, config snapshot,
+  code hash, Python and package versions); one permanent folder per attempt and an atomic `current/`
+  pointer; per-step subprocesses with timeouts; one call per batch at a time; draft `manifest.csv`.
+- `agents/eval/report.py`: offline metrics over the whole locked list (IR pass per candidate, delivered
+  recomputed from records, three kinds of fallback, net match with coverage, paired improvements on two
+  metrics by actual stage input/output).
+- `scripts/diff_parsers.py`: Z1 regression against Alessio's original parser (188/189 identical; ag-601
+  unused_port). `agents/eval/strict_match.py`: Z7 exact de-dup on the 0.2 truth plus variant pairs.
+- `acceptance/acceptance.yaml` (JSON syntax, draft 0.1; stage timeout 900 s, Zhaoting's decision D5);
+  `.gitignore`: `runs/batch_*/`.
+- Details: `change_logs/2026-12-03_my_tasks/LOG_CN.md`. Tests: `tests/test_stage_delivery.py` (renamed from test_delivery.py on 2026-12-04),
+  `tests/test_strict_match.py` (469 pass).
+
+### 2026-12-03 · Yaohui Ye: cross-computer model testing guide
+- Add English setup, live model testing, result interpretation and troubleshooting instructions for the formal L1/L2 delivery path.
+- Restore the documented `scripts/claude_account.py` entry point by delegating to the existing account helper, so its status/login commands can actually be run.
+- Files: `MODEL_TESTING_EN.md`, `scripts/claude_account.py`, `README.md`.
+
+### 2026-12-03 · Yaohui Ye: align formal delivery with proposal stages
+- Change the formal single and batch delivery defaults to Claude L1/L2; preserve explicit rule and baseline modes. Model requests have bounded retries and a clearly reported, dual-verified baseline fallback. Batch manifests add mode and fallback-reason columns; the delivery manifest distinguishes requesting optimization from selecting a changed layout.
+- Rasterize model pictures from the formal SVG; require original-truth IR plus actual SVG acceptance at intermediate gates; save stage JSON, verification reports and iteration logs. Existing generic pipeline calls keep their previous gate unless strict formal mode is selected.
+- Add tests for model and rendering failures, L2 failure, strict short/SVG rejection, retry recovery, trace files and batch fallback reporting. Document the changed defaults, model usage and remaining online evaluation.
+- Files: `agents/{pipeline,formal_support}.py`, `scripts/{deliver_schematic,batch_schematics}.py`, `tests/{test_formal_gate,test_model_delivery,test_batch_delivery,test_congestion_cli}.py`, `requirements.txt`, `README.md`, `模型对接与验证_CN.md`, `复杂电路布线优化_CN.md`, `实现与剩余工作_CN.md`.
+
+### 2026-12-03 · Yaohui Ye: connect model L1/L2 to formal delivery
+- Add an opt-in Claude model mode to the existing formal SPICE/Schemdraw delivery, retaining the rule and no-optimization modes, stage gates and original-truth IR/SVG acceptance. Record stage attempts and model usage; report model failures rather than silently claiming model execution.
+- Exercise all three actual model-agent interfaces with a fake client and the real parser, router and delivery, including a failure case. Document the PNG/SVG difference and the remaining real-account evaluation.
+- Files: `scripts/deliver_schematic.py`, `tests/test_model_delivery.py`, `模型对接与验证_CN.md`, `README.md`.
+
+### 2026-12-03 · Yaohui Ye: opt-in complex-circuit congestion recovery
+- Add an experimental fallback that widens the layout, builds verified same-net label connections, then restores safe wire routes under readability limits. It is only attempted after the normal delivery candidates fail and must pass both layout and actual SVG acceptance.
+- Expose `--recover-congestion` in the single-circuit and batch tools. Add `label_recovery` as a possible `delivered_from` value; downstream manifest readers must handle it.
+- Files: `acceptance/delivery.py`, `scripts/{deliver_schematic,batch_schematics}.py`, `tests/{test_delivery,test_congestion_cli}.py`, `复杂电路布线优化_CN.md`, `README.md`; renderer and recovery tests remain under `members/Yeyaohui11/routing-schemdraw/`.
+
+### 2026-12-03 · Yaohui Ye: acceptance edge cases and verified delivery
+- Check label leaders against the complete visible pin segment, and use a bounded exact graph match for chains of interchangeable R/C/L pins when the local reading is insufficient. Preserve conservative failure diagnostics if the bounded search cannot establish a match.
+- Add an opt-in dual-layer delivery selector and isolated per-circuit batch runner with timeout, manifest and explicit `none` on failure; retain the existing default pipeline.
+- Document implementation, reproduction, current test results and remaining limitations in `实现与剩余工作_CN.md`.
+- Files: `acceptance/{compare,svg,delivery}.py`, `scripts/{deliver_schematic,batch_schematics}.py`, `tests/{test_remaining_acceptance,test_delivery,test_batch_delivery}.py`, `实现与剩余工作_CN.md`, `docs/contracts/verifier.md`, `README.md`.
+
+### 2026-12-03 · Yaohui Ye: inspect the generated SVG in the formal flow
+- When `run_from_spice` generates an SVG and no other SVG was supplied, pass that exact file to final acceptance; previously the picture was generated while the SVG layer was not requested.
+- Files: `agents/pipeline.py`, `tests/test_formal_picture.py`, `README.md`.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude): SHARED_WORK summary and known issues
+- `change_logs/2026-12-03_shared_work/SUMMARY_CN.md` / `SUMMARY_EN.md`: what the shared part does, the conventions,
+  and each person's next steps. Reports gain a "known issues" section: the 2 findings left from Codex's round-7
+  acceptance (label leader on another net's lead body; a whole chain of reversed resistors), not fixed for v1.
+- Files: `change_logs/2026-12-03_shared_work/*`.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude): Codex re-review round 5 fixes (round 6, plan agreed with Codex)
+- SVG role check based on the elements readers actually consumed; no nested data-kind groups; `label-leader`
+  only in label groups; one device group per device with a checkable `data-type` (polarity for MOS/BJT);
+  crossing-dot check uses the pin reading of the complete drawing; empty geometry is "not drawn".
+- Details: `change_logs/2026-12-03_shared_work/LOG_CN.md` section 19. Files: `acceptance/svg.py`,
+  `tests/test_codex_rereview_fixes.py`, docs.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude): Codex re-review round 4 fixes (round 5)
+- SVG: a painted element with no electrical role touching the circuit -> `svg_unsupported`; device polarity
+  (nmos/pmos, npn/pnp) checked (`type_mismatch`); crossing-dot check uses the swappable-pin reading; path data
+  must start with M.
+- Final acceptance: an external port reached only by legal implied bodies needs no label (decision A, same as
+  the Layout gate).
+- Details: `change_logs/2026-12-03_shared_work/LOG_CN.md` section 18. Files: `acceptance/{svg,compare}.py`,
+  `tests/test_codex_rereview_fixes.py`, docs.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude): Codex re-review round 3 fixes (round 4, SVG whitelist)
+- SVG layer reads a whitelisted subset only (listed in `acceptance/svg.py` and `docs/contracts/verifier.md`);
+  anything else -> `svg_unsupported` / `font_unmeasurable`. Strict path grammar; filled open paths closed
+  implicitly; exact painted extent (fixes false `viewbox_clip`); label anchors compared in root units;
+  missing matplotlib -> `font_unmeasurable`.
+- Layout gate: hidden-body exemption only for nets made only of implied bodies; a pin at a collinear joint
+  checked against both sides. Same-net crossing check uses the swappable-pin reading (`swappable_relabel`).
+- Parser: exact underflow check without decimal-context rounding.
+- Details: `change_logs/2026-12-03_shared_work/LOG_CN.md` section 17. Files: `acceptance/{svg,compare}.py`,
+  `agents/verify/extract.py`, `netlist_ir/parser.py`, `tests/test_codex_rereview_fixes.py`, docs.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude): Codex re-review fixes (round 3)
+- The 14 findings of Codex's re-review fixed; finding 5 kept as decided (option A). Details in
+  `change_logs/2026-12-03_shared_work/LOG_CN.md` section 16.
+- SVG layer: unique internal segment keys and document-wide unique ids; `!important`, dashes, zero-size root,
+  invalid path data handled; clipping checked for every painted element (miter joins counted); pin contact
+  against the drawn shapes; one leader per label; ambiguous rail text refused; tolerance in root units;
+  `grid_mismatch`; `font_assumed` warning and glyph-changing styles unmeasurable.
+- Both layers: same-net crossing without a dot -> `missing_junction`. Layout gate: named rails must reach
+  their net; a pin of another net on a line is reported.
+- Parser: numeric BJT model names, top-level `.global` ports, exact underflow check, both micro signs.
+- Inputs that crashed now give `layout_unreadable` / `svg_unreadable`; rails of one net get unique ids.
+- Files: `acceptance/{svg,geometry,compare,core,layout,convert,__main__}.py`, `agents/verify/extract.py`,
+  `netlist_ir/parser.py`, `tests/test_codex_rereview_fixes.py` (new), `docs/contracts/verifier.md`.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude): Codex review fixes and Yaohui's answers
+- Codex review (14 findings) and Yaohui's answers (YAOHUI_ALIGN_CN.md, commit 1ae1efc) addressed; details in
+  `change_logs/2026-12-03_shared_work/LOG_CN.md` section 15.
+- Parser: case-only spelling, port `0` / global ports, nested net-name collisions and ambiguous `Q` lines refused;
+  bad numbers (`2e`, overflow, underflow) are not numbers. Junction rule: a same-net crossing gets a dot.
+  Read-back (both `acceptance/geometry.py` and `agents/verify/extract.py`) no longer depends on how wires are
+  split; ports must reach a pin of their net; nets reached only by implied bodies are compared.
+- SVG layer rewritten: transforms, styles and visibility; unsupported features -> unverifiable; DejaVu Sans
+  text measurement; outer-end pin anchors; label leaders; all crossing dots judged together.
+- CLI input errors -> unverifiable (exit 2); formal flow renders the exported layout; R15 uses rule B + M1;
+  id encoding per Yaohui. Tests: 356 pass.
+- Files: `netlist_ir/parser.py`, `agents/junctions.py`, `agents/verify/extract.py`, `agents/pipeline.py`,
+  `agents/rubric/{checks,structure_lite}.py`, `agents/place/initial.py`, `acceptance/{svg,geometry,compare,core,convert,__main__}.py`,
+  `tests/test_codex_review_fixes.py`, `tests/test_rubric.py`, `tests/test_acceptance.py`.
+
+### 2026-12-03 · Zhaoting Zhou (done by Claude, to be reviewed)
+- SHARED_WORK_CN.md items 1-5, the parts that do not wait for Yaohui. Full log and reports (CN/EN):
+  `change_logs/2026-12-03_shared_work/`.
+- New: `netlist_ir/` (Zhaoting's 0.2 parser extended to the v1 matrix: .subckt/X flattening, sky130 XM/XQ,
+  M/Q/D/J/F, .global/.model, top detection; checker R6/R8; adapter 0.2 -> agents/ir.py), `acceptance/`
+  (Zhaoting's verifier, report 0.2, plus the new SVG layer and a Layout converter), `agents/junctions.py`
+  (shared junction rule), `agents/export.py` (merge same-net overlaps), `agents.pipeline.run_from_spice`
+  (formal flow verified against the 0.2 truth), `scripts/integration_ir_half.py` (item 4 first half),
+  `data/gallery_known_issues.json`, `docs/contracts/`, tests (316 pass).
+- Changed (Alessio update points 2-8): `agents/spice.py` (no name-based merging of local vdd/vss, undefined
+  subckt and BJT substrate refused), `agents/ir.py` (strict load_json), `agents/verify/extract.py` (T needs a
+  dot, ports must touch their net, body rule B + M1), `agents/verify/match.py` (bulk=True),
+  `agents/place/initial.py` (show_body with M1), `agents/rubric/structure_lite.py` (rails from the netlist's
+  lists only); tests updated where the old behaviour was removed on purpose.
+- Files: `netlist_ir/`, `acceptance/`, `agents/{ir,spice,pipeline,junctions,export}.py`, `agents/verify/`,
+  `agents/place/initial.py`, `agents/rubric/structure_lite.py`, `scripts/integration_ir_half.py`,
+  `data/gallery_known_issues.json`, `docs/contracts/`, `runs/integration_ir/`, `tests/`, `README.md`,
+  `change_logs/2026-12-03_shared_work/`
+
+### 2026-12-03 · Zhaoting Zhou
+- Created `project/` as the shared first version: an exact copy of `members/alemarefanim/` at commit
+  `d35ba50` (2442 files; `__pycache__` not copied).
+- Added this changelog.
+- Files: `project/` (all), `project/CHANGELOG.md`

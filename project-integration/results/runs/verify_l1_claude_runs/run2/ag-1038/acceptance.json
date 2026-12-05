@@ -1,0 +1,210 @@
+{
+  "report_version": "0.2",
+  "ir_status": "pass",
+  "svg_status": "fail",
+  "ir_reason": null,
+  "svg_reason": null,
+  "metrics": {
+    "ir": {
+      "nets_total": 10,
+      "nets_matched": 10,
+      "net_match_rate": 1.0
+    },
+    "svg": {
+      "nets_total": 10,
+      "nets_matched": 9,
+      "net_match_rate": 0.9,
+      "text_measure": {
+        "font": "DejaVu Sans",
+        "file": "DejaVuSans.ttf",
+        "font_version": "Version 2.35",
+        "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+        "tool_version": "matplotlib 3.11.2"
+      }
+    }
+  },
+  "diffs": [
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VDD"
+      ],
+      "message": "wire rail--VDD ends on nothing",
+      "at": [
+        35,
+        -4
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VSS"
+      ],
+      "message": "wire rail--VSS ends on nothing",
+      "at": [
+        35,
+        22
+      ]
+    },
+    {
+      "kind": "label_detached",
+      "layer": "svg",
+      "severity": "error",
+      "stage": "render",
+      "element_ids": [
+        "port--VLATCH2--0"
+      ],
+      "label": "VLATCH2",
+      "message": "port--VLATCH2--0: the port's text 'VLATCH2' is more than 1 grid from its anchor"
+    },
+    {
+      "kind": "label_detached",
+      "layer": "svg",
+      "severity": "error",
+      "stage": "render",
+      "element_ids": [
+        "port--VLATCH2--1"
+      ],
+      "label": "VLATCH2",
+      "message": "port--VLATCH2--1: the port's text 'VLATCH2' is more than 1 grid from its anchor"
+    },
+    {
+      "kind": "label_detached",
+      "layer": "svg",
+      "severity": "error",
+      "stage": "render",
+      "element_ids": [
+        "port--VLATCH2--2"
+      ],
+      "label": "VLATCH2",
+      "message": "port--VLATCH2--2: the port's text 'VLATCH2' is more than 1 grid from its anchor"
+    },
+    {
+      "kind": "open",
+      "layer": "svg",
+      "severity": "error",
+      "stage": "render",
+      "pins": [
+        {
+          "device": "M0",
+          "pin": "g"
+        },
+        {
+          "device": "M3",
+          "pin": "g"
+        },
+        {
+          "device": "M4",
+          "pin": "g"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "M0",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "M3",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "M4",
+            "pin": "g"
+          }
+        ]
+      ],
+      "net": "VLATCH2",
+      "message": "net 'VLATCH2' is drawn as 3 separate pieces"
+    },
+    {
+      "kind": "missing_port_label",
+      "layer": "svg",
+      "severity": "error",
+      "stage": "render",
+      "net": "VLATCH2",
+      "message": "external port 'VLATCH2' has no label"
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "wire--VLATCH2--0~1"
+      ],
+      "message": "wire wire--VLATCH2--0~1 ends on nothing",
+      "at": [
+        0,
+        5
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "wire--VLATCH2--2~1"
+      ],
+      "message": "wire wire--VLATCH2--2~1 ends on nothing",
+      "at": [
+        10,
+        2
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "wire--VLATCH2--1~1"
+      ],
+      "message": "wire wire--VLATCH2--1~1 ends on nothing",
+      "at": [
+        32,
+        5
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "rail--VDD~1"
+      ],
+      "message": "wire rail--VDD~1 ends on nothing",
+      "at": [
+        35,
+        -4
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "rail--VSS~1"
+      ],
+      "message": "wire rail--VSS~1 ends on nothing",
+      "at": [
+        35,
+        22
+      ]
+    }
+  ],
+  "summary": "IR PASS: 10/10 nets match exactly; SVG FAIL, 9/10 nets; 5 error(s), 7 warning(s).\n- [svg] label_detached [render]: port--VLATCH2--0: the port's text 'VLATCH2' is more than 1 grid from its anchor\n- [svg] label_detached [render]: port--VLATCH2--1: the port's text 'VLATCH2' is more than 1 grid from its anchor\n- [svg] label_detached [render]: port--VLATCH2--2: the port's text 'VLATCH2' is more than 1 grid from its anchor\n- [svg] open [render]: net 'VLATCH2' is drawn as 3 separate pieces\n- [svg] missing_port_label [render]: external port 'VLATCH2' has no label"
+}

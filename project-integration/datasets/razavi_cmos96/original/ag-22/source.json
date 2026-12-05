@@ -1,0 +1,55 @@
+{
+  "id": "ag-22",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-22/netlist.cir",
+    "ports.txt": "original/ag-22/ports.txt",
+    "figure.png": "original/ag-22/figure.png",
+    "page.txt": "original/ag-22/page.txt",
+    "cadence.png": "original/ag-22/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/22/22.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/22/Port22.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/22/Book22.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/22/Pagenumber22.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/22/Cadence22.png"
+  },
+  "page": "73",
+  "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 328,
+    "height": 396,
+    "sha256": "1780bedf0355a9afe492b36b3e423043e010dbe49e5a736cfa3876d05b3ad52e"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "pmos": 2
+    },
+    "core_gallery": {
+      "pmos": 2
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}

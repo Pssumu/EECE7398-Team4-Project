@@ -1,0 +1,587 @@
+{
+ "about": "Claude L1 on the same circuits, run several times: problems (Level 1 hard counts) per run, mean, range and standard deviation; best_of_n keeps each circuit's best run.",
+ "runs": [
+  "results/l1_claude_proto20.json",
+  "results/runs/repro_2026-12-04_l1_claude_proto20/l1_claude_proto20.json",
+  "results/runs/repro_2026-12-04_l1_claude_proto20_run2/l1_claude_proto20.json"
+ ],
+ "circuits": 20,
+ "totals": {
+  "placed": 161.0,
+  "code_only_l1": 90.0,
+  "claude": {
+   "runs": [
+    80.0,
+    63.0,
+    63.0
+   ],
+   "mean": 68.667,
+   "min": 63.0,
+   "max": 80.0,
+   "sd": 9.815
+  },
+  "claude_best_of_n": 55.0
+ },
+ "per_circuit": [
+  {
+   "circuit": "ag-59",
+   "tier": "easy",
+   "placed": 0.0,
+   "code_only_l1": 0.0,
+   "claude_problems": {
+    "runs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0
+   },
+   "claude_rubric": {
+    "runs": [
+     0.9917,
+     0.9917,
+     0.9917
+    ],
+    "mean": 0.992,
+    "min": 0.9917,
+    "max": 0.9917,
+    "sd": 0.0
+   }
+  },
+  {
+   "circuit": "ag-88",
+   "tier": "easy",
+   "placed": 0.0,
+   "code_only_l1": 0.0,
+   "claude_problems": {
+    "runs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0
+   },
+   "claude_rubric": {
+    "runs": [
+     0.9796,
+     0.976,
+     0.976
+    ],
+    "mean": 0.977,
+    "min": 0.976,
+    "max": 0.9796,
+    "sd": 0.002
+   }
+  },
+  {
+   "circuit": "ag-120",
+   "tier": "easy",
+   "placed": 0.0,
+   "code_only_l1": 0.0,
+   "claude_problems": {
+    "runs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0
+   },
+   "claude_rubric": {
+    "runs": [
+     0.9912,
+     0.9912,
+     0.9912
+    ],
+    "mean": 0.991,
+    "min": 0.9912,
+    "max": 0.9912,
+    "sd": 0.0
+   }
+  },
+  {
+   "circuit": "ag-142",
+   "tier": "medium",
+   "placed": 4.0,
+   "code_only_l1": 3.0,
+   "claude_problems": {
+    "runs": [
+     4.0,
+     3.0,
+     3.0
+    ],
+    "mean": 3.333,
+    "min": 3.0,
+    "max": 4.0,
+    "sd": 0.577
+   },
+   "claude_rubric": {
+    "runs": [
+     0.8973,
+     0.8973,
+     0.8973
+    ],
+    "mean": 0.897,
+    "min": 0.8973,
+    "max": 0.8973,
+    "sd": 0.0
+   }
+  },
+  {
+   "circuit": "ag-148",
+   "tier": "easy",
+   "placed": 2.0,
+   "code_only_l1": 1.0,
+   "claude_problems": {
+    "runs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0
+   },
+   "claude_rubric": {
+    "runs": [
+     0.9995,
+     0.9995,
+     0.9995
+    ],
+    "mean": 1.0,
+    "min": 0.9995,
+    "max": 0.9995,
+    "sd": 0.0
+   }
+  },
+  {
+   "circuit": "ag-329",
+   "tier": "medium",
+   "placed": 0.0,
+   "code_only_l1": 0.0,
+   "claude_problems": {
+    "runs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0
+   },
+   "claude_rubric": {
+    "runs": [
+     0.9849,
+     0.9849,
+     0.9849
+    ],
+    "mean": 0.985,
+    "min": 0.9849,
+    "max": 0.9849,
+    "sd": 0.0
+   }
+  },
+  {
+   "circuit": "ag-364",
+   "tier": "medium",
+   "placed": 0.0,
+   "code_only_l1": 0.0,
+   "claude_problems": {
+    "runs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0
+   },
+   "claude_rubric": {
+    "runs": [
+     0.8971,
+     0.8971,
+     0.8971
+    ],
+    "mean": 0.897,
+    "min": 0.8971,
+    "max": 0.8971,
+    "sd": 0.0
+   }
+  },
+  {
+   "circuit": "ag-376",
+   "tier": "easy",
+   "placed": 1.0,
+   "code_only_l1": 0.0,
+   "claude_problems": {
+    "runs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0
+   },
+   "claude_rubric": {
+    "runs": [
+     0.9954,
+     0.9954,
+     0.9954
+    ],
+    "mean": 0.995,
+    "min": 0.9954,
+    "max": 0.9954,
+    "sd": 0.0
+   }
+  },
+  {
+   "circuit": "ag-389",
+   "tier": "easy",
+   "placed": 1.0,
+   "code_only_l1": 1.0,
+   "claude_problems": {
+    "runs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0
+   },
+   "claude_rubric": {
+    "runs": [
+     0.9482,
+     0.9482,
+     0.9569
+    ],
+    "mean": 0.951,
+    "min": 0.9482,
+    "max": 0.9569,
+    "sd": 0.005
+   }
+  },
+  {
+   "circuit": "ag-394",
+   "tier": "easy",
+   "placed": 0.0,
+   "code_only_l1": 0.0,
+   "claude_problems": {
+    "runs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0
+   },
+   "claude_rubric": {
+    "runs": [
+     0.9888,
+     0.9888,
+     0.9888
+    ],
+    "mean": 0.989,
+    "min": 0.9888,
+    "max": 0.9888,
+    "sd": 0.0
+   }
+  },
+  {
+   "circuit": "ag-413",
+   "tier": "easy",
+   "placed": 1.0,
+   "code_only_l1": 1.0,
+   "claude_problems": {
+    "runs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "sd": 0.0
+   },
+   "claude_rubric": {
+    "runs": [
+     0.9964,
+     0.9964,
+     0.9964
+    ],
+    "mean": 0.996,
+    "min": 0.9964,
+    "max": 0.9964,
+    "sd": 0.0
+   }
+  },
+  {
+   "circuit": "ag-749",
+   "tier": "easy",
+   "placed": 4.0,
+   "code_only_l1": 0.0,
+   "claude_problems": {
+    "runs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0
+   },
+   "claude_rubric": {
+    "runs": [
+     0.8493,
+     0.8577,
+     0.9715
+    ],
+    "mean": 0.893,
+    "min": 0.8493,
+    "max": 0.9715,
+    "sd": 0.068
+   }
+  },
+  {
+   "circuit": "ag-1038",
+   "tier": "easy",
+   "placed": 3.0,
+   "code_only_l1": 2.0,
+   "claude_problems": {
+    "runs": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "mean": 2.0,
+    "min": 2.0,
+    "max": 2.0,
+    "sd": 0.0
+   },
+   "claude_rubric": {
+    "runs": [
+     0.8956,
+     0.8956,
+     0.8934
+    ],
+    "mean": 0.895,
+    "min": 0.8934,
+    "max": 0.8956,
+    "sd": 0.001
+   }
+  },
+  {
+   "circuit": "ag-500",
+   "tier": "easy",
+   "placed": 2.0,
+   "code_only_l1": 2.0,
+   "claude_problems": {
+    "runs": [
+     2.0,
+     1.0,
+     2.0
+    ],
+    "mean": 1.667,
+    "min": 1.0,
+    "max": 2.0,
+    "sd": 0.577
+   },
+   "claude_rubric": {
+    "runs": [
+     0.9708,
+     0.9697,
+     0.9708
+    ],
+    "mean": 0.97,
+    "min": 0.9697,
+    "max": 0.9708,
+    "sd": 0.001
+   }
+  },
+  {
+   "circuit": "ag-707",
+   "tier": "easy",
+   "placed": 0.0,
+   "code_only_l1": 0.0,
+   "claude_problems": {
+    "runs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0
+   },
+   "claude_rubric": {
+    "runs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "sd": 0.0
+   }
+  },
+  {
+   "circuit": "ag-740",
+   "tier": "medium",
+   "placed": 11.0,
+   "code_only_l1": 5.0,
+   "claude_problems": {
+    "runs": [
+     9.0,
+     5.0,
+     7.0
+    ],
+    "mean": 7.0,
+    "min": 5.0,
+    "max": 9.0,
+    "sd": 2.0
+   },
+   "claude_rubric": {
+    "runs": [
+     0.9756,
+     0.9939,
+     0.9916
+    ],
+    "mean": 0.987,
+    "min": 0.9756,
+    "max": 0.9939,
+    "sd": 0.01
+   }
+  },
+  {
+   "circuit": "ag-1041",
+   "tier": "hard",
+   "placed": 12.0,
+   "code_only_l1": 10.0,
+   "claude_problems": {
+    "runs": [
+     15.0,
+     10.0,
+     10.0
+    ],
+    "mean": 11.667,
+    "min": 10.0,
+    "max": 15.0,
+    "sd": 2.887
+   },
+   "claude_rubric": {
+    "runs": [
+     0.8914,
+     0.8918,
+     0.8924
+    ],
+    "mean": 0.892,
+    "min": 0.8914,
+    "max": 0.8924,
+    "sd": 0.001
+   }
+  },
+  {
+   "circuit": "ag-734",
+   "tier": "hard",
+   "placed": 27.0,
+   "code_only_l1": 20.0,
+   "claude_problems": {
+    "runs": [
+     9.0,
+     8.0,
+     5.0
+    ],
+    "mean": 7.333,
+    "min": 5.0,
+    "max": 9.0,
+    "sd": 2.082
+   },
+   "claude_rubric": {
+    "runs": [
+     0.8776,
+     0.9946,
+     0.9922
+    ],
+    "mean": 0.955,
+    "min": 0.8776,
+    "max": 0.9946,
+    "sd": 0.067
+   }
+  },
+  {
+   "circuit": "ag-1006",
+   "tier": "hard",
+   "placed": 32.0,
+   "code_only_l1": 20.0,
+   "claude_problems": {
+    "runs": [
+     20.0,
+     15.0,
+     20.0
+    ],
+    "mean": 18.333,
+    "min": 15.0,
+    "max": 20.0,
+    "sd": 2.887
+   },
+   "claude_rubric": {
+    "runs": [
+     0.9766,
+     0.969,
+     0.9762
+    ],
+    "mean": 0.974,
+    "min": 0.969,
+    "max": 0.9766,
+    "sd": 0.004
+   }
+  },
+  {
+   "circuit": "ag-983",
+   "tier": "hard",
+   "placed": 61.0,
+   "code_only_l1": 25.0,
+   "claude_problems": {
+    "runs": [
+     18.0,
+     18.0,
+     13.0
+    ],
+    "mean": 16.333,
+    "min": 13.0,
+    "max": 18.0,
+    "sd": 2.887
+   },
+   "claude_rubric": {
+    "runs": [
+     0.8868,
+     0.8795,
+     0.8841
+    ],
+    "mean": 0.883,
+    "min": 0.8795,
+    "max": 0.8868,
+    "sd": 0.004
+   }
+  }
+ ]
+}

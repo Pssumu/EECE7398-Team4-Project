@@ -1,0 +1,57 @@
+{
+  "id": "ag-500",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-500/netlist.cir",
+    "ports.txt": "original/ag-500/ports.txt",
+    "figure.png": "original/ag-500/figure.png",
+    "page.txt": "original/ag-500/page.txt",
+    "cadence.png": "original/ag-500/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/500/500.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/500/Port500.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/500/Book500.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/500/Pagenumber500.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/500/Cadence500.png"
+  },
+  "page": "370",
+  "book": "Razavi, RF Microelectronics, 2nd ed.",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 572,
+    "height": 474,
+    "sha256": "ae7e2ee3fa1637f40f55e2714d7397a7d7a86dad5462c8cf67d577abc3ba924c"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 6,
+      "resistor": 2
+    },
+    "core_gallery": {
+      "nmos": 6,
+      "resistor": 2
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}

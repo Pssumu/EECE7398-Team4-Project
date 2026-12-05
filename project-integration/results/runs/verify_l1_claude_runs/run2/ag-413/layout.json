@@ -1,0 +1,344 @@
+{
+  "schema_version": "0.1",
+  "circuit": "ag_413",
+  "placements": [
+    {
+      "device": "L0",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "C0",
+      "x": 6,
+      "y": 1,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "R0",
+      "x": 13,
+      "y": 1,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "M0",
+      "x": 14,
+      "y": 6,
+      "rotation": 0,
+      "mirror": "horizontal",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "R1",
+      "x": 21,
+      "y": 1,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "M1",
+      "x": 20,
+      "y": 6,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "C1",
+      "x": 28,
+      "y": 1,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "L1",
+      "x": 34,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    }
+  ],
+  "ports": [
+    {
+      "net": "VOUT1",
+      "x": 37,
+      "y": 3,
+      "side": "right",
+      "style": "open"
+    }
+  ],
+  "rails": [
+    {
+      "net": "VDD",
+      "y": -5,
+      "x_min": -2,
+      "x_max": 36
+    },
+    {
+      "net": "VSS",
+      "y": 10,
+      "x_min": -2,
+      "x_max": 36
+    }
+  ],
+  "labels": [],
+  "wires": [
+    {
+      "net": "VDD",
+      "points": [
+        [
+          0,
+          -3
+        ],
+        [
+          0,
+          -5
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          34,
+          -3
+        ],
+        [
+          34,
+          -5
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          6,
+          -1
+        ],
+        [
+          6,
+          -5
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          13,
+          -1
+        ],
+        [
+          13,
+          -5
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          21,
+          -1
+        ],
+        [
+          21,
+          -5
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          28,
+          -1
+        ],
+        [
+          28,
+          -5
+        ]
+      ]
+    },
+    {
+      "net": "VOUT1",
+      "points": [
+        [
+          21,
+          3
+        ],
+        [
+          21,
+          4
+        ]
+      ]
+    },
+    {
+      "net": "VOUT1",
+      "points": [
+        [
+          34,
+          3
+        ],
+        [
+          37,
+          3
+        ]
+      ]
+    },
+    {
+      "net": "VOUT1",
+      "points": [
+        [
+          28,
+          3
+        ],
+        [
+          34,
+          3
+        ]
+      ]
+    },
+    {
+      "net": "VOUT1",
+      "points": [
+        [
+          16,
+          6
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          21,
+          4
+        ]
+      ]
+    },
+    {
+      "net": "VOUT1",
+      "points": [
+        [
+          21,
+          3
+        ],
+        [
+          28,
+          3
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          13,
+          8
+        ],
+        [
+          13,
+          10
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          21,
+          8
+        ],
+        [
+          21,
+          10
+        ]
+      ]
+    },
+    {
+      "net": "net32",
+      "points": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          3
+        ]
+      ]
+    },
+    {
+      "net": "net32",
+      "points": [
+        [
+          6,
+          3
+        ],
+        [
+          13,
+          3
+        ]
+      ]
+    },
+    {
+      "net": "net32",
+      "points": [
+        [
+          13,
+          3
+        ],
+        [
+          18,
+          3
+        ]
+      ]
+    },
+    {
+      "net": "net32",
+      "points": [
+        [
+          13,
+          3
+        ],
+        [
+          13,
+          4
+        ]
+      ]
+    },
+    {
+      "net": "net32",
+      "points": [
+        [
+          18,
+          3
+        ],
+        [
+          18,
+          6
+        ]
+      ]
+    }
+  ],
+  "grid": 10,
+  "produced_by": "baseline_placement"
+}

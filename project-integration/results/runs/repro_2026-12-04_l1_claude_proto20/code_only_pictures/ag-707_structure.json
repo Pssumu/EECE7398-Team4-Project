@@ -1,0 +1,83 @@
+{
+ "circuit": "ag_707",
+ "blocks": [
+  {
+   "id": "B1",
+   "kind": "common_gate",
+   "devices": [
+    "M0"
+   ],
+   "roles": {
+    "M0": "gain"
+   }
+  },
+  {
+   "id": "B2",
+   "kind": "common_source",
+   "devices": [
+    "M18"
+   ],
+   "roles": {
+    "M18": "gain"
+   }
+  },
+  {
+   "id": "B3",
+   "kind": "active_load",
+   "devices": [
+    "M17"
+   ],
+   "roles": {
+    "M17": "current-source load"
+   }
+  }
+ ],
+ "stages": [
+  {
+   "id": "S1",
+   "order": 0,
+   "role": "input",
+   "blocks": [
+    "B1",
+    "B2",
+    "B3"
+   ],
+   "devices": [
+    "C0",
+    "M0",
+    "M17",
+    "M18"
+   ],
+   "input_nets": [
+    "VIN1"
+   ],
+   "output_nets": [
+    "VOUT1"
+   ]
+  }
+ ],
+ "symmetry": [],
+ "cascode_chains": [],
+ "bias_devices": [],
+ "net_roles": {
+  "VOUT1": "output",
+  "VB2": "bias",
+  "VIN1": "input",
+  "VSS": "ground",
+  "VB1": "bias",
+  "VDD": "supply"
+ },
+ "differential": false,
+ "coupled": [
+  [
+   "C0"
+  ],
+  [
+   "M0"
+  ],
+  [
+   "M18",
+   "M17"
+  ]
+ ]
+}

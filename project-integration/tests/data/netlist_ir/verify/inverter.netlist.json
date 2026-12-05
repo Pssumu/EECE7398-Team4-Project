@@ -1,0 +1,168 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "inverter.sp",
+    "sha256": "8e94276b62b7640a63bf5360b42e5c8baeb462d350f76860ea5d40403f08ff78"
+  },
+  "title": "CMOS inverter (hand-written truth for the verifier; MOS lines are outside the v0 parser)",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": null,
+  "ports": [],
+  "globals": [
+    "0"
+  ],
+  "devices": [
+    {
+      "id": "XM1",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "pins": {
+        "d": "out",
+        "g": "in",
+        "s": "vdd",
+        "b": "vdd"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1"
+      },
+      "line": 2,
+      "subckt": null
+    },
+    {
+      "id": "XM2",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "pins": {
+        "d": "out",
+        "g": "in",
+        "s": "0",
+        "b": "0"
+      },
+      "params": {
+        "l": "0.15",
+        "w": "1"
+      },
+      "line": 3,
+      "subckt": null
+    },
+    {
+      "id": "V1",
+      "type": "vsource",
+      "pins": {
+        "p": "vdd",
+        "n": "0"
+      },
+      "value": {
+        "raw": "1.8",
+        "number": 1.8
+      },
+      "params": {},
+      "line": 4,
+      "subckt": null
+    },
+    {
+      "id": "V2",
+      "type": "vsource",
+      "pins": {
+        "p": "in",
+        "n": "0"
+      },
+      "value": {
+        "raw": "0.9",
+        "number": 0.9
+      },
+      "params": {},
+      "line": 5,
+      "subckt": null
+    }
+  ],
+  "nets": {
+    "0": {
+      "pins": [
+        [
+          "V1",
+          "n"
+        ],
+        [
+          "V2",
+          "n"
+        ],
+        [
+          "XM2",
+          "b"
+        ],
+        [
+          "XM2",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 1.0
+      }
+    },
+    "in": {
+      "pins": [
+        [
+          "V2",
+          "p"
+        ],
+        [
+          "XM1",
+          "g"
+        ],
+        [
+          "XM2",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.5
+      }
+    },
+    "out": {
+      "pins": [
+        [
+          "XM1",
+          "d"
+        ],
+        [
+          "XM2",
+          "d"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.5
+      }
+    },
+    "vdd": {
+      "pins": [
+        [
+          "V1",
+          "p"
+        ],
+        [
+          "XM1",
+          "b"
+        ],
+        [
+          "XM1",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    }
+  },
+  "warnings": []
+}

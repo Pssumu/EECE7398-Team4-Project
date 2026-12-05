@@ -1,0 +1,1245 @@
+{
+ "old_parser": {
+  "file": "members/alemarefanim/agents/spice.py",
+  "git_blob": "ff65b64871a1e4fe442151d909e29d1c47193501",
+  "last_commit": "d35ba50"
+ },
+ "circuits": [
+  {
+   "id": "ag-120",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-127",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-14",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-140",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-142",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-144",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-146",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-148",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-157",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-166",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-17",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-177",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-178",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-179",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-180",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-195",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-199",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-20",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-200",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-201",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-202",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-203",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-204",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-205",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-210",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-211",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-219",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-22",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-220",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-221",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-230",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-231",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-232",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-239",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-240",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-251",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-254",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-263",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-264",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-266",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-274",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-276",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-277",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-278",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-280",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-305",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-309",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-325",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-326",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-329",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-333",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-334",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-344",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-35",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-363",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-364",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-365",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-368",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-369",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-370",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-371",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-375",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-376",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-379",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-38",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-380",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-381",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-382",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-383",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-386",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-388",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-389",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-391",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-394",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-404",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-405",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-407",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-413",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-442",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-48",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-50",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-52",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-54",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-57",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-59",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-61",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-63",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-65",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-84",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-86",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-88",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-9",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-90",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-92",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-94",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-96",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1006",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1008",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1015",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1024",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1028",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1030",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1031",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1037",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1038",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1039",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1041",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1046",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1051",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1053",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1055",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1071",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1072",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1075",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1077",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1079",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1080",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1093",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1098",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1108",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1120",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1121",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-1132",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1133",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1150",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-1170",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-455",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-482",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-496",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-498",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-500",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-506",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-508",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-533",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-551",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-568",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-573",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-575",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-582",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-586",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-588",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-600",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-601",
+   "diffs": [
+    {
+     "kind": "ports",
+     "old": [
+      "VDD",
+      "VSS",
+      "VCLK1",
+      "VLOGICA1",
+      "VLOGICB1",
+      "LOGICQ2"
+     ],
+     "new": [
+      "VDD",
+      "VSS",
+      "VCLK1",
+      "LOGICQ2"
+     ]
+    }
+   ],
+   "warnings": [
+    "unused_port"
+   ]
+  },
+  {
+   "id": "ag-640",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-650",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-677",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-679",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-698",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-707",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-708",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-726",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-728",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-734",
+   "diffs": [],
+   "warnings": [
+    "model_not_defined",
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-736",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-740",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-749",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-773",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-777",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-816",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-821",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-832",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-852",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-854",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-856",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-857",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-858",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-859",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-867",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-887",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-909",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-926",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-927",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-928",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-929",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-937",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-943",
+   "diffs": [],
+   "warnings": [
+    "model_not_defined",
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-950",
+   "diffs": [],
+   "warnings": [
+    "model_not_defined",
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-959",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-977",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-978",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-979",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-980",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-983",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-984",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-986",
+   "diffs": [],
+   "warnings": []
+  },
+  {
+   "id": "ag-988",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-990",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "ag-991",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  },
+  {
+   "id": "i2n-1889",
+   "diffs": [],
+   "warnings": [
+    "value_missing"
+   ]
+  }
+ ]
+}

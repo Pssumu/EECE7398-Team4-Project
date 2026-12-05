@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+results/runs/llm_cache/
+results/runs/llm_usage.jsonl
+results/runs/test_*
+*_new.docx
+~$*
+# formal batch outputs (scripts/delivery/run_batch.py): regenerated, packaged separately for submission
+results/runs/batch_*/
+# Claude raw-response caches inside run folders (results/runs/<run>/llm_cache/): local only
+results/runs/*/llm_cache/

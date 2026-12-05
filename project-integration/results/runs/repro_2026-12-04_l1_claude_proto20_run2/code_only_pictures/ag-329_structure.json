@@ -1,0 +1,199 @@
+{
+ "circuit": "ag_329",
+ "blocks": [
+  {
+   "id": "B1",
+   "kind": "diff_pair",
+   "devices": [
+    "M10",
+    "M11"
+   ],
+   "roles": {
+    "M10": "input",
+    "M11": "input"
+   }
+  },
+  {
+   "id": "B2",
+   "kind": "tail_source",
+   "devices": [
+    "M0"
+   ],
+   "roles": {
+    "M0": "tail"
+   }
+  },
+  {
+   "id": "B3",
+   "kind": "cascode",
+   "devices": [
+    "M4",
+    "M1"
+   ],
+   "roles": {
+    "M4": "cascode",
+    "M1": "lower"
+   }
+  },
+  {
+   "id": "B4",
+   "kind": "cascode",
+   "devices": [
+    "M5",
+    "M3"
+   ],
+   "roles": {
+    "M5": "cascode",
+    "M3": "lower"
+   }
+  },
+  {
+   "id": "B5",
+   "kind": "common_gate",
+   "devices": [
+    "M6"
+   ],
+   "roles": {
+    "M6": "gain"
+   }
+  },
+  {
+   "id": "B6",
+   "kind": "common_gate",
+   "devices": [
+    "M7"
+   ],
+   "roles": {
+    "M7": "gain"
+   }
+  },
+  {
+   "id": "B7",
+   "kind": "active_load",
+   "devices": [
+    "M8"
+   ],
+   "roles": {
+    "M8": "current-source load"
+   }
+  },
+  {
+   "id": "B8",
+   "kind": "active_load",
+   "devices": [
+    "M9"
+   ],
+   "roles": {
+    "M9": "current-source load"
+   }
+  }
+ ],
+ "stages": [
+  {
+   "id": "S1",
+   "order": 0,
+   "role": "input",
+   "blocks": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "devices": [
+    "M0",
+    "M1",
+    "M10",
+    "M11",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9"
+   ],
+   "input_nets": [
+    "VIN1",
+    "VIN2"
+   ],
+   "output_nets": [
+    "VOUT1",
+    "VOUT2"
+   ]
+  }
+ ],
+ "symmetry": [
+  {
+   "id": "AX1",
+   "pairs": [
+    [
+     "M10",
+     "M11"
+    ],
+    [
+     "M7",
+     "M6"
+    ],
+    [
+     "M9",
+     "M8"
+    ],
+    [
+     "M5",
+     "M4"
+    ],
+    [
+     "M3",
+     "M1"
+    ]
+   ],
+   "on_axis": [
+    "M0"
+   ]
+  }
+ ],
+ "cascode_chains": [
+  [
+   "M4",
+   "M1"
+  ],
+  [
+   "M5",
+   "M3"
+  ]
+ ],
+ "bias_devices": [],
+ "net_roles": {
+  "VB5": "bias",
+  "VSS": "ground",
+  "VIN1": "input",
+  "VIN2": "input",
+  "VB4": "bias",
+  "VOUT1": "output",
+  "VB1": "bias",
+  "VOUT2": "output",
+  "VB2": "bias",
+  "VDD": "supply",
+  "VB3": "bias"
+ },
+ "differential": true,
+ "coupled": [
+  [
+   "M0",
+   "M11",
+   "M10",
+   "M1",
+   "M3",
+   "M4",
+   "M5",
+   "M6",
+   "M7",
+   "M8",
+   "M9"
+  ]
+ ]
+}

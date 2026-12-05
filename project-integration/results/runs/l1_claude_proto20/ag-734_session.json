@@ -1,0 +1,470 @@
+{
+ "start": {
+  "problems": 27.0,
+  "metrics": {
+   "net_contacts": 1.0,
+   "crossings": 24.0,
+   "through_symbols": 0.0,
+   "device_overlaps": 0.0,
+   "label_clashes": 0.0,
+   "text_clashes": 0.0,
+   "wire_length": 599.0,
+   "bends": 40.0,
+   "area": 1800.0
+  },
+  "rubric": 0.8677672002778567,
+  "faults": {
+   "SYM": 0,
+   "GRP": 0
+  }
+ },
+ "current": {
+  "problems": 8.0,
+  "metrics": {
+   "net_contacts": 0.0,
+   "crossings": 8.0,
+   "through_symbols": 0.0,
+   "device_overlaps": 0.0,
+   "label_clashes": 0.0,
+   "text_clashes": 0.0,
+   "wire_length": 518.0,
+   "bends": 22.0,
+   "area": 1980.0
+  },
+  "rubric": 0.982289653784219,
+  "faults": {
+   "SYM": 0,
+   "GRP": 0
+  },
+  "chain": [
+   [
+    {
+     "op": "MOVE",
+     "items": [
+      "M4",
+      "R1",
+      "D3"
+     ],
+     "dx": -8,
+     "dy": 0
+    },
+    {
+     "op": "MOVE",
+     "items": [
+      "R2"
+     ],
+     "dx": -32,
+     "dy": 0
+    },
+    {
+     "op": "MOVE",
+     "items": [
+      "R2"
+     ],
+     "dx": -31,
+     "dy": 0
+    },
+    {
+     "op": "MOVE",
+     "items": [
+      "D2",
+      "D1"
+     ],
+     "dx": -57,
+     "dy": 0
+    },
+    {
+     "op": "MOVE",
+     "items": [
+      "M3",
+      "R0",
+      "M2",
+      "M9",
+      "M1",
+      "M7",
+      "M8",
+      "M0",
+      "M6",
+      "C0",
+      "M10",
+      "port:VCONT1"
+     ],
+     "dx": 8,
+     "dy": 0
+    },
+    {
+     "op": "MOVE",
+     "items": [
+      "D0",
+      "C1"
+     ],
+     "dx": -45,
+     "dy": 0
+    },
+    {
+     "op": "MOVE",
+     "items": [
+      "M5",
+      "R3",
+      "port:VREF1"
+     ],
+     "dx": 40,
+     "dy": 0
+    },
+    {
+     "op": "MOVE",
+     "items": [
+      "M5",
+      "R3",
+      "port:VREF1"
+     ],
+     "dx": 38,
+     "dy": 0
+    }
+   ],
+   [
+    {
+     "op": "MOVE",
+     "items": [
+      "M2",
+      "M9",
+      "M1",
+      "M7",
+      "M8",
+      "M0",
+      "M6",
+      "C0",
+      "M10",
+      "port:VCONT1"
+     ],
+     "dx": 12,
+     "dy": 0
+    },
+    {
+     "op": "MOVE",
+     "items": [
+      "M5",
+      "R3",
+      "port:VREF1"
+     ],
+     "dx": 4,
+     "dy": 0
+    }
+   ],
+   [
+    {
+     "op": "MOVE",
+     "items": [
+      "M0",
+      "M6"
+     ],
+     "dx": -8,
+     "dy": 0
+    },
+    {
+     "op": "MOVE",
+     "items": [
+      "M1",
+      "M7",
+      "M8"
+     ],
+     "dx": 8,
+     "dy": 0
+    }
+   ]
+  ]
+ },
+ "kept_steps": 1,
+ "tries": 8,
+ "finished": null,
+ "events": [
+  {
+   "tool": "look",
+   "args": {},
+   "result": "1 shorts, 18 problems, 4 hints"
+  },
+  {
+   "tool": "picture",
+   "args": {
+    "candidate": ""
+   },
+   "result": "C:\\Users\\marella.a\\Desktop\\Alessio\\course materials\\Deep Learning\\Final Project\\runs\\l1_claude_proto20\\ag-734_tries\\step0.png"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "REORDER",
+      "scope": "bias"
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c1 (from the current drawing; 1 edit(s) applied)\nweighted problems 53 (+26); parts overlapping 0, wires through parts 4 (+4), wires of two nets touching 1, name tags on another net's pin 0, crossings 37 (+13), names in the way 1 (+1)\nwire length 709 (+110), bends 48 (+8), area 1800\nrubric 0.863 (-0.005); changed: R12 wiring conventions 0.91->0.88, R13 compactness 0.90->0.88\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 3 (+3), detour ratio 1.202 (+0.005)\nnetlist read back from the drawing: 1 difference(s): short (net15, net24) at (0, 2): a wire of net15 runs over the pin M4.D of net24; re-route it, or move M4 so the path is free [routing]\ngrid of the placement: kept (rows, columns, edge ports)\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M4",
+       "R1",
+       "D3"
+      ],
+      "dx": -8
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "R2"
+      ],
+      "dx": -32
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "R2"
+      ],
+      "dx": -31
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "D2",
+       "D1"
+      ],
+      "dx": -57
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M3",
+       "R0",
+       "M2",
+       "M9",
+       "M1",
+       "M7",
+       "M8",
+       "M0",
+       "M6",
+       "C0",
+       "M10",
+       "port:VCONT1"
+      ],
+      "dx": 8
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "D0",
+       "C1"
+      ],
+      "dx": -45
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M5",
+       "R3",
+       "port:VREF1"
+      ],
+      "dx": 40
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M5",
+       "R3",
+       "port:VREF1"
+      ],
+      "dx": 38
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c2 (from the current drawing; 8 edit(s) applied)\nweighted problems 19 (-8); parts overlapping 1 (+1), wires through parts 0, wires of two nets touching 1, name tags on another net's pin 0, crossings 12 (-12), names in the way 0\nwire length 503 (-96), bends 30 (-10), area 1900 (+100)\nrubric 0.981 (+0.113); changed: R12 wiring conventions 0.91->0.93, R3 signal left to right 0.00->1.00\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.159 (-0.038)\nnetlist read back from the drawing: 1 difference(s): short (net15, net24) at (40, 4): a wire of net24 runs over the pin M7.S of net15; re-route it, or move M7 so the path is free [routing]\ngrid of the placement: kept (rows, columns, edge ports)\ncorrect: can be kept"
+  },
+  {
+   "tool": "picture",
+   "args": {
+    "candidate": "c2"
+   },
+   "result": "C:\\Users\\marella.a\\Desktop\\Alessio\\course materials\\Deep Learning\\Final Project\\runs\\l1_claude_proto20\\ag-734_tries\\c2.png"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M2",
+       "M9",
+       "M1",
+       "M7",
+       "M8",
+       "M0",
+       "M6",
+       "C0",
+       "M10",
+       "port:VCONT1"
+      ],
+      "dx": 12
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M5",
+       "R3",
+       "port:VREF1"
+      ],
+      "dx": 4
+     }
+    ],
+    "base": "c2"
+   },
+   "result": "candidate c3 (from c2; 2 edit(s) applied)\nweighted problems 11 (-16); parts overlapping 0, wires through parts 0, wires of two nets touching 1, name tags on another net's pin 0, crossings 8 (-16), names in the way 0\nwire length 521 (-78), bends 25 (-15), area 1980 (+180)\nrubric 0.980 (+0.112); changed: R12 wiring conventions 0.91->0.95, R13 compactness 0.90->0.87, R3 signal left to right 0.00->1.00\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.108 (-0.089)\nnetlist read back from the drawing: 1 difference(s): short (net15, net24) at (52, 4): a wire of net24 runs over the pin M7.S of net15; re-route it, or move M7 so the path is free [routing]\ngrid of the placement: kept (rows, columns, edge ports)\ncorrect: can be kept"
+  },
+  {
+   "tool": "picture",
+   "args": {
+    "candidate": "c3"
+   },
+   "result": "C:\\Users\\marella.a\\Desktop\\Alessio\\course materials\\Deep Learning\\Final Project\\runs\\l1_claude_proto20\\ag-734_tries\\c3.png"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M7",
+       "M6"
+      ],
+      "dy": 1
+     }
+    ],
+    "base": "c3"
+   },
+   "result": "candidate c4 (from c3; 1 edit(s) applied)\nweighted problems 9 (-18); parts overlapping 0, wires through parts 0, wires of two nets touching 0 (-1), name tags on another net's pin 0, crossings 9 (-15), names in the way 0\nwire length 522 (-77), bends 25 (-15), area 1980 (+180)\nrubric 0.981 (+0.113); changed: R12 wiring conventions 0.91->0.96, R13 compactness 0.90->0.87, R3 signal left to right 0.00->1.00\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.107 (-0.090)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: R1, M7, M6 no longer share a row\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M0",
+       "M6"
+      ],
+      "dx": -8
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M1",
+       "M7",
+       "M8"
+      ],
+      "dx": 8
+     }
+    ],
+    "base": "c3"
+   },
+   "result": "candidate c5 (from c3; 2 edit(s) applied)\nweighted problems 8 (-19); parts overlapping 0, wires through parts 0, wires of two nets touching 0 (-1), name tags on another net's pin 0, crossings 8 (-16), names in the way 0\nwire length 518 (-81), bends 22 (-18), area 1980 (+180)\nrubric 0.982 (+0.115); changed: R12 wiring conventions 0.91->0.97, R13 compactness 0.90->0.87, R3 signal left to right 0.00->1.00\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.070 (-0.127)\nnetlist read back from the drawing: matches the original\ngrid of the placement: kept (rows, columns, edge ports)\ncorrect: can be kept"
+  },
+  {
+   "tool": "keep",
+   "args": {
+    "candidate": "c5"
+   },
+   "result": "kept c5 as step 1\nweighted problems 8 (-19); parts overlapping 0, wires through parts 0, wires of two nets touching 0 (-1), name tags on another net's pin 0, crossings 8 (-16), names in the way 0\nwire length 518 (-81), bends 22 (-18), area 1980 (+180)\nrubric 0.982 (+0.115); changed: R12 wiring conventions 0.91->0.97, R13 compactness 0.90->0.87, R3 signal left to right 0.00->1.00\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.070 (-0.127)\nnetlist read back from the drawing: matches the original\ngrid of the placement: kept (rows, columns, edge ports)"
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "result": "0 shorts, 9 problems, 1 hints"
+  },
+  {
+   "tool": "picture",
+   "args": {
+    "candidate": ""
+   },
+   "result": "C:\\Users\\marella.a\\Desktop\\Alessio\\course materials\\Deep Learning\\Final Project\\runs\\l1_claude_proto20\\ag-734_tries\\step1.png"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M2",
+       "M9"
+      ],
+      "dx": 8
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M0",
+       "M6"
+      ],
+      "dx": -8
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c6 (from the current drawing; 2 edit(s) applied)\nweighted problems 11 (+3); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 11 (+3), names in the way 0\nwire length 522 (+4), bends 23 (+1), area 1980\nrubric 0.982 (-0.001); changed: R13 compactness 0.87->0.87\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.084 (+0.014)\nnetlist read back from the drawing: matches the original\ngrid of the placement: kept (rows, columns, edge ports)\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "FLIP",
+      "device": "M4",
+      "direction": "horizontal"
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c7 (from the current drawing; 1 edit(s) applied)\nweighted problems 7 (-1); parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 7 (-1), names in the way 0\nwire length 508 (-10), bends 19 (-3), area 1980\nrubric 0.982\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.042 (-0.028)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: M4, R1, D3 no longer share a column\ncorrect: can be kept"
+  },
+  {
+   "tool": "try_edits",
+   "args": {
+    "edits": [
+     {
+      "op": "MOVE",
+      "items": [
+       "M6",
+       "M7"
+      ],
+      "dy": -1
+     },
+     {
+      "op": "MOVE",
+      "items": [
+       "M0",
+       "M1",
+       "M2",
+       "M3",
+       "M4",
+       "M5",
+       "C0"
+      ],
+      "dy": -1
+     }
+    ],
+    "base": ""
+   },
+   "result": "candidate c8 (from the current drawing; 2 edit(s) applied)\nweighted problems 8; parts overlapping 0, wires through parts 0, wires of two nets touching 0, name tags on another net's pin 0, crossings 8, names in the way 0\nwire length 517 (-1), bends 22, area 2079 (+99)\nrubric 0.981 (-0.001); changed: R13 compactness 0.87->0.86\nsymmetry/grouping faults SYM 0, GRP 0\ncrowding (stage 4): congested tiles 0, detour ratio 1.068 (-0.002)\nnetlist read back from the drawing: matches the original\ngrid of the placement: grid: R1, M7, M6 no longer share a row\ncorrect: can be kept"
+  }
+ ]
+}

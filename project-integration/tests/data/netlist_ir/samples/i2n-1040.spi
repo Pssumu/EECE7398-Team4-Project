@@ -1,0 +1,14 @@
+
+.subckt dut VSS Vin VCC Vout
+.model DIODE D(IS=1e-14 N=1)
+.model NJF NJF(VTO=-2 BETA=1e-3 LAMBDA=0.01)
+D1 Vin net1 DIODE
+J1 net2 net3 net4 NJF m=1
+XQ1 Vout net0 VCC sky130_fd_pr__pnp_05v5_W0p68L0p68 m=1
+R1 net3 VSS 100kΩ
+R2 VCC net2 1kΩ
+R3 net1 net3 100kΩ
+R4 Vout VSS 3.3kΩ
+R5 net2 net0 100Ω
+R6 net4 VSS 1.2kΩ
+.ends dut

@@ -1,0 +1,206 @@
+{
+ "circuit": "ag_142",
+ "blocks": [
+  {
+   "id": "B1",
+   "kind": "diff_pair",
+   "devices": [
+    "M0",
+    "M1"
+   ],
+   "roles": {
+    "M0": "input",
+    "M1": "input"
+   }
+  },
+  {
+   "id": "B2",
+   "kind": "tail_source",
+   "devices": [
+    "M2"
+   ],
+   "roles": {
+    "M2": "tail"
+   }
+  },
+  {
+   "id": "B3",
+   "kind": "diff_pair",
+   "devices": [
+    "M4",
+    "M5"
+   ],
+   "roles": {
+    "M4": "input",
+    "M5": "input"
+   }
+  },
+  {
+   "id": "B4",
+   "kind": "tail_source",
+   "devices": [
+    "M3"
+   ],
+   "roles": {
+    "M3": "tail"
+   }
+  },
+  {
+   "id": "B5",
+   "kind": "passive_load",
+   "devices": [
+    "R3"
+   ],
+   "roles": {
+    "R3": "load"
+   }
+  },
+  {
+   "id": "B6",
+   "kind": "passive_load",
+   "devices": [
+    "R2"
+   ],
+   "roles": {
+    "R2": "load"
+   }
+  },
+  {
+   "id": "B7",
+   "kind": "passive_load",
+   "devices": [
+    "R0"
+   ],
+   "roles": {
+    "R0": "load"
+   }
+  },
+  {
+   "id": "B8",
+   "kind": "passive_load",
+   "devices": [
+    "R1"
+   ],
+   "roles": {
+    "R1": "load"
+   }
+  }
+ ],
+ "stages": [
+  {
+   "id": "S1",
+   "order": 0,
+   "role": "input",
+   "blocks": [
+    "B1",
+    "B2",
+    "B7",
+    "B8"
+   ],
+   "devices": [
+    "M0",
+    "M1",
+    "M2",
+    "R0",
+    "R1"
+   ],
+   "input_nets": [
+    "VIN1",
+    "VIN2"
+   ],
+   "output_nets": [
+    "net37",
+    "net39"
+   ]
+  },
+  {
+   "id": "S2",
+   "order": 1,
+   "role": "output",
+   "blocks": [
+    "B3",
+    "B4",
+    "B5",
+    "B6"
+   ],
+   "devices": [
+    "M3",
+    "M4",
+    "M5",
+    "R2",
+    "R3"
+   ],
+   "input_nets": [
+    "net37",
+    "net39"
+   ],
+   "output_nets": [
+    "VOUT1",
+    "VOUT2"
+   ]
+  }
+ ],
+ "symmetry": [
+  {
+   "id": "AX1",
+   "pairs": [
+    [
+     "M0",
+     "M1"
+    ],
+    [
+     "R0",
+     "R1"
+    ]
+   ],
+   "on_axis": [
+    "M2"
+   ]
+  },
+  {
+   "id": "AX2",
+   "pairs": [
+    [
+     "M4",
+     "M5"
+    ],
+    [
+     "R3",
+     "R2"
+    ]
+   ],
+   "on_axis": [
+    "M3"
+   ]
+  }
+ ],
+ "cascode_chains": [],
+ "bias_devices": [],
+ "net_roles": {
+  "VDD": "supply",
+  "VOUT1": "output",
+  "VOUT2": "output",
+  "VSS": "ground",
+  "VB2": "bias",
+  "VB1": "bias",
+  "VIN2": "input",
+  "VIN1": "input"
+ },
+ "differential": true,
+ "coupled": [
+  [
+   "R3",
+   "R2",
+   "M5",
+   "M4",
+   "M3"
+  ],
+  [
+   "R0",
+   "R1",
+   "M2",
+   "M1",
+   "M0"
+  ]
+ ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "0.1",
+  "name": "dut",
+  "devices": [
+    {
+      "id": "XQ1",
+      "type": "pnp",
+      "pins": {
+        "C": "VC",
+        "B": "net0",
+        "E": "VE"
+      },
+      "params": {
+        "m": "1"
+      },
+      "model": "sky130_fd_pr__pnp_05v5_W0p68L0p68"
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "P": "VCC2",
+        "N": "net0"
+      },
+      "params": {
+        "value": "1k"
+      },
+      "model": null
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "pins": {
+        "P": "net0",
+        "N": "VEE2"
+      },
+      "params": {
+        "value": "1k"
+      },
+      "model": null
+    },
+    {
+      "id": "RC",
+      "type": "resistor",
+      "pins": {
+        "P": "VC",
+        "N": "VEE"
+      },
+      "params": {
+        "value": "1k"
+      },
+      "model": null
+    },
+    {
+      "id": "RE",
+      "type": "resistor",
+      "pins": {
+        "P": "VCC",
+        "N": "VE"
+      },
+      "params": {
+        "value": "1k"
+      },
+      "model": null
+    }
+  ],
+  "ports": [
+    "VCC",
+    "VCC2",
+    "VEE2",
+    "VEE",
+    "VE",
+    "VC"
+  ],
+  "supply_nets": [
+    "VCC",
+    "VCC2",
+    "VEE",
+    "VEE2"
+  ],
+  "ground_nets": [],
+  "source_file": "ar-3919.spi",
+  "hierarchy": []
+}

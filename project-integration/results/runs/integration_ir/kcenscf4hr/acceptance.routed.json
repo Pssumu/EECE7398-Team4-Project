@@ -1,0 +1,186 @@
+{
+  "report_version": "0.2",
+  "ir_status": "fail",
+  "svg_status": "unverifiable",
+  "ir_reason": null,
+  "svg_reason": "not_requested",
+  "metrics": {
+    "ir": {
+      "nets_total": 8,
+      "nets_matched": 6,
+      "net_match_rate": 0.75
+    },
+    "svg": null
+  },
+  "diffs": [
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--A--0",
+        "wire--A--1"
+      ],
+      "message": "wires wire--A--0 and wire--A--1 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--CK--0",
+        "wire--CK--1"
+      ],
+      "message": "wires wire--CK--0 and wire--CK--1 overlap"
+    },
+    {
+      "kind": "overlap_wire",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "wires": [
+        "wire--CK--5",
+        "wire--CK--6"
+      ],
+      "message": "wires wire--CK--5 and wire--CK--6 overlap"
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        -3,
+        0
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        -3,
+        6
+      ]
+    },
+    {
+      "kind": "ambiguous_t",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        7,
+        12
+      ]
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XM1",
+          "pin": "g"
+        },
+        {
+          "device": "XM5",
+          "pin": "g"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "XM1",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "XM5",
+            "pin": "g"
+          }
+        ]
+      ],
+      "net": "A",
+      "message": "net 'A' is drawn as 2 separate pieces"
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "XM2",
+          "pin": "g"
+        },
+        {
+          "device": "XM4",
+          "pin": "g"
+        },
+        {
+          "device": "XM7",
+          "pin": "g"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "XM2",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "XM4",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "XM7",
+            "pin": "g"
+          }
+        ]
+      ],
+      "net": "CK",
+      "message": "net 'CK' is drawn as 3 separate pieces"
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VDD"
+      ],
+      "message": "wire rail--VDD ends on nothing",
+      "at": [
+        20,
+        -4
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VSS"
+      ],
+      "message": "wire rail--VSS ends on nothing",
+      "at": [
+        20,
+        16
+      ]
+    }
+  ],
+  "summary": "IR FAIL: 6/8 nets match exactly; SVG UNVERIFIABLE (not_requested); 8 error(s), 2 warning(s).\n- [ir] overlap_wire [route]: wires wire--A--0 and wire--A--1 overlap\n- [ir] overlap_wire [route]: wires wire--CK--0 and wire--CK--1 overlap\n- [ir] overlap_wire [route]: wires wire--CK--5 and wire--CK--6 overlap\n- [ir] ambiguous_t [route]: three arms meet without a junction dot at (-3, 0)\n- [ir] ambiguous_t [route]: three arms meet without a junction dot at (-3, 6)\n- [ir] ambiguous_t [route]: three arms meet without a junction dot at (7, 12)\n- [ir] open [route]: net 'A' is drawn as 2 separate pieces\n- [ir] open [route]: net 'CK' is drawn as 3 separate pieces"
+}

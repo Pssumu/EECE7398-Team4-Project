@@ -1,0 +1,57 @@
+{
+  "id": "ag-1051",
+  "dataset": "AnalogGenie",
+  "license": "MIT",
+  "home": "https://github.com/xz-group/AnalogGenie",
+  "files": {
+    "netlist.cir": "original/ag-1051/netlist.cir",
+    "ports.txt": "original/ag-1051/ports.txt",
+    "figure.png": "original/ag-1051/figure.png",
+    "page.txt": "original/ag-1051/page.txt",
+    "cadence.png": "original/ag-1051/cadence.png"
+  },
+  "urls": {
+    "netlist.cir": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1051/1051.cir",
+    "ports.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1051/Port1051.txt",
+    "figure.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1051/Book1051.png",
+    "page.txt": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1051/Pagenumber1051.txt",
+    "cadence.png": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90/Dataset/1051/Cadence1051.png"
+  },
+  "page": "A. Khorami and M. Sharifkhani, \"A Low-Power High-Speed Comparator for Precise Applications,\" in IEEE Transactions on Very Large Scale Integration (VLSI) Systems, vol. 26, no. 10, pp. 2038-2049, Oct. 2018, doi: 10.1109/TVLSI.2018.2833037. keywords: {Latches;Delays;Power demand;Capacitors;MOSFET;Clocks;Dynamic comparator;high speed;low-offset comparator;low power;two-stage comparator},",
+  "book": "papers / other circuits",
+  "netlist_format": "analoggenie (Spectre): NAME (nets) TYPE   (MOS nets: D G S B)",
+  "has_netlist": true,
+  "has_figure": true,
+  "figure_check": {
+    "ok": true,
+    "format": "PNG",
+    "width": 822,
+    "height": 912,
+    "sha256": "6cad603afc7bb32044f8a2fe51f66b4f733c198459db824631ba6e6475b90166"
+  },
+  "device_check": {
+    "core_match": true,
+    "core_source": {
+      "nmos": 9,
+      "pmos": 8
+    },
+    "core_gallery": {
+      "nmos": 9,
+      "pmos": 8
+    },
+    "sources_source": {},
+    "sources_gallery": {},
+    "unrecognised_source_types": []
+  },
+  "site_check": {
+    "verdict": "match",
+    "category": "",
+    "detail": "",
+    "reason": ""
+  },
+  "gallery_drawing": {
+    "by": "AI agent redraw of the source figure (Analog Canvas batch drawing, docs/agent/batch-drawing.md); not drawn by a person",
+    "fixed_by_people": []
+  },
+  "status": "ok"
+}
