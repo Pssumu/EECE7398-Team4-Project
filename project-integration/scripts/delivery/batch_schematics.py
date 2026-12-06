@@ -8,6 +8,13 @@ import sys
 import time
 
 
+def symbols(data,key,requested,status):
+    """Symbols used in the delivered drawing: '' when not requested or not delivered, 0 when the rail was kept."""
+    if not requested or status!='delivered': return ''
+    info=data.get(key)
+    return info.get('symbols',0) if isinstance(info,dict) and info.get('applied') else 0
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('inputs',type=Path,help='Directory of .sp, .spi or .cir files')
@@ -22,6 +29,10 @@ def main(argv=None):
     p.add_argument('--model-timeout',type=int,default=45)
     p.add_argument('--recover-congestion',action='store_true',help='Opt in to experimental label-based recovery')
     p.add_argument('--recovery-max-crossings',type=int,default=20)
+    p.add_argument('--local-ground',action='store_true',
+                   help='Passed to each case: try named local ground symbols; keep the rail if checks fail')
+    p.add_argument('--local-supply',action='store_true',
+                   help='Passed to each case: try named local supply symbols; keep the rail if checks fail')
     a=p.parse_args(argv)
     if not a.inputs.is_dir(): p.error('inputs must be a directory')
     if a.out.exists() and (not a.out.is_dir() or any(a.out.iterdir())): p.error('--out must be empty')
@@ -45,6 +56,8 @@ def main(argv=None):
             command.extend(['--model-attempts',str(a.model_attempts),'--model-timeout',str(a.model_timeout)])
         if a.recover_congestion:
             command.extend(['--recover-congestion','--recovery-max-crossings',str(a.recovery_max_crossings)])
+        if a.local_ground: command.append('--local-ground')
+        if a.local_supply: command.append('--local-supply')
         start=time.monotonic()
         try:
             result=subprocess.run(command,capture_output=True,text=True,timeout=a.timeout)
@@ -97,6 +110,8 @@ def main(argv=None):
              'warning_count':sum(d.get('severity')=='warning' for d in report.get('diffs',[])) if status=='delivered' else '',
              'optimization_mode':data.get('optimization_mode','unknown'),
              'model_fallback_reason':(data.get('model_run') or {}).get('fallback_reason') or '',
+             'local_ground_symbols':symbols(data,'local_ground',a.local_ground,status),
+             'local_supply_symbols':symbols(data,'local_supply',a.local_supply,status),
              'drawing':f'{source.stem}/drawing.svg' if status=='delivered' else '',
              'elapsed_seconds':round(time.monotonic()-start,3),'failure_reason':reason}
         rows.append(row)

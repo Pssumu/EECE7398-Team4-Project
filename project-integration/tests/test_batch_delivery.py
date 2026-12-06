@@ -63,3 +63,40 @@ def test_batch_reports_when_model_falls_back_to_baseline(tmp_path,monkeypatch):
     with (out/'manifest.csv').open(newline='') as f: row=next(csv.DictReader(f))
     assert row['delivered_from']=='baseline' and row['optimization_mode']=='model'
     assert row['model_fallback_reason']=='model unavailable'
+
+
+def test_local_symbol_flags_are_forwarded_and_recorded(tmp_path,monkeypatch):
+    inputs=tmp_path/'in';inputs.mkdir()
+    for name in ('a.sp','b.sp'): (inputs/name).write_text('test')
+    seen=[]
+    def fake(command,**kw):
+        seen.append(command)
+        name=Path(command[2]).stem;out=Path(command[4]);out.mkdir()
+        data={'delivered_from':'final','ir_status':'pass','svg_status':'pass',
+              'attempts':[{'origin':'final','report':'report.json'}],
+              'local_ground':{'requested':True,'applied':name=='a','symbols':2 if name=='a' else 0},
+              'local_supply':{'requested':True,'applied':True,'symbols':1}}
+        (out/'delivery.json').write_text(json.dumps(data))
+        (out/'report.json').write_text(json.dumps({'ir_status':'pass','svg_status':'pass'}))
+        for f in ('drawing.svg','layout.json','truth.json'): (out/f).write_text('present')
+        return subprocess.CompletedProcess(command,0,stdout='',stderr='')
+    monkeypatch.setattr(batch.subprocess,'run',fake)
+    out=tmp_path/'out'
+    batch.main([str(inputs),'--out',str(out),'--optimize','--local-ground','--local-supply'])
+    assert all('--local-ground' in c and '--local-supply' in c for c in seen)
+    with (out/'manifest.csv').open(newline='') as f: rows=list(csv.DictReader(f))
+    assert [(r['local_ground_symbols'],r['local_supply_symbols']) for r in rows]==[('2','1'),('0','1')]
+
+
+def test_local_symbol_flags_are_off_by_default(tmp_path,monkeypatch):
+    inputs=tmp_path/'in';inputs.mkdir();(inputs/'a.sp').write_text('test')
+    seen=[]
+    def fake(command,**kw):
+        seen.append(command);out=Path(command[4]);out.mkdir()
+        return subprocess.CompletedProcess(command,1,stdout='',stderr='x')
+    monkeypatch.setattr(batch.subprocess,'run',fake)
+    out=tmp_path/'out'
+    batch.main([str(inputs),'--out',str(out),'--optimize'])
+    assert '--local-ground' not in seen[0] and '--local-supply' not in seen[0]
+    with (out/'manifest.csv').open(newline='') as f: row=next(csv.DictReader(f))
+    assert row['local_ground_symbols']==row['local_supply_symbols']==''

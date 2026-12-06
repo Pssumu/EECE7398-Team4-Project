@@ -24,6 +24,11 @@ Entry template:
 
 ## Log
 
+### 2026-12-06 · Zhaoting Zhou: batch delivery forwards the local symbol flags
+- `scripts/delivery/batch_schematics.py` accepts `--local-ground` and `--local-supply` and passes them to every case's `deliver_schematic.py` call; before, a batch could not use Yaohui's local ground/supply symbols at all. Both stay off by default, as in single-circuit delivery.
+- `manifest.csv` gains `local_ground_symbols` and `local_supply_symbols`: the number of symbols in the delivered drawing, `0` when the rail was kept, empty when the flag was not given or the case was not delivered.
+- Files: `scripts/delivery/batch_schematics.py`, `tests/test_batch_delivery.py`. Tests: 561 passed.
+
 ### 2026-12-05 · Yaohui Ye: make project-integration self-contained
 - Copy team acceptance fixtures, the historical parser+IR and draft verifier+IR/schema into local `tests/data/team_fixtures/` and `legacy/`, with original commit/hash provenance. Adapt tests, the fixture builder and parser comparison to local files; the historical parser hash is checked without Git.
 - Include all local runtime code and baselines in the project bundle, use an in-project default output, add standalone no-sibling regression checks, and document changes/dependency boundaries in `docs/项目整合修改记录_CN.md`. Independent full-copy tests: 559 passed with four non-formal MOS-body warnings; the later parser/IR tamper check also passed.
