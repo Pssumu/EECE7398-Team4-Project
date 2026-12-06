@@ -1,0 +1,26 @@
+{
+  "ir_status": "pass",
+  "svg_status": "fail",
+  "diffs": [
+    {
+      "layer": "svg",
+      "kind": "pin_misaligned",
+      "pins": [
+        {
+          "device": "XM2",
+          "pin": "D"
+        }
+      ],
+      "at": [
+        13,
+        8
+      ]
+    },
+    {
+      "layer": "svg",
+      "kind": "open",
+      "net": "VOUT"
+    }
+  ],
+  "changes": "expected.svg: lead of pin--XM2--D moved 1 grid right (14,8) instead of pin_position (13,8)"
+}

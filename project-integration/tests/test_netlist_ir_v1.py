@@ -16,7 +16,7 @@ from netlist_ir import ParseError, check, parse_file, parse_text  # noqa: E402
 from netlist_ir.adapter import AdapterError, to_netlist  # noqa: E402
 
 DATA = ROOT / "tests" / "data" / "netlist_ir"
-FIXTURES = ROOT.parent / "members" / "Zhaoting-Zhou" / "fixtures"
+FIXTURES = ROOT / "tests" / "data" / "team_fixtures"
 
 
 def _dev(ir, dev_id):

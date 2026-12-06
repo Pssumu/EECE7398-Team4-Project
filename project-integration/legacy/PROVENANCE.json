@@ -1,0 +1,25 @@
+{
+  "alessio_parser": {
+    "source": "members/alemarefanim/agents",
+    "last_source_commit": "d35ba501f66cc49fbfa27b13c5035604c61535b8",
+    "spice_git_blob": "ff65b64871a1e4fe442151d909e29d1c47193501",
+    "ir_git_blob": "d9ba02a341f4c29c5ea1eb4864a697006f49e300",
+    "purpose": "Historical isolated baseline only; production uses agents/ and netlist_ir/."
+  },
+  "zhaoting_verifier": {
+    "source": "members/Zhaoting-Zhou/code/{verify,ir,schemas}",
+    "purpose": "Historical draft fixture test only; production uses acceptance/.",
+    "source_commits": {
+      "verify": "10efce7cf592b0a9e6cddfe5d9943bf9d3bc626f",
+      "ir": "31da64f039bc53fc7aed83e46840065ccea6eefa",
+      "schemas": "31da64f039bc53fc7aed83e46840065ccea6eefa"
+    }
+  },
+  "team_fixtures": {
+    "source": "members/Zhaoting-Zhou/fixtures",
+    "last_source_commit": "10efce7cf592b0a9e6cddfe5d9943bf9d3bc626f",
+    "destination": "tests/data/team_fixtures",
+    "purpose": "Local copies for the independent validation tests.",
+    "adaptation": "Frozen fixture inputs and expectations are copied unchanged; build.py and README.md were adapted to local integration paths."
+  }
+}

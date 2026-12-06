@@ -20,7 +20,6 @@ except ModuleNotFoundError as e:
     AVAILABLE=False
 
 PROJECT=Path(__file__).resolve().parents[2]
-REPO=PROJECT.parent
 
 
 @unittest.skipUnless(AVAILABLE,'shared project is required')

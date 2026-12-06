@@ -41,7 +41,7 @@ class SharedFixtureTests(unittest.TestCase):
         self.assertNotEqual(good.getroot().get('viewBox'),cropped.getroot().get('viewBox'))
         self.assertEqual(cropped.getroot().get('viewBox'),'0 0 1 1')
     def test_zhaoting_draft_geometry_verifier(self):
-        code=Path(__file__).resolve().parents[3]/'members'/'Zhaoting-Zhou'/'code'
+        code=Path(__file__).resolve().parents[2]/'legacy'/'zhaoting_verifier'
         if not (code/'verify').exists():self.skipTest('Zhaoting verifier not available')
         sys.path.insert(0,str(code))
         try:

@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Pssumu/EECE7398-Team4-Project/members/Zhaoting-Zhou/code/schemas/netlist.schema.json",
+  "title": "netlist.json (IR v0, ir_version 0.2)",
+  "description": "Flattened connectivity truth produced by the parser. Field meanings and the rules this schema cannot express are in docs/ir_schema.md; ir.check enforces both.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ir_version", "source", "title", "dialect", "top", "ports", "globals", "devices", "nets", "warnings"],
+  "properties": {
+    "ir_version": { "const": "0.2" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "sha256"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "title": { "type": "string" },
+    "dialect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "gnd_is_0"],
+      "properties": {
+        "name": { "enum": ["spice"] },
+        "gnd_is_0": { "type": "boolean" }
+      }
+    },
+    "top": { "type": ["string", "null"], "minLength": 1 },
+    "ports": { "$ref": "#/$defs/nameList" },
+    "globals": { "$ref": "#/$defs/nameList" },
+    "devices": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/device" }
+    },
+    "nets": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/netName" },
+      "additionalProperties": { "$ref": "#/$defs/net" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/warning" }
+    }
+  },
+  "$defs": {
+    "token": { "type": "string", "pattern": "^[^\\s,()=;\"'{}]+$" },
+    "netName": { "type": "string", "pattern": "^[^\\s,()=;\"'{}]+$" },
+    "nameList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/netName" }
+    },
+    "pinRef": {
+      "type": "array",
+      "prefixItems": [{ "$ref": "#/$defs/token" }, { "$ref": "#/$defs/pinName" }],
+      "items": false,
+      "minItems": 2
+    },
+    "pinName": { "enum": ["p", "n", "a", "k", "d", "g", "s", "b", "c", "e"] },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw", "number"],
+      "properties": {
+        "raw": { "type": "string" },
+        "number": { "type": ["number", "null"] }
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "confidence"],
+      "properties": {
+        "kind": { "enum": ["supply", "ground", "bias", "io", "signal"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "net": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pins"],
+      "properties": {
+        "pins": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/pinRef" }
+        },
+        "role": { "$ref": "#/$defs/role" }
+      }
+    },
+    "warning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "message": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 },
+        "device": { "$ref": "#/$defs/token" }
+      }
+    },
+    "twoPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["p", "n"],
+      "properties": { "p": { "$ref": "#/$defs/netName" }, "n": { "$ref": "#/$defs/netName" } }
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "pins", "line", "subckt"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[^\\s,()=;\"'{}.]+(\\.[^\\s,()=;\"'{}.]+)*$" },
+        "type": {
+          "enum": ["resistor", "capacitor", "inductor", "vsource", "isource", "diode", "jfet", "mosfet", "bjt", "cccs"]
+        },
+        "polarity": { "enum": ["n", "p", "npn", "pnp", "unknown"] },
+        "pins": { "type": "object" },
+        "model": { "type": "string", "minLength": 1 },
+        "value": { "$ref": "#/$defs/value" },
+        "params": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+          "additionalProperties": { "type": "string" }
+        },
+        "multiplicity": { "type": "integer", "minimum": 1 },
+        "control": { "type": "string", "minLength": 1 },
+        "role": { "enum": ["current_sense"] },
+        "line": { "type": "integer", "minimum": 1 },
+        "subckt": { "type": ["string", "null"], "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "enum": ["resistor", "capacitor", "inductor"] } } },
+          "then": {
+            "required": ["value"],
+            "properties": { "pins": { "$ref": "#/$defs/twoPin" }, "polarity": false, "control": false }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["vsource", "isource"] } } },
+          "then": {
+            "required": ["value"],
+            "properties": { "pins": { "$ref": "#/$defs/twoPin" }, "polarity": false, "control": false }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "cccs" } } },
+          "then": {
+            "required": ["value", "control"],
+            "properties": { "pins": { "$ref": "#/$defs/twoPin" }, "polarity": false }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "diode" } } },
+          "then": {
+            "required": ["model"],
+            "properties": {
+              "pins": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["a", "k"],
+                "properties": { "a": { "$ref": "#/$defs/netName" }, "k": { "$ref": "#/$defs/netName" } }
+              },
+              "polarity": false,
+              "control": false
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "jfet" } } },
+          "then": {
+            "required": ["model", "polarity"],
+            "properties": {
+              "polarity": { "enum": ["n", "p"] },
+              "pins": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["d", "g", "s"],
+                "properties": {
+                  "d": { "$ref": "#/$defs/netName" },
+                  "g": { "$ref": "#/$defs/netName" },
+                  "s": { "$ref": "#/$defs/netName" }
+                }
+              },
+              "control": false
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "mosfet" } } },
+          "then": {
+            "required": ["model", "polarity"],
+            "properties": {
+              "polarity": { "enum": ["n", "p", "unknown"] },
+              "pins": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["d", "g", "s", "b"],
+                "properties": {
+                  "d": { "$ref": "#/$defs/netName" },
+                  "g": { "$ref": "#/$defs/netName" },
+                  "s": { "$ref": "#/$defs/netName" },
+                  "b": { "$ref": "#/$defs/netName" }
+                }
+              },
+              "control": false
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "bjt" } } },
+          "then": {
+            "required": ["model", "polarity"],
+            "properties": {
+              "polarity": { "enum": ["npn", "pnp", "unknown"] },
+              "pins": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["c", "b", "e"],
+                "properties": {
+                  "c": { "$ref": "#/$defs/netName" },
+                  "b": { "$ref": "#/$defs/netName" },
+                  "e": { "$ref": "#/$defs/netName" },
+                  "s": { "$ref": "#/$defs/netName" }
+                }
+              },
+              "control": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

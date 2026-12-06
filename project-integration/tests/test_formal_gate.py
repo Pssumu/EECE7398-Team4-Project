@@ -8,7 +8,7 @@ from agents.ir import Layout, Netlist, Wire, load_json
 from agents.llm.claude_cli import LLMError
 from agents.loop.interfaces import VerifyResult
 
-FIX=Path(__file__).resolve().parents[2]/'members/Zhaoting-Zhou/fixtures/five_t_ota/ok'
+FIX=Path(__file__).resolve().parents[1]/'tests/data/team_fixtures/five_t_ota/ok'
 
 
 class PermissiveLegacyEnv:

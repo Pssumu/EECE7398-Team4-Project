@@ -1,0 +1,30 @@
+{
+  "fixture_version": "0.1",
+  "status": "provisional: built 2026-12-03, waiting for Yaohui's review of layout.json and the SVG convention",
+  "formats": {
+    "netlist.json": "ir_version 0.2 (Zhaoting)",
+    "netlist.ir.json": "agents/ir.py schema 0.1 (Alessio)",
+    "layout.json": "agents/ir.py schema 0.1 Layout",
+    "geometry.json": "verifier layout_version 0.1-draft (derived)",
+    "coords.json": "SVG coordinate table (this folder, write_svg.py)",
+    "expected_verify.json": "verify report_version 0.2 targets"
+  },
+  "sources": {
+    "netlist.sp, netlist.json, netlist.ir.json": "hand-written (parser has no .subckt / XM yet, adapter not written); regenerate with the parser and adapter when they exist",
+    "five_t_ota/ok/layout.json": "placement: Alessio's members/alemarefanim/fixtures/five_t_ota (ids M* -> XM*, show_body false); routing: Yaohui's SchemdrawEnv.route (maze)",
+    "ok_body/ok/layout.json": "hand-placed and hand-routed (a deliberate IN/OUT crossing for bad_extra_junction)",
+    "junctions": "Yaohui's circuitviz.alessio._junctions, used as the one shared junction function (item 2 decision 1, B)",
+    "coords.json": "drafted by build.py --draft-tables, then reviewed; the table, not the draft code, is the reference"
+  },
+  "cases": {
+    "five_t_ota/ok": "everything right; all 5 bodies on their default rail, left out (B + M1)",
+    "five_t_ota/bad_missing_junction": "expected.svg: T junction (10,14) on TAIL removed",
+    "five_t_ota/bad_pin_misaligned": "expected.svg: lead of XM2.D ends 1 grid off pin_position",
+    "five_t_ota/bad_viewbox_clip": "expected.svg: viewBox cuts XM5",
+    "five_t_ota/bad_text_clip": "expected.svg: viewBox cuts only the VDD text (assertion pending the font decision)",
+    "five_t_ota/bad_layout_open": "layout.json: VOUT wire XM4.D-XM2.D removed (IR layer fails, SVG layer passes)",
+    "ok_body/ok": "XM1 mirrored and rotated 90 deg; body on the source (OUT), drawn",
+    "ok_body/bad_extra_junction": "expected.svg: dot on the IN/OUT crossing (6,14)"
+  },
+  "change_rule": "Zhaoting keeps the truth, coords.json and the expectations; Yaohui submits and reviews layout.json. Any change that alters an expected result needs both; bump fixture_version and note it here."
+}

@@ -5,11 +5,12 @@ places, routes, measures and verifies; agents (code-only or Claude) only propose
 decide what is kept. The status report, `results/status_report.docx`, describes every stage, algorithm,
 rule and result.
 
-The formal Schemdraw router, L2 readability logic, and local ground/supply symbol renderer are
-maintained under this folder (`circuitviz/`, `agents/`, and `scripts/delivery/`). They do not load
-`members/Yeyaohui11` at runtime. The local renderer and its existing acceptance checks are used by
-formal single-circuit delivery; optional circuit datasets, teammate fixtures, and comparison scripts
-can still depend on other repository content. See [integration notes](docs/YAOHUI_INTEGRATION_CN.md).
+Project source, routing/rendering, tests, shared fixtures and the historical comparison baselines live
+inside this folder. The single-circuit, batch, fixture and parser-comparison paths do not import project
+code from sibling repository folders. See [the change record](docs/项目整合修改记录_CN.md) and
+[integration notes](docs/YAOHUI_INTEGRATION_CN.md). Python and the third-party libraries in
+`requirements.txt` are installed separately; live Claude mode additionally needs Claude Code and account
+access, and the optional dataset download scripts need network access.
 
 ## Install
 
@@ -86,6 +87,7 @@ the paths of their time.
                        junctions.py (the one shared junction-dot rule), export.py, delivery.py (stage chain),
                        pipeline.py, formal_support.py, eval/ (metrics, reports, subsets), llm/ (Claude CLI)
     circuitviz/        Schemdraw routing, metrics, formal SVG rendering and local power symbols
+    legacy/            historical parser / verifier snapshots for isolated regression only
     netlist_ir/        the 0.2 truth: parser.py (SPICE -> netlist.json), check.py, roles.py, adapter.py
     acceptance/        final acceptance, report 0.2: IR layer + SVG layer (svg.py), delivery.py, acceptance.yaml
     scripts/
@@ -113,6 +115,6 @@ the paths of their time.
                        change_logs/ (detailed logs per piece of work)
 
 Scripts are run from this folder (`python scripts/pipeline/check_l1.py`); each finds the project root itself.
-Formal single-circuit delivery uses the renderer inside this folder. Some optional tests and
-comparison scripts still use teammate fixtures or originals under `../members/`; those checks require
-the full repository or their documented fixture override.
+Formal delivery, shared-fixture tests and historical parser comparison use the local code and fixture
+snapshots in this folder. `legacy/PROVENANCE.json` records the source versions; `legacy/` is only for
+historical tests and is not the production parser or verifier.

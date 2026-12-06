@@ -24,6 +24,11 @@ Entry template:
 
 ## Log
 
+### 2026-12-05 · Yaohui Ye: make project-integration self-contained
+- Copy team acceptance fixtures, the historical parser+IR and draft verifier+IR/schema into local `tests/data/team_fixtures/` and `legacy/`, with original commit/hash provenance. Adapt tests, the fixture builder and parser comparison to local files; the historical parser hash is checked without Git.
+- Include all local runtime code and baselines in the project bundle, use an in-project default output, add standalone no-sibling regression checks, and document changes/dependency boundaries in `docs/项目整合修改记录_CN.md`. Independent full-copy tests: 559 passed with four non-formal MOS-body warnings; the later parser/IR tamper check also passed.
+- Files: `legacy/`, `tests/data/team_fixtures/`, fixture/renderer tests, `scripts/pipeline/diff_parsers.py`, `scripts/reports/make_repo_bundle.py`, `README.md`, `docs/YAOHUI_INTEGRATION_CN.md`, `docs/实现与剩余工作_CN.md`, and the new change record. No other repository folders modified.
+
 ### 2026-12-05 · Yaohui Ye: consolidate routing and rendering inside project-integration
 - Copy the routing, quality metrics, formal SVG, local ground and local supply implementation into `circuitviz/`; delivery and L1 verification now import the in-tree copy. Keep L2 and both optional power flags in this folder and leave other repository folders unchanged.
 - Bring in the author's renderer/router checks and sample fixtures, update current setup documentation, and add a standalone delivery test with no sibling `members/` or `project/`. Some existing team acceptance tests still need teammate fixtures; live model quality is not claimed. Full tests: 557 passed, with four existing non-formal MOS-body warnings.

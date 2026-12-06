@@ -1,0 +1,23 @@
+{
+  "ir_status": "pass",
+  "svg_status": "fail",
+  "diffs": [
+    {
+      "layer": "svg",
+      "kind": "extra_junction",
+      "at": [
+        6,
+        14
+      ]
+    },
+    {
+      "layer": "svg",
+      "kind": "short",
+      "nets": [
+        "IN",
+        "OUT"
+      ]
+    }
+  ],
+  "changes": "expected.svg: dot added at (6,14), where IN crosses OUT without a dot"
+}

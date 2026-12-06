@@ -1,0 +1,259 @@
+{
+  "schema_version": "0.1",
+  "circuit": "five_t_ota",
+  "placements": [
+    {
+      "device": "XM3",
+      "x": 8,
+      "y": 4,
+      "rotation": 0,
+      "mirror": "horizontal",
+      "group": "B2",
+      "show_body": false
+    },
+    {
+      "device": "XM4",
+      "x": 12,
+      "y": 4,
+      "rotation": 0,
+      "mirror": "none",
+      "group": "B2",
+      "show_body": false
+    },
+    {
+      "device": "XM1",
+      "x": 6,
+      "y": 10,
+      "rotation": 0,
+      "mirror": "none",
+      "group": "B1",
+      "show_body": false
+    },
+    {
+      "device": "XM2",
+      "x": 14,
+      "y": 10,
+      "rotation": 0,
+      "mirror": "horizontal",
+      "group": "B1",
+      "show_body": false
+    },
+    {
+      "device": "XM5",
+      "x": 9,
+      "y": 16,
+      "rotation": 0,
+      "mirror": "none",
+      "group": "B3",
+      "show_body": false
+    }
+  ],
+  "ports": [
+    {
+      "net": "INP",
+      "x": 0,
+      "y": 10,
+      "side": "left",
+      "style": null
+    },
+    {
+      "net": "INN",
+      "x": 20,
+      "y": 10,
+      "side": "right",
+      "style": null
+    },
+    {
+      "net": "VOUT",
+      "x": 20,
+      "y": 7,
+      "side": "right",
+      "style": null
+    },
+    {
+      "net": "BIAS",
+      "x": 0,
+      "y": 16,
+      "side": "left",
+      "style": null
+    }
+  ],
+  "rails": [
+    {
+      "net": "VDD",
+      "y": 0,
+      "x_min": 0,
+      "x_max": 20
+    },
+    {
+      "net": "VSS",
+      "y": 20,
+      "x_min": 0,
+      "x_max": 20
+    }
+  ],
+  "labels": [],
+  "wires": [
+    {
+      "net": "BIAS",
+      "points": [
+        [
+          0,
+          16
+        ],
+        [
+          7,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "INN",
+      "points": [
+        [
+          16,
+          10
+        ],
+        [
+          20,
+          10
+        ]
+      ]
+    },
+    {
+      "net": "INP",
+      "points": [
+        [
+          0,
+          10
+        ],
+        [
+          4,
+          10
+        ]
+      ]
+    },
+    {
+      "net": "N1",
+      "points": [
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "net": "N1",
+      "points": [
+        [
+          7,
+          6
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          10,
+          4
+        ]
+      ]
+    },
+    {
+      "net": "TAIL",
+      "points": [
+        [
+          7,
+          12
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          14
+        ]
+      ]
+    },
+    {
+      "net": "TAIL",
+      "points": [
+        [
+          10,
+          14
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          0
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          13,
+          2
+        ],
+        [
+          13,
+          0
+        ]
+      ]
+    },
+    {
+      "net": "VOUT",
+      "points": [
+        [
+          13,
+          6
+        ],
+        [
+          20,
+          6
+        ],
+        [
+          20,
+          7
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          10,
+          18
+        ],
+        [
+          10,
+          20
+        ]
+      ]
+    }
+  ],
+  "grid": 10,
+  "produced_by": "yaohui:SchemdrawEnv.route (maze), frozen for the shared fixture"
+}

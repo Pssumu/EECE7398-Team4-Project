@@ -17,8 +17,7 @@ except ModuleNotFoundError as e:
     AVAILABLE = False
 
 PROJECT = Path(__file__).resolve().parents[2]
-REPO = PROJECT.parent
-FIXTURES = REPO / 'members' / 'Zhaoting-Zhou' / 'fixtures'
+FIXTURES = PROJECT / 'tests' / 'data' / 'team_fixtures'
 NS = '{http://www.w3.org/2000/svg}'
 
 

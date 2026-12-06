@@ -5,9 +5,9 @@ not agree; every difference must be explained (members/Zhaoting-Zhou/notes/Team4
 
     python scripts/pipeline/diff_parsers.py [--out docs/change_logs/2026-12-03_my_tasks/parser_diff]
 
-The old side is Alessio's ORIGINAL parser, members/alemarefanim/agents/spice.py (the project copy
-was changed by the shared work), run in its own folder in a subprocess; the git blob id of that file
-is written into the output so the comparison can be repeated (Codex review round 2, finding 8).
+The old side is an exact local snapshot of Alessio's original parser and IR, isolated in
+legacy/alessio_parser. A content-derived Git blob hash and recorded source commit make the
+comparison reproducible even without the surrounding repository or Git installed.
 
 Compared per circuit, both as agents.ir.Netlist:
   devices      ids, types, pin names, model names
@@ -22,6 +22,7 @@ Writes <out>.json (every circuit) and <out>.md (the differences, grouped by kind
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -36,7 +37,7 @@ from netlist_ir import parse_file  # noqa: E402
 from netlist_ir.adapter import to_netlist  # noqa: E402
 
 DATASETS = ["datasets/verified93/spice", "datasets/razavi_cmos96/spice"]
-ORIGINAL = ROOT.parent / "members" / "alemarefanim"
+ORIGINAL = ROOT / "legacy" / "alessio_parser"
 DUMP = """
 import json, sys
 from agents.ir import to_dict
@@ -52,18 +53,25 @@ print(json.dumps(out))
 
 
 def original_netlists(paths: list[Path]) -> dict[str, dict]:
-    """Alessio's original parser on every path, in his own folder (its `agents` package, not ours)."""
+    """The copied original parser on every path, isolated from the production `agents` package."""
     r = subprocess.run([sys.executable, "-I", "-c", "import sys; sys.path.insert(0, '.'); exec(sys.stdin.read())",
                         *map(str, paths)], cwd=ORIGINAL, input=DUMP, capture_output=True, text=True, check=True)
     return json.loads(r.stdout)
 
 
 def original_version() -> dict:
-    f = ORIGINAL / "agents" / "spice.py"
-    blob = subprocess.run(["git", "hash-object", str(f)], capture_output=True, text=True).stdout.strip()
-    commit = subprocess.run(["git", "log", "-1", "--format=%h", "--", str(f)], cwd=ROOT, capture_output=True,
-                            text=True).stdout.strip()
-    return {"file": "members/alemarefanim/agents/spice.py", "git_blob": blob, "last_commit": commit}
+    def blob_id(f):
+        data = f.read_bytes()
+        return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+    blob = blob_id(ORIGINAL / "agents" / "spice.py")
+    ir_blob = blob_id(ORIGINAL / "agents" / "ir.py")
+    provenance = json.loads((ROOT / "legacy" / "PROVENANCE.json").read_text())['alessio_parser']
+    if blob != provenance['spice_git_blob'] or ir_blob != provenance['ir_git_blob']:
+        raise ValueError('local historical parser or IR no longer matches its recorded source blob')
+    return {"file": "legacy/alessio_parser/agents/spice.py", "git_blob": blob,
+            "ir_git_blob": ir_blob,
+            "last_commit": provenance['last_source_commit'][:7],
+            "source": provenance['source'], "snapshot_matches_source": blob == provenance['spice_git_blob']}
 
 
 def _partition(n) -> set[frozenset]:
@@ -136,9 +144,9 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default="docs/change_logs/2026-12-03_my_tasks/parser_diff")
     a = ap.parse_args(argv)
     paths = sorted(p for d in DATASETS for p in (ROOT / d).glob("*.sp"))
+    version = original_version()                # refuse a changed snapshot before executing it
     olds = original_netlists(paths)
     rows = [compare(p, olds[str(p)]) for p in paths]
-    version = original_version()
     out = ROOT / a.out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.with_suffix(".json").write_text(json.dumps({"old_parser": version, "circuits": rows}, indent=1))

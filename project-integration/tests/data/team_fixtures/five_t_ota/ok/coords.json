@@ -1,0 +1,651 @@
+{
+  "circuit": "five_t_ota",
+  "grid": 10,
+  "devices": [
+    {
+      "id": "dev--XM1",
+      "device": "XM1",
+      "type": "nmos",
+      "box": [
+        4,
+        8,
+        8,
+        12
+      ],
+      "text": {
+        "text": "XM1",
+        "at": [
+          6.0,
+          10.3
+        ],
+        "anchor": "middle"
+      },
+      "pins": [
+        {
+          "id": "pin--XM1--D",
+          "pin": "D",
+          "at": [
+            7,
+            8
+          ],
+          "lead_from": [
+            7,
+            9
+          ]
+        },
+        {
+          "id": "pin--XM1--G",
+          "pin": "G",
+          "at": [
+            4,
+            10
+          ],
+          "lead_from": [
+            5,
+            10
+          ]
+        },
+        {
+          "id": "pin--XM1--S",
+          "pin": "S",
+          "at": [
+            7,
+            12
+          ],
+          "lead_from": [
+            7,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev--XM2",
+      "device": "XM2",
+      "type": "nmos",
+      "box": [
+        12,
+        8,
+        16,
+        12
+      ],
+      "text": {
+        "text": "XM2",
+        "at": [
+          14.0,
+          10.3
+        ],
+        "anchor": "middle"
+      },
+      "pins": [
+        {
+          "id": "pin--XM2--D",
+          "pin": "D",
+          "at": [
+            13,
+            8
+          ],
+          "lead_from": [
+            13,
+            9
+          ]
+        },
+        {
+          "id": "pin--XM2--G",
+          "pin": "G",
+          "at": [
+            16,
+            10
+          ],
+          "lead_from": [
+            15,
+            10
+          ]
+        },
+        {
+          "id": "pin--XM2--S",
+          "pin": "S",
+          "at": [
+            13,
+            12
+          ],
+          "lead_from": [
+            13,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev--XM3",
+      "device": "XM3",
+      "type": "pmos",
+      "box": [
+        6,
+        2,
+        10,
+        6
+      ],
+      "text": {
+        "text": "XM3",
+        "at": [
+          8.0,
+          4.3
+        ],
+        "anchor": "middle"
+      },
+      "pins": [
+        {
+          "id": "pin--XM3--D",
+          "pin": "D",
+          "at": [
+            7,
+            6
+          ],
+          "lead_from": [
+            7,
+            5
+          ]
+        },
+        {
+          "id": "pin--XM3--G",
+          "pin": "G",
+          "at": [
+            10,
+            4
+          ],
+          "lead_from": [
+            9,
+            4
+          ]
+        },
+        {
+          "id": "pin--XM3--S",
+          "pin": "S",
+          "at": [
+            7,
+            2
+          ],
+          "lead_from": [
+            7,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev--XM4",
+      "device": "XM4",
+      "type": "pmos",
+      "box": [
+        10,
+        2,
+        14,
+        6
+      ],
+      "text": {
+        "text": "XM4",
+        "at": [
+          12.0,
+          4.3
+        ],
+        "anchor": "middle"
+      },
+      "pins": [
+        {
+          "id": "pin--XM4--D",
+          "pin": "D",
+          "at": [
+            13,
+            6
+          ],
+          "lead_from": [
+            13,
+            5
+          ]
+        },
+        {
+          "id": "pin--XM4--G",
+          "pin": "G",
+          "at": [
+            10,
+            4
+          ],
+          "lead_from": [
+            11,
+            4
+          ]
+        },
+        {
+          "id": "pin--XM4--S",
+          "pin": "S",
+          "at": [
+            13,
+            2
+          ],
+          "lead_from": [
+            13,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev--XM5",
+      "device": "XM5",
+      "type": "nmos",
+      "box": [
+        7,
+        14,
+        11,
+        18
+      ],
+      "text": {
+        "text": "XM5",
+        "at": [
+          9.0,
+          16.3
+        ],
+        "anchor": "middle"
+      },
+      "pins": [
+        {
+          "id": "pin--XM5--D",
+          "pin": "D",
+          "at": [
+            10,
+            14
+          ],
+          "lead_from": [
+            10,
+            15
+          ]
+        },
+        {
+          "id": "pin--XM5--G",
+          "pin": "G",
+          "at": [
+            7,
+            16
+          ],
+          "lead_from": [
+            8,
+            16
+          ]
+        },
+        {
+          "id": "pin--XM5--S",
+          "pin": "S",
+          "at": [
+            10,
+            18
+          ],
+          "lead_from": [
+            10,
+            17
+          ]
+        }
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire--BIAS--0",
+      "net": "BIAS",
+      "from": [
+        0,
+        16
+      ],
+      "to": [
+        7,
+        16
+      ]
+    },
+    {
+      "id": "wire--INN--0",
+      "net": "INN",
+      "from": [
+        16,
+        10
+      ],
+      "to": [
+        20,
+        10
+      ]
+    },
+    {
+      "id": "wire--INP--0",
+      "net": "INP",
+      "from": [
+        0,
+        10
+      ],
+      "to": [
+        4,
+        10
+      ]
+    },
+    {
+      "id": "wire--N1--0",
+      "net": "N1",
+      "from": [
+        7,
+        6
+      ],
+      "to": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "wire--N1--1",
+      "net": "N1",
+      "from": [
+        7,
+        6
+      ],
+      "to": [
+        10,
+        6
+      ]
+    },
+    {
+      "id": "wire--N1--2",
+      "net": "N1",
+      "from": [
+        10,
+        6
+      ],
+      "to": [
+        10,
+        4
+      ]
+    },
+    {
+      "id": "wire--TAIL--0",
+      "net": "TAIL",
+      "from": [
+        7,
+        12
+      ],
+      "to": [
+        10,
+        12
+      ]
+    },
+    {
+      "id": "wire--TAIL--1",
+      "net": "TAIL",
+      "from": [
+        10,
+        12
+      ],
+      "to": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "wire--TAIL--2",
+      "net": "TAIL",
+      "from": [
+        10,
+        14
+      ],
+      "to": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "wire--TAIL--3",
+      "net": "TAIL",
+      "from": [
+        13,
+        14
+      ],
+      "to": [
+        13,
+        12
+      ]
+    },
+    {
+      "id": "wire--VDD--0",
+      "net": "VDD",
+      "from": [
+        7,
+        2
+      ],
+      "to": [
+        7,
+        0
+      ]
+    },
+    {
+      "id": "wire--VDD--1",
+      "net": "VDD",
+      "from": [
+        13,
+        2
+      ],
+      "to": [
+        13,
+        0
+      ]
+    },
+    {
+      "id": "wire--VOUT--0",
+      "net": "VOUT",
+      "from": [
+        13,
+        6
+      ],
+      "to": [
+        13,
+        8
+      ]
+    },
+    {
+      "id": "wire--VOUT--1",
+      "net": "VOUT",
+      "from": [
+        13,
+        6
+      ],
+      "to": [
+        20,
+        6
+      ]
+    },
+    {
+      "id": "wire--VOUT--2",
+      "net": "VOUT",
+      "from": [
+        20,
+        6
+      ],
+      "to": [
+        20,
+        7
+      ]
+    },
+    {
+      "id": "wire--VSS--0",
+      "net": "VSS",
+      "from": [
+        10,
+        18
+      ],
+      "to": [
+        10,
+        20
+      ]
+    }
+  ],
+  "rails": [
+    {
+      "id": "rail--VDD",
+      "net": "VDD",
+      "from": [
+        0,
+        0
+      ],
+      "to": [
+        20,
+        0
+      ],
+      "text": {
+        "text": "VDD",
+        "at": [
+          0,
+          -0.4
+        ],
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rail--VSS",
+      "net": "VSS",
+      "from": [
+        0,
+        20
+      ],
+      "to": [
+        20,
+        20
+      ],
+      "text": {
+        "text": "VSS",
+        "at": [
+          0,
+          19.6
+        ],
+        "anchor": "start"
+      }
+    }
+  ],
+  "junctions": [
+    {
+      "id": "junction--7--0",
+      "at": [
+        7,
+        0
+      ]
+    },
+    {
+      "id": "junction--7--6",
+      "at": [
+        7,
+        6
+      ]
+    },
+    {
+      "id": "junction--10--4",
+      "at": [
+        10,
+        4
+      ]
+    },
+    {
+      "id": "junction--10--14",
+      "at": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "junction--10--20",
+      "at": [
+        10,
+        20
+      ]
+    },
+    {
+      "id": "junction--13--0",
+      "at": [
+        13,
+        0
+      ]
+    },
+    {
+      "id": "junction--13--6",
+      "at": [
+        13,
+        6
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "port--INP",
+      "net": "INP",
+      "at": [
+        0,
+        10
+      ],
+      "text": {
+        "text": "INP",
+        "at": [
+          -0.5,
+          10.3
+        ],
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "port--INN",
+      "net": "INN",
+      "at": [
+        20,
+        10
+      ],
+      "text": {
+        "text": "INN",
+        "at": [
+          20.5,
+          10.3
+        ],
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "port--VOUT",
+      "net": "VOUT",
+      "at": [
+        20,
+        7
+      ],
+      "text": {
+        "text": "VOUT",
+        "at": [
+          20.5,
+          7.3
+        ],
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "port--BIAS",
+      "net": "BIAS",
+      "at": [
+        0,
+        16
+      ],
+      "text": {
+        "text": "BIAS",
+        "at": [
+          -0.5,
+          16.3
+        ],
+        "anchor": "end"
+      }
+    }
+  ],
+  "labels": [],
+  "viewbox": [
+    -3.42,
+    -2.2,
+    23.42,
+    21.15
+  ]
+}

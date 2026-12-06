@@ -8,7 +8,7 @@ import pytest
 from acceptance.delivery import deliver_verified
 from agents.ir import Layout, Netlist, load_json
 
-FIX=Path(__file__).resolve().parents[2]/'members/Zhaoting-Zhou/fixtures/five_t_ota/ok'
+FIX=Path(__file__).resolve().parents[1]/'tests/data/team_fixtures/five_t_ota/ok'
 
 
 @pytest.fixture

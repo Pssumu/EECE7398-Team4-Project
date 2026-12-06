@@ -15,7 +15,7 @@ from agents import delivery  # noqa: E402
 from agents.eval import report  # noqa: E402
 
 SP = {cid: next(ROOT.glob(f"datasets/*/spice/{cid}.sp")) for cid in ("ag-142", "ag-305", "ag-140")}
-OTA = ROOT.parent / "members" / "Zhaoting-Zhou" / "fixtures" / "five_t_ota" / "ok"
+OTA = ROOT / "tests" / "data" / "team_fixtures" / "five_t_ota" / "ok"
 
 
 # ---------- the staged run is the same pipeline ----------

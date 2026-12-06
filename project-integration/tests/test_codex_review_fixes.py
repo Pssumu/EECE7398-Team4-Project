@@ -4,7 +4,6 @@ finding; the finding number is in each name.  Run:  python -m pytest tests"""
 import copy
 import json
 import math
-import os
 import re
 import sys
 from pathlib import Path
@@ -23,7 +22,7 @@ from agents.junctions import junctions  # noqa: E402
 from agents.verify.extract import verify_drawing  # noqa: E402
 from netlist_ir.parser import ParseError, parse_text, spice_number  # noqa: E402
 
-FIX = Path(os.environ.get("FIXTURES_DIR", ROOT.parent / "members" / "Zhaoting-Zhou" / "fixtures"))
+FIX = ROOT / "tests" / "data" / "team_fixtures"
 OTA = FIX / "five_t_ota" / "ok"
 need_fixtures = pytest.mark.skipif(not OTA.exists(), reason="shared fixtures not present")
 

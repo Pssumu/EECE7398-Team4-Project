@@ -1,13 +1,11 @@
-"""Shared fixtures (members/Zhaoting-Zhou/fixtures, v0.1) through the project's acceptance check,
+"""Local copies of the shared fixtures (v0.1) through the project's acceptance check,
 both layers (SHARED_WORK_CN.md item 3 decision 5: statuses exactly; error diffs as an unordered set of
 kind + the location fields the expectation names; hint/message text is not compared).
 
-The fixtures stay in Zhaoting's folder until the team moves them to shared/fixtures/; set
-FIXTURES_DIR to point elsewhere. Pin names are compared case-insensitively: the report uses the 0.2
+The fixtures are copied into tests/data/team_fixtures. Pin names are compared case-insensitively: the report uses the 0.2
 pin names (d, g, s, b), while bad_pin_misaligned/expected_verify.json was written with "D".
 Run:  python -m pytest tests"""
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -20,7 +18,7 @@ from acceptance import verify  # noqa: E402
 from acceptance.convert import to_geometry, verify_layout  # noqa: E402
 from agents.ir import Layout, Netlist, load_json  # noqa: E402
 
-FIX = Path(os.environ.get("FIXTURES_DIR", ROOT.parent / "members" / "Zhaoting-Zhou" / "fixtures"))
+FIX = ROOT / "tests" / "data" / "team_fixtures"
 CASES = sorted(p.parent for p in FIX.glob("*/*/expected_verify.json"))
 pytestmark = pytest.mark.skipif(not CASES, reason="shared fixtures not present")
 

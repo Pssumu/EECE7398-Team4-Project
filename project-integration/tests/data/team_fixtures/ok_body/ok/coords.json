@@ -1,0 +1,367 @@
+{
+  "circuit": "ok_body",
+  "grid": 10,
+  "devices": [
+    {
+      "id": "dev--XM1",
+      "device": "XM1",
+      "type": "nmos",
+      "box": [
+        8,
+        8,
+        12,
+        12
+      ],
+      "text": {
+        "text": "XM1",
+        "at": [
+          10.0,
+          10.3
+        ],
+        "anchor": "middle"
+      },
+      "pins": [
+        {
+          "id": "pin--XM1--D",
+          "pin": "D",
+          "at": [
+            12,
+            9
+          ],
+          "lead_from": [
+            11,
+            9
+          ]
+        },
+        {
+          "id": "pin--XM1--G",
+          "pin": "G",
+          "at": [
+            10,
+            12
+          ],
+          "lead_from": [
+            10,
+            11
+          ]
+        },
+        {
+          "id": "pin--XM1--S",
+          "pin": "S",
+          "at": [
+            8,
+            9
+          ],
+          "lead_from": [
+            9,
+            9
+          ]
+        },
+        {
+          "id": "pin--XM1--B",
+          "pin": "B",
+          "at": [
+            10,
+            8
+          ],
+          "lead_from": [
+            10,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev--I1",
+      "device": "I1",
+      "type": "isource",
+      "box": [
+        4,
+        15,
+        8,
+        19
+      ],
+      "text": {
+        "text": "I1",
+        "at": [
+          6.0,
+          17.3
+        ],
+        "anchor": "middle"
+      },
+      "pins": [
+        {
+          "id": "pin--I1--P",
+          "pin": "P",
+          "at": [
+            6,
+            15
+          ],
+          "lead_from": [
+            6,
+            16
+          ]
+        },
+        {
+          "id": "pin--I1--N",
+          "pin": "N",
+          "at": [
+            6,
+            19
+          ],
+          "lead_from": [
+            6,
+            18
+          ]
+        }
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire--VDD--0",
+      "net": "VDD",
+      "from": [
+        12,
+        9
+      ],
+      "to": [
+        14,
+        9
+      ]
+    },
+    {
+      "id": "wire--VDD--1",
+      "net": "VDD",
+      "from": [
+        14,
+        9
+      ],
+      "to": [
+        14,
+        0
+      ]
+    },
+    {
+      "id": "wire--OUT--0",
+      "net": "OUT",
+      "from": [
+        10,
+        8
+      ],
+      "to": [
+        10,
+        6
+      ]
+    },
+    {
+      "id": "wire--OUT--1",
+      "net": "OUT",
+      "from": [
+        8,
+        9
+      ],
+      "to": [
+        6,
+        9
+      ]
+    },
+    {
+      "id": "wire--OUT--2",
+      "net": "OUT",
+      "from": [
+        6,
+        9
+      ],
+      "to": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": "wire--OUT--3",
+      "net": "OUT",
+      "from": [
+        6,
+        6
+      ],
+      "to": [
+        10,
+        6
+      ]
+    },
+    {
+      "id": "wire--OUT--4",
+      "net": "OUT",
+      "from": [
+        10,
+        6
+      ],
+      "to": [
+        20,
+        6
+      ]
+    },
+    {
+      "id": "wire--OUT--5",
+      "net": "OUT",
+      "from": [
+        6,
+        9
+      ],
+      "to": [
+        6,
+        15
+      ]
+    },
+    {
+      "id": "wire--IN--0",
+      "net": "IN",
+      "from": [
+        0,
+        14
+      ],
+      "to": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "wire--IN--1",
+      "net": "IN",
+      "from": [
+        10,
+        14
+      ],
+      "to": [
+        10,
+        12
+      ]
+    },
+    {
+      "id": "wire--VSS--0",
+      "net": "VSS",
+      "from": [
+        6,
+        19
+      ],
+      "to": [
+        6,
+        20
+      ]
+    }
+  ],
+  "rails": [
+    {
+      "id": "rail--VDD",
+      "net": "VDD",
+      "from": [
+        0,
+        0
+      ],
+      "to": [
+        20,
+        0
+      ],
+      "text": {
+        "text": "VDD",
+        "at": [
+          0,
+          -0.4
+        ],
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rail--VSS",
+      "net": "VSS",
+      "from": [
+        0,
+        20
+      ],
+      "to": [
+        20,
+        20
+      ],
+      "text": {
+        "text": "VSS",
+        "at": [
+          0,
+          19.6
+        ],
+        "anchor": "start"
+      }
+    }
+  ],
+  "junctions": [
+    {
+      "id": "junction--6--9",
+      "at": [
+        6,
+        9
+      ]
+    },
+    {
+      "id": "junction--6--20",
+      "at": [
+        6,
+        20
+      ]
+    },
+    {
+      "id": "junction--10--6",
+      "at": [
+        10,
+        6
+      ]
+    },
+    {
+      "id": "junction--14--0",
+      "at": [
+        14,
+        0
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "port--IN",
+      "net": "IN",
+      "at": [
+        0,
+        14
+      ],
+      "text": {
+        "text": "IN",
+        "at": [
+          -0.5,
+          14.3
+        ],
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "port--OUT",
+      "net": "OUT",
+      "at": [
+        20,
+        6
+      ],
+      "text": {
+        "text": "OUT",
+        "at": [
+          20.5,
+          6.3
+        ],
+        "anchor": "start"
+      }
+    }
+  ],
+  "labels": [],
+  "viewbox": [
+    -2.46,
+    -2.2,
+    22.94,
+    21.15
+  ]
+}
