@@ -19,13 +19,13 @@ and usage log), personal notes. No model calls.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results/runs/test_repo_bundle"
+DEFAULT_OUT = ROOT / "results/runs/test_repo_bundle"
 
 TREES = ["agents", "acceptance", "netlist_ir", "circuitviz", "legacy", "scripts", "docs", "tests",
          "datasets/verified93", "datasets/razavi_cmos96", "datasets/subsets",
@@ -49,7 +49,11 @@ def copy_tree(src: Path, dst: Path) -> int:
     return n
 
 
-def main() -> None:
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description="Copy the project and its local dependencies into a folder.")
+    ap.add_argument("out", nargs="?", type=Path, default=DEFAULT_OUT,
+                    help="output folder, relative to the current directory (default: results/runs/test_repo_bundle)")
+    OUT = ap.parse_args(argv).out.resolve()
     OUT.mkdir(parents=True, exist_ok=True)
     count = 0
     for t in TREES:

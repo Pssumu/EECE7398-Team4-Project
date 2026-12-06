@@ -67,7 +67,7 @@
    "args": {
     "candidate": ""
    },
-   "result": "C:\\Users\\marella.a\\Desktop\\Alessio\\course materials\\Deep Learning\\Final Project\\runs\\l1_claude_proto20\\ag-707_tries\\step0.png"
+   "result": "<repo>/project-integration/results/runs/l1_claude_proto20/ag-707_tries/step0.png"
   },
   {
    "tool": "try_edits",
@@ -94,7 +94,7 @@
    "args": {
     "candidate": "c1"
    },
-   "result": "C:\\Users\\marella.a\\Desktop\\Alessio\\course materials\\Deep Learning\\Final Project\\runs\\l1_claude_proto20\\ag-707_tries\\c1.png"
+   "result": "<repo>/project-integration/results/runs/l1_claude_proto20/ag-707_tries/c1.png"
   },
   {
    "tool": "keep",
