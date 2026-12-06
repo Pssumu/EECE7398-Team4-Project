@@ -24,6 +24,11 @@ Entry template:
 
 ## Log
 
+### 2026-12-05 · Yaohui Ye: consolidate routing and rendering inside project-integration
+- Copy the routing, quality metrics, formal SVG, local ground and local supply implementation into `circuitviz/`; delivery and L1 verification now import the in-tree copy. Keep L2 and both optional power flags in this folder and leave other repository folders unchanged.
+- Bring in the author's renderer/router checks and sample fixtures, update current setup documentation, and add a standalone delivery test with no sibling `members/` or `project/`. Some existing team acceptance tests still need teammate fixtures; live model quality is not claimed. Full tests: 557 passed, with four existing non-formal MOS-body warnings.
+- Files: `circuitviz/`, `scripts/delivery/deliver_schematic.py`, `scripts/pipeline/verify_l1_claude_runs.py`, `agents/ye_render.py`, `requirements.txt`, `tests/renderer_checks/`, `tests/examples/`, `tests/test_integration_local_renderer.py`, renderer/L2/power tests, `README.md`, `docs/YAOHUI_INTEGRATION_CN.md`, and current setup/style guides.
+
 ### 2026-12-05 · Yaohui Ye: optional local supply symbols
 - Add `--local-supply` to replace suitable supply rails with clear, named T-shaped symbols after L2, optionally combined with `--local-ground`. Try both, supply only, ground only and the original, with existing IR and actual-SVG gates on each; preserve separate supply names and log the selected style.
 - Add positive, name-tampering, obstruction, fallback and CLI tests; the SVG verifier reads the visible net name and leader, while the T-bar remains artwork. Document usage, scope and conservative limitations.

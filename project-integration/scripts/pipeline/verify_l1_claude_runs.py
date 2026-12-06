@@ -9,7 +9,7 @@ which reads the layout with the agents' own reader.
         [--renderer formal|mock]
 
 --renderer formal (default) draws the SVG with Yaohui's formal Schemdraw renderer
-(members/Yeyaohui11/routing-schemdraw, SchemdrawEnv(formal_svg=True)) from the same exported layout, so the
+(circuitviz.alessio.SchemdrawEnv(formal_svg=True)) from the same exported layout, so the
 SVG layer can be judged; mock draws it with the stand-in matplotlib renderer (the pictures of the review
 pages), whose SVG is outside the subset the SVG layer reads (-> unverifiable).
 
@@ -78,7 +78,6 @@ def main() -> None:
     a = ap.parse_args()
     drawer = None
     if a.renderer == "formal":
-        sys.path.insert(1, str(ROOT.parent / "members" / "Yeyaohui11" / "routing-schemdraw"))
         from agents.ye_render import SchemdrawEnv  # Yaohui's SchemdrawEnv + the I-01 fix
         drawer = SchemdrawEnv(formal_svg=True)
     runs = dict(r.split("=", 1) for r in a.runs)

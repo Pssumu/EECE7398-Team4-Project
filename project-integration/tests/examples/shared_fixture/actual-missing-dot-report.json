@@ -1,0 +1,41 @@
+{
+  "report_version": "0.1",
+  "ir_status": "fail",
+  "svg_status": "unverifiable",
+  "svg_reason": "SVG layer not implemented yet (needs geometry conventions, M1-B)",
+  "exact_match": false,
+  "nets_total": 4,
+  "nets_matched": 4,
+  "net_match_rate": 1.0,
+  "errors": [
+    {
+      "type": "ambiguous_t",
+      "message": "three arms meet without a junction dot",
+      "at": [
+        1,
+        1
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "type": "dangling_wire_end",
+      "wire": "rail0",
+      "message": "wire rail0 ends on nothing",
+      "at": [
+        8,
+        -8
+      ]
+    },
+    {
+      "type": "dangling_wire_end",
+      "wire": "rail1",
+      "message": "wire rail1 ends on nothing",
+      "at": [
+        8,
+        12
+      ]
+    }
+  ],
+  "summary": "FAIL: 4/4 nets match exactly, 1 error(s), 2 warning(s).\n- ambiguous_t: three arms meet without a junction dot at (1, 1)"
+}

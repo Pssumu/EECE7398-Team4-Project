@@ -10,9 +10,7 @@ import subprocess
 from jsonschema.exceptions import ValidationError
 
 PROJECT=Path(__file__).resolve().parents[2]
-REPO=PROJECT.parent
 sys.path.insert(0,str(PROJECT))
-sys.path.insert(1,str(REPO/'members/Yeyaohui11/routing-schemdraw'))
 
 from acceptance.delivery import deliver_verified
 from agents.l1.loop import L1Config

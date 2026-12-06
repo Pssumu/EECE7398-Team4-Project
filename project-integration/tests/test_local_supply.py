@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 import pytest
 pytest.importorskip('schemdraw')
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT.parent / 'members/Yeyaohui11/routing-schemdraw'))
+sys.path.insert(0, str(ROOT))
 from acceptance.convert import verify_layout
 from acceptance.delivery import deliver_verified
 from agents.formal_support import formal_report

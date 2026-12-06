@@ -20,7 +20,7 @@ SPICE 文件
   → 两层都 pass：允许交付；否则尝试较早候选或返回 none
 ```
 
-真值始终是解析器产生的 **0.2 网表**，不以渲染器在 SVG 中写的网络名或 ID 自证连接。最终验收的实现分别在 [`acceptance/convert.py`](../acceptance/convert.py)、[`acceptance/core.py`](../acceptance/core.py) 和 [`acceptance/svg.py`](../acceptance/svg.py)。当前 Schemdraw 适配器位于 `../members/Yeyaohui11/routing-schemdraw/circuitviz/`，还没有替换团队默认渲染器。
+真值始终是解析器产生的 **0.2 网表**，不以渲染器在 SVG 中写的网络名或 ID 自证连接。最终验收的实现分别在 [`acceptance/convert.py`](../acceptance/convert.py)、[`acceptance/core.py`](../acceptance/core.py) 和 [`acceptance/svg.py`](../acceptance/svg.py)。当前正式交付使用 `project-integration/circuitviz/` 内的 Schemdraw 适配器；模型看到的图仍是局部电源符号转换前的正式 SVG。
 
 ## 2. 布线和 Schemdraw 如何对接
 
@@ -74,13 +74,12 @@ SPICE 文件
 
 ## 6. 本机运行
 
-在仓库的 `project/` 目录，Python 3.11+，安装本项目依赖以及 Yaohui 原型的 Schemdraw 依赖：
+在仓库的 `project-integration/` 目录，Python 3.11+，安装本项目依赖：
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pip install -r ../members/Yeyaohui11/routing-schemdraw/requirements-integration.txt
 python -m pip install pytest
 python -m pytest tests
 ```

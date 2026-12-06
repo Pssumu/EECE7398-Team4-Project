@@ -5,6 +5,12 @@ places, routes, measures and verifies; agents (code-only or Claude) only propose
 decide what is kept. The status report, `results/status_report.docx`, describes every stage, algorithm,
 rule and result.
 
+The formal Schemdraw router, L2 readability logic, and local ground/supply symbol renderer are
+maintained under this folder (`circuitviz/`, `agents/`, and `scripts/delivery/`). They do not load
+`members/Yeyaohui11` at runtime. The local renderer and its existing acceptance checks are used by
+formal single-circuit delivery; optional circuit datasets, teammate fixtures, and comparison scripts
+can still depend on other repository content. See [integration notes](docs/YAOHUI_INTEGRATION_CN.md).
+
 ## Install
 
     pip install -r requirements.txt
@@ -79,6 +85,7 @@ the paths of their time.
                        dsl/ (the edit language), rubric/ (R1-R15, SYM/GRP), ir.py (netlist/structure/layout JSON),
                        junctions.py (the one shared junction-dot rule), export.py, delivery.py (stage chain),
                        pipeline.py, formal_support.py, eval/ (metrics, reports, subsets), llm/ (Claude CLI)
+    circuitviz/        Schemdraw routing, metrics, formal SVG rendering and local power symbols
     netlist_ir/        the 0.2 truth: parser.py (SPICE -> netlist.json), check.py, roles.py, adapter.py
     acceptance/        final acceptance, report 0.2: IR layer + SVG layer (svg.py), delivery.py, acceptance.yaml
     scripts/
@@ -106,5 +113,6 @@ the paths of their time.
                        change_logs/ (detailed logs per piece of work)
 
 Scripts are run from this folder (`python scripts/pipeline/check_l1.py`); each finds the project root itself.
-`scripts/delivery/deliver_schematic.py` and some tests also use `../members/` (Yaohui's renderer,
-Zhaoting's fixtures), so this folder must stay directly under the repository root.
+Formal single-circuit delivery uses the renderer inside this folder. Some optional tests and
+comparison scripts still use teammate fixtures or originals under `../members/`; those checks require
+the full repository or their documented fixture override.

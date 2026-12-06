@@ -1,0 +1,141 @@
+{
+  "schema_version": "0.1",
+  "circuit": "shared_fixture",
+  "placements": [
+    {
+      "device": "R1",
+      "x": 1,
+      "y": -2,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "M1",
+      "x": 0,
+      "y": 4,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": true
+    }
+  ],
+  "ports": [
+    {
+      "net": "IN",
+      "x": -6,
+      "y": 4,
+      "side": "left",
+      "style": null
+    },
+    {
+      "net": "OUT",
+      "x": 5,
+      "y": 1,
+      "side": "right",
+      "style": null
+    }
+  ],
+  "rails": [
+    {
+      "net": "VDD",
+      "y": -8,
+      "x_min": -4,
+      "x_max": 8
+    },
+    {
+      "net": "0",
+      "y": 12,
+      "x_min": -4,
+      "x_max": 8
+    }
+  ],
+  "labels": [],
+  "wires": [
+    {
+      "net": "VDD",
+      "points": [
+        [
+          1,
+          -8
+        ],
+        [
+          1,
+          -4
+        ]
+      ]
+    },
+    {
+      "net": "OUT",
+      "points": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "net": "OUT",
+      "points": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "net": "IN",
+      "points": [
+        [
+          -6,
+          4
+        ],
+        [
+          -2,
+          4
+        ]
+      ]
+    },
+    {
+      "net": "0",
+      "points": [
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          12
+        ]
+      ]
+    },
+    {
+      "net": "0",
+      "points": [
+        [
+          2,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          12
+        ]
+      ]
+    }
+  ],
+  "grid": 10,
+  "produced_by": "unknown"
+}

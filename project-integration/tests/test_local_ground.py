@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 pytest.importorskip('schemdraw')
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT.parent / 'members/Yeyaohui11/routing-schemdraw'))
+sys.path.insert(0, str(ROOT))
 from agents.formal_support import formal_report
 from agents.ir import Wire
 from agents.place import place

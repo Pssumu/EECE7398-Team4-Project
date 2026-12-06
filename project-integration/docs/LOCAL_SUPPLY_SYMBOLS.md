@@ -16,6 +16,6 @@ python project-integration/scripts/delivery/deliver_schematic.py \
   --out /tmp/local-power-example --optimize --local-ground --local-supply
 ```
 
-Omit `--local-ground` to apply supply symbols only. To use the original project copy, run `project/scripts/deliver_schematic.py` with the fixture under `project/tests/`. These flags can also be used with `--model`, but the symbols are applied after model optimization.
+Omit `--local-ground` to apply supply symbols only. These flags can also be used with `--model`, but the symbols are applied after model optimization.
 
 On the reference-inspired fixture, rule-mode output contained two VDD and two ground symbols, and passed both IR and SVG on all six nets with no report warnings. This is one example, not a benchmark for all circuits. Supply ports, sideways/downward pins, crowded layouts, and some multiple-rail cases can retain original rails; broader visual and electrical testing is still needed.

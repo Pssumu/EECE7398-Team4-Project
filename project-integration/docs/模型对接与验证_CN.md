@@ -18,11 +18,10 @@
 
 ## 本机运行
 
-在仓库根目录的 `project/` 中安装依赖，准备 Claude Code 并使用个人账户登录：
+在仓库根目录的 `project-integration/` 中安装依赖，准备 Claude Code 并使用个人账户登录：
 
 ```bash
 python -m pip install -r requirements.txt
-python -m pip install -r ../members/Yeyaohui11/routing-schemdraw/requirements-integration.txt
 python scripts/claude_account.py login
 python scripts/delivery/deliver_schematic.py tests/data/netlist_ir/samples/ag-1605.spi --out /tmp/schematic-model-result
 ```

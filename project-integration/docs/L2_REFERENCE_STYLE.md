@@ -19,7 +19,7 @@ The current renderer still uses long power/ground rails, existing symbol styles 
 
 ## Reproduce
 
-From either `project/` or `project-integration/`, install its documented dependencies and run:
+From `project-integration/`, install its documented dependencies and run:
 
 ```sh
 python -m pytest tests/test_l2_reference_style.py tests/test_l2_feedback.py

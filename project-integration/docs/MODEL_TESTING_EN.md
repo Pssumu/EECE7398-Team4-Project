@@ -17,7 +17,7 @@ pulling the latest `main`:
 git status --short --branch
 git pull --ff-only origin main
 git log -1 --oneline
-cd project
+cd project-integration
 python -m venv .venv
 ```
 
@@ -34,11 +34,10 @@ source .venv/bin/activate
 .\.venv\Scripts\Activate.ps1
 ```
 
-From `project/`, install the shared requirements, Schemdraw integration requirements, and pytest:
+From `project-integration/`, install the project requirements and pytest:
 
 ```bash
 python -m pip install -r requirements.txt
-python -m pip install -r ../members/Yeyaohui11/routing-schemdraw/requirements-integration.txt
 python -m pip install pytest
 python -m pytest tests
 ```
@@ -65,18 +64,18 @@ commands below. Do not put account credentials in the repository or in test repo
 
 Live requests send circuit details and generated images to the model and can consume account usage.
 Only test circuits that may be sent to the service. The client caches prompts and replies under
-`project/runs/llm_cache/` and logs usage in `project/runs/llm_usage.jsonl`; these local files can
+`project-integration/results/runs/llm_cache/` and logs usage in `project-integration/results/runs/llm_usage.jsonl`; these local files can
 contain circuit information. A fresh checkout normally has no model cache.
 
 ## 3. Run a real single-circuit test
 
-From `project/`, run the following without `--model-offline`. The output directory must not exist or
+From `project-integration/`, run the following without `--model-offline`. The output directory must not exist or
 must be empty; choose a new name for each run. The longer per-request timeout is useful for a first
 test; the normal default is 45 seconds.
 
 ```bash
 python scripts/delivery/deliver_schematic.py tests/data/netlist_ir/samples/ag-1605.spi \
-  --out ../model-smoke-test --model --model-timeout 120
+  --out results/runs/test_model-smoke --model --model-timeout 120
 ```
 
 On Windows PowerShell, put the command on one line, or replace the line-continuation backslash with a
@@ -86,8 +85,8 @@ or a generated picture alone does not prove the live model succeeded.
 Inspect the actual result:
 
 ```bash
-python -m json.tool ../model-smoke-test/delivery.json
-python -m json.tool ../model-smoke-test/stages/index.json
+python -m json.tool results/runs/test_model-smoke/delivery.json
+python -m json.tool results/runs/test_model-smoke/stages/index.json
 ```
 
 - `optimization_mode: "model"` means model mode was requested, not that it completed successfully.
@@ -114,12 +113,12 @@ Font availability and SVG viewers can still affect the appearance; review the ac
 
 ## 4. Compare the baseline, rules, and model
 
-Use separate new output directories and the same input. From `project/`:
+Use separate new output directories and the same input. From `project-integration/`:
 
 ```bash
-python scripts/delivery/deliver_schematic.py tests/data/netlist_ir/samples/ag-1605.spi --out ../run-baseline --no-optimize
-python scripts/delivery/deliver_schematic.py tests/data/netlist_ir/samples/ag-1605.spi --out ../run-rule --optimize
-python scripts/delivery/deliver_schematic.py tests/data/netlist_ir/samples/ag-1605.spi --out ../run-model --model --model-timeout 120
+python scripts/delivery/deliver_schematic.py tests/data/netlist_ir/samples/ag-1605.spi --out results/runs/test_baseline --no-optimize
+python scripts/delivery/deliver_schematic.py tests/data/netlist_ir/samples/ag-1605.spi --out results/runs/test_rule --optimize
+python scripts/delivery/deliver_schematic.py tests/data/netlist_ir/samples/ag-1605.spi --out results/runs/test_model --model --model-timeout 120
 ```
 
 Compare delivery origins, IR/SVG reports, stage logs and drawings. In particular, check crossings,

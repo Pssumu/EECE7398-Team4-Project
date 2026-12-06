@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.1",
+  "name": "shared_fixture",
+  "devices": [
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "P": "VDD",
+        "N": "OUT"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "M1",
+      "type": "nmos",
+      "pins": {
+        "D": "OUT",
+        "G": "IN",
+        "S": "0",
+        "B": "0"
+      },
+      "params": {},
+      "model": "nmos"
+    }
+  ],
+  "ports": [
+    "IN",
+    "OUT"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "0"
+  ],
+  "source_file": null,
+  "hierarchy": []
+}
