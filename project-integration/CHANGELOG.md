@@ -24,6 +24,12 @@ Entry template:
 
 ## Log
 
+### 2026-12-06 · Zhaoting Zhou: local-path fixes
+- Claude L1 sessions (`results/runs/*/<id>_session.json` and the cache) are now stored with this checkout's path written as `<repo>`; the 53 Windows paths of one machine in Alessio's `results/runs/l1_claude_proto20/` sessions were rewritten the same way (`<repo>/project-integration/results/runs/...`, where the pictures are now). Only path strings changed.
+- `scripts/pipeline/diff_parsers.py --out` is now relative to the current directory (it was joined to the project folder, so a relative path wrote into `project-integration/`); the default is unchanged.
+- `scripts/reports/make_repo_bundle.py` parses its arguments: `--help` printed nothing and copied the project into a folder named `--help`; a relative OUT_DIR is resolved from the current directory.
+- Files: `agents/l1/claude_agent.py`, `scripts/pipeline/diff_parsers.py`, `scripts/reports/make_repo_bundle.py`, `tests/test_local_paths.py`, `results/runs/l1_claude_proto20/*_session.json`. Tests: 563 passed.
+
 ### 2026-12-05 · Yaohui Ye: make project-integration self-contained
 - Copy team acceptance fixtures, the historical parser+IR and draft verifier+IR/schema into local `tests/data/team_fixtures/` and `legacy/`, with original commit/hash provenance. Adapt tests, the fixture builder and parser comparison to local files; the historical parser hash is checked without Git.
 - Include all local runtime code and baselines in the project bundle, use an in-project default output, add standalone no-sibling regression checks, and document changes/dependency boundaries in `docs/项目整合修改记录_CN.md`. Independent full-copy tests: 559 passed with four non-formal MOS-body warnings; the later parser/IR tamper check also passed.

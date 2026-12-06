@@ -141,13 +141,15 @@ EXPLAIN = {
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="docs/change_logs/2026-12-03_my_tasks/parser_diff")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="output stem (writes .json and .md); relative to the current directory. "
+                         "Default: docs/change_logs/2026-12-03_my_tasks/parser_diff in this project")
     a = ap.parse_args(argv)
     paths = sorted(p for d in DATASETS for p in (ROOT / d).glob("*.sp"))
     version = original_version()                # refuse a changed snapshot before executing it
     olds = original_netlists(paths)
     rows = [compare(p, olds[str(p)]) for p in paths]
-    out = ROOT / a.out
+    out = (ROOT / "docs/change_logs/2026-12-03_my_tasks/parser_diff") if a.out is None else a.out.resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.with_suffix(".json").write_text(json.dumps({"old_parser": version, "circuits": rows}, indent=1))
     kinds = Counter(d["kind"] for r in rows for d in r["diffs"])

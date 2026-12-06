@@ -41,6 +41,17 @@ TOOLS = ("look", "picture", "try_edits", "keep", "revert", "netlist", "finish")
 VERSION = 3                                  # bump when the tools or the recipe change (invalidates the cache); 3: stage 4 hints, shorts first, crowding in look
 
 
+def portable(obj):
+    """The session with this checkout's absolute path written as <repo> (the git repository root), so saved
+    sessions and the cache do not carry one machine's local paths. Only the stored copy changes: the live
+    session keeps absolute picture paths, which Claude needs to open them."""
+    text = json.dumps(obj, default=str)
+    repo = str(ROOT.parent)
+    for variant in dict.fromkeys((repo, repo.replace("\\", "/"))):
+        text = text.replace(json.dumps(variant)[1:-1], "<repo>")
+    return json.loads(text)
+
+
 def prompt(cid: str, max_tries: int) -> str:
     return (f"Improve the drawing of circuit {cid}. You have {max_tries} tries. "
             "Start with look and picture; end with finish.")
@@ -75,7 +86,8 @@ class ClaudeL1:
             hit.rename(hit.with_name(f"l1agent_{k}_{int(time.time())}.old.json"))   # kept: it was paid for
             rec = None
         if rec is not None:
-            (out_dir / f"{cid}_session.json").write_text(json.dumps(rec["session"], indent=1), encoding="utf-8")
+            (out_dir / f"{cid}_session.json").write_text(json.dumps(portable(rec["session"]), indent=1),
+                                                         encoding="utf-8")
             return {"chain": rec["session"]["current"]["chain"], "finished": rec["session"]["finished"],
                     "meta": rec["meta"], "cached": True, "key": k}
         if self.offline:
@@ -123,9 +135,10 @@ class ClaudeL1:
                                 **{x: meta[x] for x in meta if x != "result"}}) + "\n")
         if not session.exists():
             raise LLMError(f"{cid}: the tool server never started (no session file); claude said: {meta['result'][:500]}")
-        sess = json.loads(session.read_text(encoding="utf-8"))
+        sess = portable(json.loads(session.read_text(encoding="utf-8")))
         if not sess["events"]:
             raise LLMError(f"{cid}: Claude called no tool; it said: {meta['result'][:500]}")
+        session.write_text(json.dumps(sess, indent=1), encoding="utf-8")
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         hit.write_text(json.dumps({"key": k, "circuit": cid, "system": SYSTEM, "prompt": prompt(cid, self.max_tries),
                                    "meta": meta, "session": sess}, indent=1, default=str), encoding="utf-8")
