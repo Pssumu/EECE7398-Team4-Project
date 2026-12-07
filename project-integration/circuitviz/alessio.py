@@ -86,6 +86,7 @@ def _orientation(actual, templates, ident):
 
 
 MOS_SCALE = 2.0     # Schemdraw AnalogNFet/PFet: 3.33 grid tall between pins 4 grid apart
+BJT_SCALE = 2.0     # Schemdraw BjtNpn/Pnp: 2.79 grid tall between pins 4 grid apart, base 1.5 of 3
 
 
 def _symbol(drawing, device, placement):
@@ -144,17 +145,17 @@ def _symbol(drawing, device, placement):
         template = {'C': (0, 1 if kind == DeviceType.NPN else -1),
                     'E': (0, -1 if kind == DeviceType.NPN else 1), 'B': (-1, 0)}
     reversed_, angle = _orientation(terminal_dirs, template, device.id)
-    # Scaled to fill the 4-grid pin span (1.67 grid tall unscaled), so the arrow is visible.
-    symbol = cls(bulk=draw_body, offset_gate=False).scale(MOS_SCALE) if mos else cls()
-    if mos:     # Schemdraw's scale() leaves arrowheads at their unscaled size
-        for seg in list(symbol.segments):
-            if getattr(seg, 'arrow', None):
-                seg.arrowwidth *= MOS_SCALE
-                seg.arrowlength *= MOS_SCALE
-                if draw_body:
-                    # The PMOS body arrow points at the bulk anchor and Schemdraw shortens the line
-                    # under its head, so the body lead would touch only the tip (pin_detached).
-                    symbol.segments.append(Segment(list(seg.path)))
+    # Scaled to fill the 4-grid pin span (MOS 1.67, BJT 1.39 grid tall unscaled), so the arrow is visible.
+    k = MOS_SCALE if mos else BJT_SCALE
+    symbol = (cls(bulk=draw_body, offset_gate=False) if mos else cls()).scale(k)
+    for seg in list(symbol.segments):       # Schemdraw's scale() leaves arrowheads at their unscaled size
+        if getattr(seg, 'arrow', None):
+            seg.arrowwidth *= k
+            seg.arrowlength *= k
+            if draw_body:
+                # The PMOS body arrow points at the bulk anchor and Schemdraw shortens the line
+                # under its head, so the body lead would touch only the tip (pin_detached).
+                symbol.segments.append(Segment(list(seg.path)))
     symbol = symbol.anchor('center').at(centre).theta(angle)
     if reversed_:
         symbol = symbol.reverse()

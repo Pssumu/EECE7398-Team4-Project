@@ -80,8 +80,18 @@ def test_obstructed_ground_falls_back_to_rail(example):
     _, n, _, layout = example
     candidate, points = local_ground_candidate(n, layout)
     assert candidate is not None
-    _, x, y = next(iter(points))
-    layout.wires.append(Wire('Vin', [(x-2, y+1), (x+2, y+1)]))
+    rail_y = next(r.y for r in layout.rails if r.net == '0')
+    assert all(y != rail_y for _, _, y in points)              # right under the pins
+    # A wire just under the pins: the symbols go where the ground wires reach the rail instead.
+    for _, x, y in points:
+        layout.wires.append(Wire('Vin', [(x-2, y+1), (x+2, y+1)]))
+    tapped, taps = local_ground_candidate(n, layout)
+    assert tapped is not None and taps and all(y == rail_y for _, _, y in taps)
+    assert not any(r.net == '0' for r in tapped.rails)
+    assert any(w.net == '0' for w in tapped.wires)             # the routed ground wires stay
+    # Under the rail too: the rail is kept.
+    for _, x, y in taps:
+        layout.wires.append(Wire('Vin', [(x-2, y+1), (x+2, y+1)]))
     blocked, points = local_ground_candidate(n, layout)
     assert blocked is None and not points
     assert any(r.net == '0' for r in layout.rails)

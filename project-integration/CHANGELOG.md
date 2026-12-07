@@ -25,6 +25,20 @@ Entry template:
 ## Log
 
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- Every ground as a symbol: when the symbols do not fit right under the pins (side-facing pins such as
+  BJT bases, or another net's wire just below a pin), `local_ground_candidate` now puts them where the
+  ground wires reach the rail: the rail goes, the routed wires stay, so nothing new crosses. The rail
+  stays only if neither fits. proto20 rule mode: 20/20 circuits without a ground rail (16 under the
+  pins, 4 at the rail taps), delivery and scores unchanged.
+- BJT symbols scaled 2x with their arrowheads (`BJT_SCALE`), like the MOS: the emitter arrow was too
+  small to see. 602 tests pass.
+- Tests: an obstructed ground now goes to the rail taps, and keeps the rail only when those are
+  blocked too; `test_no_unverified_baseline_is_delivered` runs with `--no-local-ground` (ground
+  symbols render through `formal_svg`, not the broken renderer that test installs).
+- Files: `circuitviz/local_ground.py`, `circuitviz/alessio.py`, `tests/test_local_ground.py`,
+  `tests/test_model_delivery.py`, `docs/LOCAL_GROUND_SYMBOLS.md`, `CHANGELOG.md`
+
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
 - Textbook ground symbols, on by default. `--local-ground` (Yaohui's post-L2 conversion of the ground
   rail into symbols under each ground pin) is now the default (`--no-local-ground` turns it off) and
   also converts a single ground pin. With one ground net (role hint `ground`) the symbol has no text:

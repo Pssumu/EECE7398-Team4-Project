@@ -119,7 +119,8 @@ def test_no_unverified_baseline_is_delivered(monkeypatch,tmp_path):
 
     monkeypatch.setattr(deliver_schematic,'SchemdrawEnv',BrokenRenderer)
     out=tmp_path/'delivery'
-    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model-offline'])==1
+    # --no-local-ground: ground symbols render through formal_svg, not this broken renderer
+    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model-offline','--no-local-ground'])==1
     manifest=json.loads((out/'delivery.json').read_text())
     assert manifest['delivered_from']=='none' and not (out/'drawing.svg').exists()
     assert json.loads((out/'stages/baseline.verification.json').read_text())['svg_status']!='pass'
