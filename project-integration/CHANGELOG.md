@@ -25,6 +25,13 @@ Entry template:
 ## Log
 
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- Team summary of the L2 rules and what changed, in Chinese and English: how L2 uses the rules,
+  the current rule table with the R6/R13/R14 overrides, the rule-level changes of L2 v1 (PRs #6-#10)
+  with the test-set results, the drawing changes of PR #11 with dev 189 and random10 results, and
+  open questions. Documentation only; no code or rule file changed.
+- Files: `docs/L2_RULES_CN.md`, `docs/L2_RULES_EN.md`
+
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
 - Short supply rails at delivery (`circuitviz/rail_trim.py`, `deliver_schematic.py --short-rails`,
   default on): each rail reaches its outermost contacts plus 1 grid (one contact: a short bar, as
   Razavi draws V_DD), lengthened step by step while it would leave more names touching something
