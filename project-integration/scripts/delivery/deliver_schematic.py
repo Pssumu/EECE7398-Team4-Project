@@ -40,6 +40,8 @@ def main(argv=None):
                    help='Model mode only: the pairwise vision judge breaks L2 ties (no rubric gain, nothing lost)')
     p.add_argument('--judge-max',type=int,default=10,
                    help='Most judge comparisons per circuit, two model calls each (default 10)')
+    p.add_argument('--judge-keep',type=Path,default=None,
+                   help='Save the judge\'s pictures (NN_a.png candidate, NN_b.png current) and verdicts here')
     p.add_argument('--recover-congestion',action='store_true',
                    help='Opt in to wider placement and net-label fallback after normal delivery fails')
     p.add_argument('--local-ground',action='store_true',
@@ -53,8 +55,10 @@ def main(argv=None):
     use_model=not (a.optimize or a.no_optimize)
     if (a.model_offline or a.model_name) and not use_model:
         p.error('--model-offline and --model-name require model mode')
-    if a.judge and not use_model:
+    if (a.judge or a.judge_keep) and not use_model:
         p.error('--judge requires model mode')
+    if a.judge_keep and not a.judge:
+        p.error('--judge-keep requires --judge')
     if min(a.model_attempts,a.model_timeout,a.l1_iters,a.l2_rounds,a.judge_max)<1:
         p.error('--model-attempts, --model-timeout, --l1-iters, --l2-rounds and --judge-max must be positive')
     if a.out.exists() and (not a.out.is_dir() or any(a.out.iterdir())):
@@ -91,8 +95,15 @@ def main(argv=None):
             if a.judge:
                 from agents.judge.pairwise import PairwiseJudge
                 # each picture under its own name in the run folder (not current.png)
-                draw=lambda n, layout, path: model_image(env,n,layout,work,Path(path).stem)
-                judge=DeliveryJudge(PairwiseJudge(llm=retry,render=draw),max_comparisons=a.judge_max)
+                def draw(n, layout, path):
+                    png=model_image(env,n,layout,work,Path(path).stem)
+                    if a.judge_keep:
+                        a.judge_keep.mkdir(parents=True,exist_ok=True)
+                        shutil.copyfile(png,a.judge_keep/f'{judge.comparisons:02d}_{Path(path).stem}.png')
+                    return png
+                # no retries for the judge: at most two requests per comparison (decision D4)
+                judge=DeliveryJudge(PairwiseJudge(llm=RetryingModel(llm,attempts=1),render=draw),
+                                    max_comparisons=a.judge_max)
                 options.update(l2_judge=judge)
         if not a.no_optimize:
             options.update(l1_log=str(work/'l1.jsonl'),l2_log=str(work/'l2.jsonl'))
@@ -210,6 +221,7 @@ def main(argv=None):
                                    'l2_stop':l2.stop if l2 else None,
                                    'calls':dict(llm.stats),'request_failures':retry.failures,
                                    'judge':judge.stats() if judge else None,
+                                   'judge_verdicts':judge.verdicts if judge else None,
                                    'failed_stage':result.pipeline.failed_stage,
                                    'blocked_stage':result.pipeline.blocked_stage,
                                    'fallback_reason':result.pipeline.agent_failure}

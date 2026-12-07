@@ -90,6 +90,35 @@ def _symbol_art(n, layout, placement, group):
 
 
 PORT_REACH = 1.0      # grid units: acceptance/svg.py, a port's text within 1 grid of its anchor
+PORT_MARGIN = 0.02    # kept inside the limit (the acceptance samples the box edge in 32 steps)
+_INK = {}
+
+
+def _ink_offsets(value, grid, font_size=0.7):
+    """The glyph ink box of a text written by _text at centre (0, 0), in grid units, measured as the
+    SVG acceptance measures it (acceptance/svg.py _text_box: DejaVu Sans, matplotlib TextPath at the
+    SVG's font size font_size * grid, text-anchor middle, the baseline _text uses). Measured at the
+    SVG's own size: matplotlib's advance width is not to scale at a font size below 1."""
+    key = (value, grid, font_size)
+    if key not in _INK:
+        from matplotlib import font_manager
+        from matplotlib.textpath import TextPath, TextToPath
+        from acceptance.svg import font_info
+        fs = font_size * grid
+        prop = font_manager.FontProperties(fname=font_info()['_path'], size=fs)
+        ink = TextPath((0, 0), value, size=fs, prop=prop).get_extents()
+        adv = TextToPath().get_text_width_height_descent(value, prop, ismath=False)[0]
+        base = font_size * 0.28 * grid
+        _INK[key] = tuple(v / grid for v in (ink.x0 - adv / 2, base - ink.y1, ink.x1 - adv / 2, base - ink.y0))
+    return _INK[key]
+
+
+def port_text_fits(value, box, x, y, grid=10):
+    """Would the port text placed in `box` (drawn at the box centre) pass label_detached?"""
+    from circuitviz.quality import _point_dist
+    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    e = _ink_offsets(value, grid)
+    return _point_dist((cx + e[0], cy + e[1], cx + e[2], cy + e[3]), x, y) <= PORT_REACH - PORT_MARGIN
 
 
 def render_svg(n, layout, path, *, ground_symbols=frozenset(), supply_symbols=frozenset()):
@@ -104,8 +133,8 @@ def render_svg(n, layout, path, *, ground_symbols=frozenset(), supply_symbols=fr
     conflicts = _junction_conflicts(n, layout, points)
     if conflicts:
         raise ValueError(f'junction would visually connect different nets: {conflicts}')
-    # a port's text within 1 grid of its circle, as the acceptance requires (label_detached)
-    texts, clashes = labels(n, layout, port_reach=PORT_REACH)
+    # a port's text within 1 grid of its circle, measured as the acceptance measures it (label_detached)
+    texts, clashes = labels(n, layout, port_fits=lambda v, b, x, y: port_text_fits(v, b, x, y, layout.grid))
     if any(any('leader' in hit for hit in findings) for _, findings in clashes):
         raise ValueError('cannot render an unambiguous net-label leader')
     grouped_text = defaultdict(list)

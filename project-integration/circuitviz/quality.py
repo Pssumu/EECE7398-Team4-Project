@@ -55,11 +55,11 @@ def _point_dist(box, x, y):
     return (max(x0 - x, 0, x - x1) ** 2 + max(y0 - y, 0, y - y1) ** 2) ** .5
 
 
-def labels(n, layout, *, port_reach=None):
+def labels(n, layout, *, port_fits=None):
     """Place labels and report text or net-label leader collisions.
-    port_reach: if given, a port's text only takes spots within this distance (grid units) of its
-    circle, even when every such spot clashes: the formal SVG acceptance rejects a port text more
-    than 1 grid from its anchor (label_detached), and the formal renderer passes 1."""
+    port_fits(text, box, x, y): if given, a port's text only takes the spots it accepts, even when
+    every such spot clashes. The formal renderer passes the SVG acceptance's own test (the glyph ink
+    box within 1 grid of the port's circle, else label_detached)."""
     obs = obstacles(n, layout)
     from circuitviz.alessio import _junctions
     for x,y in _junctions(n, layout):
@@ -74,8 +74,8 @@ def labels(n, layout, *, port_reach=None):
     for p in sorted(layout.ports,key=lambda p:(p.net,p.x,p.y)):
         w,h = _text_size(p.net)
         spots=[b for extra in (0, .5, 1, 2, 3) for b in _around_point(p.x,p.y,w,h,PORT_GAP+extra,PORT_ORDER[p.side])]
-        if port_reach is not None:
-            spots=[b for b in spots if _point_dist(b,p.x,p.y)<=port_reach]
+        if port_fits is not None:
+            spots=[b for b in spots if port_fits(p.net,b,p.x,p.y)] or spots
         requests.append(('port',p.net,p.net,spots,None))
     for lb in sorted(layout.labels,key=lambda p:(p.net,p.x,p.y)):
         w,h=_text_size(lb.net)

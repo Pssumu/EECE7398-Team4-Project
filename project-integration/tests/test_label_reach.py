@@ -13,10 +13,18 @@ from agents.graph import analyze
 from agents.place.initial import place
 from agents.spice import read_spice
 from agents.ye_render import SchemdrawEnv
-from circuitviz.formal_svg import PORT_REACH
+from circuitviz.formal_svg import port_text_fits
 from circuitviz.quality import _point_dist, labels
 
 SOURCE = Path(__file__).resolve().parent / 'data/netlist_ir/samples/ag-1605.spi'
+
+
+def _errors(o):
+    if isinstance(o, dict):
+        return ([o] if 'kind' in o and 'message' in o else []) + [e for v in o.values() for e in _errors(v)]
+    if isinstance(o, list):
+        return [e for v in o for e in _errors(v)]
+    return []
 
 
 def _far_ports(texts, layout, reach=1.0):
@@ -24,14 +32,40 @@ def _far_ports(texts, layout, reach=1.0):
             and min(_point_dist(t.box, p.x, p.y) for p in layout.ports if p.net == t.owner) > reach]
 
 
-def test_formal_port_text_stays_within_one_grid():
-    """ag-142's baseline: the free placement pushes VOUT2's text more than 1 grid away (rejected as
-    label_detached); with the formal renderer's reach every port text stays within 1 grid."""
+def test_formal_port_text_stays_within_one_grid(tmp_path):
+    """ag-142's baseline: the free placement pushes VOUT2's text more than 1 grid away; the formal
+    renderer only takes spots whose measured ink box is within 1 grid, and its SVG passes the
+    acceptance's label_detached check."""
+    from acceptance.convert import verify_layout
+    from netlist_ir import parse_file
+    from netlist_ir.adapter import to_netlist
     index, rec = next((i, r) for i, r in subsets.circuits(None) if r['id'] == 'ag-142')
     n = read_spice(index.parent / rec['spice'])
-    layout = SchemdrawEnv(formal_svg=True).route(n, place(n, analyze(n)))
+    env = SchemdrawEnv(formal_svg=True)
+    layout = env.route(n, place(n, analyze(n)))
     assert _far_ports(labels(n, layout)[0], layout) == ['VOUT2']
-    assert PORT_REACH == 1.0 and _far_ports(labels(n, layout, port_reach=PORT_REACH)[0], layout) == []
+    placed = labels(n, layout, port_fits=port_text_fits)[0]
+    assert all(any(port_text_fits(t.owner, t.box, p.x, p.y) for p in layout.ports if p.net == t.owner)
+               for t in placed if t.kind == 'port')
+    from agents.export import merge_overlaps
+    svg = tmp_path / 'b.svg'
+    exported, _ = merge_overlaps(layout)
+    env.render(n, exported, str(svg))
+    truth = parse_file(index.parent / rec['spice'])
+    rep = verify_layout(truth, exported, svg=svg.read_text(encoding='utf-8'), n=to_netlist(truth))
+    kinds = {e['kind'] for e in _errors(rep)}
+    assert 'label_detached' not in kinds
+
+
+def test_ink_box_decides_not_the_estimated_box():
+    """Codex review: an estimated box 0.95 grid left of the port can put the ink beyond 1 grid
+    (the estimate is wider than the glyphs, which are centred in it); such a spot is refused."""
+    from circuitviz.quality import _text_size
+    w, h = _text_size('VIN2')
+    box = (-0.95 - w, -h / 2, -0.95, h / 2)
+    assert abs(_point_dist(box, 0, 0) - 0.95) < 1e-9 and not port_text_fits('VIN2', box, 0, 0)
+    near = (-0.45 - w, -h / 2, -0.45, h / 2)
+    assert port_text_fits('VIN2', near, 0, 0)
 
 
 def _deliver_with_fake_recovery(monkeypatch, tmp_path, refuse):
