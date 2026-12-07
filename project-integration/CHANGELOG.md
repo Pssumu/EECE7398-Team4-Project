@@ -24,6 +24,78 @@ Entry template:
 
 ## Log
 
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- Step 6.3 of the L2 rule learning, the paired comparison: `scripts/datasets/rule_pair_compare.py` draws the comparable
+  pilot circuits through the formal rule-mode delivery (`deliver_schematic.py --optimize`, net-label recovery only if
+  ordinary delivery fails) and pairs each drawing with its original figure under `datasets/rule_pool/pairs/` (local
+  only, `.gitignore`). Observations in `datasets/rule_pool/induction/pairs.csv`: 12 comparable circuits; N2 already
+  holds (2/2), N1 has too little evidence (1 of 2); the larger gaps are pair symmetry and crossings (not seen by the
+  rubric), unrecognised port roles (R3 not applicable on ag-569), an IB-named current output drawn as a bias dot, and
+  the label-recovery path dropping L2 edits. Mixer LO ports are filled dots in Razavi RF (ag-505, 511, 518, 596), as
+  clocks, so R14's L2 style keeps LO with clocks. No code under `agents/` changed.
+- Files: `scripts/datasets/rule_pair_compare.py`, `datasets/rule_pool/induction/pairs.csv`, `.gitignore`,
+  `docs/L2_RULES_DISCUSSION_CN.md`
+
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- Rule draft revised after the Codex review (run `20261206-200253-…-7f76e6`): observations re-judged (R8, R11,
+  R14, R15), R9 split into R9 / R9G, R14L2 and N5 recorded, N1 narrowed to adjacent transistor stages (14/14 -> 5/5);
+  `scripts/datasets/rule_induction_summary.py` now refuses duplicate, missing or unknown rows.
+- L2-only check registry (`agents/rubric/l2_rules.py`: `l2_checks`, `L2_CHECK_OVERRIDES`, `L2_CHECK_ADDITIONS`): the L2
+  score runs the shared `CHECKS` with L2 overrides, plus L2-only checks the L2 rule file lists. `CHECKS`, `rubric.yaml`
+  and Level 1 are unchanged (`checks.py`: R14 split into `port_style_check` + `PORT_STYLE`, and `score_all` takes an
+  optional registry; default behaviour identical).
+- R14 in L2 = Razavi house style, decided by Zhaoting: bias inputs **and clocks** as filled dots (Razavi draws clocks
+  filled: rule pool ag-563, ag-569, ag-577). `l2_r14_port_styles` and `RuleRefiner._r14` share `L2_PORT_STYLE`;
+  the R14 text is in `l2_rules.yaml`. Changes the L2 prompts' R14 line (model cache misses on replay).
+- Reports: `l2_rubric` (the score the L2 gate uses) beside `rubric` in `agents/delivery.py` stage metrics and
+  candidates, `scripts/pipeline/check_l1.py` (+ `l2_rubric_mean`, `l2_l2rubric_not_lower`) and `check_l1_claude.py`.
+- Tests: 3 new in `tests/test_l2_rules.py` (L2 R14 vs shared R14, registry additions counted only when listed,
+  `_r14` and the rule loop fill a clock port).
+- Files: `agents/rubric/{checks.py,l2_rules.py,l2_rules.yaml}`, `agents/loop/rule_agents.py`, `agents/delivery.py`,
+  `scripts/pipeline/{check_l1.py,check_l1_claude.py}`, `scripts/datasets/rule_induction_summary.py`,
+  `datasets/rule_pool/induction/`, `tests/test_l2_rules.py`, `docs/L2_RULES_DISCUSSION_CN.md`
+
+### 2026-12-06 · Zhaoting Zhou (with Claude Code)
+- Rule induction, step 3: `scripts/datasets/rule_pilot_select.py` picks 24 pilot figures from the rule pool only
+  (metadata, no figure opened; per-book quotas 5/5/5/5/4, tiers by largest remainder with every tier present,
+  new device families and pages at least 3 apart preferred, seed 20261206), in two batches of 12:
+  `datasets/rule_pool/pilot.csv`. Test: `tests/test_rule_pilot.py`.
+- Rule induction, step 4, both batches (24 figures, in a session that never opened a test figure):
+  `datasets/rule_pool/induction/{samples.csv,observations.csv,summary.md,rules_draft.md}`;
+  `scripts/datasets/rule_induction_summary.py` builds the comply/decidable summary. Draft only: no rule or
+  check changed yet.
+- Files: `scripts/datasets/{rule_pilot_select.py,rule_induction_summary.py}`, `datasets/rule_pool/pilot.csv`,
+  `datasets/rule_pool/induction/`, `tests/test_rule_pilot.py`, `docs/L2_RULES_DISCUSSION_CN.md`
+
+### 2026-12-06 · Zhaoting Zhou (with Claude Code)
+- Frozen split for learning L2 rules from the originals (professor's requirement, `docs/DEVELOPMENT_PLAN.md`):
+  `datasets/subsets/l2_rule_split.json`. `verified93` + `razavi_cmos96` (189, proto20 inside) become the
+  **development set** for all work on rules and the project (folders not renamed); the final **test set** is 56
+  new held-out AnalogGenie textbook circuits (each figure checked against its netlist by hand); 401 more figures
+  form the **rule pool**. Built by `scripts/datasets/rule_pool_audit.py`, `rule_pool_fetch.py`,
+  `rule_split_queue.py`, `rule_split_freeze.py`; working files in `datasets/rule_pool/`.
+- `agents/llm/split_guard.py`: `ClaudeCLI.ask` refuses any prompt, system prompt or image name that names a test
+  circuit (ag-N / ag_N), before the cache lookup.
+- Textbook screenshots (`datasets/rule_pool/figures/`) and raw source caches (`datasets/sources/`) stay local
+  (`.gitignore`): redistribution not confirmed.
+- Files: `agents/llm/{split_guard.py,claude_cli.py}`, `scripts/datasets/rule_*.py`, `datasets/subsets/l2_rule_split.json`,
+  `datasets/rule_pool/{audit.csv,summary.json,candidates.csv,test_queue.csv,checks/}`, `tests/test_l2_rule_split.py`,
+  `docs/{DEVELOPMENT_PLAN.md,L2_RULES_DISCUSSION_CN.md}`, `.gitignore`
+
+### 2026-12-06 · Zhaoting Zhou (with Claude Code)
+- L2 rule file: `agents/rubric/l2_rules.yaml` overrides or adds rubric entries by id for Level 2 only
+  (`agents/rubric/l2_rules.py`: `load_l2_rules`, `l2_score_all`; `TEAM4_L2_RULES=<path>` for experiments).
+  The L2 score (`loop.run` default), `RuleCritic`, and the critic/refiner/judge rule text and rule ids read
+  it; Level 1 keeps reading `rubric.yaml` alone. Pilot: Yaohui's R6/R13 wording (d218997) moved there,
+  weights unchanged, so the pilot itself leaves default scores and the R6/R13 prompt text unchanged. Discussion: `docs/L2_RULES_DISCUSSION_CN.md`.
+- `rubric.yaml`: header says what the code reads; R6/R13 back to their pre-d218997 wording; R15 text now
+  states rule B + M1.
+- Fix: `RuleRefiner._r15` used "body on a rail?" and hid bodies that the R15 check and acceptance want drawn
+  when there are several ground (or supply) nets; it now uses `body_shown()`.
+- Note: the R15 text change alters L2 prompts, so old `--model-offline` caches miss at L2.
+- Files: `agents/rubric/{l2_rules.py,l2_rules.yaml,rubric.yaml}`, `agents/loop/{loop.py,rule_agents.py}`,
+  `agents/critic/vision_critic.py`, `tests/test_l2_rules.py`, `docs/L2_RULES_DISCUSSION_CN.md`
+
 ### 2026-12-05 · Yaohui Ye: make project-integration self-contained
 - Copy team acceptance fixtures, the historical parser+IR and draft verifier+IR/schema into local `tests/data/team_fixtures/` and `legacy/`, with original commit/hash provenance. Adapt tests, the fixture builder and parser comparison to local files; the historical parser hash is checked without Git.
 - Include all local runtime code and baselines in the project bundle, use an in-project default output, add standalone no-sibling regression checks, and document changes/dependency boundaries in `docs/项目整合修改记录_CN.md`. Independent full-copy tests: 559 passed with four non-formal MOS-body warnings; the later parser/IR tamper check also passed.

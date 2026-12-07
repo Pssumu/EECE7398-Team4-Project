@@ -1,0 +1,4591 @@
+{
+ "name": "l2_rule_split",
+ "frozen": "2026-12-06",
+ "purpose": "learning L2 rules from the original textbook figures (professor's requirement, 2026-12-02)",
+ "roles": {
+  "development": "verified93 + razavi_cmos96 (proto20 is a subset): regression and tuning while the rules and the project change; already seen, never a test",
+  "test": "held out and frozen: final evaluation only; agents/llm/split_guard.py refuses these ids in any model prompt",
+  "rule_pool": "unseen AnalogGenie textbook figures the rules are induced from (figures only, any site verdict but 'unclear')"
+ },
+ "sources": {
+  "netlists_and_figures": "https://raw.githubusercontent.com/xz-group/AnalogGenie/efc25358939c6bedd247f28d3df61066964f3a90",
+  "site_verdicts": "https://analog-canvas.tokenzhang.com/api/gallery/sources/analoggenie/comparisons",
+  "audit": "scripts/datasets/rule_pool_audit.py",
+  "fetch": "scripts/datasets/rule_pool_fetch.py",
+  "queue": "scripts/datasets/rule_split_queue.py",
+  "freeze": "scripts/datasets/rule_split_freeze.py"
+ },
+ "selection": "unused AnalogGenie #1-1044 (books), not graph-isomorphic to a development circuit or to another pool circuit, 2+ MOS, 1-40 devices; test: site verdict 'match' or 'notation' (Source as port / Naming / Optional part), fully SPICE-compatible, original figure vs netlist checked by hand; per-book quotas proportional to the pool; Camenzind (LTspice screenshots) and source-as-resistor circuits left out",
+ "counts": {
+  "development": 189,
+  "proto20": 20,
+  "test": 56,
+  "rule_pool": 401
+ },
+ "test_by_book": {
+  "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.": 9,
+  "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.": 11,
+  "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.": 5,
+  "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.": 18,
+  "Razavi, RF Microelectronics, 2nd ed.": 13
+ },
+ "test_by_tier": {
+  "hard": 4,
+  "easy": 40,
+  "medium": 12
+ },
+ "development": [
+  "ag-9",
+  "ag-14",
+  "ag-17",
+  "ag-20",
+  "ag-22",
+  "ag-35",
+  "ag-38",
+  "ag-48",
+  "ag-50",
+  "ag-52",
+  "ag-54",
+  "ag-57",
+  "ag-59",
+  "ag-61",
+  "ag-63",
+  "ag-65",
+  "ag-84",
+  "ag-86",
+  "ag-88",
+  "ag-90",
+  "ag-92",
+  "ag-94",
+  "ag-96",
+  "ag-120",
+  "ag-127",
+  "ag-140",
+  "ag-142",
+  "ag-144",
+  "ag-146",
+  "ag-148",
+  "ag-157",
+  "ag-166",
+  "ag-177",
+  "ag-178",
+  "ag-179",
+  "ag-180",
+  "ag-195",
+  "ag-199",
+  "ag-200",
+  "ag-201",
+  "ag-202",
+  "ag-203",
+  "ag-204",
+  "ag-205",
+  "ag-210",
+  "ag-211",
+  "ag-219",
+  "ag-220",
+  "ag-221",
+  "ag-230",
+  "ag-231",
+  "ag-232",
+  "ag-239",
+  "ag-240",
+  "ag-251",
+  "ag-254",
+  "ag-263",
+  "ag-264",
+  "ag-266",
+  "ag-274",
+  "ag-276",
+  "ag-277",
+  "ag-278",
+  "ag-280",
+  "ag-305",
+  "ag-309",
+  "ag-325",
+  "ag-326",
+  "ag-329",
+  "ag-333",
+  "ag-334",
+  "ag-344",
+  "ag-363",
+  "ag-364",
+  "ag-365",
+  "ag-368",
+  "ag-369",
+  "ag-370",
+  "ag-371",
+  "ag-375",
+  "ag-376",
+  "ag-379",
+  "ag-380",
+  "ag-381",
+  "ag-382",
+  "ag-383",
+  "ag-386",
+  "ag-388",
+  "ag-389",
+  "ag-391",
+  "ag-394",
+  "ag-404",
+  "ag-405",
+  "ag-407",
+  "ag-413",
+  "ag-442",
+  "ag-455",
+  "ag-482",
+  "ag-496",
+  "ag-498",
+  "ag-500",
+  "ag-506",
+  "ag-508",
+  "ag-533",
+  "ag-551",
+  "ag-568",
+  "ag-573",
+  "ag-575",
+  "ag-582",
+  "ag-586",
+  "ag-588",
+  "ag-600",
+  "ag-601",
+  "ag-640",
+  "ag-650",
+  "ag-677",
+  "ag-679",
+  "ag-698",
+  "ag-707",
+  "ag-708",
+  "ag-726",
+  "ag-728",
+  "ag-734",
+  "ag-736",
+  "ag-740",
+  "ag-749",
+  "ag-773",
+  "ag-777",
+  "ag-816",
+  "ag-821",
+  "ag-832",
+  "ag-852",
+  "ag-854",
+  "ag-856",
+  "ag-857",
+  "ag-858",
+  "ag-859",
+  "ag-867",
+  "ag-887",
+  "ag-909",
+  "ag-926",
+  "ag-927",
+  "ag-928",
+  "ag-929",
+  "ag-937",
+  "ag-943",
+  "ag-950",
+  "ag-959",
+  "ag-977",
+  "ag-978",
+  "ag-979",
+  "ag-980",
+  "ag-983",
+  "ag-984",
+  "ag-986",
+  "ag-988",
+  "ag-990",
+  "ag-991",
+  "ag-1006",
+  "ag-1008",
+  "ag-1015",
+  "ag-1024",
+  "ag-1028",
+  "ag-1030",
+  "ag-1031",
+  "ag-1037",
+  "ag-1038",
+  "ag-1039",
+  "ag-1041",
+  "ag-1046",
+  "ag-1051",
+  "ag-1053",
+  "ag-1055",
+  "ag-1071",
+  "ag-1072",
+  "ag-1075",
+  "ag-1077",
+  "ag-1079",
+  "ag-1080",
+  "ag-1093",
+  "ag-1098",
+  "ag-1108",
+  "ag-1120",
+  "ag-1121",
+  "ag-1132",
+  "ag-1133",
+  "ag-1150",
+  "ag-1170",
+  "i2n-1889"
+ ],
+ "proto20": [
+  "ag-59",
+  "ag-389",
+  "ag-394",
+  "ag-707",
+  "ag-120",
+  "ag-148",
+  "ag-749",
+  "ag-88",
+  "ag-1038",
+  "ag-376",
+  "ag-413",
+  "ag-500",
+  "ag-142",
+  "ag-329",
+  "ag-740",
+  "ag-364",
+  "ag-983",
+  "ag-1041",
+  "ag-734",
+  "ag-1006"
+ ],
+ "test": [
+  {
+   "id": "ag-1010",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "395",
+   "tier": "hard",
+   "devices": 20,
+   "family": "amplifier_basic",
+   "site_verdict": "notation",
+   "notation_category": "Optional part",
+   "check": "[medium] 16 MOS, 2 R and 2 Cc match the figure (folded-cascode with M13/M14 CMFB pair and M15/M16 load driving M10/M11 gates, both dashed Cc to that node); the only extra is the VCMREF battery written as port VCM1, and the dashed Cc are included in the netlist.",
+   "figure_sha256": "f2843a4ae297f74374dc54a678a4b5f220d1d1ddc69ffb2b91e2f980ebe6f0e3",
+   "netlist_sha256": "2115767bbc8b85986d2a91c0fd56e6435ba955fedef9b74152b325803e346f1a"
+  },
+  {
+   "id": "ag-993",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "355",
+   "tier": "hard",
+   "devices": 27,
+   "family": "opamp_ota",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 22 MOS, 3 R1, Cc to ground and CL match the figure including M18/M22 and M19/M21 buffer bodies (VDD/VSS); IBIAS feeding diode M4 is port IB1, the allowed source-as-port difference.",
+   "figure_sha256": "29760b852b4a6bc80c0647a89ce57b93bcdcdf58ca81d890ca64a9242f5983d5",
+   "netlist_sha256": "27090dabe6192e25d8da283ffeb3a2244c4f2fb885c94bd734905fc72d3fc8d2"
+  },
+  {
+   "id": "ag-954",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "215",
+   "tier": "easy",
+   "devices": 8,
+   "family": "amplifier_basic",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] 8 MOS match sub-figure (b): M1/M2 inputs, M3/M4 PMOS mirror, M6/M7 between the two tail nodes with gates vin+/vin-, two half-size M5 tails on VNBias1; the dashed VDD/2 load battery is external and iOUT is port IOUT1.",
+   "figure_sha256": "6fdad426a7d346f431c9a33091195a77c59a0026c16b4812e284e18c2e1fbaf6",
+   "netlist_sha256": "6457f557b08698edb1547b1785685b283384fdd2fabdc3fc3e509590c4536f17"
+  },
+  {
+   "id": "ag-1033",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "469",
+   "tier": "easy",
+   "devices": 7,
+   "family": "amplifier_basic",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] 6 MOS and CL match: M1/M3 inverter on vin+ whose output drives M5/M6 gates, M2/M4 on vin- with output vout, M6/M5 supplying the input-stage rails.",
+   "figure_sha256": "1589aa6244a0f8fe0a707e76f5c2eeedffbb9bf7b70322348de1bf1a673b8277",
+   "netlist_sha256": "f689106cdb1407dd5d3e7dc43246be950b08cfb4f27e55db3494967d36742b96"
+  },
+  {
+   "id": "ag-966",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "253",
+   "tier": "easy",
+   "devices": 6,
+   "family": "amplifier_basic",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] 6 MOS match: M1 input with parallel PMOS M2/M3 (gate VP1) at its drain, M4 (VP2)/M5 (VN2)/M6 (VN1) cascode output stack.",
+   "figure_sha256": "442be051ea855e4323ef77187537cdb220c634048fc70f8a60d071f0c170a488",
+   "netlist_sha256": "b227ffeac17364ed018b1b472b91fb7d7420bcc5c2c198b8c95a844765fe99bb"
+  },
+  {
+   "id": "ag-985",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "316",
+   "tier": "medium",
+   "devices": 13,
+   "family": "opamp_ota",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] 12 MOS and CL match: M1/M2 pair with diode loads M3/M4 mirrored to M8 and M6, M7 (VPB2)/M12 (VNB2) cascode output, M9/M10/M11 cascode mirror; input polarity only differs by name.",
+   "figure_sha256": "d327d318f93662ce694e9c87193a02352c71e50939baa16ead77d71e1254de7a",
+   "netlist_sha256": "e5b8a86813b1579b0b8447ead50ba1be0cd3d867ea4aabac18280834dccd7046"
+  },
+  {
+   "id": "ag-1018",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "409",
+   "tier": "medium",
+   "devices": 12,
+   "family": "opamp_ota",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] 11 MOS and Cc match: PMOS pair M1/M2 with M5 tail, PMOS folded cascodes M8/M9 on VBIAS into M3/M4 mirror, M6/M7 output, M10/M11 bias; Cc from vout to the M2-drain/M9-source node as in the netlist.",
+   "figure_sha256": "29097cf515437dd16dcd52b20b37204517a41f43ee2c27cdbc6cc84e090e65da",
+   "netlist_sha256": "6d92a207271f0d5ed1b452e1ee3f6c213599fb8092d6ddfaa890dd82895fb235"
+  },
+  {
+   "id": "ag-960",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "247",
+   "tier": "easy",
+   "devices": 6,
+   "family": "amplifier_basic",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] 2 MOS, R1, R2, RL and CL match: CMOS inverter with R2 feedback, R1 input, RL and CL from vout to ground.",
+   "figure_sha256": "495b7a901414b5b3adc6356742a9a4c4a7d1fb0d458b08fdc12ece4a3426cd2c",
+   "netlist_sha256": "d54b294f299939b019630e6d78a962762334eb5eea45b87bec349a6d632beade"
+  },
+  {
+   "id": "ag-942",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "155",
+   "tier": "easy",
+   "devices": 7,
+   "family": "current_mirror_bias",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] 6 MOS and R match the self-biased reference (M1 diode x1, M2 x4 with R to ground, M3/M4 PMOS mirror with M4 diode, M5/M6 outputs); the dashed M5-M6 drain link is shown as separate outputs IOUT1/IOUT2.",
+   "figure_sha256": "02b2c376555b99924c5b4967bcf37bad9896c02691d64b76a147c21f1e72fb10",
+   "netlist_sha256": "9503b7187b1a649aa989c8eb311cf7c9b5f392a6da4a3eceae237473f102038e"
+  },
+  {
+   "id": "ag-706",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "257",
+   "tier": "easy",
+   "devices": 4,
+   "family": "other",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] 2 MOS (PMOS load gate VB1, NMOS gate at input) plus series Rc-Cc from input node to Vout match the figure exactly.",
+   "figure_sha256": "3801b4a0007fd6c66d97dea8e0239baaab0d17539eb54d8f10ca7e7fef440c52",
+   "netlist_sha256": "779501daf2db310d573a0e9a84a2c0a1474c2dec8154f468417255e8814b5736"
+  },
+  {
+   "id": "ag-678",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "140",
+   "tier": "easy",
+   "devices": 2,
+   "family": "other",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] 2 MOS (NMOS gate Vin, PMOS load with gate grounded) match the figure exactly.",
+   "figure_sha256": "6abbab3bd797cdf78a420be763cc3a7efb1a013ff9f338ea00feedf3440e4502",
+   "netlist_sha256": "d3a6d4afb4199aa4296cacf0f4cb2519a03d465a4160d394edb595a327918c1e"
+  },
+  {
+   "id": "ag-675",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "136",
+   "tier": "easy",
+   "devices": 4,
+   "family": "amplifier_basic",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 4 MOS (NMOS diff pair, PMOS mirror with diode on one side, output on the other) match; Ibias tail source written as port IB1.",
+   "figure_sha256": "a9726f95e98228a180f4bd56ea9ba3a27154a695a3eb902da42dc5da3c0f0cef",
+   "netlist_sha256": "ed4a95eaf0aaa2887492798787f5c43ef071b35942113ad76f68f5126f57d38f"
+  },
+  {
+   "id": "ag-676",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "139",
+   "tier": "easy",
+   "devices": 3,
+   "family": "current_mirror_bias",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 2 NMOS plus 1 R (R between v1 node and Q1 drain, both gates on v1) match; Iin source written as port IIN1.",
+   "figure_sha256": "a8e7796eb2e94847c2c4ad87ce15bb181193d250670fd6a51f25e4d89cf45b94",
+   "netlist_sha256": "43ce9c31eb8c798653ad96b883441b710ae1dc4e1f7ac174e7bbe24937734e3d"
+  },
+  {
+   "id": "ag-741",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "432",
+   "tier": "medium",
+   "devices": 12,
+   "family": "comparator",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 12 MOS match (preamp NMOS pair with two PMOS mirrors to Vout+/Vout-, diode-connected gain stage with Trk tail, cross-coupled positive-feedback pair with tail gate at VDD); preamp tail source written as port IB1.",
+   "figure_sha256": "73989f50faf39e982ab32b7f80a8182aaf86cc2782a2c76a35332c0ded9a1b39",
+   "netlist_sha256": "92e1dc0b6600507caac1de48e69039f39d20bd3d027922429ab3c4684e235d28"
+  },
+  {
+   "id": "ag-687",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "143",
+   "tier": "easy",
+   "devices": 7,
+   "family": "amplifier_basic",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 7 MOS match (Q7 diode biasing Q3/Q4, diode loads Q5/Q6 at the outputs, NMOS pair); Ibias1 and Ibias2 written as ports IB1 and IB2.",
+   "figure_sha256": "b5c0e7b86d073304b1ddedc0f7add03268bec55a68f9e296b7c7fecc7e36a2c7",
+   "netlist_sha256": "cec5e6d4ddeb9af48fd466c97981be352f80c82bc46d9c949b0ed232dc5f2ae5"
+  },
+  {
+   "id": "ag-682",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "141",
+   "tier": "easy",
+   "devices": 6,
+   "family": "current_mirror_bias",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 6 MOS match (Q5/Q6 stacked diodes bias cascode Q2 over Q1, Q4 diode mirrors to PMOS load Q3); both Ibias sources written as ports IB1 and IB2.",
+   "figure_sha256": "f6ecc22bcdf65a9c7b8ab282ccb7f6b70a75ccfa07ca14bb4a49443024c77656",
+   "netlist_sha256": "e6e5979a8f3df4748c9c58562b6efdf4b9da026d0dc47ef944fe22d49a4d46dc"
+  },
+  {
+   "id": "ag-668",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "116",
+   "tier": "easy",
+   "devices": 3,
+   "family": "amplifier_basic",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 3 MOS match (Q3 diode mirroring to PMOS load Q2, NMOS Q1 gate Vin); current source I written as port IB1.",
+   "figure_sha256": "05b7601abb40e67f6a7d88c82ad53bca42cbb78dfdbdf7ec1f6119fd38f07a43",
+   "netlist_sha256": "2f7298633b02f0d985ffadd42888577fb8dda40eeccb65d107319c8b7eced9c7"
+  },
+  {
+   "id": "ag-671",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "127",
+   "tier": "easy",
+   "devices": 4,
+   "family": "current_mirror_bias",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 2 NMOS (Q1 diode) with 2 source-degeneration Rs to ground match; Iin source written as port IIN1.",
+   "figure_sha256": "cf2ccd425af43f689c7b87e56f3d01d309dcbe140bf939af1c705515bf927d44",
+   "netlist_sha256": "d993d894c75d5bfd33218b31d2dbb7b03a81d6b139b02c9b35ea31030e53f40e"
+  },
+  {
+   "id": "ag-717",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "289",
+   "tier": "easy",
+   "devices": 6,
+   "family": "other",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 6 MOS match (Vout+/Vref pair and Vref/Vout- pair sharing tails, Vref drains to diode Q5 = Vcntrl, input drains to diode Q6); two IB sources written as ports IB1 and IB2.",
+   "figure_sha256": "00c8afa82f4ca6bb72968863391d73fc5e3cb7ca7a91c11854ae325fd69dba57",
+   "netlist_sha256": "d4820988ff7f5ab6d7087f77214b18fa379f079e57dec10a227ef6c694ca7893"
+  },
+  {
+   "id": "ag-714",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "275",
+   "tier": "medium",
+   "devices": 15,
+   "family": "opamp_ota",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 14 MOS and 1 CL match (NMOS pair, cascoded PMOS loads Q3-Q6 with Q5 gate fed to Q8 and Q6 gate to Q7, Q9-Q14 cascode mirror to Vout); Ib tail source written as port IB1.",
+   "figure_sha256": "d5a6037f7ddcb1c131da1b834f07505aab4f45a46157fa5ffad0bff582aa8ce5",
+   "netlist_sha256": "2c69a578ea69d84a512288b8f98f7224a0057b4f4e3cfeca317c562eeab71914"
+  },
+  {
+   "id": "ag-844",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "285",
+   "tier": "easy",
+   "devices": 8,
+   "family": "amplifier_basic",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 8 MOS match: M5 diode with M3/M4 PMOS loads, NMOS pair M1/M2, M6 diode with M7/M8 parallel tail; IREF1 and IREF2 sources->ports IREF1/IREF2.",
+   "figure_sha256": "33f7f695adcac674f1cd36ac8274ca503c63f9da60cb6ec50067e417d95d3b2d",
+   "netlist_sha256": "a8b37d5b0cf84ee019cbb0b92ea80b1d5a2aebe4d0248bdeba2c4260a5835450"
+  },
+  {
+   "id": "ag-886",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "439",
+   "tier": "medium",
+   "devices": 16,
+   "family": "opamp_ota",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 16 MOS and Cc match (M8/M5/M7 PMOS bias, M1/M2 pair with diode M9 and M1A/M2A cascodes, M3/M3A/M4/M4A cascode mirror, M10 follower, M11 sink, M6 output); IBIAS->port IB1 and IC->port IB2.",
+   "figure_sha256": "a70451401572e68f7d2bb73ceb08e4c9f751b590602b35a4e5a9825d9b27effc",
+   "netlist_sha256": "f67d4d3eb44d63aea2392570da2d1fe3eaf9b947c644d792c367a67050062e86"
+  },
+  {
+   "id": "ag-836",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "265",
+   "tier": "easy",
+   "devices": 6,
+   "family": "current_mirror_bias",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 6 NMOS triple-stacked mirror (M4-M6 diodes, M1-M3 output) matches exactly; IIN source->port IIN1 and IOUT->port IOUT1.",
+   "figure_sha256": "dea2cae7bee115b0c841e340cd5b2c5afc450b11620eeeb4004493867d19ad18",
+   "netlist_sha256": "2cefb39d7958c29d9d5221d462a51afaa9478ff3fbaa0e44f2d989451c0d10ae"
+  },
+  {
+   "id": "ag-912",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "691",
+   "tier": "medium",
+   "devices": 16,
+   "family": "amplifier_basic",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 16 MOS match including the cross-coupled class-AB input (M1/M5, M2/M7, M3/M6, M4/M8 with in+/in- polarity preserved) and M9-M16 cascode mirrors/output; the two I1 sources->ports IB1 and IB2.",
+   "figure_sha256": "775a2206cac7a8795b6a52866af01962c45566ed27d2aa4c56dd2ec803a4287e",
+   "netlist_sha256": "683bbc9e390789b15d56d5cff8414678c8a67aff18dafd2cf797cefed7f18fe7"
+  },
+  {
+   "id": "ag-848",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "292",
+   "tier": "easy",
+   "devices": 6,
+   "family": "amplifier_basic",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 6 MOS (T1/T2 pair, T3/T4 PMOS mirror, T5 tail mirrored from diode T6) match; IBIAS->port IB1.",
+   "figure_sha256": "9ec2c3f27ea9d04d14d7cb9f8ec116d64713b96cd5da58740ced24bc44b45eee",
+   "netlist_sha256": "8a537e8ffad683ba4388b8e6efa804f73b3941e5fe0d1b2cfd59ea01f43e52a3"
+  },
+  {
+   "id": "ag-367",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "507",
+   "tier": "hard",
+   "devices": 22,
+   "family": "opamp_ota",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "12 MOS, 6 R, 4 C as in the figure; 113uA tail source -> port IB1, 2.5uA CMFB source -> port IB2; M5/M6 body to source (dashed boxes) as netlist",
+   "figure_sha256": "0a914057d43a47097e8926983299cead5db497056752038a18f404b5149916cd",
+   "netlist_sha256": "bbdc4f39eeb3ed20abe7d7404c90ba462ff5cd03ccd1103f797bb9688f469fbb"
+  },
+  {
+   "id": "ag-248",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "300",
+   "tier": "easy",
+   "devices": 6,
+   "family": "opamp_ota",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "M1-M4, R1, R2 as in the figure; feedback divider to M2 gate; tail current source -> port IB1",
+   "figure_sha256": "879d95e5c643348046eec63bc53b7306bbfb29cc61ea55b8f4dfe4fd4e2dafeb",
+   "netlist_sha256": "c62d6b4b75e453fe1120bfc5cd7d0c1cccc335a1c1724b5658ae20e9ee2b8d03"
+  },
+  {
+   "id": "ag-163",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "200",
+   "tier": "easy",
+   "devices": 7,
+   "family": "current_mirror_bias",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 5 MOS (NMOS pair M1/M2, PMOS loads M3/M4, unlabeled diode PMOS at node G) and 2 CL to ground match; tail ISS -> port IB1 and the bias current sink at G -> port IB2.",
+   "figure_sha256": "f85829ffd7dce67fde86d301a01e7a10c4dc4b7176395cb10c16a21eb55b845c",
+   "netlist_sha256": "db69327e4af870017e0da17dc7cbcff424b58f92d5c751c845b3eddecc274263"
+  },
+  {
+   "id": "ag-294",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "357",
+   "tier": "medium",
+   "devices": 10,
+   "family": "opamp_ota",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 10 MOS folded cascode (PMOS pair M1/M2, NMOS M3-M6, PMOS M7-M10) with Vb1-Vb4 and X/Y fold nodes match; PMOS tail ISS -> port IB1.",
+   "figure_sha256": "0efb509c51e78d52535837d733bdff5b218dbebecbcab59f1acb8771848c3f60",
+   "netlist_sha256": "3fc9b532ecb83a4dcf8a3649563e6e4eb0a11352761a1c0c6a7405af8bb9eb95"
+  },
+  {
+   "id": "ag-358",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "479",
+   "tier": "easy",
+   "devices": 5,
+   "family": "amplifier_basic",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 5 devices (M1/M2 pair, M11 tail, M12, R1) match with R1 between the M11/M12 gate node and M12 drain; 25uA reference source -> port IB1; M1/M2 drains open as IOUT1/IOUT2.",
+   "figure_sha256": "849a16f04c1c5e779e53bd860205a89d42ca8914429d011f2ff878b72197ff24",
+   "netlist_sha256": "caf39a1231435b6ba9b712a10a4c44b5f398fef0a88f84efe8ec5a24e069ee70"
+  },
+  {
+   "id": "ag-378",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "532",
+   "tier": "medium",
+   "devices": 11,
+   "family": "bandgap_reference",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[medium] 6 MOS (Ma-Md, M3, M4), 2 PNP (base/collector grounded) and 3 R (R1 in series with Q2 emitter, R2/R3 to ground) match; ISS -> port IB1; the unlabeled top bar feeding Mc/Md is taken as VDD.",
+   "figure_sha256": "6c4e0068c73d003b8ef387e2deeb0b644c64665256ee7a20dc9bf1f5f59ecb81",
+   "netlist_sha256": "1247e1d04875252af9bfff213a6c60a13bbdfe24c95e5d7a6441e98bf1dd3156"
+  },
+  {
+   "id": "ag-436",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "642",
+   "tier": "easy",
+   "devices": 6,
+   "family": "oscillator",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 2 inductors, cross-coupled NMOS pair and 2 varactor diodes (anode at Vcont, cathode at X/Y) match; tail current source -> port IB1.",
+   "figure_sha256": "f2da02b0dfae36b1707c1c32696af5aa816b7aaa91e534dee4548976e50a0286",
+   "netlist_sha256": "a47d695aa46ac9372daf29f8eb5bc961114c2877ea3e067daa8e956b5f07008c"
+  },
+  {
+   "id": "ag-327",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "398",
+   "tier": "medium",
+   "devices": 10,
+   "family": "amplifier_basic",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 8 MOS (two NMOS pairs M1/M3 and M5/M6, diode loads M7/M8 driving M2/M4 with crossed X/Y wiring) and 2 CL to ground match; ISS1 -> IB1 and ISS2 -> IB2 (VIN1/VIN2 names swapped only).",
+   "figure_sha256": "e139d316fb0d0df3388e2209f9e01eff597f5983b324697cd43d1242a79b9fe0",
+   "netlist_sha256": "aa3fb873eb741b9ca2fe742961755e80b25426449fadf60be88b9d51b58f145c"
+  },
+  {
+   "id": "ag-430",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "636",
+   "tier": "easy",
+   "devices": 8,
+   "family": "other",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[medium] 6 MOS (M1/M2 pair, M3/M4 cross-coupled, M5/M6 steering with Vcont1/2) and R1/R2 match; IT -> port IB2 and node P is port IB1; the grayed-out hypothetical IH source is not in the netlist.",
+   "figure_sha256": "e8013f147b4813b0beb77c53de82750a83a7ee683adcb340776ad4f0be365a12",
+   "netlist_sha256": "1cdb413b29918967cc358db901e7ae78124ecbb87a9a4959dcf4d8858af46269"
+  },
+  {
+   "id": "ag-71",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "107",
+   "tier": "easy",
+   "devices": 4,
+   "family": "amplifier_basic",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 2 MOS and RD1/RD2 differential pair match; tail ISS -> port IB1.",
+   "figure_sha256": "cd89b454caed8478d4b393f039b4141d8f62f2cc8b034cc75d079b600a046009",
+   "netlist_sha256": "3df7a780e80ca1ac852c49297eb3c1d0bc986546c5932ce9075dd2c1e8aabd14"
+  },
+  {
+   "id": "ag-406",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "613",
+   "tier": "medium",
+   "devices": 12,
+   "family": "oscillator",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] Six R1 loads and three NMOS pairs M1-M6 match the figure's ring cross-connections (X->M4 gate, Y->M3 gate, M3/M4 drains->M6/M5 gates, M5/M6 drains->M1/M2 gates); the three ISS tail sources are ports IB1-IB3.",
+   "figure_sha256": "b6fccf45a0d72843ca29dcb5448ada47dfbf8731164409907429f748c258e5e6",
+   "netlist_sha256": "27041de7afdd23ebf6c8d7a7e7a3110fa5dd57543e656da87b9d52ba9cc69c14"
+  },
+  {
+   "id": "ag-422",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "628",
+   "tier": "easy",
+   "devices": 5,
+   "family": "oscillator",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] LP, RP, CP in parallel from VDD to the M1 gate/M2 drain node, M1 follower with drain at VDD, and M2 (gate Vb) source tied to the M1 source all match; the tail current source is port IB1.",
+   "figure_sha256": "ee0290fe60289da5d01b2d8e90bebc5cae503c455a29008a12ccf5dcc00ddb19",
+   "netlist_sha256": "fb549f1e7b1cd736842033b1b9f6ed949086747f8597831e7521643335ec0eb7"
+  },
+  {
+   "id": "ag-275",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "342",
+   "tier": "easy",
+   "devices": 7,
+   "family": "opamp_ota",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] 4 MOS (M2 PMOS load with gate Vb1, M1/M4 pair, M3 PMOS output) and 3 R (RS1 to Vb2, RF feedback, RD2 to ground) match the figure; the tail current source is port IB1.",
+   "figure_sha256": "3cd2a5a3e6afc75ab00cc40067ed56870421bba0ad5021eea9148e361039ec8a",
+   "netlist_sha256": "12f0712ba6a5e6b674e5c3cebb6d167fc393a3882346916f95fb8bdff2113a8c"
+  },
+  {
+   "id": "ag-323",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "394",
+   "tier": "medium",
+   "devices": 10,
+   "family": "opamp_ota",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] Telescopic cascode with 10 MOS (M1-M8 plus input pair) and 2 CL matches the figure, with the bias gates as ports VB1-VB3; the ISS tail source is port IB1.",
+   "figure_sha256": "e18d9c6abda1ed5073c1f5a51919ccc62b3f3e7fe564a4cb111e1ef084e6b967",
+   "netlist_sha256": "ad0a974905f82774e6cd56f920d6a9946852aa54307b04f842a8ad6b63e5cc5f"
+  },
+  {
+   "id": "ag-125",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "161",
+   "tier": "easy",
+   "devices": 5,
+   "family": "current_mirror_bias",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] M1 with RD, CB from Vin to X, MR (gate VG) between X and the diode-connected MB drain all match; the IB source from VDD into the MB drain is port IB1.",
+   "figure_sha256": "388e734edd865aa87967a95976598706cefad71e9c8a0a94e53417092fbebdfa",
+   "netlist_sha256": "328e266755c3214ed6d65fc07edd248c9fe78eddb853af2b015ea4d8d9e6b310"
+  },
+  {
+   "id": "ag-324",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "395",
+   "tier": "medium",
+   "devices": 11,
+   "family": "amplifier_basic",
+   "site_verdict": "notation",
+   "notation_category": "Optional part",
+   "check": "[medium] All 11 MOS (M1, grayed M2 with gate at Vout, M3-M10 folded cascode with M7/M8 gates at the M3 drain) and CL match; the step-input symbol is only an input waveform (port VIN1) and the ISS tail is port IB1, so no device differs.",
+   "figure_sha256": "0600172bae8facffeed93ae60324bd77678592f1fc11f92426f369b54f3e4912",
+   "netlist_sha256": "41c9303499fc8465c32ae28b7faefc82d44ffe0edcf815d10f435d3859dd1a35"
+  },
+  {
+   "id": "ag-215",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "270",
+   "tier": "easy",
+   "devices": 6,
+   "family": "amplifier_basic",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] Input pair M1/M2 with diode loads M5/M6 and cross-coupled M3/M4 on the two output nodes match the 6 MOS in the netlist; the ISS tail at P is port IB1.",
+   "figure_sha256": "242f15569cf9cec59e0c918a3acd7e5331d67a5f837b5d12998207a1c4bc9451",
+   "netlist_sha256": "21be4ab16d1c17361e3b692dbc2ccf9f583b1d0ce00e0774ce67cb2cdebf2787"
+  },
+  {
+   "id": "ag-437",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "644",
+   "tier": "easy",
+   "devices": 6,
+   "family": "oscillator",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] Cross-coupled PMOS pair, two LP inductors to ground and varactor diodes D1/D2 (anode at X/Y, cathode at Vcont) match; the tail current source from VDD is port IB1.",
+   "figure_sha256": "8d13ef1f00f6e8eb8daf7a38d0305a8a42f541cbaf78585bc88d15646aa45897",
+   "netlist_sha256": "1ce959f6104179167bd44130c8ca885875e311a18044190de4861e3ef2598d0e"
+  },
+  {
+   "id": "ag-597",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "855",
+   "tier": "hard",
+   "devices": 23,
+   "family": "rf",
+   "site_verdict": "notation",
+   "notation_category": "Source as port",
+   "check": "[high] LNA plus I/Q passive mixer: 6 PMOS (2 LNA, 4 baseband diff-pair with dashed body-to-source), 5 NMOS (1 LNA, 4 LO switches), 8 R (RS, 5k, RM, 2k, 4x200), 4 C all match; the two 2 mA sources map to ports IB1/IB2 and the two 5 mA tails to IB3/IB4, Vin source to VIN1, which is the allowed source-as-port difference.",
+   "figure_sha256": "c4a3adcf0d319e6deb8569a973a508408a05453281c94eec95ff50d9a55e572e",
+   "netlist_sha256": "fe2639f84b3ac729e5d66ca753b64d6b82aa67da9252ac88afcf4c125c3d7bf5"
+  },
+  {
+   "id": "ag-451",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "89",
+   "tier": "easy",
+   "devices": 3,
+   "family": "other",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] Common-gate M1 (gate Vb, source Vin) with diode-connected-through-RD PMOS M2 load (gate at Vout) matches 2 MOS and 1 R in the netlist.",
+   "figure_sha256": "ee1a46f509eed56474b3714559da95ab8092121311233d83d546793c6486d849",
+   "netlist_sha256": "7c77cae195568c5b5d66b1dd0cd8b4ad8624fc6e1a89b9deb4f8de2da5d75540"
+  },
+  {
+   "id": "ag-447",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "89",
+   "tier": "easy",
+   "devices": 3,
+   "family": "other",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] M1 (Vin), PMOS current source M2 (Vb) and diode-connected NMOS M3 at Vout match the 3 MOS in the netlist.",
+   "figure_sha256": "9c0d46ea753b582b9657186b7c14ea71e87c008a5d4f3b7f2170bb18f4b0bcfc",
+   "netlist_sha256": "5516b60d0d2913600dea9826e480ac8c4aa693c3c02bdcfcf2b6ff57990ae6e1"
+  },
+  {
+   "id": "ag-449",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "89",
+   "tier": "easy",
+   "devices": 3,
+   "family": "other",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] CS M1 with PMOS M2 load (gate to Vout) in series with RD matches 2 MOS and 1 R in the netlist.",
+   "figure_sha256": "086d13b624f08c7b74672e472c13ef90757d5582370515389c744072e9a34df9",
+   "netlist_sha256": "04378364687007c0df6355dd0f1f3ec6685037b67d44c65727608ccec0ebb7ea"
+  },
+  {
+   "id": "ag-503",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "377",
+   "tier": "easy",
+   "devices": 7,
+   "family": "rf",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] Single-balanced mixer M1-M3 with two RD loads and CX/CY to ground at X/Y matches 3 MOS, 2 R, 2 C in the netlist.",
+   "figure_sha256": "493c4be51801b70af41d717708d3b956d917b7446ce0f69b13ba5a06d65a03aa",
+   "netlist_sha256": "5a43e1f878843b7c40622d763f3c5758405752d4d5c2dcfbce2e0d42fa0666f3"
+  },
+  {
+   "id": "ag-446",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "89",
+   "tier": "easy",
+   "devices": 3,
+   "family": "other",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] CS M1 with PMOS current source M2 (Vb) and diode-connected PMOS M3 at Vout matches the 3 MOS in the netlist.",
+   "figure_sha256": "2f1e6c9c640b81fbe5819f1cf364f3ceb2b398af0674b9f70ab7409597280932",
+   "netlist_sha256": "b16496ba96437465ff7109cf14e9a40bd749029be17e145f40fd692c1f07d305"
+  },
+  {
+   "id": "ag-483",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "314",
+   "tier": "easy",
+   "devices": 8,
+   "family": "rf",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] Differential cascode common-gate LNA with 4 NMOS (cascode gates VDD, input gates Vb), 2 L1 loads and 2 LB to ground matches the netlist; only note is that the .ports file lists VIN1/VOUT1 but not VIN2/VOUT2 even though the figure draws differential terminals.",
+   "figure_sha256": "eaacc587832d60b48b419eb918d08eb2931fc4664cfffd532ea93fadc450968f",
+   "netlist_sha256": "24965ad890e7421563c4acc98769131d709c31a828c023ec4f894f08913dacbd"
+  },
+  {
+   "id": "ag-452",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "89",
+   "tier": "easy",
+   "devices": 3,
+   "family": "other",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] Common-gate M1 with R1 to ground at the source and NMOS M2 (gate and drain to VDD) load matches 2 MOS and 1 R in the netlist.",
+   "figure_sha256": "73cd84a424774e77b820fc4b4be692963b9dde6239a5fa89db3f485452b3def9",
+   "netlist_sha256": "e5a02dcc815c4cc11dc496b1e2e9c65ed9dcba7db45a80db68d1c237d5566970"
+  },
+  {
+   "id": "ag-507",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "395",
+   "tier": "easy",
+   "devices": 6,
+   "family": "rf",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[medium] M1-M3 mixer, 2 RD and PMOS bleeder M4 (gate Vb, drain at P) match 4 MOS and 2 R; the gray parasitic CP at node P is not in the netlist, which is the only difference.",
+   "figure_sha256": "25b0b62a6b4f47e25ffffec228e558a3bcf6a1e9ed791d6fa6a6b7cdaf6b75a2",
+   "netlist_sha256": "61af90be65d6af35a571be8e1421e98308f6a4ab8de46a15b346d4450c3ed0cf"
+  },
+  {
+   "id": "ag-481",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "311",
+   "tier": "easy",
+   "devices": 6,
+   "family": "rf",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] Cascode LNA with LG, L1 degeneration, LD load, M2 gate to VDD and PMOS M3 (gate GS) from VDD to Vout matches 3 MOS and 3 L in the netlist.",
+   "figure_sha256": "eeb976951f0c54a8de8f1a7a70d42b556442720f7693dad3b19a1b3e93e1315c",
+   "netlist_sha256": "5a8e7ce85ec30ea00d1db0a95726d98c9a50bc3cf0aea786450ea5aca6530fc2"
+  },
+  {
+   "id": "ag-495",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "348",
+   "tier": "easy",
+   "devices": 8,
+   "family": "rf",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] Passive mixer M1/M2 with CGS/CGD drawn as 4 explicit capacitors and 2 RL to ground matches 2 MOS, 4 C, 2 R in the netlist.",
+   "figure_sha256": "8e2b365f62bb0f595a7ac1fe525e184028c73f10416a8270b94deec5db5dab3c",
+   "netlist_sha256": "084903d4211b0d85195fe4b25289a19ced3ff22083263c349e289b08546300ba"
+  },
+  {
+   "id": "ag-450",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "89",
+   "tier": "easy",
+   "devices": 2,
+   "family": "other",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] Common-gate M1 with diode-connected PMOS M2 load matches the 2 MOS in the netlist.",
+   "figure_sha256": "014547f6efd47cfb2a8b4cc80f1b958eb457d4cdacb76ad4e0a0e657bc0c1056",
+   "netlist_sha256": "756e04b4c1a1c8e270c84a0e89e3c5236737478de3574a3368277e19b28f59b0"
+  },
+  {
+   "id": "ag-491",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "335",
+   "tier": "easy",
+   "devices": 5,
+   "family": "rf",
+   "site_verdict": "match",
+   "notation_category": "",
+   "check": "[high] CS M1 with RS at the gate, L1 load, folded PMOS M2 (gate Vb) and L2 to ground at Vout matches 2 MOS, 1 R, 2 L in the netlist.",
+   "figure_sha256": "e7d3946ae882ec94f3d0059358c7cbc205ef5d072a23e71296a9a07ab62f6756",
+   "netlist_sha256": "e90da420bcb7732e1689894e386e3c5cf779333da55d72bb7f9f7ed03e99e6b2"
+  }
+ ],
+ "rule_pool": [
+  {
+   "id": "ag-27",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "75",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "32f360fc044bca27a05db9cebb4de47cd6b9d0151779f176a31ddfb83ac085f8"
+  },
+  {
+   "id": "ag-41",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "92",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "c84c821b63f480e54dbf7446c7b7a326b55a24a43ac82ebd7f96fb208309bccc"
+  },
+  {
+   "id": "ag-67",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "97",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "090952791402e97226a958e11b17430c040da509403ed7691ff2dfa437b0f820"
+  },
+  {
+   "id": "ag-69",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "103",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "error",
+   "figure_sha256": "96096d9492d636d2659e3d11032d3a9baf0b9645b0c7d17f1b0e39366bb1659e"
+  },
+  {
+   "id": "ag-75",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "124",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "5b6297d767ff5878497d60f41dc7da22b0776179292dc7f8fa48c18c29a33b17"
+  },
+  {
+   "id": "ag-77",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "125",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "092639fe55a5cb17dbb30840790edaaf457b873de91fcb249d8741d3b1b7e760"
+  },
+  {
+   "id": "ag-80",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "127",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "f2da62e220c3a7ad999afeb28d4744a7c632dbd73ac02215c88c018ade6f244a"
+  },
+  {
+   "id": "ag-82",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "128",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "58ee1c222633e72d202c0aeae9a1e22e01d84ee541edb6f63e3f317d628b0a45"
+  },
+  {
+   "id": "ag-102",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "137",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "881a82bb92b6512ee6d5fef7c90d1f66fb91b5c37a39e77bdc7ae5bd9462210b"
+  },
+  {
+   "id": "ag-104",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "138",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "4dd52e9bc765e4f743b4f1e3d425214d1735dcd134ba81139898d720a3b35068"
+  },
+  {
+   "id": "ag-106",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "138",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "19cc4174aba480ab9f5f215aec820382c67596714878fc8d069a8d0985de9523"
+  },
+  {
+   "id": "ag-108",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "140",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "2c466cabf839123ae5197996f9fda82cac1fb49628ffa283e335b9d9a4a12272"
+  },
+  {
+   "id": "ag-110",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "143",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "eb63e78946337fda01c2b2df33e532a5cfd84fe61e4afecb1bbe17b98dbac96b"
+  },
+  {
+   "id": "ag-112",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "143",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "71f6cea60b7f2a557749740189f01fccbfb9096943fd90a6c8377993fd9c8471"
+  },
+  {
+   "id": "ag-114",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "145",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "5337352366edb6708465bf31d99e20ce5994278fb518635d240be6f486fb1723"
+  },
+  {
+   "id": "ag-116",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "146",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "6da40dc2fa1f038731a35f84bca2f72959c19dc56d87c38967ed6e0e31ae8c34"
+  },
+  {
+   "id": "ag-129",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "162",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "bdb7ae4e8c77d3f86ea8136e19031d7b07c39ae7704e8e29b5f18300a0954cc9"
+  },
+  {
+   "id": "ag-132",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "164",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "d5c8169668fbcd7df6426ea975cb6142bf159ce8d370a926d8ab4d5699f7e274"
+  },
+  {
+   "id": "ag-134",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "165",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "3b27c31655fd81adabc9407cd87a9952f8120dc59650c4651d9f29bc62391bbe"
+  },
+  {
+   "id": "ag-136",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "165",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "8f6f8243589559ecf593126ce6cca3d550d77e5f61d1459430e657d6566e484f"
+  },
+  {
+   "id": "ag-138",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "165",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "37224fcefbb449e6ac4dc8acb4513221deaa29e1b184e64c77fcb70fae20a3af"
+  },
+  {
+   "id": "ag-150",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "169",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "8638266d73b4883b3c5527588e26fb3f7d249b2f8309d33ce55b4f0f1e90a133"
+  },
+  {
+   "id": "ag-155",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "171",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "6c0816d35303fb8e5deb2a86a4f5312252b02d82491e89fa48fb15996aae0a1a"
+  },
+  {
+   "id": "ag-161",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "191",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "233f01ffa8aaf5f562beedcf6790377bbd72eb91db2f95719d22695472a480ab"
+  },
+  {
+   "id": "ag-162",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "193",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "error",
+   "figure_sha256": "c28f4b663ceb5fba5d0fe10f1fae1391c98c7a6a5c61f48d6e400b6dd2378d46"
+  },
+  {
+   "id": "ag-165",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "203",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "f4bc0719ec4400e5c76abded1d537c85ccf5533006b7cde8f44515f2d2c8d271"
+  },
+  {
+   "id": "ag-167",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "205",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "error",
+   "figure_sha256": "6c79e92e8b3bc3766adf70d3f8e4ae74a30ddef5ebd5532e0ff0f9d31e3ca0ce"
+  },
+  {
+   "id": "ag-168",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "215",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "e1cd9f1fb27ad143bc360ff9ba40278c89d64c4918cbd33ab48fbe087459f11d"
+  },
+  {
+   "id": "ag-169",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "215",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "551935e157871a30c6f3aaaee959d9d97d24a57748c79536d5998909794dc65b"
+  },
+  {
+   "id": "ag-170",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "215",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "a4b0a0e95b57fb3b420b890ca41f51b268ffa23cc7215fefd92596d45b6a5f73"
+  },
+  {
+   "id": "ag-171",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "215",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "6e026d0c12c4b1104bc17a79fe67c178d99899071359ecf52b8ae9c75432a70a"
+  },
+  {
+   "id": "ag-172",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "215",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "2ca23cbf41130ea2cb9a6c15f5b698b98e8568a97ca68981f19515f25ae8cc09"
+  },
+  {
+   "id": "ag-174",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "215",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "error",
+   "figure_sha256": "ee85dc216b379d0cdfd60c69307cccb59b7711205c77f80431a039e46d91e694"
+  },
+  {
+   "id": "ag-175",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "215",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "1682c523cc82ec12bedf4bed04631d843732259aab34b6d9506ce087c21357b0"
+  },
+  {
+   "id": "ag-176",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "215",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "3b9cbfd94839df1e9051e402e94f1a783fa49f358bc1abaadafe9f5d0000c4d6"
+  },
+  {
+   "id": "ag-181",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "216",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "77e32f4ed08588e02663d62d0aac56ac8618fae4680e661940035e31160adf2c"
+  },
+  {
+   "id": "ag-182",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "216",
+   "tier": "medium",
+   "devices": 11,
+   "site_verdict": "notation",
+   "figure_sha256": "a0d980abea34444fa4da06587d17f2dd48291794714d4232683b4806c1765f11"
+  },
+  {
+   "id": "ag-183",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "217",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "error",
+   "figure_sha256": "51783329a384d9d4a9a1025f10f3044a566c461f4372f784481f52fee0fb39d5"
+  },
+  {
+   "id": "ag-186",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "251",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "94a425fd9688d68936d570a2d7091d93fa8c0ca2b4fe8d553112bd90a4cb9d83"
+  },
+  {
+   "id": "ag-187",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "251",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "error",
+   "figure_sha256": "412cb2b4fb9fa93800a650a9985fb420cde5f349d9be7123ee1c8049ce06c56d"
+  },
+  {
+   "id": "ag-189",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "255",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "168cac09bbc41d4d479999fd5369dd6d4c8b17097d37c10c204f70366854f83b"
+  },
+  {
+   "id": "ag-190",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "256",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "8022a9a0cc0fb74039ac220580d21972102b9793607e36c909d668a5cfc54890"
+  },
+  {
+   "id": "ag-191",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "256",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "df9478b1c770a88aafae8cf16ce55af136d5ce0c610968cee37e2ae1137bef87"
+  },
+  {
+   "id": "ag-192",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "260",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "24f332e189c2ec1544ad73f136f3f6afac0b386b64773cea50199c3aae03617b"
+  },
+  {
+   "id": "ag-193",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "263",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "error",
+   "figure_sha256": "591fe7a03429bea3de8e05656391b8a9fdc23481b8de8cf434fabfcbaba805ad"
+  },
+  {
+   "id": "ag-194",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "267",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "42146ca2538bec60a091dbf4f791facfd1123f56586c7b59096796e907fb6e14"
+  },
+  {
+   "id": "ag-214",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "270",
+   "tier": "easy",
+   "devices": 3,
+   "site_verdict": "notation",
+   "figure_sha256": "0d82b5fc1f77fdd0311c6c8dae3d532da7c77a20481d19865815bda8f06ee7f7"
+  },
+  {
+   "id": "ag-224",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "273",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "469d8c434a4c48836cfa6fe15da707bf2605b9fa862e2f2e6da2ba38b8251897"
+  },
+  {
+   "id": "ag-238",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "283",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "f7d23dd498e30f53354335837e41d4710bbb1f540260cd370c2a93adb3d15a6e"
+  },
+  {
+   "id": "ag-242",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "289",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "7c167d87a300b7b679efcf5b42f5047afc271f3c84caf813fc4576f0e39b31ec"
+  },
+  {
+   "id": "ag-247",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "298",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "f00c92ca7e48fe191d0f8afb46e744e15d90ffe26a9fe1e68f31886935d9e330"
+  },
+  {
+   "id": "ag-252",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "302",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "61b61277ae58673529d7509e8cf964d16063406ce245723c390f1f2329bf08c5"
+  },
+  {
+   "id": "ag-261",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "314",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "error",
+   "figure_sha256": "02ae36856911e452c7dcfb1bf75faa38ea0d0b5482010b067dded126f68847ad"
+  },
+  {
+   "id": "ag-262",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "324",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "error",
+   "figure_sha256": "93ed3189802b757db7919e4cb44a75769fd98066ab33f80bc327e96b73b69795"
+  },
+  {
+   "id": "ag-265",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "337",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "b28390198f671a307cf333d9d2badb29461edcf84f784273450f437f987d2b95"
+  },
+  {
+   "id": "ag-269",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "340",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "d59fd1d349d91cdf86e48bcddd84cb7463a0a313a5db19869eb7a5e034bccf25"
+  },
+  {
+   "id": "ag-279",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "343",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "59966d60bdf238df37e1af8e2effe018caeff7b9df84e27ab1df17800b9b3d61"
+  },
+  {
+   "id": "ag-281",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "345",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "115be9a2ccd73c08250a061797f5203b3d87470b200dfe1d4f03e8deafb900c8"
+  },
+  {
+   "id": "ag-282",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "349",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "088915f582beedf85b213140661e7661fe7735e398c04269956ff3be4a62a9f4"
+  },
+  {
+   "id": "ag-283",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "349",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "dbc946dd2b27b267abcc86a67f066ceed97b60a4db510a78409ff0b50141abc5"
+  },
+  {
+   "id": "ag-284",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "350",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "35bb49d1e452883111382c604af0271ff22321a1f7876bcf07ba879c4f59c338"
+  },
+  {
+   "id": "ag-287",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "351",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "af4ee45129493902ba30ff5b96ce92a71cb4cd8f0f303282bc8dfecdd8970b2f"
+  },
+  {
+   "id": "ag-289",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "356",
+   "tier": "easy",
+   "devices": 3,
+   "site_verdict": "notation",
+   "figure_sha256": "6bc90cee4ab78c40b71ab5121c9069e691f6de44064e89b25577f002e0a93449"
+  },
+  {
+   "id": "ag-290",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "356",
+   "tier": "easy",
+   "devices": 3,
+   "site_verdict": "notation",
+   "figure_sha256": "b1130d29b62ce67ac9f0b219c6bc9eae4799f4a479d966365083a7f9ec2460fe"
+  },
+  {
+   "id": "ag-293",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "356",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "608970f3a6608232bbb0b1184115cc08a5b3da6ee27ae9286a5620f3bba32d91"
+  },
+  {
+   "id": "ag-295",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "359",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "error",
+   "figure_sha256": "eed4657f0be0166b5c2dd01c58a8b8d36afb0623159c68ea149a8625d3a999d1"
+  },
+  {
+   "id": "ag-296",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "360",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "4e98eb90801bfffef8cc40de1a4a0c3a27cc85d1c4a80a76c960e27a3481faab"
+  },
+  {
+   "id": "ag-297",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "360",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "924a4a0687c7ceea4a6df31577e9d56a666c6057e72c3a814bbf762ae34516bc"
+  },
+  {
+   "id": "ag-299",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "362",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "f8c7322737407bd41e8816e7bfe4023cb82dff1771b4edd0da2c5e9fa2841dba"
+  },
+  {
+   "id": "ag-300",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "362",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "84f920d3dc37a2c7f19cc446675d91b3777ea87b26011e39ab3028678f2de3f6"
+  },
+  {
+   "id": "ag-302",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "368",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "c5a9f1d68e967612e8aaedd7e263807b365afa2da08e7362314bedeeb35de4c8"
+  },
+  {
+   "id": "ag-303",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "368",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "38773e12da78d1fb14113c48457c079a7d0a3727ca584439b762330b972a0ca3"
+  },
+  {
+   "id": "ag-304",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "376",
+   "tier": "medium",
+   "devices": 11,
+   "site_verdict": "error",
+   "figure_sha256": "dbe7f49780779608ef4254daf7e1c255e6bc20b1d97c126fbd605be282452e7a"
+  },
+  {
+   "id": "ag-306",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "378",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "2b7182d0bb63b8aa3c6f0db2c73daee2428f0d7de73f417e17129501412a745e"
+  },
+  {
+   "id": "ag-307",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "380",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "cd2dc12a6a3aec9baa3edfdfee485e868681c49227487bf085027345c5137bcb"
+  },
+  {
+   "id": "ag-308",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "381",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "error",
+   "figure_sha256": "e625e94726b5565597a479e8f70c9dfbb8f6cce23f0a32c91a0186e3dde0f9d2"
+  },
+  {
+   "id": "ag-310",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "384",
+   "tier": "medium",
+   "devices": 15,
+   "site_verdict": "notation",
+   "figure_sha256": "0bebea3ed8da8f041d307777e882a091446fe2e9522f7647b3bd771de9b35769"
+  },
+  {
+   "id": "ag-311",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "384",
+   "tier": "medium",
+   "devices": 17,
+   "site_verdict": "error",
+   "figure_sha256": "a36b00e3893663c332dfdafdb91a429ad59315089dc44e245e478ebd0f38d6f1"
+  },
+  {
+   "id": "ag-312",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "385",
+   "tier": "medium",
+   "devices": 19,
+   "site_verdict": "notation",
+   "figure_sha256": "195f3bc1dd61e99d184c6787cc56371e755ea05c09ec0213acbb5de49dbd35ed"
+  },
+  {
+   "id": "ag-315",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "385",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "error",
+   "figure_sha256": "00ca749bb8c5d4bb2ff2f07174f5a515ccc8f90ec56d5efac0c4c3e3a306b62c"
+  },
+  {
+   "id": "ag-316",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "387",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "2914eb886441fff40184132bf8be44fc253d0d89abbd99729f24990006b69097"
+  },
+  {
+   "id": "ag-317",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "388",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "61eabc0eb1e624f93a477863111f47374ab4dc08a7bc928cb641189eb44e0330"
+  },
+  {
+   "id": "ag-318",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "389",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "notation",
+   "figure_sha256": "d3fe641c629fd7cce964c3c8e09b215628536e3ee1377609e1f27d00f0e2b2c2"
+  },
+  {
+   "id": "ag-319",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "389",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "4f19021594563b04ac574eae91b6e25c4d8d3ee9e0706be7c96a8dfca21a3d1d"
+  },
+  {
+   "id": "ag-320",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "390",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "c23f51a4ac36f9ce916185a251757bbc6e0baaf3ea0ed9de8008abdbf35edc0e"
+  },
+  {
+   "id": "ag-321",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "392",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "67af7328560b3aa1ae757e81f064bec8f76f654572af93700570eb44ab10fa82"
+  },
+  {
+   "id": "ag-322",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "393",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "914288bc74ef5dfba41ea6d49c56e03a9e9ccf053e1d070363c99e3f10b4af48"
+  },
+  {
+   "id": "ag-328",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "400",
+   "tier": "medium",
+   "devices": 14,
+   "site_verdict": "notation",
+   "figure_sha256": "e6a39f64db362685fe48e373be77b91c05d3c5ff0c19d63b2d4988c2e5c9610c"
+  },
+  {
+   "id": "ag-331",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "405",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "94a14749e51db949f9c4f41e17372ea8ddbe1366ce2e72d9e249d349f965bede"
+  },
+  {
+   "id": "ag-332",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "407",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "6f964dc1499292b71f5e99ad6790ecee24ff363a60f4541c0b2338bcb1acf3a9"
+  },
+  {
+   "id": "ag-335",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "409",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "0c7acd8a6bb43f50dd1f1dcaf4e06d6852ea4f7283d56870ca702e251d94f6e0"
+  },
+  {
+   "id": "ag-336",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "409",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "3ef7e0acbc51b13b6d51e280b1ed5e76fc7f9355b738a0a12f3c63ac11da726c"
+  },
+  {
+   "id": "ag-337",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "419",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "9e321bfb3a514747075459b7c78f8ea589ef75b03c3336beb508fe25e1aea2a7"
+  },
+  {
+   "id": "ag-338",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "421",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "cc7cfc150777450bb5420063f4d88b5ac45323c208fb69ec4ee0e38a0613a1c3"
+  },
+  {
+   "id": "ag-343",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "432",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "43b6de56f5cf82888b2f0e456d405cd8ce2e55476e0e79eb8fce96439d9eb4a3"
+  },
+  {
+   "id": "ag-346",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "434",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "fba4a61b9ee1662260384d5b297a8940d5aee37b11b949fb47614426da52e9b2"
+  },
+  {
+   "id": "ag-349",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "435",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "bc9184c3fb307a7437c7bad4e2a05ecc6e78f76a067f072fd543c4180233a5e3"
+  },
+  {
+   "id": "ag-350",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "439",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "notation",
+   "figure_sha256": "d3955f27f8be3036984bab42a2991d5357762bc20b1e5791893f00ebc09af80d"
+  },
+  {
+   "id": "ag-351",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "d6b5713b63643dc95354833ba9bf2dc0f5ab9e88b0907c87ef4150a463826b05"
+  },
+  {
+   "id": "ag-352",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "456",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "cdc5484e6a2dc9d003bb5a968415edb1a3d3a58ce600407b0b4684b1e92a4acc"
+  },
+  {
+   "id": "ag-353",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "456",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "86d499187cd9f1ff8263fcfe693e6d8b8276a0ff7bf8e71b7e18d122daedb64f"
+  },
+  {
+   "id": "ag-354",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "457",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "cd5b560f9dc180b4d656915e67edec889ffc75b0090dbabf9f1634979aa31ce8"
+  },
+  {
+   "id": "ag-355",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "458",
+   "tier": "medium",
+   "devices": 14,
+   "site_verdict": "error",
+   "figure_sha256": "65e836cc9b7aed8cf8b4f97c3fd3b43c5116f0ad69a467c7d046c1d64d33dcc8"
+  },
+  {
+   "id": "ag-356",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "473",
+   "tier": "medium",
+   "devices": 11,
+   "site_verdict": "error",
+   "figure_sha256": "4128059cafb12b4de708fbe121b2e7ec3ad21c7e0bb790e53995f642da6b2161"
+  },
+  {
+   "id": "ag-360",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "479",
+   "tier": "medium",
+   "devices": 11,
+   "site_verdict": "error",
+   "figure_sha256": "1ced366a9150d18416f9603ac4161e84a1fd17fe68881c1445da777069add82f"
+  },
+  {
+   "id": "ag-361",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "479",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "445e7cd67012dddf089da8f30db2c2c909af4d6262d8317e5b6e5a3de5300ff3"
+  },
+  {
+   "id": "ag-362",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "481",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "error",
+   "figure_sha256": "1d5ae8d71b23c8d5ea56f927c512fff28580be66dba13880dd959dc824f03c57"
+  },
+  {
+   "id": "ag-366",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "501",
+   "tier": "medium",
+   "devices": 19,
+   "site_verdict": "notation",
+   "figure_sha256": "4249b8fa7593c3e820e9dc3ee49a043a40c21355ced290437989f64b69875bd3"
+  },
+  {
+   "id": "ag-384",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "537",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "30c5574f498de0bf9d63867c946f39054e0270f93069fad8ca4d393de22cc325"
+  },
+  {
+   "id": "ag-390",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "561",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "c43b1ba9955ab5300db16236efe3ea9f84a364c8e07caba9f50c8023445d6dda"
+  },
+  {
+   "id": "ag-396",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "587",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "5c56c4ffa049290b776b6b864b0cd74ce3fd51fbce8d7aaeb8abed2b50c9960f"
+  },
+  {
+   "id": "ag-397",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "589",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "5c6c109cacba7f2e49bada5c776a0a857cb483c01664ff3a66f4eee3bc598ebb"
+  },
+  {
+   "id": "ag-398",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "590",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "3531098a561812efe5b26e4934fede2542f0f0487654621dc8e92c2d32887d02"
+  },
+  {
+   "id": "ag-399",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "590",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "7f2367d7c455fff868eaea8ae89acc7ceb6fd947f5a9f66ea566553dca93d033"
+  },
+  {
+   "id": "ag-401",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "error",
+   "figure_sha256": "453de9e2952c73ac07f21bf76b7934d9b8934c32070d90c2da97482b47353a8d"
+  },
+  {
+   "id": "ag-402",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "606",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "4208a891eebce50c5f272661c747bec2f21605f271be75a9a3fad344ff7b2a2c"
+  },
+  {
+   "id": "ag-409",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "618",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "74f0ebf7cd4ecfd94975a1bcafdd6c64e4d6045304340c4d8bc5e84994d53a6b"
+  },
+  {
+   "id": "ag-410",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "575b7ac32c3390dba5bc3d2a15b0beb360686d7c623308b846ccabd74ca27dc1"
+  },
+  {
+   "id": "ag-421",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "627",
+   "tier": "easy",
+   "devices": 2,
+   "site_verdict": "notation",
+   "figure_sha256": "42323b7ed434167e8eac1b7af76064d054e8e6e62200f3b95945b5d295fad6f8"
+  },
+  {
+   "id": "ag-431",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "637",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "393555b5a43d65aba86f261f3d27605b5845b64bdf24f16214d9e9ae17378ef5"
+  },
+  {
+   "id": "ag-432",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "637",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "0e3a2ab56c1cb769589cd10e9148194009f9fecdd93c800c7dc05761f38157f2"
+  },
+  {
+   "id": "ag-433",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "639",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "f62a300e2dcbb760d399aed0fcc05b39524adcf9fd457fe78f93a898ab348451"
+  },
+  {
+   "id": "ag-434",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "640",
+   "tier": "medium",
+   "devices": 19,
+   "site_verdict": "notation",
+   "figure_sha256": "83c747594b5600e478493f1007331da0c2d473273bcd7f76dd0d4115e1e8ac02"
+  },
+  {
+   "id": "ag-435",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "641",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "error",
+   "figure_sha256": "d8bd8458b8442105af62f46b10cbe63645a98e1400bf7b1b72cd56eeaf3ec4a3"
+  },
+  {
+   "id": "ag-441",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "724",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "error",
+   "figure_sha256": "4c9b07b48db1dec8f42ee20227516e243662a49329a329e744e113b5a64a43dc"
+  },
+  {
+   "id": "ag-444",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "764",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "376722b1cff3b982735c1eb0a1bf6e79c0e65942af2c709e3c790d2b5c90a036"
+  },
+  {
+   "id": "ag-453",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "89",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "match",
+   "figure_sha256": "4ff3cc2d06a662e3520b3b14d52765933428fd1ff67e0c470b6f0433fc63a582"
+  },
+  {
+   "id": "ag-454",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "89",
+   "tier": "easy",
+   "devices": 3,
+   "site_verdict": "notation",
+   "figure_sha256": "e9a6538230f314178fb1fe95e1290487696886985204ee56c5c251f7df9765ba"
+  },
+  {
+   "id": "ag-456",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "90",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "7e143170ef04e430057224492e271ffa506db97fe6ed28f9a0b4243a224c8ebe"
+  },
+  {
+   "id": "ag-457",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "90",
+   "tier": "easy",
+   "devices": 3,
+   "site_verdict": "match",
+   "figure_sha256": "5a4c49c9b2f42416234805faeb1b3189388bd231a617318ddb20e71426459f89"
+  },
+  {
+   "id": "ag-459",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "210",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "9f439632ec4ed31f63dda7b9cd907b3fd85a5150bc610c091e742babfbd21484"
+  },
+  {
+   "id": "ag-465",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "269",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "eb8b54b7af17a1950eea6e5c492a2a8a0164c1c29f877f6b611008e799bbc271"
+  },
+  {
+   "id": "ag-466",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "272",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "27c5864d4855f81fa3f056c47b5e58e5b5560dc71cbc881befa3bfeedaf4bf9a"
+  },
+  {
+   "id": "ag-468",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "274",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "dd69e0d3088150a4e0a932167018e0b5d2e687422c5704ecc6cc4d068b693c92"
+  },
+  {
+   "id": "ag-470",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "274",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "f77c0356f0dcd8e6c58fc4e159ec599bae91eff7a408dbe0d34c02b2a835a959"
+  },
+  {
+   "id": "ag-471",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "277",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "7c684427125429efbb96ce9bd285c44fcb04610588ad5742854094f34f53cd33"
+  },
+  {
+   "id": "ag-472",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "280",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "5c10ae5b67d34333471fda172b5009d4ab104a824f48233ccba7877eed83b58e"
+  },
+  {
+   "id": "ag-473",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "283",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "error",
+   "figure_sha256": "63fe8158c3ef4dc4d46d470cd6b3bf87067f0a4950cb7fd770d7b0cd130df9f7"
+  },
+  {
+   "id": "ag-474",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "290",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "9e282e0dd0198cd21aaf40a44f1e8e126502145e0d557e46963b48f8d48d0929"
+  },
+  {
+   "id": "ag-475",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "292",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "3da20c929e4a8546ba45e57e5ab278e35bcc567ea002fa0e999911d0aa76e3be"
+  },
+  {
+   "id": "ag-476",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "295",
+   "tier": "medium",
+   "devices": 13,
+   "site_verdict": "error",
+   "figure_sha256": "e8fa553e1da41ba7356e62f2eb68041d913b514db04f6dfd7c16ed6f5c40f996"
+  },
+  {
+   "id": "ag-477",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "302",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "c1b7ba57464b4650a9591019074f14f9ad81cd4d1d0d97f00b86725dfe438b92"
+  },
+  {
+   "id": "ag-478",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "302",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "8690868824827a938ab235165f76c1b7429fd9e23ca1cc673edb1016d4d27169"
+  },
+  {
+   "id": "ag-479",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "304",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "35fa179963845deb7373f45178ec6d2b46d38100238527275cc28fef48607cf8"
+  },
+  {
+   "id": "ag-480",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "307",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "dc3c7968c425d6d33bc0cc860ff1c7b7e5c86a18d7ed55834762576ebda0e618"
+  },
+  {
+   "id": "ag-484",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "314",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "match",
+   "figure_sha256": "49b032528ee5d6b125d32ba41e4e6458af99fa9d9e3a26a0af22bd37ed62eb42"
+  },
+  {
+   "id": "ag-485",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "320",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "c54e416ab588091477bc17a07b264a0e826283ded1990bacad3aa22b3e052f7d"
+  },
+  {
+   "id": "ag-487",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "334",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "01e583681e20726a50223f9e2dba2b81c94ed9faabb63ab3fccbc871132b20cd"
+  },
+  {
+   "id": "ag-497",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "363",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "match",
+   "figure_sha256": "0c43c1c9992aa0a07e0fa3bc7e23e9994be98281d54e5d16ca3500097999d0ce"
+  },
+  {
+   "id": "ag-505",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "380",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "6d8cedbc631ff9aba6f62431a2b33bd23979b98ba8e81accd6bd88dcc6f321fb"
+  },
+  {
+   "id": "ag-509",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "397",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "error",
+   "figure_sha256": "a9a77a32615dade40a6c93551eecb2281e063784ad23e1d4b9e57f0ff85919d7"
+  },
+  {
+   "id": "ag-510",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "403",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "cdd3076e3122d1d783e6bcab159d56114af6919eba65a28170e9945e69d2c7f3"
+  },
+  {
+   "id": "ag-511",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "411",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "match",
+   "figure_sha256": "91c76add8ee4fa98fe2bb985c1018d1615b7053849da237d9bf6226fbb468007"
+  },
+  {
+   "id": "ag-512",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "match",
+   "figure_sha256": "bbc4c0c70fe25eee98c8e8c2967201d167acf55ef828d62c446bc2251f8243e5"
+  },
+  {
+   "id": "ag-513",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "412",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "error",
+   "figure_sha256": "ddb201f9b7f8b067fd306a86631dea0fd4df5953a8b35327b9e3fc38aa52810d"
+  },
+  {
+   "id": "ag-514",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "416",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "error",
+   "figure_sha256": "8dab7c6d504a399561e85bea8befd941893aff2acead44e639983130c906bc4c"
+  },
+  {
+   "id": "ag-515",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "417",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "match",
+   "figure_sha256": "ed6b5cb53aff1cca751b19235c32276a4fc17557e59a82a7f9252b8f5ad2a0f2"
+  },
+  {
+   "id": "ag-516",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "418",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "91aea46d21947172bb931b2978c8c43d0fbb8e68c585f6470525b820e06811de"
+  },
+  {
+   "id": "ag-517",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "418",
+   "tier": "medium",
+   "devices": 13,
+   "site_verdict": "notation",
+   "figure_sha256": "d5a3b13a248a856794adc4b958e11d54228116362bdcb0131d3cdde8b8ecfb2c"
+  },
+  {
+   "id": "ag-518",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "423",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "e025bf81fa75c0e6031220c4003c633cf95167ea29ed098a650c0f4acf9cbd46"
+  },
+  {
+   "id": "ag-519",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "426",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "11f24608fc83d99d234d2dbac9f0fac4c4d761ded178797bda341b5878a098a4"
+  },
+  {
+   "id": "ag-521",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "508",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "f2e9ec4ba1aff3b3b4adf5ba8984003e35636a3a2fe65594d1d43d8402a55a37"
+  },
+  {
+   "id": "ag-525",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "513",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "a9bcaee576ecd826fded263d032ffa13c67d68bec7e3cf3bc9635125b946ce70"
+  },
+  {
+   "id": "ag-526",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "518",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "9fcd5c820b02d062589ed28b614735c1ef959b431ab7e8a9472310986921d2f5"
+  },
+  {
+   "id": "ag-527",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "520",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "46f91771e6b18809f58cd9293e29e06143dac5aeb38011a02c5440fe0fdd9977"
+  },
+  {
+   "id": "ag-528",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "525",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "dc0877f8d9535d84c5a244cca6bcf24e053ffeb60979e7d9381d122bdfebcbd8"
+  },
+  {
+   "id": "ag-529",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "526",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "e890bd6cf0a610c9b1678eb302e9ecf8d80912d17b318627a587b8ab69fd8b18"
+  },
+  {
+   "id": "ag-530",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "526",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "157f41b0b9f063f71ee5facdd742b59d47d6e676a107a990d4553d99b6d049e7"
+  },
+  {
+   "id": "ag-531",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "527",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "2d0847caa4a8ea894fdd9a7f6ddc9d93d742c625d26a5eb477fc6a738be737d4"
+  },
+  {
+   "id": "ag-532",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "530",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "282b1f32a841aee949f5bdbc6dfc75a88217f886a3bd76322ca182b628cecad7"
+  },
+  {
+   "id": "ag-534",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "535",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "174fff4e63ccca5def305df5078b7e158090f0df4b1f24ed979773eae918dbe7"
+  },
+  {
+   "id": "ag-535",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "573",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "1f86a9f1063910cad15176b0d9c564a4b5517c29caa848b50362f696d167732f"
+  },
+  {
+   "id": "ag-536",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "573",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "19b9c3345ed2907b93129dc790be5a0dcafb8bca9da5451e51c6acda61880a97"
+  },
+  {
+   "id": "ag-537",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "573",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "52b61ab7a848236860bd2fe5ed715ab1980dfe7df12a9402ea33a6d13d3f8b91"
+  },
+  {
+   "id": "ag-538",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "573",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "bfc99d78293d8894fc5b139ca6c8b72f4eb68c01ab106d2f89c3a05f103075df"
+  },
+  {
+   "id": "ag-539",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "575",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "9754d6bd3a99a6e16e7b7b703862caf3da5b50ed1df548a38a72f86e40fba7d1"
+  },
+  {
+   "id": "ag-540",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "575",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "e5f1c4c2c52075bffc10851ceba6a4f36ddd7803ea0bafb9bf39ff4226478e43"
+  },
+  {
+   "id": "ag-541",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "acc7f2e0e11d37b65d53a6c6ab4c17bf30e95cbf2d87b53cd7855dba439114b3"
+  },
+  {
+   "id": "ag-542",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "582",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "2b56644d93a53c3f37908fd6627dec65510ef47adc953a1701b12d4d872f8f7a"
+  },
+  {
+   "id": "ag-543",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "582",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "59bc326a0188b21fa3df2307a10c2e158a7aaaa4980c9cb391c5cbe9bac72a2a"
+  },
+  {
+   "id": "ag-544",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "596",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "bb14315305144eac7ca0d99de2816c0175fcdb8b145dc1a4f1299610a1880741"
+  },
+  {
+   "id": "ag-546",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "626",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "82f52d4115451ba1169a2ecfc9653c3d4396308f7900cf9c220de401d09f4971"
+  },
+  {
+   "id": "ag-547",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "626",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "51fadb436e6127e64d7076cc75b2e63fb63a4871628282c08127747ba4c0d11d"
+  },
+  {
+   "id": "ag-552",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "631",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "6a398a87658d4a7629e633f3973bca2bcf0a5f9c7a64b1664da0bcc7911e35ca"
+  },
+  {
+   "id": "ag-553",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "632",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "439076f26349646ec29263adbe74e1fa11b6d8c9049bad4236063a301814304c"
+  },
+  {
+   "id": "ag-554",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "683",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "e5c900e40af0a34c3ff02b60a0dea502ee1e40347d56ce11c5403bc736bb2dc3"
+  },
+  {
+   "id": "ag-555",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "684",
+   "tier": "medium",
+   "devices": 15,
+   "site_verdict": "notation",
+   "figure_sha256": "33bc03c911bf72277e6ce033d956324206aead091add741cc4422bf1c76fe92a"
+  },
+  {
+   "id": "ag-556",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "684",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "543f6a2f27e53635bbed2b04f87f15fc921e888196fd3be2c2a365b4f8d5dd16"
+  },
+  {
+   "id": "ag-558",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "685",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "4de825003558c704f8c5961571dee00be47555afd94113e28c92b1f12bc683ef"
+  },
+  {
+   "id": "ag-560",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "689",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "871b19941941f655cc498a913ee8146d72ba7627c88da00f497988966739a431"
+  },
+  {
+   "id": "ag-561",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "690",
+   "tier": "hard",
+   "devices": 20,
+   "site_verdict": "error",
+   "figure_sha256": "ce2cc62e92fedf3be2893772c6449e2e59acc2f5066ca57fcf03acf355ee73c3"
+  },
+  {
+   "id": "ag-562",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "691",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "40ea5d6f19dc2f999cd64f5d7a589c98e4ace3ad08c89bf5e961b284d08f9b58"
+  },
+  {
+   "id": "ag-563",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "",
+   "tier": "medium",
+   "devices": 13,
+   "site_verdict": "error",
+   "figure_sha256": "0ffeecc096592a4959b65737565e00f47ec566dc7cfe2feb1df6e27162d08c07"
+  },
+  {
+   "id": "ag-564",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "693",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "fabfef025ed8439a4dc592432959b153f2c6ae95eda5b9ea0a973fff7fdd20e0"
+  },
+  {
+   "id": "ag-565",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "696",
+   "tier": "hard",
+   "devices": 20,
+   "site_verdict": "error",
+   "figure_sha256": "515545861e364168cf764ab6e2f3268c42798446bd76f8ebf461bd3158bb4c0e"
+  },
+  {
+   "id": "ag-566",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "697",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "match",
+   "figure_sha256": "f4c4e368994eb50088ad92db0a20a7cb9a9f94d6ea0d6fe1d12817529ca32cd4"
+  },
+  {
+   "id": "ag-567",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "697",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "error",
+   "figure_sha256": "8a056d6e293150a139ec7f0edce3bf51a0aa304d283edd5fb779f0e15a7636c3"
+  },
+  {
+   "id": "ag-569",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "698",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "match",
+   "figure_sha256": "676caa485180dc2c28362b589fb722640f1cbdcca1c39ecc1d1b5d1f4948c3a9"
+  },
+  {
+   "id": "ag-570",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "699",
+   "tier": "medium",
+   "devices": 14,
+   "site_verdict": "notation",
+   "figure_sha256": "7b9a8c4b68d7ff3e8ee9d1aa7d8701aa338faf58ca5d2b56a4044d58b6a88c99"
+  },
+  {
+   "id": "ag-571",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "700",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "error",
+   "figure_sha256": "5c1d59bb0ec0bfef2cac90c28c5a28fda5a16d812d514876c2d869cdb3896538"
+  },
+  {
+   "id": "ag-572",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "703",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "notation",
+   "figure_sha256": "2d77d49b02ebe57ecc7de5be72a28ed180798a5715478d51f4dd93adee9f263b"
+  },
+  {
+   "id": "ag-574",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "705",
+   "tier": "medium",
+   "devices": 14,
+   "site_verdict": "notation",
+   "figure_sha256": "c894c169acddfa683cbfd187986a51adb98836d544a6a2077f995f516eafae76"
+  },
+  {
+   "id": "ag-577",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "743",
+   "tier": "hard",
+   "devices": 24,
+   "site_verdict": "error",
+   "figure_sha256": "faced480594b67244aafb15b85ca7b3c9f498dd3a8e5fa68543a6dbe147ff86f"
+  },
+  {
+   "id": "ag-583",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "779",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "error",
+   "figure_sha256": "5a7bb688359163ede334de9883b2f02c665ac37e39cfa7db38337ab4a3a910f5"
+  },
+  {
+   "id": "ag-584",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "789",
+   "tier": "medium",
+   "devices": 14,
+   "site_verdict": "error",
+   "figure_sha256": "ffbeadb764efa079d543a153f613bf6c028521e6453b8347d08b336553620659"
+  },
+  {
+   "id": "ag-585",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "806",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "match",
+   "figure_sha256": "27ff58a4e1bc7d0161c104a3e94a77e6400fa6d33c12b3ab4630004e7c557c57"
+  },
+  {
+   "id": "ag-587",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "815",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "notation",
+   "figure_sha256": "3884140c41353b11f1780e243a10ef140f404996bc10dd22f0ea5629052f7e6e"
+  },
+  {
+   "id": "ag-589",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "816",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "match",
+   "figure_sha256": "bee4ec472068678ce687649d5d4699bb4e75244907cccf4a11acee225b912865"
+  },
+  {
+   "id": "ag-590",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "819",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "error",
+   "figure_sha256": "64943720d12d25920e4828dab2a2c37a0b54e02a41634bd9a9e61d800bca1db0"
+  },
+  {
+   "id": "ag-591",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "820",
+   "tier": "medium",
+   "devices": 15,
+   "site_verdict": "error",
+   "figure_sha256": "00cd9cbd82df0f0d3524ff5a728084f0e666af88fdc42cba7cd785c40cf6d71a"
+  },
+  {
+   "id": "ag-592",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "821",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "error",
+   "figure_sha256": "d6ee953b8b76e77cee0d6515bbabf68c46769fe5a3b44d3319019d99f4ab3cd9"
+  },
+  {
+   "id": "ag-594",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "850",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "ad0830ea3ba0beef3979785cca640bbf412007f10269abd2f50c3bed38a17aa5"
+  },
+  {
+   "id": "ag-596",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "853",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "eafa9396650796257b6cfa144e91f7d4989119bf29cf3d4e144dc860582ee32a"
+  },
+  {
+   "id": "ag-598",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "857",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "65102e2f167d39e006c38eb85b90b620030b6aa69eefc799ed0f0a1281fc0dac"
+  },
+  {
+   "id": "ag-599",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "860",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "notation",
+   "figure_sha256": "9e74012b560a4d8d65b74de6465d36adfeabfa97917a90ffc4e679a6aac82b71"
+  },
+  {
+   "id": "ag-603",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "883",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "18ecabd81d373ed93afcca5fe6e253d6fb01da215bf80071899b4d94ee2e3c45"
+  },
+  {
+   "id": "ag-672",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "129",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "2b02484c9a8b9fd1bf41aa21f9c28010b5d4a364fe0820d3ebe491a66e7d4cca"
+  },
+  {
+   "id": "ag-674",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "131",
+   "tier": "easy",
+   "devices": 3,
+   "site_verdict": "notation",
+   "figure_sha256": "01fb7bcadfb672376fa6136333aac9e798a591fb827c38d4fde91c4ed3a676d4"
+  },
+  {
+   "id": "ag-680",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "141",
+   "tier": "easy",
+   "devices": 3,
+   "site_verdict": "error",
+   "figure_sha256": "75a910f03ef6b0b9294582a7548bcf1dccc290460b9efbfe04e0d125a9e2b8d9"
+  },
+  {
+   "id": "ag-681",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "141",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "3ee80b92228b76ce6414464f21c1daf59ddb6795d5245cf64f908834da73b222"
+  },
+  {
+   "id": "ag-683",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "142",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "error",
+   "figure_sha256": "53067366711740a795b709d9a807f65a2891d229bff7870772a282d265f2b2f3"
+  },
+  {
+   "id": "ag-684",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "142",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "error",
+   "figure_sha256": "69d97637472eb070ed639c69853a4c83921a31e8ac69c572be11b92993848b8d"
+  },
+  {
+   "id": "ag-689",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "166",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "8d44e8b2473489b770b40b5cef95da0292db6bc0100f66e79d917df4c8d900d2"
+  },
+  {
+   "id": "ag-690",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "181",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "cd9911a04e456549e60d951642094ba3cbae4c7391eba258852e648b9cd8cf6d"
+  },
+  {
+   "id": "ag-691",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "181",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "733252819ec02498d1c41859db0ad969b4add2c4439d9c8a24532fe975e5ac6f"
+  },
+  {
+   "id": "ag-692",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "196",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "fa4f8185ea5274ea37e91a048b8bf90619400cbc9635148dbf534b396bb286fd"
+  },
+  {
+   "id": "ag-699",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "203",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "error",
+   "figure_sha256": "ebde89473ad68506010775d862f8cede45dd5518de1a7b77e6ea5fb10e73ee5d"
+  },
+  {
+   "id": "ag-700",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "203",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "error",
+   "figure_sha256": "cd80715798cf731911c8343ff13bbe74ed098353a8f373b3b89f3c752959acb9"
+  },
+  {
+   "id": "ag-701",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "203",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "error",
+   "figure_sha256": "4961fd55ad2b9d4731dafc89c8a93f6cfa09d545e50ab71d298c0ae542b8809f"
+  },
+  {
+   "id": "ag-702",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "233",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "4527347f3c69446c7e3a63492598653fb64f44ee934f17dc5799b1df8ae2d16b"
+  },
+  {
+   "id": "ag-703",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "240",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "f5a62567f5a3e012cc8a8fd2e195b1c144394969530409ac52164b2b457036f9"
+  },
+  {
+   "id": "ag-704",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "241",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "error",
+   "figure_sha256": "ba8cdd3b45c8a804322d0300f077d5644b1a2cff90f3dc8691ed5ecf8bfd248b"
+  },
+  {
+   "id": "ag-705",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "243",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "48d793f5b441bb250f2f65d362ea37bae87d70518ba97c814c859ab437e80ea1"
+  },
+  {
+   "id": "ag-710",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "265",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "1f152ea6d0d0386c7ba27c32973ae622da05191e3665ced135b8cf3787340867"
+  },
+  {
+   "id": "ag-711",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "266",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "error",
+   "figure_sha256": "459470f2ba5c7dda38bb5468343d7c062526f6ca7883785163d5142a3831f99a"
+  },
+  {
+   "id": "ag-712",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "267",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "error",
+   "figure_sha256": "277a59a1e50744761450c7408e00045e4fc7ef68d74651691fc3b0eee88f2c86"
+  },
+  {
+   "id": "ag-713",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "269",
+   "tier": "medium",
+   "devices": 14,
+   "site_verdict": "error",
+   "figure_sha256": "cde5f84bb7f8f8e978295ce3d4412dd5b0f40ccc2b2936fc25d1125cd3a6a57a"
+  },
+  {
+   "id": "ag-715",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "284",
+   "tier": "medium",
+   "devices": 18,
+   "site_verdict": "notation",
+   "figure_sha256": "98252a2c7c5e7803ca1554b9b8d2d7b9ce65c69492ca86ee9f4582be9715b2d9"
+  },
+  {
+   "id": "ag-716",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "288",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "6414b6b599ef45fca2fd25c8f68ca1292434f75672c5fb03a0540144f84a1f71"
+  },
+  {
+   "id": "ag-718",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "290",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "fa26a0ad50bdc0108a167c12cf92b0806ce0a37dcf754950517c3edeee40c8f9"
+  },
+  {
+   "id": "ag-719",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "290",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "350372f4f2339246e96391ad1395d313d790df682963cdd7a5905c2572194ef2"
+  },
+  {
+   "id": "ag-720",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "296",
+   "tier": "easy",
+   "devices": 3,
+   "site_verdict": "error",
+   "figure_sha256": "edfd2e4c75d4bc214b2229a49584541221c2c84d0ab4c3682cc1ce88ca64658b"
+  },
+  {
+   "id": "ag-722",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "297",
+   "tier": "easy",
+   "devices": 2,
+   "site_verdict": "error",
+   "figure_sha256": "9cb0739350fd11150b190775690cabb4d40489f9528ec6139bbb352bfaac201b"
+  },
+  {
+   "id": "ag-723",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "297",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "da437b2dec2bee422205c442b979e991f55784feefcca7296c4cc3c483cbeb75"
+  },
+  {
+   "id": "ag-724",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "298",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "error",
+   "figure_sha256": "ca40da8a669c161149403bc8c1ca01649167bd589e40e5d46f09234c8e40f485"
+  },
+  {
+   "id": "ag-725",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "301",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "1fc2a02505e2ae2afd98b202a0f1ca140d0442e257513a73243cff204b33d9e6"
+  },
+  {
+   "id": "ag-727",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "305",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "error",
+   "figure_sha256": "4526d512924f2809c322c6f101546995443dcf6e05ae984d0a10801ffe914a74"
+  },
+  {
+   "id": "ag-729",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "310",
+   "tier": "hard",
+   "devices": 21,
+   "site_verdict": "notation",
+   "figure_sha256": "b21ffaf96e639cf68aa426faeda6ed24d08203d75ec2910c69288e3ade9beed4"
+  },
+  {
+   "id": "ag-735",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "321",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "37e622cf6fcd2c6d77e1d32a41ff321590d363c764d6aa2aaa5c26702a6c21d1"
+  },
+  {
+   "id": "ag-738",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "417",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "1b96dfdcc6fdc604bd9ed619fdaf4f9e0c66e8ba0028b1f3328ecca8ece59711"
+  },
+  {
+   "id": "ag-742",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "433",
+   "tier": "hard",
+   "devices": 20,
+   "site_verdict": "error",
+   "figure_sha256": "525a1821fb2c7afe452bee16b7c2df1b4f15199a3a40d11b2bdb21ebe0717479"
+  },
+  {
+   "id": "ag-745",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "436",
+   "tier": "medium",
+   "devices": 14,
+   "site_verdict": "error",
+   "figure_sha256": "18bfd7aab8f411fc7fa80f22192fcf264855049d570c374abbf2ba0080444872"
+  },
+  {
+   "id": "ag-750",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "446",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "4ef8b25af05f35307e4f6de472483505330b130a4d72c16ac9a1c7eea5d91116"
+  },
+  {
+   "id": "ag-751",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "448",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "error",
+   "figure_sha256": "8608327c2d51f4629b7da54500944a7f101ec550d85ac11f836fa252bff0f1a3"
+  },
+  {
+   "id": "ag-752",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "448",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "7b1104f617e9fa087a2a6ffeb96694956636d446b230a57c396461dd51f96ef6"
+  },
+  {
+   "id": "ag-753",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "450",
+   "tier": "hard",
+   "devices": 34,
+   "site_verdict": "notation",
+   "figure_sha256": "d199c6fbceffcb1afc259dbd91f771b378b18bacb776f15573e6abf96fa24807"
+  },
+  {
+   "id": "ag-754",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "450",
+   "tier": "hard",
+   "devices": 40,
+   "site_verdict": "notation",
+   "figure_sha256": "e010c63371c8fa11ffff5adb904f0a347b4863693b825b0ddb912c6fb7eb0251"
+  },
+  {
+   "id": "ag-757",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "452",
+   "tier": "hard",
+   "devices": 21,
+   "site_verdict": "notation",
+   "figure_sha256": "7c020f946b97ba9645b52b445497b11c17d1e3bcefaa77127d59bd520bd580f2"
+  },
+  {
+   "id": "ag-758",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "452",
+   "tier": "medium",
+   "devices": 18,
+   "site_verdict": "notation",
+   "figure_sha256": "41e97f14c985b5e81a95250f711e0405af3961a505f4c06ed172eb769182ea5e"
+  },
+  {
+   "id": "ag-759",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "453",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "notation",
+   "figure_sha256": "7eca8be2321bf4997c7d0ba754af793b6c78ba12a3296bc146ea932bdd0ea7ad"
+  },
+  {
+   "id": "ag-761",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "455",
+   "tier": "hard",
+   "devices": 33,
+   "site_verdict": "notation",
+   "figure_sha256": "12bd85e7a548072bb9e12faf12a8903ac708ae561aea54a52ca06ca79144c221"
+  },
+  {
+   "id": "ag-762",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "456",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "notation",
+   "figure_sha256": "6a8fca5804b3fe4297d74615016388efe65f9dabe884180c02071b02575cfb8e"
+  },
+  {
+   "id": "ag-763",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "457",
+   "tier": "hard",
+   "devices": 30,
+   "site_verdict": "error",
+   "figure_sha256": "60832d095689e4c6e13940e3acd4ce64613e9a390c2aa342a5658c32ab23d990"
+  },
+  {
+   "id": "ag-764",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "459",
+   "tier": "medium",
+   "devices": 19,
+   "site_verdict": "error",
+   "figure_sha256": "4a158d97ae51468b245f34d5edcf1370f13219abd2e3dfcf16f9bb2520007a12"
+  },
+  {
+   "id": "ag-769",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "485",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "error",
+   "figure_sha256": "fc663d8c1bafd0340701570d80867098c77852188101e6ab3a9a4d680c856f9c"
+  },
+  {
+   "id": "ag-770",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "486",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "50427eded00ebddfc457ddc11c8263322a0035028de4aae8947ee463ea5cc450"
+  },
+  {
+   "id": "ag-771",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "487",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "bcece5b538911807d16cc76a09d3be398785dc6c8357bf71ad33c2cb4a565b96"
+  },
+  {
+   "id": "ag-772",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "491",
+   "tier": "hard",
+   "devices": 26,
+   "site_verdict": "notation",
+   "figure_sha256": "6f54387e44dbd8949a5ee572bc2a50f9b047a3377681ed2139d46c01babba95c"
+  },
+  {
+   "id": "ag-774",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "497",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "722b500e0047e52403fcdc8e822c7606ea022ac6d249c9a2ed674b082eb96e1e"
+  },
+  {
+   "id": "ag-775",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "498",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "191e2efdc1b578dee94caad45bef62882861cc48df785c251f6d8b4687d50073"
+  },
+  {
+   "id": "ag-776",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "499",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "c2f81c68f368573b2aac304eb6b36c1ded5a97e249d0328d8c424f1ce727637d"
+  },
+  {
+   "id": "ag-782",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "507",
+   "tier": "hard",
+   "devices": 21,
+   "site_verdict": "error",
+   "figure_sha256": "2528b42b7e96bf8253c5692f79b3b78b157552fcdb2cb00f9f01d785661604c6"
+  },
+  {
+   "id": "ag-783",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "508",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "a22269a20f6b4711acf5de3a24f75362b84cfaecb3617f33f2b442c4e8329cbf"
+  },
+  {
+   "id": "ag-784",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "509",
+   "tier": "medium",
+   "devices": 14,
+   "site_verdict": "error",
+   "figure_sha256": "7ff49cf747f0858fa0af9551b0fa3e1e11509562a4f964944e315df96d72993b"
+  },
+  {
+   "id": "ag-785",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "512",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "185312ea0d6a3ffc5c248cf9932b9ee24e75d24c9bcea47ca7185b4a93db484d"
+  },
+  {
+   "id": "ag-786",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "515",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "9119f9e97c92fe8d3018d68204b02f0a21adf2a01b755d1fa27c1fa4b422fe00"
+  },
+  {
+   "id": "ag-787",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "517",
+   "tier": "hard",
+   "devices": 38,
+   "site_verdict": "notation",
+   "figure_sha256": "7de7d265db112b0637fe2e5ba5d774a4ffa060e3f05173928b07750ef95ba175"
+  },
+  {
+   "id": "ag-789",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "562",
+   "tier": "medium",
+   "devices": 14,
+   "site_verdict": "none",
+   "figure_sha256": "17828685ec99d1cfadd09d86c3f24b4571eb2731d9c0d8f45649ea3a92287e70"
+  },
+  {
+   "id": "ag-790",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "566",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "none",
+   "figure_sha256": "a487a8b84d79fa2cbbcb49644ce6bf28ac1c1d1af1c2cc3fc68deedaf28888f9"
+  },
+  {
+   "id": "ag-791",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "569",
+   "tier": "hard",
+   "devices": 22,
+   "site_verdict": "error",
+   "figure_sha256": "aab687282ea3ff2c6597d6995b4949dde178f34b1220e48d5d575593ab884d38"
+  },
+  {
+   "id": "ag-792",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "572",
+   "tier": "hard",
+   "devices": 22,
+   "site_verdict": "error",
+   "figure_sha256": "c21c4eebb513e2d446c74e36cae8783123bf0de3195a31f7a6fef3f32e1c91cf"
+  },
+  {
+   "id": "ag-794",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "577",
+   "tier": "hard",
+   "devices": 28,
+   "site_verdict": "error",
+   "figure_sha256": "38a20d62753531e1ca62bd0b98e1ccd557714d3bc377d31944b1e571a922a6c3"
+  },
+  {
+   "id": "ag-796",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "582",
+   "tier": "hard",
+   "devices": 28,
+   "site_verdict": "notation",
+   "figure_sha256": "070077b3c868dfac4af5612818d3ee1e4175ead7cbe9981d05f316f7a187ef0b"
+  },
+  {
+   "id": "ag-797",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "583",
+   "tier": "hard",
+   "devices": 40,
+   "site_verdict": "error",
+   "figure_sha256": "62a199cbd3824e1c1d2bd1cb4b85823f3fd3cdc7e835a67b0263231b4992df85"
+  },
+  {
+   "id": "ag-799",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "589",
+   "tier": "hard",
+   "devices": 20,
+   "site_verdict": "error",
+   "figure_sha256": "d70dba62e7d4a7f547fc5890ed60e8de1f025442ffe7825915d1b4dc70c301cf"
+  },
+  {
+   "id": "ag-800",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "589",
+   "tier": "medium",
+   "devices": 18,
+   "site_verdict": "error",
+   "figure_sha256": "3b9a4895db2f878de1f115dc494f6dd5b3d919602932dc4d1eb7a04fc2119c80"
+  },
+  {
+   "id": "ag-801",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "591",
+   "tier": "hard",
+   "devices": 20,
+   "site_verdict": "error",
+   "figure_sha256": "efa5200ee400ad66269e1b4035ec95ad3cbff310327a7be256ac5e52b2212bc8"
+  },
+  {
+   "id": "ag-802",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "593",
+   "tier": "hard",
+   "devices": 29,
+   "site_verdict": "none",
+   "figure_sha256": "40c94c5d4f49126e8aea15742e717562704766f6af24b58231bd417b1ad845c7"
+  },
+  {
+   "id": "ag-803",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "594",
+   "tier": "hard",
+   "devices": 26,
+   "site_verdict": "none",
+   "figure_sha256": "ad7063a888adc605246d91efe1cb242ae162a36680494835270052fb9a875c92"
+  },
+  {
+   "id": "ag-804",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "594",
+   "tier": "hard",
+   "devices": 20,
+   "site_verdict": "error",
+   "figure_sha256": "a7706022b79bc74f7422fca3cd67f611c0c7f5bdd61d4ad0d68983691b0c7ee1"
+  },
+  {
+   "id": "ag-806",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "596",
+   "tier": "medium",
+   "devices": 13,
+   "site_verdict": "notation",
+   "figure_sha256": "44429eb48de0d8d33458f0e53e55d856d30cd71b77b63709ac2a8bc45e94d4a8"
+  },
+  {
+   "id": "ag-807",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "596",
+   "tier": "medium",
+   "devices": 13,
+   "site_verdict": "error",
+   "figure_sha256": "0629c24761a65e958738a011b58f8c18966ae3fe0b11e7d4316d74c1cd444a25"
+  },
+  {
+   "id": "ag-808",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "597",
+   "tier": "hard",
+   "devices": 28,
+   "site_verdict": "none",
+   "figure_sha256": "8dac4c471f5918e7f20a6979dc527ec4b1e584b7ea5c3e2e4911984f65bb3d8f"
+  },
+  {
+   "id": "ag-810",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "603",
+   "tier": "medium",
+   "devices": 14,
+   "site_verdict": "notation",
+   "figure_sha256": "0f50903fe91bdb492d96a1c7ef093cfaa316fd6621a569eb0557ff08f202f252"
+  },
+  {
+   "id": "ag-811",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "604",
+   "tier": "hard",
+   "devices": 22,
+   "site_verdict": "notation",
+   "figure_sha256": "eb281d74fa9e24d6b0c12776d8cc440996be86d36238357e2c847eba1b45619f"
+  },
+  {
+   "id": "ag-814",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "638",
+   "tier": "hard",
+   "devices": 20,
+   "site_verdict": "notation",
+   "figure_sha256": "242b64fafc421c7ea5cf2ff645a2e183a8f921754f7cd42123682b76858fbdfc"
+  },
+  {
+   "id": "ag-819",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "769",
+   "tier": "hard",
+   "devices": 20,
+   "site_verdict": "error",
+   "figure_sha256": "5d2cca70c58829218fcf6ebe19a630304dc79eb5f814bd2ad10ce4fda01c5252"
+  },
+  {
+   "id": "ag-820",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "770",
+   "tier": "hard",
+   "devices": 20,
+   "site_verdict": "notation",
+   "figure_sha256": "b20570775131b0c83f363990a93895343067fef9583696b9aace2bd481039031"
+  },
+  {
+   "id": "ag-823",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "170",
+   "tier": "medium",
+   "devices": 11,
+   "site_verdict": "error",
+   "figure_sha256": "5036368c1ae8425b78916fb7e9a30a3b82bc1dde8145bb46aec573dfcca8106e"
+  },
+  {
+   "id": "ag-826",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "210",
+   "tier": "medium",
+   "devices": 13,
+   "site_verdict": "notation",
+   "figure_sha256": "edf2fe7465ead7ce5057db848b5ae9d927c6b4da6c06118de88e802ea7b813fd"
+  },
+  {
+   "id": "ag-837",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "267",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "18d354dc2940962f193c8611773b20e66ba26089cf159261c975e351534e55b2"
+  },
+  {
+   "id": "ag-839",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "271",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "8712678352122a8d43d6b0231074f92b4bdda216497bb187929c9bc66fddf6c4"
+  },
+  {
+   "id": "ag-841",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "275",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "b7c066e9ebd6b14ca6214dd64d56c33aafc0db413646f2467f90e21c4d8ecd7c"
+  },
+  {
+   "id": "ag-846",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "292",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "68c6bf3d1e55ed03f3997eda18aac0b3f428e6782a97952ba9f23248da117268"
+  },
+  {
+   "id": "ag-850",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "302",
+   "tier": "easy",
+   "devices": 3,
+   "site_verdict": "notation",
+   "figure_sha256": "9e5bbf377b29be21584bf71ad68c617c98f1a5979a4ac130ba47f4c8bc0c4b0e"
+  },
+  {
+   "id": "ag-861",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "320",
+   "tier": "medium",
+   "devices": 15,
+   "site_verdict": "notation",
+   "figure_sha256": "2744e8e752b8f2cd7f3d5b279071cf1da87e721ef392af831b88330ebc41b854"
+  },
+  {
+   "id": "ag-862",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "325",
+   "tier": "hard",
+   "devices": 27,
+   "site_verdict": "notation",
+   "figure_sha256": "e8b96b828443821439251a38296c428745b2dd10b9cc866bc27d70c1064dd92d"
+  },
+  {
+   "id": "ag-864",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "329",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "ceeabe7cba5a1de6c4a8d9e17b7d6ae1fb8b46eb7ce3f42fe55c5475a9e8a886"
+  },
+  {
+   "id": "ag-865",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "330",
+   "tier": "medium",
+   "devices": 11,
+   "site_verdict": "notation",
+   "figure_sha256": "da4b6851b4c391ba185e839264451ff67a32553ed3c3e1deebb5825b16be79c0"
+  },
+  {
+   "id": "ag-877",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "380",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "match",
+   "figure_sha256": "3e0830de996055831306abad3ebd2aa986354ca684895b8b37b9ab1f23ec09c3"
+  },
+  {
+   "id": "ag-878",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "382",
+   "tier": "medium",
+   "devices": 18,
+   "site_verdict": "error",
+   "figure_sha256": "71be945caa46e663e2894cdf05c498ade9661eabeac8e5c20f5769a2d7950417"
+  },
+  {
+   "id": "ag-879",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "388",
+   "tier": "hard",
+   "devices": 24,
+   "site_verdict": "error",
+   "figure_sha256": "b8900c349cf00f7dfd26858de01d9ca5a4d1db517f5c88da5e31d78a00d9e3b6"
+  },
+  {
+   "id": "ag-880",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "390",
+   "tier": "hard",
+   "devices": 26,
+   "site_verdict": "error",
+   "figure_sha256": "42cb39637ff38194e6df1fa0b11d15d381b5e0fd556bcc41e9c1bcde0e00743f"
+  },
+  {
+   "id": "ag-881",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "391",
+   "tier": "hard",
+   "devices": 34,
+   "site_verdict": "error",
+   "figure_sha256": "f8b3df3a46f48620ce3bb023f2c5ac617a836cf5aba654df43a5e0895b017989"
+  },
+  {
+   "id": "ag-883",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "398",
+   "tier": "medium",
+   "devices": 13,
+   "site_verdict": "error",
+   "figure_sha256": "db709a3df94220e71bfe74166bbfd13bdb82c06f81ed77373d67e0113e48f12b"
+  },
+  {
+   "id": "ag-884",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "421",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "62e20ad545c48992dbf8a3a339d6f9ac9f011208bf3443fc420ba5a957601448"
+  },
+  {
+   "id": "ag-885",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "422",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "error",
+   "figure_sha256": "84fc57f342d4f9457712290f50a1508d3764c0aa9093734c815650df18985e3e"
+  },
+  {
+   "id": "ag-898",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "484",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "87cdc9d6fbf1e17a64440deaeb58ba2981d15e5f168e4811be3acef72e9cea5a"
+  },
+  {
+   "id": "ag-899",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "484",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "c4306f1b26430cc7273c01aa9231a9e51da6d74635c19392c0184eb0271e12ef"
+  },
+  {
+   "id": "ag-902",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "487",
+   "tier": "medium",
+   "devices": 18,
+   "site_verdict": "error",
+   "figure_sha256": "e51af619eebd7d4eed5e63428f177530e25cfb84bf5fb550a681dca22c3fd8c1"
+  },
+  {
+   "id": "ag-905",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "619",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "98a7f0644aa4b51f3212be38bfd3d6bd5bcd92306f071fd976a6c1e11681f556"
+  },
+  {
+   "id": "ag-906",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "619",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "error",
+   "figure_sha256": "d166039a4eb241afe610276be71604806ef669fb002779f95c1aa6e4b58bb9b0"
+  },
+  {
+   "id": "ag-907",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "645",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "6f059e10def124e0e5fd1363d34be0d3f88f5d70649eaeee302b7d92b160f522"
+  },
+  {
+   "id": "ag-908",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "646",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "4d4d5a04494ca01542b1563183d74781fee0a6ee7cb4e1803e799cdf852f155e"
+  },
+  {
+   "id": "ag-910",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "655",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "7f06cd96fdf47f70e56f040729c06fca9b8c446a221ccfaec11956c1cf433e0c"
+  },
+  {
+   "id": "ag-911",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "689",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "bb2bc06807b7434e8826c3b2e948db1fd451de3fa64620fbe2a8bcfc61d2e5db"
+  },
+  {
+   "id": "ag-920",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "734",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "3c6b861f76f7f557480a60bc6e3b9112a75bd373fddd4a5f9f81a15a232a05f1"
+  },
+  {
+   "id": "ag-921",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "797",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "none",
+   "figure_sha256": "715f6c3d8d479b0432ad896cf5201648821d59f47d1df874266fb1e41fa35bf6"
+  },
+  {
+   "id": "ag-922",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "797",
+   "tier": "medium",
+   "devices": 15,
+   "site_verdict": "none",
+   "figure_sha256": "715f6c3d8d479b0432ad896cf5201648821d59f47d1df874266fb1e41fa35bf6"
+  },
+  {
+   "id": "ag-923",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "816",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "7eb0e024f4f551916f4d9cb584ac7cebcaaa5127808a230d02aff08c29fdcfa3"
+  },
+  {
+   "id": "ag-924",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "797",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "none",
+   "figure_sha256": "715f6c3d8d479b0432ad896cf5201648821d59f47d1df874266fb1e41fa35bf6"
+  },
+  {
+   "id": "ag-925",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "819",
+   "tier": "medium",
+   "devices": 11,
+   "site_verdict": "error",
+   "figure_sha256": "db34cdf0bcb1a00bddd79c78f0b91de1dcb32de78203852e9d6adc28afe981b3"
+  },
+  {
+   "id": "ag-930",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "837",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "error",
+   "figure_sha256": "f88b5896c3e220520b0216bfa40b9e61db857d51560467c70cc9906ac7c036ae"
+  },
+  {
+   "id": "ag-931",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "846",
+   "tier": "hard",
+   "devices": 26,
+   "site_verdict": "error",
+   "figure_sha256": "32b7a06e173ecf27cf2f81c923127f4195fc86761bcbe67b01911f345682d903"
+  },
+  {
+   "id": "ag-932",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "867",
+   "tier": "medium",
+   "devices": 19,
+   "site_verdict": "error",
+   "figure_sha256": "219c543a21383d77cdb383fc1c9965c78ac5c36505b808d7448aa75ca497e13a"
+  },
+  {
+   "id": "ag-933",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "134",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "match",
+   "figure_sha256": "5158d7db185105d60afc1cf268a40d66e12109ba822f1f5faccc7cadf734c790"
+  },
+  {
+   "id": "ag-936",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "147",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "match",
+   "figure_sha256": "a03bc9c7de2bc61e39455557ed9913ca5e7be6fa9df0fe9d1072e6a8901f96ed"
+  },
+  {
+   "id": "ag-940",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "151",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "17e15e8364341cda4602bcf35961e48b66deaa6c344248e22d4bd15568f46930"
+  },
+  {
+   "id": "ag-941",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "152",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "e9042b41724387794ed2be60be779ef7703c5493467bba98b792aaad24484075"
+  },
+  {
+   "id": "ag-944",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "161",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "26d38c719c56204afc560e27eade1ce84c78b3192552e27c10e6c73b59ae483e"
+  },
+  {
+   "id": "ag-945",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "161",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "3ac9a91d980f078cc35e56bbd75787c306f46f69eba3664e00604cdcf99f7c12"
+  },
+  {
+   "id": "ag-946",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "165",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "6d98aee38266545f7338b9429b554adc38144ddb2cf5965a4235cddbec715ee9"
+  },
+  {
+   "id": "ag-947",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "165",
+   "tier": "medium",
+   "devices": 13,
+   "site_verdict": "notation",
+   "figure_sha256": "a0175fcaf4cc8a17612e16e8caca2c204da5eb2e6f7d33a94d68d749cc90d0eb"
+  },
+  {
+   "id": "ag-948",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "166",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "error",
+   "figure_sha256": "28959abfd19c35d19f813a2e41748ee69dfe505f04b4f118d308f17b293bc2f2"
+  },
+  {
+   "id": "ag-951",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "182",
+   "tier": "hard",
+   "devices": 22,
+   "site_verdict": "error",
+   "figure_sha256": "f8d93450baa25a43caf001258553eab16cc2b7f255d29d0bce79c499e81d775b"
+  },
+  {
+   "id": "ag-952",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "183",
+   "tier": "medium",
+   "devices": 18,
+   "site_verdict": "notation",
+   "figure_sha256": "85f3adac67da6b636860b6d4d4f7a38a75991d63af07e95a9a4570bc47b75719"
+  },
+  {
+   "id": "ag-953",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "213",
+   "tier": "medium",
+   "devices": 13,
+   "site_verdict": "error",
+   "figure_sha256": "6caf2bb518904fda39f9f2d321067306056ce75dc75acf9b5ff10b899022b12f"
+  },
+  {
+   "id": "ag-955",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "1e25fcee629ebd7f889cc4d8634464d5453065e6b08a46db58f9c301341e9693"
+  },
+  {
+   "id": "ag-956",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "235",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "3dbfee8562f628b346bb9231e7e8b520d46cc39cc6db2e21b5de20600f64199e"
+  },
+  {
+   "id": "ag-957",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "236",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "bf415f5d3ba38029b313ca53c2859c215b9a08772ba07c6f58aa1d4b5d29af13"
+  },
+  {
+   "id": "ag-958",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "236",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "717e288941b0fccc29f0c2226a0a0239fec01b72f139307fea83c620058025e2"
+  },
+  {
+   "id": "ag-961",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "248",
+   "tier": "easy",
+   "devices": 4,
+   "site_verdict": "notation",
+   "figure_sha256": "2cb3a0dddbfb197c015851364c9dda5245e2df826bff67351998c8f96c24701a"
+  },
+  {
+   "id": "ag-962",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "249",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "b3bf96fa0839c13d20499e7beddac7fe27517829aa8c5b413c6121eabaad838a"
+  },
+  {
+   "id": "ag-963",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "251",
+   "tier": "hard",
+   "devices": 31,
+   "site_verdict": "notation",
+   "figure_sha256": "f4b90cb149057679cbb26cf7f5b5a35d920ddf2df64f33584bd4838f9576de91"
+  },
+  {
+   "id": "ag-964",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "251",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "d6a7fcd4b9ab32440bcaa8be7aba7064d579bceaea63fed17e0cd65ca19bfbbe"
+  },
+  {
+   "id": "ag-965",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "252",
+   "tier": "medium",
+   "devices": 13,
+   "site_verdict": "error",
+   "figure_sha256": "bb91efaae1580ec913c1480ee5943fca1ca0437a5bcbdbb476d0e0f9c38db0eb"
+  },
+  {
+   "id": "ag-967",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "254",
+   "tier": "hard",
+   "devices": 22,
+   "site_verdict": "error",
+   "figure_sha256": "7791b2c667f14e20b1ae4698e2778d63b7f0cc500049795a4a4e81f2c195718d"
+  },
+  {
+   "id": "ag-968",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "254",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "46211f88137960dde50d1795411382195426c28f07f7f5d91057eedfdbf345d1"
+  },
+  {
+   "id": "ag-969",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "254",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "notation",
+   "figure_sha256": "855c928d2080171a69d46e220771dc574ee6685b5966e109f0ed5eab2dd4b5ca"
+  },
+  {
+   "id": "ag-970",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "255",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "error",
+   "figure_sha256": "d0f34bd53610cf7f22c3f71ee79e177634b4575f91d4835e0fa8cff7f7be2620"
+  },
+  {
+   "id": "ag-971",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "255",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "8b6077c815408dea7666567cd41e1a71be8f905bcb04a99c617df23b51c69a0d"
+  },
+  {
+   "id": "ag-972",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "255",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "match",
+   "figure_sha256": "efed3a6fdd8383063be0f188935ea019161af0db06a7e2af1a8077e8be79dd4c"
+  },
+  {
+   "id": "ag-973",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "256",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "982d5dda2e52be8bb1e5f4df567774ac122f913de2dc955e76534ed0e430a7e8"
+  },
+  {
+   "id": "ag-974",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "256",
+   "tier": "easy",
+   "devices": 5,
+   "site_verdict": "notation",
+   "figure_sha256": "fe8863466e03c3d1c7962255184f8f575462f3a76de27d232775f397dc79b356"
+  },
+  {
+   "id": "ag-975",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "256",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "error",
+   "figure_sha256": "d497efb32e0b8ae07fdcc0e181bbd6f0e255ca46c7b7e855394dca60d7158dd2"
+  },
+  {
+   "id": "ag-976",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "257",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "error",
+   "figure_sha256": "8514e96cdecd463996c7b6ceba53917b4f5fb4ef8a35ae64548eaac5ab77a3eb"
+  },
+  {
+   "id": "ag-981",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "302",
+   "tier": "hard",
+   "devices": 40,
+   "site_verdict": "notation",
+   "figure_sha256": "52e92681239a61dd5bdca48ea5a8fe77f75586a85030af35825749e9d2717688"
+  },
+  {
+   "id": "ag-982",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "311",
+   "tier": "medium",
+   "devices": 14,
+   "site_verdict": "error",
+   "figure_sha256": "b224563e8892527db6b8614bc8abf0320af661531d7fa3f972ffc5fc38f6d271"
+  },
+  {
+   "id": "ag-987",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "344",
+   "tier": "medium",
+   "devices": 13,
+   "site_verdict": "error",
+   "figure_sha256": "8f0f1d276d2b0390ba182041db4366a17116bfae3f89dcfe7185b849c553ee90"
+  },
+  {
+   "id": "ag-989",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "346",
+   "tier": "medium",
+   "devices": 14,
+   "site_verdict": "notation",
+   "figure_sha256": "1e88f6a126fb696e040c940868f35d211f7d7ff158342fbd19c944f8bd889a39"
+  },
+  {
+   "id": "ag-992",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "350",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "error",
+   "figure_sha256": "23261f20156750e0070589edef148fdbbfe35705663604476f034b43d6a49270"
+  },
+  {
+   "id": "ag-994",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "356",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "notation",
+   "figure_sha256": "989a50eb3152353546ed49894bed69b4a336fb8ce89376822aac489835820c26"
+  },
+  {
+   "id": "ag-995",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "359",
+   "tier": "easy",
+   "devices": 9,
+   "site_verdict": "notation",
+   "figure_sha256": "3aef3ebac638201a3f19f7d894d8811e60bde4ab84e90135ea328a07dc448fe4"
+  },
+  {
+   "id": "ag-996",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "360",
+   "tier": "hard",
+   "devices": 40,
+   "site_verdict": "notation",
+   "figure_sha256": "d81e690688e51f707382f76c34587ea822fdfb25054a2ba411e273ae0d1e4f4c"
+  },
+  {
+   "id": "ag-997",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "362",
+   "tier": "medium",
+   "devices": 11,
+   "site_verdict": "notation",
+   "figure_sha256": "94c8fe155c66f2b1f703e0aff5b9519da667957197355833bbf141de44f1665b"
+  },
+  {
+   "id": "ag-998",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "364",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "error",
+   "figure_sha256": "2d2759f52a499b7494cbf4da08fe024f8e219e20cce590afea827b7563f890d1"
+  },
+  {
+   "id": "ag-999",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "366",
+   "tier": "medium",
+   "devices": 13,
+   "site_verdict": "error",
+   "figure_sha256": "b4d8fc7c67ec650a72f240189188cbdc26ca3a5676f3ef6d3c53986037c8c83d"
+  },
+  {
+   "id": "ag-1002",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "382",
+   "tier": "medium",
+   "devices": 11,
+   "site_verdict": "notation",
+   "figure_sha256": "f41946078b46f0a86326b9be743d341e3c1c82681c982dcc3ae11b0c8082e56b"
+  },
+  {
+   "id": "ag-1003",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "382",
+   "tier": "medium",
+   "devices": 18,
+   "site_verdict": "notation",
+   "figure_sha256": "3139e5f551dc73c4e05fc3cb1f436a47ac59a075e7e633167c2d7d1774736736"
+  },
+  {
+   "id": "ag-1004",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "389",
+   "tier": "medium",
+   "devices": 17,
+   "site_verdict": "match",
+   "figure_sha256": "566469f5cb952744cf004a2581fc6c9613e5c5167cb68d7abb7629357fec356f"
+  },
+  {
+   "id": "ag-1005",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "390",
+   "tier": "hard",
+   "devices": 35,
+   "site_verdict": "error",
+   "figure_sha256": "d68964c4794487c6c4f0b791bda03547f46d76dc3697b796953b81bcf2183997"
+  },
+  {
+   "id": "ag-1009",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "395",
+   "tier": "medium",
+   "devices": 15,
+   "site_verdict": "match",
+   "figure_sha256": "4806630c5d85ae564ee153ea3ff290084b5f024b8fd679f2f5af57592fe194a3"
+  },
+  {
+   "id": "ag-1011",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "396",
+   "tier": "hard",
+   "devices": 21,
+   "site_verdict": "error",
+   "figure_sha256": "229a2339bd655998c6acb063a7d8ce58a7731d504a6d7fb0e6b0cf279f3ce820"
+  },
+  {
+   "id": "ag-1013",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "401",
+   "tier": "medium",
+   "devices": 16,
+   "site_verdict": "match",
+   "figure_sha256": "53eb6646f6caf0fee3734ea6368619debc087662a9445f3ae73655570f001e18"
+  },
+  {
+   "id": "ag-1014",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "426",
+   "tier": "easy",
+   "devices": 7,
+   "site_verdict": "error",
+   "figure_sha256": "1628f94084bba43c6795d0d433a5bf25b73a27714e09690f898b31580252408e"
+  },
+  {
+   "id": "ag-1016",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "405",
+   "tier": "hard",
+   "devices": 22,
+   "site_verdict": "notation",
+   "figure_sha256": "51cda00a1b83a52aaf2a14ea47373b25dc78bded17bec260cd623724359cb479"
+  },
+  {
+   "id": "ag-1017",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "406",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "a5532855766bd09712edc084ed677bd452607ca06046f296b7b8359b91cc2f14"
+  },
+  {
+   "id": "ag-1019",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "422",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "error",
+   "figure_sha256": "13c76e6a63f565e2777251fa1392e559ac2f686bcffc17f31951d87c70a4393e"
+  },
+  {
+   "id": "ag-1020",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "424",
+   "tier": "medium",
+   "devices": 10,
+   "site_verdict": "error",
+   "figure_sha256": "5d36708f15a660610503c9ca0186e9b490f02eb01098bac95a41d44632f6fc76"
+  },
+  {
+   "id": "ag-1021",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "427",
+   "tier": "easy",
+   "devices": 2,
+   "site_verdict": "error",
+   "figure_sha256": "d046fc2856ba30349c4a95703bdac9cd119f6078a0cd51d1a38b6c7b6e66e716"
+  },
+  {
+   "id": "ag-1023",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "428",
+   "tier": "easy",
+   "devices": 3,
+   "site_verdict": "notation",
+   "figure_sha256": "652384045c02d9fbf69ca3e21e3a30006c3d12668dd068c1e0be1715ca1aa39c"
+  },
+  {
+   "id": "ag-1025",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "431",
+   "tier": "medium",
+   "devices": 19,
+   "site_verdict": "error",
+   "figure_sha256": "eae886089a9e946f0c11efb3eb29bbb6ac20c7bdf20ba885791000b13052086d"
+  },
+  {
+   "id": "ag-1026",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "435",
+   "tier": "medium",
+   "devices": 15,
+   "site_verdict": "error",
+   "figure_sha256": "51cac54d5a7a6e87e85a3c7476e995f4e21bd3c32cacbaa6b37010d7ce8ac509"
+  },
+  {
+   "id": "ag-1027",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "439",
+   "tier": "medium",
+   "devices": 11,
+   "site_verdict": "notation",
+   "figure_sha256": "8448256c5c82938182ec67290a617de8ce54ceac16819a14cfa6e6df2c25d141"
+  },
+  {
+   "id": "ag-1029",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "441",
+   "tier": "easy",
+   "devices": 6,
+   "site_verdict": "notation",
+   "figure_sha256": "0db3be7d4b25e9e494d741d65ac0e63665fe354ca660a3d2a367cde00fc97596"
+  },
+  {
+   "id": "ag-1032",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "468",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "error",
+   "figure_sha256": "a1a8b36eaaaa6a255085fa3405044e04cca9f81d789d1988c93502c4b4cf2ef5"
+  },
+  {
+   "id": "ag-1034",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "476",
+   "tier": "easy",
+   "devices": 8,
+   "site_verdict": "notation",
+   "figure_sha256": "c25c7a9fe60138ba0835f0b6092d24f98a0fb70e3fcadf6aa220b51c527688a6"
+  },
+  {
+   "id": "ag-1035",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "480",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "01069e05a69b9cf604a990a4bca3c120e3ca8ee888b9fcafc60d5a569e62c614"
+  },
+  {
+   "id": "ag-1040",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "491",
+   "tier": "medium",
+   "devices": 12,
+   "site_verdict": "notation",
+   "figure_sha256": "139bac4f42ab5d7e8c80e7e917f80e83a2112d9be10eaad89bd2e754a81434cc"
+  },
+  {
+   "id": "ag-1042",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "547",
+   "tier": "hard",
+   "devices": 30,
+   "site_verdict": "notation",
+   "figure_sha256": "17757992b26b704fc6d0e385631ccd2c84bd2a4a2a35dfabe23dc0149489fc72"
+  },
+  {
+   "id": "ag-1043",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "582",
+   "tier": "medium",
+   "devices": 14,
+   "site_verdict": "notation",
+   "figure_sha256": "89ea446b8b0209c76217529a21ec2a4732e4b10bf463770eb72a26bf99864be7"
+  }
+ ]
+}

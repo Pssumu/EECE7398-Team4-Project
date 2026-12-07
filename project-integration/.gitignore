@@ -10,3 +10,8 @@ results/runs/test_*
 results/runs/batch_*/
 # Claude raw-response caches inside run folders (results/runs/<run>/llm_cache/): local only
 results/runs/*/llm_cache/
+
+# L2 rule learning: AnalogGenie textbook screenshots and raw source caches stay local (redistribution not confirmed)
+datasets/rule_pool/figures/
+datasets/rule_pool/pairs/
+datasets/sources/

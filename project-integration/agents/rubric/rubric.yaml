@@ -4,6 +4,11 @@
 # enforced by the gate as "never worse".
 # Weights are all 1.0 until the validation (human drawings vs broken copies, then the human study)
 # says otherwise. The overall score is the weighted mean over the criteria that apply.
+# What the code reads (2026-12-06): only "id" and "weight" (agents/rubric/checks.py score_all). Which
+# rules are scored is set by checks.py CHECKS, not by "checker"/"status" (R8, R10 have no check).
+# "definition" is the text the models see. Level 1 reads this file alone (rubric guard); Level 2
+# reads it with agents/rubric/l2_rules.yaml on top (docs/L2_RULES_DISCUSSION_CN.md), so L2-only
+# wording and weights go there.
 
 - id: R1
   name: Supply on top, ground at the bottom
@@ -49,7 +54,7 @@
 
 - id: R6
   name: Each branch stacked as one vertical column
-  definition: Stack the devices of each current branch, including series current sources and cascodes, in one vertical column. Prefer the alignment that keeps connected branches close and wires short; capacitors and horizontal pass switches are not branch columns.
+  definition: Each current branch (devices in series between supply and ground, cascodes included) stacked in one vertical column. Capacitors and pass switches are not part of a branch.
   scope: branch
   checker: code
   status: implemented
@@ -108,7 +113,7 @@
 
 - id: R13
   name: Compactness (area use, spacing, no long wires, aspect ratio)
-  definition: Compact and legible: keep connected parts close with clear spacing for device and net names; avoid unnecessarily long wires across empty space while keeping the circuit structure recognizable. Aspect ratio is normally at most about 3.5, but legibility and connectivity come first.
+  definition: Compact: parts use a fair share of the drawing area, neighbours close together, no wire across empty sheet, aspect ratio at most about 3.5.
   scope: circuit
   checker: code
   status: implemented
@@ -123,8 +128,8 @@
   weight: 1.0
 
 - id: R15
-  name: Body connections drawn only when not to the rail (rail bodies may be shown for contrast)
-  definition: A body (bulk) connection drawn only when it does not go to its rail (NMOS ground, PMOS supply); when some body is off the rail, the rail bodies may be drawn too, for contrast.
+  name: Body connections drawn only when not to the single default rail
+  definition: A MOS body (bulk) is drawn unless it goes to its default rail (NMOS ground, PMOS supply) and the circuit has exactly one such net; every other body is drawn (rule B + M1, the same rule as placement and acceptance).
   scope: device
   checker: code
   status: implemented

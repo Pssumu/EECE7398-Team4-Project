@@ -38,6 +38,7 @@ AMSchem already covers Level 1: training-free, verifier-guided generation with v
 | — | `razavi_cmos96`: Razavi CMOS textbook figures with page numbers (supports 2, 6, 7) | **Done** |
 | — | SPICE netlists for both sets (`spice/<id>.sp`, converted from the originals, nothing filled in; checked with ngspice) | **Done** |
 | — | `validation100`, `razavi27` | Superseded (not human-made / no original netlist); folders gone |
+| — | Dataset roles (2026-12-06, [datasets/subsets/l2_rule_split.json](../datasets/subsets/l2_rule_split.json)) | **Frozen**: `verified93` + `razavi_cmos96` (189, proto20 inside) are now the **development set**, used while the rules and the project change; the final **test set** is 56 new held-out AnalogGenie textbook circuits; 401 more figures form the **rule pool**. Folder names are unchanged |
 
 ---
 
@@ -56,7 +57,21 @@ The proposal's eight stages, with who owns each and what runs today. A stand-in 
 | 7 | L2 critic + refiner (me) | Rubric R1–R15, SYM/GRP; code-only critic and refiner (961/1,006 broken copies; on the L1 output, rubric 0.950 → 0.968); model critic, refiner and pairwise judge (3/3, 28/28) | Rubric weights; the full system on more circuits |
 | 8 | Final rendering (Yaohui) | Stand-in matplotlib picture | Publication-style Schemdraw SVG |
 
-## Requirement: learning rules from the originals (professor, 2026-12-02) · not started
+## Requirement: learning rules from the originals (professor, 2026-12-02) · split frozen 2026-12-06
+
+**Status:** the split is frozen in [datasets/subsets/l2_rule_split.json](../datasets/subsets/l2_rule_split.json)
+(scripts `scripts/datasets/rule_pool_audit.py` → `rule_pool_fetch.py` → `rule_split_queue.py` →
+`rule_split_freeze.py`; decisions in [L2_RULES_DISCUSSION_CN.md](L2_RULES_DISCUSSION_CN.md) section 9):
+- **development** (189): `verified93` + `razavi_cmos96`, proto20 inside. Already seen, so used for
+  regression and tuning while the rules and the project change, never as the test.
+- **test** (56): unused AnalogGenie textbook circuits (Razavi CMOS 18, Razavi RF 13, Johns-Martin 11,
+  Allen-Holberg 9, Gray-Meyer 5; easy 40 / medium 12 / hard 4), each original figure checked against
+  its netlist by hand. `agents/llm/split_guard.py` refuses their ids in every model prompt (called by
+  `ClaudeCLI.ask` before the cache).
+- **rule pool** (401): unused textbook figures the rules are induced from (figures only).
+- Left out: circuits isomorphic to a development circuit, Camenzind (LTspice screenshots), and
+  netlists that write an ideal source as a resistor (test only).
+
 
 The model should learn new drawing rules by itself, by comparing our final schematics with the original figures. It needs a training set for extracting rules and a test set it never sees, for testing them.
 - **Training set:** the circuits the model may look at (our final drawing, the original figure, their differences).

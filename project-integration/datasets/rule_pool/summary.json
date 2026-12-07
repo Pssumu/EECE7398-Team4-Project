@@ -1,0 +1,79 @@
+{
+ "circuits": 1044,
+ "with_netlist": 894,
+ "verdicts": {
+  "none": 158,
+  "notation": 470,
+  "match": 260,
+  "error": 152,
+  "unclear": 4
+ },
+ "exposed (development set)": 169,
+ "same circuit as a development circuit": 14,
+ "duplicate inside the pool": 29,
+ "eligible_rule": {
+  "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.": {
+   "easy": 30,
+   "medium": 34,
+   "hard": 11,
+   "total": 75
+  },
+  "Camenzind, Designing Analog Chips": {
+   "easy": 11,
+   "medium": 11,
+   "hard": 7,
+   "total": 29
+  },
+  "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.": {
+   "easy": 44,
+   "medium": 24,
+   "hard": 25,
+   "total": 93
+  },
+  "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.": {
+   "medium": 20,
+   "easy": 17,
+   "hard": 5,
+   "total": 42
+  },
+  "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.": {
+   "easy": 109,
+   "medium": 34,
+   "hard": 1,
+   "total": 144
+  },
+  "Razavi, RF Microelectronics, 2nd ed.": {
+   "easy": 74,
+   "medium": 25,
+   "hard": 4,
+   "total": 103
+  }
+ },
+ "eligible_rule by verdict": {
+  "notation": 326,
+  "error": 113,
+  "match": 39,
+  "none": 8
+ },
+ "eligible_test": {
+  "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.": {
+   "easy": 8,
+   "medium": 5,
+   "total": 13
+  },
+  "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.": {
+   "easy": 2,
+   "total": 2
+  },
+  "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.": {
+   "easy": 1,
+   "total": 1
+  },
+  "Razavi, RF Microelectronics, 2nd ed.": {
+   "easy": 22,
+   "medium": 1,
+   "total": 23
+  }
+ },
+ "note": "papers #1045+ not audited; i2n-1889 of verified93 has no AnalogGenie netlist and is not graph-matched (it cannot share an AnalogGenie number)"
+}

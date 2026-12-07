@@ -1,0 +1,25 @@
+# L2 rule file (docs/L2_RULES_DISCUSSION_CN.md). Read only by Level 2: agents/rubric/l2_rules.py.
+# Level 1 reads rubric.yaml alone, so nothing here changes the L1 guard.
+#
+# Each block starts with "- id:". For an id that rubric.yaml has, the fields given here replace
+# its fields and the others are kept (give only "weight" to change only the weight). A new id is
+# added; it is scored only if agents/rubric/checks.py CHECKS has a check for it, otherwise it
+# only guides the models (critic, refiner, judge).
+# Same small YAML subset as rubric.yaml: "key: value" on one line, no quotes needed.
+#
+# Pilot (2026-12-06): R6 and R13 carry the wording Yaohui gave them in d218997, moved here from
+# rubric.yaml. The checks are unchanged (R6: series pins on one column; R13: area, spacing, long
+# wires, aspect ratio), so this wording guides the models only; the weights stay 1.0.
+
+- id: R6
+  definition: Stack the devices of each current branch, including series current sources and cascodes, in one vertical column. Prefer the alignment that keeps connected branches close and wires short; capacitors and horizontal pass switches are not branch columns.
+
+- id: R13
+  definition: Compact and legible: keep connected parts close with clear spacing for device and net names; avoid unnecessarily long wires across empty space while keeping the circuit structure recognizable. Aspect ratio is normally at most about 3.5, but legibility and connectivity come first.
+
+# R14 (decided 2026-12-06, docs/L2_RULES_DISCUSSION_CN.md 10.5): the Razavi house style in full. Razavi
+# draws clocks as filled dots (rule pool ag-563, ag-569, ag-577); rubric.yaml's R14 keeps clocks open
+# for Level 1. Scored by the L2-only check l2_rules.py L2_CHECK_OVERRIDES["R14"].
+- id: R14
+  name: Port styles, house style (Razavi)
+  definition: House style (Razavi). Signal inputs and outputs drawn as open circles; bias inputs and clocks drawn as filled dots.

@@ -1,0 +1,1045 @@
+id,book,verdict,has_netlist,readable,devices,mos,tier,spice_ok,exposed,iso_dev,dup_of,problem,eligible_rule,eligible_test
+ag-1,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-2,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-3,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-4,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,1,1,easy,True,False,,,,False,False
+ag-5,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-6,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,3,1,easy,True,False,,,,False,False
+ag-7,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-8,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-9,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,2,2,easy,True,True,,,,False,False
+ag-10,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-11,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-12,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-13,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-14,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-15,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-16,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-17,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-18,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-19,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-20,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-21,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-22,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,2,2,easy,True,True,,,,False,False
+ag-23,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-24,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,3,1,easy,True,False,,,,False,False
+ag-25,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-26,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-27,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,3,easy,True,False,,,,True,False
+ag-28,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-29,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,3,1,easy,True,False,,,,False,False
+ag-30,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-31,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,3,1,easy,True,False,,,,False,False
+ag-32,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-33,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-34,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-35,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-36,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-37,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,3,2,easy,True,False,ag-35,,,False,False
+ag-38,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,4,easy,True,True,,,,False,False
+ag-39,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-40,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-41,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-42,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-43,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,1,easy,True,False,,,,False,False
+ag-44,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-45,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-46,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,1,easy,True,False,,,,False,False
+ag-47,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-48,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-49,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-50,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-51,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-52,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,3,easy,True,True,,,,False,False
+ag-53,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-54,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,3,easy,True,True,,,,False,False
+ag-55,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-56,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-57,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,2,2,easy,True,True,,,,False,False
+ag-58,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-59,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-60,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-61,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,3,easy,True,True,,,,False,False
+ag-62,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-63,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,3,easy,True,True,,,,False,False
+ag-64,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-65,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,3,easy,True,True,,,,False,False
+ag-66,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-67,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,3,easy,True,False,,,,True,False
+ag-68,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-69,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,4,2,easy,False,False,,,device names differ only in case (SPICE ignores case): m1,True,False
+ag-70,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-71,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-72,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-73,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-74,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-75,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-76,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-77,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-78,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-79,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-80,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,6,easy,False,False,,,device names differ only in case (SPICE ignores case): r1,True,False
+ag-81,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-82,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,6,easy,True,False,,,,True,False
+ag-83,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-84,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,7,5,easy,True,True,,,,False,False
+ag-85,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-86,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,7,5,easy,True,True,,,,False,False
+ag-87,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-88,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,7,7,easy,True,True,,,,False,False
+ag-89,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-90,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,5,easy,True,True,,,,False,False
+ag-91,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-92,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,8,7,easy,True,True,,,,False,False
+ag-93,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-94,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,6,3,easy,True,True,,,,False,False
+ag-95,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-96,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,5,easy,True,True,,,,False,False
+ag-97,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,ag-71,,False,False
+ag-98,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-99,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-100,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,1,easy,True,False,,,,False,False
+ag-101,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-102,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-103,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-104,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,3,easy,True,False,,,,True,False
+ag-105,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-106,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,5,easy,True,False,,,,True,False
+ag-107,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-108,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,3,easy,True,False,,,,True,False
+ag-109,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-110,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,3,easy,True,False,,,,True,False
+ag-111,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-112,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-113,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-114,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-115,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-116,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,3,easy,True,False,,,,True,False
+ag-117,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-118,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-119,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-120,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,5,easy,True,True,,,,False,False
+ag-121,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-122,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-123,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,1,easy,True,False,,,,False,False
+ag-124,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-125,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,3,easy,True,False,,,,True,False
+ag-126,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-127,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-128,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-129,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,7,3,easy,True,False,,,,True,False
+ag-130,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-131,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-132,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-133,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-134,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,7,2,easy,True,False,,,,True,False
+ag-135,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-136,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,7,4,easy,True,False,,,,True,False
+ag-137,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-138,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,3,easy,True,False,,,,True,False
+ag-139,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-140,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,6,3,easy,True,True,,,,False,False
+ag-141,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-142,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,10,6,medium,True,True,,,,False,False
+ag-143,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-144,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,2,easy,True,True,,,,False,False
+ag-145,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-146,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,2,easy,True,True,,,,False,False
+ag-147,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-148,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,4,easy,True,True,,,,False,False
+ag-149,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-150,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-151,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-152,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,4,easy,True,False,ag-368,,,False,False
+ag-153,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-154,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-155,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,4,easy,True,False,,,,True,False
+ag-156,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-157,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,5,easy,True,True,,,,False,False
+ag-158,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-159,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-160,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,1,easy,True,False,,,,False,False
+ag-161,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-162,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,4,2,easy,True,False,,,,True,False
+ag-163,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,7,5,easy,True,False,,,,True,False
+ag-164,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-165,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,10,6,medium,False,False,,,device names differ only in case (SPICE ignores case): m5,True,False
+ag-166,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,3,easy,True,True,,,,False,False
+ag-167,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,6,4,easy,False,False,,,device names differ only in case (SPICE ignores case): c1,True,False
+ag-168,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-169,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-170,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-171,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-172,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-173,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-174,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,4,2,easy,True,False,,,,True,False
+ag-175,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-176,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-177,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-178,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,3,easy,True,True,,,,False,False
+ag-179,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,7,3,easy,True,True,,,,False,False
+ag-180,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,7,3,easy,True,True,,,,False,False
+ag-181,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,4,easy,True,False,,,,True,False
+ag-182,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,11,6,medium,True,False,,,,True,False
+ag-183,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,8,4,easy,True,False,,,,True,False
+ag-184,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-185,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-186,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,3,easy,True,False,,,,True,False
+ag-187,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,7,5,easy,True,False,,,,True,False
+ag-188,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,3,3,easy,True,False,ag-52,,,False,False
+ag-189,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-190,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-191,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-192,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-193,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,4,2,easy,True,False,,,,True,False
+ag-194,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-195,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,2,2,easy,True,True,,,,False,False
+ag-196,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-197,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-198,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,1,easy,True,False,,,,False,False
+ag-199,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-200,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-201,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-202,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-203,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-204,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-205,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,3,easy,True,True,,,,False,False
+ag-206,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,1,easy,True,False,,,,False,False
+ag-207,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,1,easy,True,False,,,,False,False
+ag-208,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,1,easy,True,False,,ag-43,,False,False
+ag-209,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,1,easy,True,False,,,,False,False
+ag-210,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-211,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-212,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-213,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,ag-263,,,False,False
+ag-214,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,3,2,easy,True,False,,,,True,False
+ag-215,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,6,easy,True,False,,,,True,False
+ag-216,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-217,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,1,easy,True,False,,,,False,False
+ag-218,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,1,easy,True,False,,,,False,False
+ag-219,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-220,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,7,3,easy,True,True,,,,False,False
+ag-221,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,7,4,easy,True,True,,,,False,False
+ag-222,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,1,easy,True,False,,,,False,False
+ag-223,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,1,easy,True,False,,,,False,False
+ag-224,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,7,4,easy,True,False,,,,True,False
+ag-225,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-226,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,1,easy,False,False,,,R2: a capacitor must start with C in SPICE,False,False
+ag-227,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,1,easy,True,False,,,,False,False
+ag-228,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-229,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,1,easy,True,False,,,,False,False
+ag-230,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,2,easy,True,True,,,,False,False
+ag-231,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,2,easy,True,True,,,,False,False
+ag-232,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,6,2,easy,True,True,,,,False,False
+ag-233,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-234,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-235,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,2,1,easy,True,False,,,,False,False
+ag-236,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,2,1,easy,True,False,,,,False,False
+ag-237,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,4,2,easy,True,False,ag-263,,,False,False
+ag-238,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-239,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-240,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-241,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-242,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-243,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,1,easy,True,False,,ag-227,,False,False
+ag-244,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-245,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,2,easy,True,False,ag-230,,,False,False
+ag-246,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-247,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-248,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-249,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,1,easy,True,False,,ag-222,,False,False
+ag-250,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-251,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,6,2,easy,True,True,,,,False,False
+ag-252,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,2,easy,True,False,,,,True,False
+ag-253,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-254,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,8,3,easy,True,True,,,,False,False
+ag-255,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-256,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-257,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,3,1,easy,True,False,,ag-43,,False,False
+ag-258,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-259,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,1,easy,True,False,,,,False,False
+ag-260,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,1,easy,True,False,,,,False,False
+ag-261,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,5,2,easy,True,False,,,,True,False
+ag-262,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,5,2,easy,True,False,,,,True,False
+ag-263,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-264,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,6,2,easy,True,True,,,,False,False
+ag-265,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,2,easy,True,False,,,,True,False
+ag-266,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,7,2,easy,True,True,,,,False,False
+ag-267,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-268,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-269,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-270,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-271,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,1,easy,True,False,,ag-226,,False,False
+ag-272,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-273,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,1,easy,True,False,,,,False,False
+ag-274,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,6,3,easy,True,True,,,,False,False
+ag-275,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,7,4,easy,True,False,,,,True,False
+ag-276,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,6,4,easy,True,True,,,,False,False
+ag-277,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,7,2,easy,True,True,,,,False,False
+ag-278,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-279,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,3,easy,True,False,,,,True,False
+ag-280,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,6,2,easy,True,True,,,,False,False
+ag-281,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,8,easy,True,False,,,,True,False
+ag-282,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,4,easy,True,False,,,,True,False
+ag-283,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-284,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-285,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-286,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-287,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,8,easy,True,False,,,,True,False
+ag-288,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-289,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,3,2,easy,True,False,,,,True,False
+ag-290,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,3,2,easy,True,False,,,,True,False
+ag-291,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-292,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-293,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-294,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,10,10,medium,True,False,,,,True,False
+ag-295,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,16,10,medium,True,False,,,,True,False
+ag-296,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,8,easy,True,False,,,,True,False
+ag-297,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,8,easy,True,False,,,,True,False
+ag-298,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-299,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,12,12,medium,True,False,,,,True,False
+ag-300,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,8,easy,True,False,,,,True,False
+ag-301,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-302,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,3,easy,True,False,,,,True,False
+ag-303,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,4,easy,True,False,,,,True,False
+ag-304,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,11,11,medium,True,False,,,,True,False
+ag-305,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,10,8,medium,True,True,,,,False,False
+ag-306,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,12,10,medium,True,False,,,,True,False
+ag-307,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,5,easy,True,False,,,,True,False
+ag-308,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,10,10,medium,True,False,,,,True,False
+ag-309,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,13,13,medium,True,True,,,,False,False
+ag-310,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,15,15,medium,True,False,,,,True,False
+ag-311,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,17,17,medium,True,False,,,,True,False
+ag-312,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,19,19,medium,True,False,,,,True,False
+ag-313,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-314,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,4,easy,True,False,,ag-75,,False,False
+ag-315,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,7,7,easy,True,False,,,,True,False
+ag-316,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,8,easy,True,False,,,,True,False
+ag-317,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,12,8,medium,True,False,,,,True,False
+ag-318,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,16,14,medium,True,False,,,,True,False
+ag-319,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,10,10,medium,True,False,,,,True,False
+ag-320,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,12,12,medium,True,False,,,,True,False
+ag-321,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,7,4,easy,True,False,,,,True,False
+ag-322,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-323,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,10,8,medium,True,False,,,,True,False
+ag-324,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,11,10,medium,True,False,,,,True,False
+ag-325,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,4,easy,True,True,,,,False,False
+ag-326,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,10,8,medium,True,True,,,,False,False
+ag-327,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,10,8,medium,True,False,,,,True,False
+ag-328,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,14,12,medium,True,False,,,,True,False
+ag-329,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,11,11,medium,True,True,,,,False,False
+ag-330,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-331,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,8,easy,True,False,,,,True,False
+ag-332,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,3,easy,True,False,,,,True,False
+ag-333,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,7,7,easy,True,True,,,,False,False
+ag-334,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,4,easy,True,True,,,,False,False
+ag-335,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,12,12,medium,True,False,,,,True,False
+ag-336,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,10,10,medium,True,False,,,,True,False
+ag-337,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,5,easy,False,False,,,R1: a capacitor must start with C in SPICE,True,False
+ag-338,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,7,easy,True,False,,,,True,False
+ag-339,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-340,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",unclear,True,True,14,12,medium,True,False,,,,False,False
+ag-341,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,1,easy,True,False,,,,False,False
+ag-342,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,7,1,easy,True,False,,,,False,False
+ag-343,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,5,easy,True,False,,,,True,False
+ag-344,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,11,6,medium,True,True,,,,False,False
+ag-345,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,1,easy,True,False,,,,False,False
+ag-346,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,7,5,easy,True,False,,,,True,False
+ag-347,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-348,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,1,easy,True,False,,,,False,False
+ag-349,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,3,easy,True,False,,,,True,False
+ag-350,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,16,10,medium,True,False,,,,True,False
+ag-351,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,2,easy,True,False,,,,True,False
+ag-352,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,7,4,easy,True,False,,,,True,False
+ag-353,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,8,easy,True,False,,,,True,False
+ag-354,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,3,easy,True,False,,,,True,False
+ag-355,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,14,12,medium,True,False,,,,True,False
+ag-356,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,11,11,medium,True,False,,,,True,False
+ag-357,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,8,easy,True,False,,ag-281,,False,False
+ag-358,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,4,easy,True,False,,,,True,False
+ag-359,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",unclear,True,True,6,6,easy,True,False,,,,False,False
+ag-360,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,11,10,medium,True,False,,,,True,False
+ag-361,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,10,8,medium,True,False,,,,True,False
+ag-362,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,12,8,medium,True,False,,,,True,False
+ag-363,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,9,9,easy,True,True,,,,False,False
+ag-364,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,13,13,medium,True,True,,,,False,False
+ag-365,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,15,13,medium,True,True,,,,False,False
+ag-366,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,19,13,medium,True,False,,,,True,False
+ag-367,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,22,12,hard,True,False,,,,True,False
+ag-368,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,4,easy,True,True,,,,False,False
+ag-369,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,4,easy,True,True,,,,False,False
+ag-370,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,4,easy,True,True,,,,False,False
+ag-371,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,6,5,easy,True,True,,,,False,False
+ag-372,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,0,easy,True,False,,,,False,False
+ag-373,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,0,easy,True,False,,,,False,False
+ag-374,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,0,easy,True,False,,,,False,False
+ag-375,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-376,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,8,5,easy,True,True,,,,False,False
+ag-377,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,False,,,,False,False,,,device type 'TRANSMISSION_GATE' has no SPICE primitive,False,False
+ag-378,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,11,6,medium,True,False,,,,True,False
+ag-379,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,11,6,medium,True,True,,,,False,False
+ag-380,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,11,8,medium,True,True,,,,False,False
+ag-381,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,13,8,medium,True,True,,,,False,False
+ag-382,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,4,easy,True,True,,,,False,False
+ag-383,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,9,6,easy,True,True,,,,False,False
+ag-384,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-385,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,2,1,easy,True,False,,,,False,False
+ag-386,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-387,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,False,,,,False,False,,,device type 'INVERTER' has no SPICE primitive,False,False
+ag-388,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-389,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-390,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,10,8,medium,True,False,,,,True,False
+ag-391,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,7,5,easy,True,True,,,,False,False
+ag-392,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,False,,,,False,False,,,device type 'TRANSMISSION_GATE' has no SPICE primitive,False,False
+ag-393,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,False,,,,False,False,,,device type 'TRANSMISSION_GATE' has no SPICE primitive,False,False
+ag-394,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-395,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,False,,,,False,False,,,device type 'TRANSMISSION_GATE' has no SPICE primitive,False,False
+ag-396,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-397,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-398,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,4,easy,True,False,,,,True,False
+ag-399,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,9,6,easy,True,False,,,,True,False
+ag-400,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,False,,,,False,False,,,device type 'TRANSMISSION_GATE' has no SPICE primitive,False,False
+ag-401,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,6,2,easy,True,False,,,,True,False
+ag-402,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-403,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,1,easy,True,False,,,,False,False
+ag-404,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,6,2,easy,True,True,,,,False,False
+ag-405,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,9,3,easy,True,True,,,,False,False
+ag-406,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,12,6,medium,True,False,,,,True,False
+ag-407,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,10,6,medium,True,True,,,,False,False
+ag-408,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,4,easy,True,False,,ag-192,,False,False
+ag-409,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-410,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,6,easy,True,False,,,,True,False
+ag-411,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-412,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,4,1,easy,True,False,,,,False,False
+ag-413,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,8,2,easy,True,True,,,,False,False
+ag-414,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-415,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-416,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-417,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,1,easy,True,False,,,,False,False
+ag-418,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,1,easy,True,False,,,,False,False
+ag-419,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,1,easy,True,False,,ag-417,,False,False
+ag-420,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,1,easy,True,False,,,,False,False
+ag-421,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,2,2,easy,True,False,,,,True,False
+ag-422,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-423,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-424,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,3,0,easy,True,False,,,,False,False
+ag-425,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,5,1,easy,True,False,,,,False,False
+ag-426,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,1,easy,True,False,,,,False,False
+ag-427,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,4,1,easy,True,False,,,,False,False
+ag-428,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,5,1,easy,True,False,,,,False,False
+ag-429,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,4,easy,True,False,,ag-283,,False,False
+ag-430,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,8,6,easy,True,False,,,,True,False
+ag-431,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,6,easy,True,False,,,,True,False
+ag-432,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,12,10,medium,True,False,,,,True,False
+ag-433,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,12,8,medium,True,False,,,,True,False
+ag-434,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,19,15,medium,True,False,,,,True,False
+ag-435,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,8,8,easy,True,False,,,,True,False
+ag-436,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,2,easy,True,False,,,,True,False
+ag-437,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,6,2,easy,True,False,,,,True,False
+ag-438,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,False,,,,False,False,,,device type 'XOR' has no SPICE primitive,False,False
+ag-439,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,False,,,,False,False,,,device type 'PFD' has no SPICE primitive,False,False
+ag-440,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,False,,,,False,False,,,device type 'INVERTER' has no SPICE primitive,False,False
+ag-441,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",error,True,True,6,3,easy,True,False,,,,True,False
+ag-442,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,10,5,medium,True,True,,,,False,False
+ag-443,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",match,True,True,3,0,easy,True,False,,,,False,False
+ag-444,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",notation,True,True,7,4,easy,True,False,,,,True,False
+ag-445,"Razavi, RF Microelectronics, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-446,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,3,3,easy,True,False,,,,True,True
+ag-447,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,3,3,easy,True,False,,,,True,True
+ag-448,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,3,3,easy,True,False,,ag-447,,False,False
+ag-449,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,3,2,easy,True,False,,,,True,True
+ag-450,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,2,2,easy,True,False,,,,True,True
+ag-451,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,3,2,easy,True,False,,,,True,True
+ag-452,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,3,2,easy,True,False,,,,True,True
+ag-453,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,4,3,easy,True,False,,,,True,True
+ag-454,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,3,2,easy,True,False,,,,True,False
+ag-455,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-456,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-457,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,3,2,easy,True,False,,,,True,True
+ag-458,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,4,0,easy,True,False,,,,False,False
+ag-459,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,8,4,easy,True,False,,,,True,False
+ag-460,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,12,0,medium,True,False,,,,False,False
+ag-461,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,5,1,easy,True,False,,,,False,False
+ag-462,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,3,1,easy,True,False,,,,False,False
+ag-463,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,4,1,easy,True,False,,,,False,False
+ag-464,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,5,1,easy,True,False,,,,False,False
+ag-465,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-466,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,6,2,easy,True,False,,,,True,False
+ag-467,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,5,1,easy,True,False,,,,False,False
+ag-468,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-469,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,5,1,easy,True,False,,,,False,False
+ag-470,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,8,2,easy,True,False,,,,True,False
+ag-471,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,6,2,easy,True,False,,,,True,False
+ag-472,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,9,3,easy,True,False,,,,True,False
+ag-473,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,10,3,medium,True,False,,,,True,False
+ag-474,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,8,2,easy,True,False,,,,True,False
+ag-475,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,12,3,medium,True,False,,,,True,False
+ag-476,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,13,3,medium,True,False,,,,True,False
+ag-477,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,9,4,easy,True,False,,,,True,False
+ag-478,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-479,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,9,3,easy,True,False,,,,True,False
+ag-480,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,6,3,easy,True,False,,,,True,False
+ag-481,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,6,3,easy,True,False,,,,True,True
+ag-482,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,6,3,easy,True,True,,,,False,False
+ag-483,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,8,4,easy,True,False,,,,True,True
+ag-484,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,8,4,easy,True,False,,,,True,True
+ag-485,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,6,2,easy,True,False,,,,True,False
+ag-486,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,4,1,easy,True,False,,,,False,False
+ag-487,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-488,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,4,2,easy,True,False,ag-210,,,False,False
+ag-489,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,4,2,easy,True,False,ag-211,,,False,False
+ag-490,"Razavi, RF Microelectronics, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-491,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,5,2,easy,True,False,,,,True,True
+ag-492,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,4,0,easy,True,False,,,,False,False
+ag-493,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,20,0,hard,True,False,,,,False,False
+ag-494,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,4,1,easy,True,False,,,,False,False
+ag-495,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,8,2,easy,True,False,,,,True,True
+ag-496,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,6,4,easy,True,True,,,,False,False
+ag-497,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,6,4,easy,True,False,,,,True,True
+ag-498,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,5,3,easy,True,True,,,,False,False
+ag-499,"Razavi, RF Microelectronics, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-500,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,8,6,easy,True,True,,,,False,False
+ag-501,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,3,2,easy,True,False,ag-35,,,False,False
+ag-502,"Razavi, RF Microelectronics, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-503,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,7,3,easy,True,False,,,,True,True
+ag-504,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,8,6,easy,True,False,ag-500,,,False,False
+ag-505,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,9,5,easy,True,False,,,,True,False
+ag-506,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,7,5,easy,True,True,,,,False,False
+ag-507,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,6,4,easy,True,False,,,,True,True
+ag-508,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,8,4,easy,True,True,,,,False,False
+ag-509,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,7,3,easy,True,False,,,,True,False
+ag-510,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,6,2,easy,True,False,,,,True,False
+ag-511,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,4,4,easy,True,False,,,,True,True
+ag-512,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,6,4,easy,True,False,,,,True,True
+ag-513,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,8,4,easy,True,False,,,,True,False
+ag-514,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,8,4,easy,True,False,,,,True,False
+ag-515,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,10,6,medium,True,False,,,,True,True
+ag-516,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,8,6,easy,True,False,,,,True,False
+ag-517,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,13,6,medium,True,False,,,,True,False
+ag-518,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,6,2,easy,True,False,,,,True,False
+ag-519,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,5,3,easy,True,False,,,,True,False
+ag-520,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,3,2,easy,True,False,ag-35,,,False,False
+ag-521,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,8,2,easy,True,False,,,,True,False
+ag-522,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,4,1,easy,True,False,,,,False,False
+ag-523,"Razavi, RF Microelectronics, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-524,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,8,2,easy,True,False,ag-413,,,False,False
+ag-525,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,8,2,easy,True,False,,,,True,False
+ag-526,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,9,2,easy,True,False,,,,True,False
+ag-527,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,10,4,medium,True,False,,,,True,False
+ag-528,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-529,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-530,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-531,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,10,4,medium,True,False,,,,True,False
+ag-532,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,7,6,easy,True,False,,,,True,False
+ag-533,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,7,6,easy,True,True,,,,False,False
+ag-534,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,9,5,easy,True,False,,,,True,False
+ag-535,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-536,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-537,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-538,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,9,2,easy,True,False,,,,True,False
+ag-539,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,7,2,easy,True,False,,,,True,False
+ag-540,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,7,2,easy,True,False,,,,True,False
+ag-541,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-542,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,12,8,medium,True,False,,,,True,False
+ag-543,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,12,8,medium,True,False,,,,True,False
+ag-544,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,7,4,easy,True,False,,,,True,False
+ag-545,"Razavi, RF Microelectronics, 2nd ed.",error,True,False,,,,False,False,,,device type 'XOR' has no SPICE primitive,False,False
+ag-546,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,9,4,easy,True,False,,,,True,False
+ag-547,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,9,4,easy,True,False,,,,True,False
+ag-548,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,4,0,easy,True,False,,,,False,False
+ag-549,"Razavi, RF Microelectronics, 2nd ed.",notation,True,False,,,,False,False,,,device type 'INVERTER' has no SPICE primitive,False,False
+ag-550,"Razavi, RF Microelectronics, 2nd ed.",notation,True,False,,,,False,False,,,device type 'INVERTER' has no SPICE primitive,False,False
+ag-551,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,7,4,easy,True,True,,,,False,False
+ag-552,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,7,4,easy,True,False,,,,True,False
+ag-553,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,10,7,medium,True,False,,,,True,False
+ag-554,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-555,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,15,8,medium,True,False,,,,True,False
+ag-556,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,5,3,easy,True,False,,,,True,False
+ag-557,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,8,6,easy,True,False,,ag-82,,False,False
+ag-558,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,7,6,easy,True,False,,,,True,False
+ag-559,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,8,6,easy,True,False,,ag-430,,False,False
+ag-560,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,9,7,easy,True,False,,,,True,False
+ag-561,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,20,12,hard,True,False,,,,True,False
+ag-562,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,12,8,medium,True,False,,,,True,False
+ag-563,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,13,7,medium,True,False,,,,True,False
+ag-564,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,12,6,medium,True,False,,,,True,False
+ag-565,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,20,12,hard,True,False,,,,True,False
+ag-566,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,9,8,easy,True,False,,,,True,True
+ag-567,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,9,9,easy,True,False,,,,True,False
+ag-568,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,10,10,medium,True,True,,,,False,False
+ag-569,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,7,7,easy,True,False,,,,True,True
+ag-570,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,14,7,medium,True,False,,,,True,False
+ag-571,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,8,6,easy,True,False,,,,True,False
+ag-572,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,16,7,medium,True,False,,,,True,False
+ag-573,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,8,6,easy,True,True,,,,False,False
+ag-574,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,14,8,medium,True,False,,,,True,False
+ag-575,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,7,3,easy,True,True,,,,False,False
+ag-576,"Razavi, RF Microelectronics, 2nd ed.",error,True,False,,,,False,False,,,device type 'TRANSMISSION_GATE' has no SPICE primitive,False,False
+ag-577,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,24,18,hard,True,False,,,,True,False
+ag-578,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,4,1,easy,True,False,,,,False,False
+ag-579,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,7,1,easy,True,False,,,,False,False
+ag-580,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,6,1,easy,True,False,,,,False,False
+ag-581,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,8,1,easy,True,False,,,,False,False
+ag-582,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-583,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,5,2,easy,False,False,,,L1: a capacitor must start with C in SPICE,True,False
+ag-584,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,14,8,medium,True,False,,,,True,False
+ag-585,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,5,2,easy,True,False,,,,True,True
+ag-586,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,9,2,easy,True,True,,,,False,False
+ag-587,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,16,4,medium,True,False,,,,True,False
+ag-588,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,5,2,easy,True,True,,,,False,False
+ag-589,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,7,3,easy,True,False,,,,True,True
+ag-590,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,16,6,medium,True,False,,,,True,False
+ag-591,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,15,8,medium,True,False,,,,True,False
+ag-592,"Razavi, RF Microelectronics, 2nd ed.",error,True,True,10,5,medium,True,False,,,,True,False
+ag-593,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,6,2,easy,True,False,,ag-466,,False,False
+ag-594,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,10,3,medium,True,False,,,,True,False
+ag-595,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,10,3,medium,True,False,,ag-594,,False,False
+ag-596,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,8,4,easy,True,False,,,,True,False
+ag-597,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,23,11,hard,True,False,,,,True,False
+ag-598,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,9,7,easy,True,False,,,,True,False
+ag-599,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,16,6,medium,True,False,,,,True,False
+ag-600,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,5,5,easy,True,True,,,,False,False
+ag-601,"Razavi, RF Microelectronics, 2nd ed.",match,True,True,9,9,easy,True,True,,,,False,False
+ag-602,"Razavi, RF Microelectronics, 2nd ed.",notation,True,False,,,,False,False,,,device type 'INVERTER' has no SPICE primitive,False,False
+ag-603,"Razavi, RF Microelectronics, 2nd ed.",notation,True,True,10,8,medium,True,False,,,,True,False
+ag-604,"Camenzind, Designing Analog Chips",notation,True,True,2,0,easy,True,False,,,,False,False
+ag-605,"Camenzind, Designing Analog Chips",notation,True,True,4,0,easy,True,False,,,,False,False
+ag-606,"Camenzind, Designing Analog Chips",notation,True,True,3,0,easy,True,False,,,,False,False
+ag-607,"Camenzind, Designing Analog Chips",notation,True,True,4,0,easy,True,False,,,,False,False
+ag-608,"Camenzind, Designing Analog Chips",notation,True,True,5,0,easy,True,False,,,,False,False
+ag-609,"Camenzind, Designing Analog Chips",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-610,"Camenzind, Designing Analog Chips",notation,True,True,6,5,easy,True,False,,,,True,False
+ag-611,"Camenzind, Designing Analog Chips",notation,True,True,5,5,easy,True,False,,,,True,False
+ag-612,"Camenzind, Designing Analog Chips",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-613,"Camenzind, Designing Analog Chips",notation,True,True,5,4,easy,True,False,,,,True,False
+ag-614,"Camenzind, Designing Analog Chips",notation,True,True,3,0,easy,True,False,,,,False,False
+ag-615,"Camenzind, Designing Analog Chips",notation,True,True,2,2,easy,True,False,,,,True,False
+ag-616,"Camenzind, Designing Analog Chips",notation,True,True,5,0,easy,True,False,,,,False,False
+ag-617,"Camenzind, Designing Analog Chips",notation,True,True,7,0,easy,True,False,,,,False,False
+ag-618,"Camenzind, Designing Analog Chips",notation,True,True,7,0,easy,True,False,,,,False,False
+ag-619,"Camenzind, Designing Analog Chips",notation,True,True,6,5,easy,True,False,,,,True,False
+ag-620,"Camenzind, Designing Analog Chips",notation,True,True,5,0,easy,True,False,,,,False,False
+ag-621,"Camenzind, Designing Analog Chips",notation,True,True,6,0,easy,True,False,,,,False,False
+ag-622,"Camenzind, Designing Analog Chips",match,True,True,5,0,easy,True,False,,,,False,False
+ag-623,"Camenzind, Designing Analog Chips",notation,True,True,4,0,easy,True,False,,,,False,False
+ag-624,"Camenzind, Designing Analog Chips",notation,True,True,21,0,hard,True,False,,,,False,False
+ag-625,"Camenzind, Designing Analog Chips",notation,True,True,7,0,easy,True,False,,,,False,False
+ag-626,"Camenzind, Designing Analog Chips",notation,True,True,7,0,easy,True,False,,,,False,False
+ag-627,"Camenzind, Designing Analog Chips",none,False,False,,,,False,False,,,,False,False
+ag-628,"Camenzind, Designing Analog Chips",error,True,True,19,18,medium,True,False,,,,True,False
+ag-629,"Camenzind, Designing Analog Chips",error,True,True,31,28,hard,True,False,,,,True,False
+ag-630,"Camenzind, Designing Analog Chips",notation,True,True,31,28,hard,True,False,,,,True,False
+ag-631,"Camenzind, Designing Analog Chips",none,False,False,,,,False,False,,,,False,False
+ag-632,"Camenzind, Designing Analog Chips",notation,True,True,10,10,medium,True,False,,,,True,False
+ag-633,"Camenzind, Designing Analog Chips",notation,True,True,14,13,medium,True,False,,,,True,False
+ag-634,"Camenzind, Designing Analog Chips",error,True,True,21,20,hard,True,False,,,,True,False
+ag-635,"Camenzind, Designing Analog Chips",notation,True,True,7,7,easy,True,False,,,,True,False
+ag-636,"Camenzind, Designing Analog Chips",error,True,True,13,0,medium,True,False,,,,False,False
+ag-637,"Camenzind, Designing Analog Chips",error,True,True,22,0,hard,True,False,,,,False,False
+ag-638,"Camenzind, Designing Analog Chips",error,True,True,15,14,medium,True,False,,,,True,False
+ag-639,"Camenzind, Designing Analog Chips",none,False,False,,,,False,False,,,,False,False
+ag-640,"Camenzind, Designing Analog Chips",match,True,True,30,26,hard,True,True,,,,False,False
+ag-641,"Camenzind, Designing Analog Chips",error,True,True,44,0,too_big,True,False,,,,False,False
+ag-642,"Camenzind, Designing Analog Chips",notation,True,True,23,18,hard,True,False,,,,True,False
+ag-643,"Camenzind, Designing Analog Chips",error,True,True,15,13,medium,True,False,,,,True,False
+ag-644,"Camenzind, Designing Analog Chips",none,False,False,,,,False,False,,,,False,False
+ag-645,"Camenzind, Designing Analog Chips",notation,True,True,13,6,medium,True,False,,,,True,False
+ag-646,"Camenzind, Designing Analog Chips",notation,True,True,10,2,medium,True,False,,,,True,False
+ag-647,"Camenzind, Designing Analog Chips",error,True,True,9,6,easy,True,False,,,,True,False
+ag-648,"Camenzind, Designing Analog Chips",error,True,True,26,26,hard,True,False,,,,True,False
+ag-649,"Camenzind, Designing Analog Chips",error,True,True,36,29,hard,True,False,,,,True,False
+ag-650,"Camenzind, Designing Analog Chips",match,True,True,5,2,easy,True,True,,,,False,False
+ag-651,"Camenzind, Designing Analog Chips",match,True,True,2,0,easy,True,False,,,,False,False
+ag-652,"Camenzind, Designing Analog Chips",notation,True,True,14,9,medium,True,False,,,,True,False
+ag-653,"Camenzind, Designing Analog Chips",error,True,True,21,0,hard,True,False,,,,False,False
+ag-654,"Camenzind, Designing Analog Chips",unclear,True,True,4,0,easy,True,False,,,,False,False
+ag-655,"Camenzind, Designing Analog Chips",notation,True,True,4,0,easy,True,False,,,,False,False
+ag-656,"Camenzind, Designing Analog Chips",notation,True,True,4,0,easy,True,False,,,,False,False
+ag-657,"Camenzind, Designing Analog Chips",notation,True,True,9,0,easy,True,False,,,,False,False
+ag-658,"Camenzind, Designing Analog Chips",notation,True,True,14,0,medium,True,False,,,,False,False
+ag-659,"Camenzind, Designing Analog Chips",notation,True,True,19,0,medium,True,False,,,,False,False
+ag-660,"Camenzind, Designing Analog Chips",notation,True,True,19,10,medium,False,False,,,Q7: a nmos must start with M in SPICE,True,False
+ag-661,"Camenzind, Designing Analog Chips",notation,True,True,8,6,easy,True,False,,,,True,False
+ag-662,"Camenzind, Designing Analog Chips",notation,True,True,10,9,medium,True,False,,,,True,False
+ag-663,"Camenzind, Designing Analog Chips",notation,True,True,9,6,easy,True,False,,,,True,False
+ag-664,"Camenzind, Designing Analog Chips",error,True,True,14,8,medium,True,False,,,,True,False
+ag-665,"Camenzind, Designing Analog Chips",notation,True,True,22,20,hard,True,False,,,,True,False
+ag-666,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,2,0,easy,True,False,,,,False,False
+ag-667,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,2,1,easy,True,False,,ag-385,,False,False
+ag-668,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,3,3,easy,True,False,,,,True,False
+ag-669,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-670,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,3,3,easy,True,False,,ag-668,,False,False
+ag-671,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-672,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-673,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-674,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,3,2,easy,True,False,,,,True,False
+ag-675,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-676,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,3,2,easy,True,False,,,,True,False
+ag-677,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,4,3,easy,True,True,,,,False,False
+ag-678,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,2,2,easy,True,False,,,,True,True
+ag-679,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,2,2,easy,True,True,,,,False,False
+ag-680,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,3,2,easy,True,False,,,,True,False
+ag-681,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-682,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,6,6,easy,True,False,,,,True,False
+ag-683,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,8,8,easy,True,False,,,,True,False
+ag-684,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,8,8,easy,True,False,,,,True,False
+ag-685,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-686,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-687,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,7,7,easy,True,False,,,,True,False
+ag-688,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,4,0,easy,True,False,,,,False,False
+ag-689,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,5,3,easy,True,False,,,,True,False
+ag-690,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-691,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-692,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-693,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,3,0,easy,True,False,,,,False,False
+ag-694,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,4,1,easy,True,False,,,,False,False
+ag-695,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,3,1,easy,True,False,,ag-218,,False,False
+ag-696,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,3,1,easy,True,False,,,,False,False
+ag-697,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,3,1,easy,True,False,,,,False,False
+ag-698,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-699,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,6,2,easy,True,False,,,,True,False
+ag-700,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,10,4,medium,True,False,,,,True,False
+ag-701,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,8,4,easy,True,False,,,,True,False
+ag-702,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,7,3,easy,True,False,,,,True,False
+ag-703,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-704,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,8,4,easy,True,False,,,,True,False
+ag-705,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,10,8,medium,True,False,,,,True,False
+ag-706,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,4,2,easy,True,False,,,,True,True
+ag-707,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,4,3,easy,True,True,,,,False,False
+ag-708,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,7,6,easy,True,True,,,,False,False
+ag-709,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,5,5,easy,True,False,,ag-611,,False,False
+ag-710,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,6,6,easy,True,False,,,,True,False
+ag-711,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,8,8,easy,True,False,,,,True,False
+ag-712,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,6,6,easy,True,False,,,,True,False
+ag-713,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,14,13,medium,True,False,,,,True,False
+ag-714,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,15,14,medium,True,False,,,,True,False
+ag-715,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,18,18,medium,True,False,,,,True,False
+ag-716,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,12,6,medium,True,False,,,,True,False
+ag-717,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,6,6,easy,True,False,,,,True,False
+ag-718,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,8,6,easy,True,False,,,,True,False
+ag-719,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,10,6,medium,True,False,,,,True,False
+ag-720,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,3,2,easy,True,False,,,,True,False
+ag-721,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,5,4,easy,True,False,,ag-613,,False,False
+ag-722,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,2,2,easy,True,False,,,,True,False
+ag-723,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,6,6,easy,True,False,,,,True,False
+ag-724,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,16,15,medium,True,False,,,,True,False
+ag-725,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,12,6,medium,True,False,,,,True,False
+ag-726,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,2,2,easy,True,True,,,,False,False
+ag-727,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,6,4,easy,True,False,,,,True,False
+ag-728,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,7,6,easy,True,True,,,,False,False
+ag-729,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,21,19,hard,True,False,,,,True,False
+ag-730,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,10,0,medium,True,False,,,,False,False
+ag-731,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,37,0,hard,True,False,,,,False,False
+ag-732,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,37,0,hard,True,False,,,,False,False
+ag-733,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,False,,,,False,False,,,device type 'TRANSMISSION_GATE' has no SPICE primitive,False,False
+ag-734,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,21,11,hard,True,True,,,,False,False
+ag-735,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,7,6,easy,True,False,,,,True,False
+ag-736,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,3,2,easy,True,True,,,,False,False
+ag-737,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-738,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,8,6,easy,True,False,,,,True,False
+ag-739,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,False,,,,False,False,,,device type 'INVERTER' has no SPICE primitive,False,False
+ag-740,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,12,12,medium,True,True,,,,False,False
+ag-741,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,12,12,medium,True,False,,,,True,False
+ag-742,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,20,18,hard,True,False,,,,True,False
+ag-743,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,False,,,,False,False,,,device type 'TRANSMISSION_GATE' has no SPICE primitive,False,False
+ag-744,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,False,,,,False,False,,,device type 'INVERTER' has no SPICE primitive,False,False
+ag-745,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,14,6,medium,True,False,,,,True,False
+ag-746,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,18,0,medium,True,False,,,,False,False
+ag-747,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,11,0,medium,True,False,,,,False,False
+ag-748,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,14,0,medium,True,False,,,,False,False
+ag-749,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,7,5,easy,True,True,,,,False,False
+ag-750,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,4,2,easy,True,False,,,,True,False
+ag-751,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,5,3,easy,True,False,,,,True,False
+ag-752,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,5,3,easy,True,False,,,,True,False
+ag-753,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,34,5,hard,True,False,,,,True,False
+ag-754,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,40,7,hard,True,False,,,,True,False
+ag-755,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,69,8,too_big,True,False,,,,False,False
+ag-756,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-757,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,21,16,hard,True,False,,,,True,False
+ag-758,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,18,5,medium,True,False,,,,True,False
+ag-759,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,16,14,medium,True,False,,,,True,False
+ag-760,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,72,29,too_big,True,False,,,,False,False
+ag-761,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,33,28,hard,True,False,,,,True,False
+ag-762,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,16,14,medium,True,False,,,,True,False
+ag-763,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,30,12,hard,True,False,,,,True,False
+ag-764,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,19,8,medium,True,False,,,,True,False
+ag-765,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,23,0,hard,True,False,,,,False,False
+ag-766,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,6,0,easy,True,False,,,,False,False
+ag-767,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,9,0,easy,True,False,,,,False,False
+ag-768,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,9,0,easy,True,False,,,,False,False
+ag-769,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,9,9,easy,True,False,,,,True,False
+ag-770,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,7,7,easy,True,False,,,,True,False
+ag-771,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-772,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,26,24,hard,True,False,,,,True,False
+ag-773,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,4,4,easy,True,True,,,,False,False
+ag-774,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-775,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,8,8,easy,True,False,,,,True,False
+ag-776,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,8,8,easy,True,False,,,,True,False
+ag-777,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,3,3,easy,True,True,,,,False,False
+ag-778,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,18,0,medium,True,False,,,,False,False
+ag-779,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,3,0,easy,True,False,,,,False,False
+ag-780,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,12,0,medium,True,False,,,,False,False
+ag-781,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,8,0,easy,True,False,,,,False,False
+ag-782,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,21,11,hard,True,False,,,,True,False
+ag-783,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,7,2,easy,True,False,,,,True,False
+ag-784,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,14,4,medium,True,False,,,,True,False
+ag-785,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,12,4,medium,True,False,,,,True,False
+ag-786,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,12,4,medium,True,False,,,,True,False
+ag-787,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,38,28,hard,True,False,,,,True,False
+ag-788,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,48,45,too_big,True,False,,,,False,False
+ag-789,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",none,True,True,14,12,medium,True,False,,,,True,False
+ag-790,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",none,True,True,16,14,medium,True,False,,,,True,False
+ag-791,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,22,18,hard,True,False,,,,True,False
+ag-792,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,22,18,hard,True,False,,,,True,False
+ag-793,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-794,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,28,12,hard,True,False,,,,True,False
+ag-795,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,48,40,too_big,True,False,,,,False,False
+ag-796,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,28,20,hard,True,False,,,,True,False
+ag-797,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,40,32,hard,True,False,,,,True,False
+ag-798,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",none,False,False,,,,False,False,,,,False,False
+ag-799,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,20,16,hard,True,False,,,,True,False
+ag-800,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,18,15,medium,True,False,,,,True,False
+ag-801,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,20,16,hard,True,False,,,,True,False
+ag-802,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",none,True,True,29,22,hard,True,False,,,,True,False
+ag-803,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",none,True,True,26,21,hard,True,False,,,,True,False
+ag-804,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,20,16,hard,True,False,,,,True,False
+ag-805,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,False,,,,False,False,,,device type 'INVERTER' has no SPICE primitive,False,False
+ag-806,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,13,12,medium,True,False,,,,True,False
+ag-807,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,13,11,medium,True,False,,,,True,False
+ag-808,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",none,True,True,28,25,hard,True,False,,,,True,False
+ag-809,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,False,,,,False,False,,,device type 'INVERTER' has no SPICE primitive,False,False
+ag-810,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,14,12,medium,True,False,,,,True,False
+ag-811,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,22,18,hard,True,False,,,,True,False
+ag-812,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,False,,,,False,False,,,device type 'INVERTER' has no SPICE primitive,False,False
+ag-813,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,False,,,,False,False,,,device type 'INVERTER' has no SPICE primitive,False,False
+ag-814,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,20,18,hard,True,False,,,,True,False
+ag-815,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,20,0,hard,True,False,,,,False,False
+ag-816,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,8,8,easy,True,True,,,,False,False
+ag-817,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,16,0,medium,True,False,,,,False,False
+ag-818,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,17,0,medium,True,False,,,,False,False
+ag-819,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",error,True,True,20,20,hard,True,False,,,,True,False
+ag-820,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",notation,True,True,20,20,hard,True,False,,,,True,False
+ag-821,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",match,True,True,6,2,easy,True,True,,,,False,False
+ag-822,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,20,0,hard,True,False,,,,False,False
+ag-823,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,11,10,medium,True,False,,,,True,False
+ag-824,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,2,0,easy,True,False,,,,False,False
+ag-825,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,3,0,easy,True,False,,,,False,False
+ag-826,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,13,12,medium,True,False,,,,True,False
+ag-827,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,3,2,easy,True,False,ag-455,,,False,False
+ag-828,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,6,0,easy,True,False,,,,False,False
+ag-829,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,4,0,easy,True,False,,,,False,False
+ag-830,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,4,1,easy,True,False,,,,False,False
+ag-831,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,4,3,easy,True,False,,ag-332,,False,False
+ag-832,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,10,2,medium,True,True,,,,False,False
+ag-833,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,8,0,easy,True,False,,,,False,False
+ag-834,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,7,0,easy,True,False,,,,False,False
+ag-835,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,4,0,easy,True,False,,,,False,False
+ag-836,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,6,6,easy,True,False,,,,True,False
+ag-837,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,6,6,easy,True,False,,,,True,False
+ag-838,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",none,False,False,,,,False,False,,,,False,False
+ag-839,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,6,6,easy,True,False,,,,True,False
+ag-840,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,3,0,easy,True,False,,ag-606,,False,False
+ag-841,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-842,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,3,0,easy,True,False,,,,False,False
+ag-843,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,3,3,easy,True,False,,ag-668,,False,False
+ag-844,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,8,8,easy,True,False,,,,True,False
+ag-845,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,6,0,easy,True,False,,,,False,False
+ag-846,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-847,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,6,0,easy,True,False,,,,False,False
+ag-848,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,6,6,easy,True,False,,,,True,False
+ag-849,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,3,0,easy,True,False,,,,False,False
+ag-850,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,3,2,easy,True,False,,,,True,False
+ag-851,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",none,False,False,,,,False,False,,,,False,False
+ag-852,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,4,2,easy,True,True,,,,False,False
+ag-853,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,7,0,easy,False,False,,,M5: a npn must start with Q in SPICE,False,False
+ag-854,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,7,6,easy,True,True,,,,False,False
+ag-855,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,14,0,medium,True,False,,,,False,False
+ag-856,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,10,9,medium,True,True,,,,False,False
+ag-857,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,7,5,easy,True,True,,,,False,False
+ag-858,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,8,5,easy,True,True,,,,False,False
+ag-859,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,13,10,medium,True,True,,,,False,False
+ag-860,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,7,0,easy,True,False,,,,False,False
+ag-861,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,15,10,medium,True,False,,,,True,False
+ag-862,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,27,21,hard,True,False,,,,True,False
+ag-863,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,7,0,easy,True,False,,ag-834,,False,False
+ag-864,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,5,3,easy,True,False,,,,True,False
+ag-865,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,11,11,medium,True,False,,,,True,False
+ag-866,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,6,0,easy,True,False,,,,False,False
+ag-867,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,6,4,easy,True,True,,,,False,False
+ag-868,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,7,0,easy,True,False,,,,False,False
+ag-869,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,3,0,easy,True,False,,,,False,False
+ag-870,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,5,0,easy,True,False,,,,False,False
+ag-871,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,5,0,easy,True,False,,,,False,False
+ag-872,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,9,0,easy,True,False,,,,False,False
+ag-873,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,8,0,easy,True,False,,,,False,False
+ag-874,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,8,0,easy,True,False,,,,False,False
+ag-875,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,10,0,medium,True,False,,,,False,False
+ag-876,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,10,0,medium,True,False,,,,False,False
+ag-877,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,7,6,easy,True,False,,,,True,True
+ag-878,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,18,16,medium,True,False,,,,True,False
+ag-879,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,24,22,hard,True,False,,,,True,False
+ag-880,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,26,24,hard,True,False,,,,True,False
+ag-881,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,34,28,hard,True,False,,,,True,False
+ag-882,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,9,0,easy,True,False,,,,False,False
+ag-883,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,13,3,medium,True,False,,,,True,False
+ag-884,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,7,5,easy,True,False,,,,True,False
+ag-885,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,9,8,easy,True,False,,,,True,False
+ag-886,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,16,15,medium,True,False,,,,True,False
+ag-887,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,12,11,medium,True,True,,,,False,False
+ag-888,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,50,45,too_big,True,False,,,,False,False
+ag-889,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,5,0,easy,True,False,,,,False,False
+ag-890,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,12,0,medium,True,False,,,,False,False
+ag-891,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,16,0,medium,True,False,,,,False,False
+ag-892,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,22,0,hard,True,False,,,,False,False
+ag-893,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,7,0,easy,True,False,,,,False,False
+ag-894,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,23,0,hard,True,False,,,,False,False
+ag-895,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,26,0,hard,True,False,,,,False,False
+ag-896,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,52,0,too_big,True,False,,,,False,False
+ag-897,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,18,0,medium,True,False,,,,False,False
+ag-898,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,10,9,medium,True,False,,,,True,False
+ag-899,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,9,9,easy,True,False,,,,True,False
+ag-900,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,16,0,medium,True,False,,,,False,False
+ag-901,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,9,0,easy,True,False,,,,False,False
+ag-902,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,18,14,medium,True,False,,,,True,False
+ag-903,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,32,0,hard,True,False,,,,False,False
+ag-904,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,26,0,hard,True,False,,,,False,False
+ag-905,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,7,6,easy,True,False,,,,True,False
+ag-906,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,10,8,medium,True,False,,,,True,False
+ag-907,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,8,6,easy,True,False,,,,True,False
+ag-908,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,9,7,easy,True,False,,,,True,False
+ag-909,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,11,8,medium,True,True,,,,False,False
+ag-910,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,8,5,easy,True,False,,,,True,False
+ag-911,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,10,8,medium,True,False,,,,True,False
+ag-912,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,16,16,medium,True,False,,,,True,False
+ag-913,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,9,0,easy,True,False,,,,False,False
+ag-914,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,10,9,medium,True,False,,ag-898,,False,False
+ag-915,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,7,0,easy,True,False,,,,False,False
+ag-916,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,9,0,easy,True,False,,,,False,False
+ag-917,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,13,0,medium,True,False,,,,False,False
+ag-918,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,5,0,easy,True,False,,,,False,False
+ag-919,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,8,0,easy,True,False,,,,False,False
+ag-920,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,10,10,medium,True,False,,,,True,False
+ag-921,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",none,True,True,12,10,medium,True,False,,,,True,False
+ag-922,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",none,True,True,15,13,medium,True,False,,,,True,False
+ag-923,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",notation,True,True,10,8,medium,True,False,,,,True,False
+ag-924,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",none,True,True,10,10,medium,True,False,,,,True,False
+ag-925,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,11,11,medium,True,False,,,,True,False
+ag-926,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,11,9,medium,True,True,,,,False,False
+ag-927,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,18,16,medium,True,True,,,,False,False
+ag-928,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,9,9,easy,True,True,,,,False,False
+ag-929,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",match,True,True,11,11,medium,True,True,,,,False,False
+ag-930,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,12,6,medium,True,False,,,,True,False
+ag-931,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,26,25,hard,True,False,,,,True,False
+ag-932,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",error,True,True,19,19,medium,True,False,,,,True,False
+ag-933,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,4,4,easy,True,False,,,,True,True
+ag-934,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,5,5,easy,True,False,,ag-611,,False,False
+ag-935,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,5,4,easy,True,False,,ag-613,,False,False
+ag-936,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,4,4,easy,True,False,,,,True,True
+ag-937,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,2,2,easy,True,True,,,,False,False
+ag-938,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,4,0,easy,True,False,,,,False,False
+ag-939,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,4,1,easy,True,False,,ag-259,,False,False
+ag-940,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,10,8,medium,True,False,,,,True,False
+ag-941,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,10,7,medium,True,False,,,,True,False
+ag-942,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,7,6,easy,True,False,,,,True,True
+ag-943,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,8,5,easy,True,True,,,,False,False
+ag-944,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,6,4,easy,True,False,,,,True,False
+ag-945,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,8,6,easy,True,False,,,,True,False
+ag-946,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,8,4,easy,True,False,,,,True,False
+ag-947,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,13,8,medium,True,False,,,,True,False
+ag-948,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,16,10,medium,True,False,,,,True,False
+ag-949,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,8,0,easy,True,False,,,,False,False
+ag-950,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,34,25,hard,True,True,,,,False,False
+ag-951,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,22,15,hard,True,False,,,,True,False
+ag-952,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,18,12,medium,True,False,,,,True,False
+ag-953,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,13,11,medium,True,False,,,,True,False
+ag-954,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,8,8,easy,True,False,,,,True,True
+ag-955,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,5,5,easy,True,False,,,,True,False
+ag-956,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,5,3,easy,True,False,,,,True,False
+ag-957,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,7,4,easy,True,False,,,,True,False
+ag-958,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,6,6,easy,True,False,,,,True,False
+ag-959,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,10,8,medium,True,True,,,,False,False
+ag-960,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,6,2,easy,True,False,,,,True,True
+ag-961,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,4,4,easy,True,False,,,,True,False
+ag-962,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,12,12,medium,True,False,,,,True,False
+ag-963,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,31,26,hard,True,False,,,,True,False
+ag-964,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,10,10,medium,True,False,,,,True,False
+ag-965,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,13,9,medium,True,False,,,,True,False
+ag-966,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,6,6,easy,True,False,,,,True,True
+ag-967,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,22,22,hard,True,False,,,,True,False
+ag-968,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,8,8,easy,True,False,,,,True,False
+ag-969,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,7,7,easy,True,False,,,,True,False
+ag-970,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,12,12,medium,True,False,,,,True,False
+ag-971,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,5,2,easy,True,False,,,,True,False
+ag-972,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,6,6,easy,True,False,,,,True,True
+ag-973,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,5,4,easy,True,False,,,,True,False
+ag-974,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,5,5,easy,True,False,,,,True,False
+ag-975,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,8,8,easy,True,False,,,,True,False
+ag-976,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,6,6,easy,True,False,,,,True,False
+ag-977,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,12,12,medium,True,True,,,,False,False
+ag-978,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,7,7,easy,True,True,,,,False,False
+ag-979,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,8,7,easy,True,True,,,,False,False
+ag-980,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,15,12,medium,True,True,,,,False,False
+ag-981,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,40,30,hard,True,False,,,,True,False
+ag-982,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,14,14,medium,True,False,,,,True,False
+ag-983,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,20,18,hard,True,True,,,,False,False
+ag-984,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,16,16,medium,True,True,,,,False,False
+ag-985,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,13,12,medium,True,False,,,,True,True
+ag-986,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,35,35,hard,True,True,,,,False,False
+ag-987,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,13,10,medium,True,False,,,,True,False
+ag-988,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,14,12,medium,True,True,,,,False,False
+ag-989,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,14,12,medium,True,False,,,,True,False
+ag-990,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,14,12,medium,True,True,,,,False,False
+ag-991,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,12,11,medium,True,True,,,,False,False
+ag-992,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,16,15,medium,True,False,,,,True,False
+ag-993,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,27,22,hard,True,False,,,,True,False
+ag-994,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,10,7,medium,True,False,,,,True,False
+ag-995,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,9,8,easy,True,False,,,,True,False
+ag-996,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,40,37,hard,True,False,,,,True,False
+ag-997,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,11,10,medium,True,False,,,,True,False
+ag-998,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,16,12,medium,True,False,,,,True,False
+ag-999,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,13,9,medium,True,False,,,,True,False
+ag-1000,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,False,,,,False,False,,,device type 'TRANSMISSION_GATE' has no SPICE primitive,False,False
+ag-1001,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,False,,,,False,False,,,device type 'TRANSMISSION_GATE' has no SPICE primitive,False,False
+ag-1002,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,11,9,medium,True,False,,,,True,False
+ag-1003,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,18,14,medium,True,False,,,,True,False
+ag-1004,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,17,13,medium,True,False,,,,True,True
+ag-1005,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,35,35,hard,True,False,,,,True,False
+ag-1006,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,23,21,hard,True,True,,,,False,False
+ag-1007,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,47,45,too_big,True,False,,,,False,False
+ag-1008,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,30,28,hard,True,True,,,,False,False
+ag-1009,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,15,11,medium,True,False,,,,True,True
+ag-1010,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,20,16,hard,True,False,,,,True,False
+ag-1011,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,21,19,hard,True,False,,,,True,False
+ag-1012,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,False,,,,False,False,,,device type 'TRANSMISSION_GATE' has no SPICE primitive,False,False
+ag-1013,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,16,15,medium,True,False,,,,True,True
+ag-1014,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,7,7,easy,True,False,,,,True,False
+ag-1015,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,17,17,medium,True,True,,,,False,False
+ag-1016,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,22,22,hard,True,False,,,,True,False
+ag-1017,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,8,7,easy,True,False,,,,True,False
+ag-1018,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,12,11,medium,True,False,,,,True,True
+ag-1019,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,12,12,medium,True,False,,,,True,False
+ag-1020,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,10,10,medium,True,False,,,,True,False
+ag-1021,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,2,2,easy,True,False,,,,True,False
+ag-1022,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",unclear,True,True,4,4,easy,True,False,,,,False,False
+ag-1023,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,3,2,easy,True,False,,,,True,False
+ag-1024,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,13,7,medium,True,True,,,,False,False
+ag-1025,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,19,16,medium,True,False,,,,True,False
+ag-1026,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,15,10,medium,True,False,,,,True,False
+ag-1027,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,11,9,medium,True,False,,,,True,False
+ag-1028,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,10,10,medium,True,True,,,,False,False
+ag-1029,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,6,6,easy,True,False,,,,True,False
+ag-1030,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,10,9,medium,True,True,,,,False,False
+ag-1031,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,18,15,medium,True,True,,,,False,False
+ag-1032,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",error,True,True,12,11,medium,True,False,,,,True,False
+ag-1033,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,7,6,easy,True,False,,,,True,True
+ag-1034,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,8,8,easy,True,False,,,,True,False
+ag-1035,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,12,12,medium,True,False,,,,True,False
+ag-1036,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,12,12,medium,True,False,ag-740,,,False,False
+ag-1037,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,10,10,medium,True,True,,,,False,False
+ag-1038,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,8,8,easy,True,True,,,,False,False
+ag-1039,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,14,12,medium,True,True,,,,False,False
+ag-1040,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,12,12,medium,True,False,,,,True,False
+ag-1041,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",match,True,True,21,21,hard,True,True,,,,False,False
+ag-1042,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,30,21,hard,True,False,,,,True,False
+ag-1043,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,True,14,8,medium,True,False,,,,True,False
+ag-1044,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",notation,True,False,,,,False,False,,,device type 'INVERTER' has no SPICE primitive,False,False

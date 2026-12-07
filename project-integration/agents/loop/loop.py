@@ -34,7 +34,7 @@ from agents.dsl.edits import edit_to_dict
 from agents.ir import Layout, Netlist, Structure
 from agents.loop.gate import GateConfig, gate
 from agents.loop.interfaces import Critic, Critique, Env, Refiner, VerifyResult
-from agents.rubric.checks import score_all
+from agents.rubric.l2_rules import l2_score_all
 from agents.rubric.structural import faults as structural_faults
 
 
@@ -78,7 +78,7 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
         raise ValueError("L2 pick must be 'best' or 'first'")
 
     def default_score(n_, l_, s_):
-        results, total = score_all(n_, l_, s_)
+        results, total = l2_score_all(n_, l_, s_)          # L2 rule weights (agents/rubric/l2_rules.yaml)
         return total, {cid: r.score for cid, r in results.items()}
     score_fn = score_fn or default_score              # -> (overall score, per-rule scores)
     log = open(log_path, "w", encoding="utf-8") if log_path else None

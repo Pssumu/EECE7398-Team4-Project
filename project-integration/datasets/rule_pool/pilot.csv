@@ -1,0 +1,25 @@
+id,batch,book,page,tier,devices,mos,families,site_verdict,figure
+ag-1023,1,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",428,easy,3,2,BJT;MOS,notation,figures/ag-1023.png
+ag-994,1,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",356,medium,10,7,MOS;Op-amp,notation,figures/ag-994.png
+ag-690,1,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",181,easy,5,2,MOS,notation,figures/ag-690.png
+ag-790,1,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",566,medium,16,14,,none,figures/ag-790.png
+ag-782,1,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",507,hard,21,11,BJT;MOS;Op-amp,error,figures/ag-782.png
+ag-910,1,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",655,easy,8,5,MOS,notation,figures/ag-910.png
+ag-861,1,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",320,medium,15,10,BJT;Op-amp,notation,figures/ag-861.png
+ag-161,1,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",191,easy,5,2,MOS,notation,figures/ag-161.png
+ag-421,1,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",627,easy,2,2,MOS,notation,figures/ag-421.png
+ag-320,1,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",390,medium,12,12,MOS,notation,figures/ag-320.png
+ag-479,1,"Razavi, RF Microelectronics, 2nd ed.",304,easy,9,3,MOS;Op-amp,notation,figures/ag-479.png
+ag-563,1,"Razavi, RF Microelectronics, 2nd ed.",,medium,13,7,MOS,error,figures/ag-563.png
+ag-1029,2,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",441,easy,6,6,MOS,notation,figures/ag-1029.png
+ag-947,2,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",165,medium,13,8,Diode;MOS,notation,figures/ag-947.png
+ag-1042,2,"Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",547,hard,30,21,Diode;MOS;Op-amp,notation,figures/ag-1042.png
+ag-750,2,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",446,easy,4,2,MOS;Op-amp,notation,figures/ag-750.png
+ag-796,2,"Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",582,hard,28,20,Op-amp,notation,figures/ag-796.png
+ag-924,2,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",797,medium,10,10,,none,figures/ag-924.png
+ag-881,2,"Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",391,hard,34,28,MOS;Op-amp,error,figures/ag-881.png
+ag-444,2,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",764,easy,7,4,Inductor;MOS,notation,figures/ag-444.png
+ag-189,2,"Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",255,easy,4,2,MOS,notation,figures/ag-189.png
+ag-470,2,"Razavi, RF Microelectronics, 2nd ed.",274,easy,8,2,Inductor;MOS,notation,figures/ag-470.png
+ag-569,2,"Razavi, RF Microelectronics, 2nd ed.",698,easy,7,7,MOS,match,figures/ag-569.png
+ag-577,2,"Razavi, RF Microelectronics, 2nd ed.",743,hard,24,18,MOS,error,figures/ag-577.png
