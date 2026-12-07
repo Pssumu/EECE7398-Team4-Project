@@ -25,6 +25,24 @@ Entry template:
 ## Log
 
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- Tighter drawings. Delivery places with smaller gaps first (`--compact`, default on;
+  `agents/place/initial.COMPACT`: COLUMN_GAP 2, GROUP_GAP 2, via the `spacing()` context manager)
+  and keeps that run if ordinary delivery passes with an optimised drawing (final or last_ok);
+  otherwise it runs again with the normal gaps (4/4), then label recovery as before. Each run gets
+  fresh copies of the L1/L2 agents (they keep state; without this ag-983's fallback differed from a
+  plain normal run), sharing the model client and retry log; a model failure keeps the first run
+  (it would fail again). The manifest records `spacing`. Smaller gaps alone (no fallback) lost
+  ordinary deliveries on proto20 (2/2/6: 19 -> 16) and so grew the mean area.
+- Device names beside the drawn drain-source (collector-emitter) line instead of the 4-grid box
+  (`text_place._device_spots`; not with a drawn MOS body); SVG margin 2 grid instead of 5
+  (`formal_svg.VIEW_PAD`).
+- dev 189, rule mode, vs 3e7a518: delivery unchanged (172 ordinary + 17 label recovery, none lost
+  or gained); 161 compact, 28 normal; drawing area median x0.60; l2_rubric mean 0.9676 -> 0.9736,
+  rubric 0.9629 -> 0.9688; SYM 7 -> 8 (ag-86), GRP 28. proto20: 19 + 1 as before. 602 tests pass.
+- Files: `agents/place/initial.py`, `agents/loop/text_place.py`, `circuitviz/formal_svg.py`,
+  `scripts/delivery/deliver_schematic.py`, `CHANGELOG.md`
+
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
 - Every ground as a symbol: when the symbols do not fit right under the pins (side-facing pins such as
   BJT bases, or another net's wire just below a pin), `local_ground_candidate` now puts them where the
   ground wires reach the rail: the rail goes, the routed wires stay, so nothing new crosses. The rail

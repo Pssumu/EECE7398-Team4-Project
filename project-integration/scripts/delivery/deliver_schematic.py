@@ -1,5 +1,6 @@
 """Run one SPICE file and select a dual-verified Schemdraw SVG, if any."""
 import argparse
+import copy
 import json
 import shutil
 from pathlib import Path
@@ -20,6 +21,9 @@ from agents.loop.rule_agents import RuleCritic, RuleRefiner
 from agents.pipeline import run_from_spice
 from agents.formal_support import DeliveryJudge, RetryingModel, formal_report, model_image
 from agents.ye_render import SchemdrawEnv  # Yaohui's SchemdrawEnv + the I-01 port-text fix
+
+
+SHARED_OPTIONS = ('l2_judge',)   # its comparison budget is per delivery, not per attempt
 
 
 def main(argv=None):
@@ -47,6 +51,9 @@ def main(argv=None):
     p.add_argument('--local-ground',action=argparse.BooleanOptionalAction,default=True,
                    help='Draw textbook ground symbols (unnamed when the netlist has one ground net) in place '
                         'of the ground rail where they fit; keep the rail if checks fail (default: on)')
+    p.add_argument('--compact',action=argparse.BooleanOptionalAction,default=True,
+                   help='Place with smaller gaps first (agents/place/initial.COMPACT) and keep it if ordinary '
+                        'delivery passes; else place with the normal gaps (default: on)')
     p.add_argument('--local-supply',action='store_true',
                    help='Try clear, named local supply symbols; retain the rail if checks fail')
     p.add_argument('--recovery-max-crossings',type=int,default=20,
@@ -84,6 +91,7 @@ def main(argv=None):
     retry=None
     judge=None
     result=None
+    shared=[]                                # objects every placement attempt uses as they are
     try:
         env=SchemdrawEnv(formal_svg=True)
         if use_model:
@@ -96,6 +104,7 @@ def main(argv=None):
             llm=ClaudeCLI(**({'model':a.model_name} if a.model_name else {}), offline=a.model_offline,
                           timeout_s=a.model_timeout)
             retry=RetryingModel(llm,attempts=a.model_attempts)
+            shared+=[llm,retry]
             options.update(l1_agent=ModelL1Agent(render=render,llm=retry),
                            l2=(VisionCritic(render=render,llm=retry),LLMRefiner(llm=retry)),
                            fallback_on_model_error=True)
@@ -114,7 +123,56 @@ def main(argv=None):
                 options.update(l2_judge=judge)
         if not a.no_optimize:
             options.update(l1_log=str(work/'l1.jsonl'),l2_log=str(work/'l2.jsonl'))
-        result=run_from_spice(a.spice,env,trace_dir=work/'stages',strict_intermediate=True,**options)
+        def ordinary_candidates(result):
+            candidates=[('baseline' if result.pipeline.agent_failure else 'final',result.pipeline.layout)]
+            # Only expose L1 as last_ok if the existing pipeline actually accepted
+            # it against its starting point; a rejected stage is not last_ok.
+            checks=result.pipeline.verification or {}
+            l1_accepted=(result.pipeline.l1 is not None and 'l1' in checks and 'placed' in checks
+                         and result.pipeline.fallback.passes(checks['l1'],checks['placed']))
+            if l1_accepted and result.pipeline.l1.layout != result.pipeline.layout:
+                stage_report=formal_report(env,result.truth,result.netlist,result.pipeline.l1.layout)
+                l1_accepted=(stage_report['ir_status']==stage_report['svg_status']=='pass')
+            if not result.pipeline.agent_failure and l1_accepted and result.pipeline.l1.layout != result.pipeline.layout:
+                candidates.append(('last_ok',result.pipeline.l1.layout))
+            if result.pipeline.placed not in [layout for _,layout in candidates]:
+                candidates.append(('baseline',result.pipeline.placed))
+            return candidates
+
+        def attempt(root):
+            # fresh agents for each attempt: they keep state (tried critiques, history), and the
+            # fallback run must be the run that would have happened without the compact try
+            # (the model client and its retry log are shared: one request history per delivery)
+            opts={k:(v if k in SHARED_OPTIONS else copy.deepcopy(v,{id(o):o for o in shared})) for k,v in options.items()}
+            if 'l1_log' in opts:
+                opts.update(l1_log=str(root/'l1.jsonl'),l2_log=str(root/'l2.jsonl'))
+            r=run_from_spice(a.spice,env,trace_dir=root/'stages',strict_intermediate=True,**opts)
+            return r,ordinary_candidates(r)
+        spacing_used='normal'
+        result=None
+        if a.compact:
+            # Compact placement first; kept only if it passes ordinary delivery, else the normal
+            # spacing runs (and label recovery after it), so delivery never gets worse.
+            from agents.place.initial import COMPACT, spacing
+            (work/'compact').mkdir()
+            with spacing(**COMPACT):
+                result,candidates=attempt(work/'compact')
+            with tempfile.TemporaryDirectory(prefix='compact-delivery-') as td:
+                got=deliver_verified(result.truth,result.netlist,candidates,env,Path(td)/'check')['delivered_from']
+            # an unoptimised compact baseline must not replace an optimised normal-spacing drawing
+            ok=got in ('final','last_ok') or (got=='baseline' and bool(a.no_optimize))
+            # a model failure would fail again (and spend the calls again): keep this attempt
+            ok=ok or bool(result.pipeline.agent_failure)
+            if ok:
+                spacing_used='compact'
+                for name in ('stages','l1.jsonl','l2.jsonl'):
+                    if (work/'compact'/name).exists():
+                        (work/'compact'/name).rename(work/name)
+            else:
+                spacing_used='normal (compact failed ordinary delivery)'
+                result=None
+        if result is None:
+            result,candidates=attempt(work)
         states={}
         for stage in ('structure','placement','baseline','l1','l2','final'):
             present=(work/'stages'/f'{stage}.json').exists()
@@ -123,19 +181,6 @@ def main(argv=None):
                             'blocked' if result.pipeline.blocked_stage==stage.upper() else 'skipped'),
                            'file':f'{stage}.json' if present else None}
         (work/'stages'/'index.json').write_text(json.dumps(states,indent=2)+'\n',encoding='utf-8')
-        candidates=[('baseline' if result.pipeline.agent_failure else 'final',result.pipeline.layout)]
-        # Only expose L1 as last_ok if the existing pipeline actually accepted
-        # it against its starting point; a rejected stage is not last_ok.
-        checks=result.pipeline.verification or {}
-        l1_accepted=(result.pipeline.l1 is not None and 'l1' in checks and 'placed' in checks
-                     and result.pipeline.fallback.passes(checks['l1'],checks['placed']))
-        if l1_accepted and result.pipeline.l1.layout != result.pipeline.layout:
-            stage_report=formal_report(env,result.truth,result.netlist,result.pipeline.l1.layout)
-            l1_accepted=(stage_report['ir_status']==stage_report['svg_status']=='pass')
-        if not result.pipeline.agent_failure and l1_accepted and result.pipeline.l1.layout != result.pipeline.layout:
-            candidates.append(('last_ok',result.pipeline.l1.layout))
-        if result.pipeline.placed not in [layout for _,layout in candidates]:
-            candidates.append(('baseline',result.pipeline.placed))
         recovery=None
         if a.recover_congestion:
             # Only change placement / add net labels after the ordinary final,
@@ -216,6 +261,7 @@ def main(argv=None):
             if a.local_supply:
                 manifest['local_supply']={'requested':True,'applied':bool(supply_points),
                                           'symbols':len(supply_points)}
+        manifest['spacing']=spacing_used
         manifest['pipeline']={'blocked_stage':result.pipeline.blocked_stage,
                               'notes':list(result.pipeline.fallback.log)}
         if use_model:

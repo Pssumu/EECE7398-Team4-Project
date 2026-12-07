@@ -161,6 +161,16 @@ def _device_spots(p, dtype, w, h):
     cx = (x0 + x1) / 2
     ctrl = SYMBOLS[dtype].pins.get("G", SYMBOLS[dtype].pins.get("B", (-1, 0)))
     away = 1 if _transform(*ctrl, p)[0] <= 0 else -1
+    # A transistor is drawn up to its drain-source (collector-emitter) line, inside the box: on that
+    # side the name sits beside the line, not beside the box (2026-12-07). Not with a drawn MOS
+    # body, whose lead runs to the box edge on that side.
+    line = SYMBOLS[dtype].pins.get("D", SYMBOLS[dtype].pins.get("C"))
+    if line is not None and not getattr(p, "show_body", False) and p.rotation % 180 == 0:
+        lx = p.x + _transform(*line, p)[0]
+        if away > 0 and x0 < lx < x1:
+            x1 = lx
+        elif away < 0 and x0 < lx < x1:
+            x0 = lx
     def side(s, v):            # s: +1 right of the box, -1 left; v: "c" centre, "t" top, "b" bottom
         x = x1 + GAP if s > 0 else x0 - GAP - w
         y = {"c": cy - h / 2, "t": y0, "b": y1 - h}[v]

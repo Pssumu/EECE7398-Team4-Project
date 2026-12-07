@@ -59,6 +59,8 @@ through symbols and names in the way are left for the L1 agent (agents/l1/).
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
+
 from collections import deque
 from dataclasses import dataclass, field
 
@@ -70,6 +72,21 @@ from agents.rubric.structure_lite import CHANNEL, CONTROL, MOS, body_shown, chan
 PITCH_Y = 6          # row spacing: a MOS is 4 tall, so 2 units of wire between stacked devices
 COLUMN_GAP = 4       # between the symbols of neighbouring columns (room for a gate lead and a name)
 GROUP_GAP = 4        # extra space between groups (bias, stage 1, stage 2, ...)
+COMPACT = dict(COLUMN_GAP=2, GROUP_GAP=2)   # tried first by delivery (deliver_schematic --compact)
+
+
+@contextmanager
+def spacing(**values):
+    """Place with other gaps for a while (names as the module constants above), e.g.
+    `with spacing(**COMPACT): place(n, s)`. Delivery tries COMPACT first and keeps it when the
+    drawing passes ordinary delivery (2026-12-07: proto20 median area -14% where it does)."""
+    g = globals()
+    old = {k: g[k] for k in values}
+    g.update(values)
+    try:
+        yield
+    finally:
+        g.update(old)
 PORT_OUT = 3         # a port sits this far outward from its pin
 PORT_ROOM = 2        # extra space where a port sits between two columns (the port and its name)
 PORT_ROLES = (NetRole.INPUT, NetRole.OUTPUT, NetRole.BIAS, NetRole.CLOCK)

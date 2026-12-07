@@ -110,6 +110,9 @@ def text_layout(n, layout, ground_symbols=frozenset()):
     return out
 
 
+VIEW_PAD = 2                                        # grid of white space around the drawing
+
+
 PORT_REACH = 1.0     # grid units: acceptance/svg.py, a port's text within 1 grid of its anchor
 PORT_MARGIN = 0.02    # kept inside the limit (the acceptance samples the box edge in 32 steps)
 _INK = {}
@@ -254,9 +257,9 @@ def render_svg(n, layout, path, *, ground_symbols=frozenset(), supply_symbols=fr
     for t in texts:
         mark(t.box[0],t.box[1]); mark(t.box[2],t.box[3])
     if not extent: raise ValueError('cannot render an empty layout')
-    # Generous padding accommodates symbols, stroke, font differences and line caps.
-    x0=min(x for x,y in extent)-5; y0=min(y for x,y in extent)-5
-    x1=max(x for x,y in extent)+5; y1=max(y for x,y in extent)+5
+    # 2 grid: the checker wants 1 (viewbox_margin); more only adds white space (5 until 2026-12-07)
+    x0=min(x for x,y in extent)-VIEW_PAD; y0=min(y for x,y in extent)-VIEW_PAD
+    x1=max(x for x,y in extent)+VIEW_PAD; y1=max(y for x,y in extent)+VIEW_PAD
     root.set('viewBox', f'{x0*grid} {y0*grid} {(x1-x0)*grid} {(y1-y0)*grid}')
     Path(path).write_bytes(ET.tostring(root,encoding='utf-8',xml_declaration=True))
     return str(path)
