@@ -25,6 +25,19 @@ Entry template:
 ## Log
 
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- Step 7 of the L2 rule learning: final evaluation on the 56 held-out test circuits. `scripts/pipeline/final_eval.py`
+  (`freeze`, `run`, `score`); the rule files are frozen in `datasets/subsets/final_eval_freeze.json`, and
+  `split_guard` lets a prompt name a test circuit only with `TEAM4_FINAL_EVAL=<freeze name>` and unchanged rule
+  files, logging each such prompt (`results/runs/final-2026-12-07/model_prompts.jsonl`).
+- Results (all 56 delivered in every run; same scorer): main rule mode ordinary 39, l2_rubric 0.9002, SYM 31;
+  new rule mode ordinary 49, l2_rubric 0.9326, SYM 1 (22 circuits up, 0 down vs main); new model mode with the
+  judge ordinary 50, l2_rubric 0.9410, SYM 1. Figure comparison against the originals (one fresh reviewer, 1-5):
+  main 2.57, new rule 3.05, new model 3.43; new rule vs main better 18, same 38, worse 0. main in model mode is
+  still to run (the first attempt ran out of the account's usage window and does not count).
+- Files: `scripts/pipeline/final_eval.py`, `agents/llm/split_guard.py`, `tests/test_l2_rule_split.py`,
+  `datasets/subsets/final_eval_freeze.json`, `results/runs/final-2026-12-07/`, `docs/L2_RULES_DISCUSSION_CN.md`
+
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
 - Step 6.6 of the L2 rule learning: the formal renderer only places a port's text where its ink box, measured
   the way the SVG acceptance measures it (`formal_svg.port_text_fits`, DejaVu Sans at the SVG font size),
   lies within 1 grid of the port circle (`labels(..., port_fits=...)` from `formal_svg.render_svg`), the
