@@ -25,12 +25,17 @@ Entry template:
 ## Log
 
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
-- Step 6.6 of the L2 rule learning: the formal renderer keeps a port's text within 1 grid of its circle
-  (`labels(..., port_reach=1.0)` from `formal_svg.render_svg`), the limit the SVG acceptance enforces
-  (`label_detached`); before, a crowded port's text was pushed up to 3.45 grids away and the drawing failed.
-  L1 metrics and MockEnv do not pass `port_reach`, so `check_l1` is unchanged (proto20 identical). Net-label
-  recovery now starts from the final layout, then L1's, then the baseline, so L1/L2 edits are kept
+- Step 6.6 of the L2 rule learning: the formal renderer only places a port's text where its ink box, measured
+  the way the SVG acceptance measures it (`formal_svg.port_text_fits`, DejaVu Sans at the SVG font size),
+  lies within 1 grid of the port circle (`labels(..., port_fits=...)` from `formal_svg.render_svg`), the
+  `label_detached` limit; before, a crowded port's text was pushed up to 3.45 grids away and the drawing
+  failed. L1 metrics and MockEnv do not pass `port_fits`, so the `check_l1` benchmark is unchanged (proto20
+  identical); in the formal delivery the L1/L2 loops verify candidates with the SVG acceptance, so they can
+  now accept candidates that were rejected for detached text (e.g. ag-189, ag-210). Net-label recovery now
+  starts from the final layout, then L1's, then the baseline, so L1/L2 edits are kept
   (`congestion_recovery.recovered_from`).
+- Known minor gap: the acceptance has no text-clash check and a port text may now overlap another text
+  (rule pool ag-922, IB2/VOUT2, about 0.35 x 0.52 grid); logged, not fixed.
 - Rule-mode delivery, old vs new: development set ordinary 158 -> 172, with recovery 188 -> 189; rule pool
   ordinary 239 -> 303, with recovery 391 -> 394; no circuit lost; port-text detachment 15 -> 0 and 90 -> 0.
 - Files: `circuitviz/quality.py`, `circuitviz/formal_svg.py`, `scripts/delivery/deliver_schematic.py`,
