@@ -34,6 +34,11 @@ Entry template:
   19/20, broken copy 0, controls "no difference" 4/4, picture1 share 0.525 (44 live calls). Model-mode delivery of
   ag-88, ag-142, ag-364 with the judge: all delivered, l2_rubric equal or higher. Rule mode and model mode without
   `--judge` are unchanged.
+- After Codex review (rounds 6-7): a judge I/O error (`OSError`) also counts as no preference; the judge's client
+  does not retry and `--judge-max` is at most 10, so a circuit costs at most 20 judge requests (D4); `--judge-keep`
+  may not overlap `--out`; calibration needs >= 16 scorable pairs, >= 8 rules and >= 4 controls (20 of 21 pairs
+  scorable, 11 rules). A blinded check of the 24 real tie pairs the judge was asked on 6 development circuits:
+  of the 11 candidates it accepted, none was judged worse.
 - Files: `agents/formal_support.py`, `agents/loop/loop.py`, `agents/pipeline.py`, `scripts/delivery/deliver_schematic.py`,
   `agents/eval/perturb.py`, `agents/eval/judge_calibration.py`, `scripts/pipeline/check_judge.py`, `tests/test_judge.py`,
   `tests/test_model_delivery.py`, `results/runs/judge_calibration_2026-12-07/`, `docs/L2_RULES_DISCUSSION_CN.md`
