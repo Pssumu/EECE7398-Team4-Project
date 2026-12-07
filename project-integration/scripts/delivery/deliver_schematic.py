@@ -39,7 +39,7 @@ def main(argv=None):
     p.add_argument('--judge',action='store_true',
                    help='Model mode only: the pairwise vision judge breaks L2 ties (no rubric gain, nothing lost)')
     p.add_argument('--judge-max',type=int,default=10,
-                   help='Most judge comparisons per circuit, two model calls each (default 10)')
+                   help='Most judge comparisons per circuit, two model calls each (1-10, default 10)')
     p.add_argument('--judge-keep',type=Path,default=None,
                    help='Save the judge\'s pictures (NN_a.png candidate, NN_b.png current) and verdicts here')
     p.add_argument('--recover-congestion',action='store_true',
@@ -59,6 +59,12 @@ def main(argv=None):
         p.error('--judge requires model mode')
     if a.judge_keep and not a.judge:
         p.error('--judge-keep requires --judge')
+    if a.judge_max>10:
+        p.error('--judge-max is at most 10 (20 model requests per circuit, decision D4)')
+    if a.judge_keep:
+        keep,out=a.judge_keep.resolve(),a.out.resolve()
+        if keep==out or out in keep.parents or keep in out.parents:
+            p.error('--judge-keep must not overlap --out (the delivery directory must stay empty)')
     if min(a.model_attempts,a.model_timeout,a.l1_iters,a.l2_rounds,a.judge_max)<1:
         p.error('--model-attempts, --model-timeout, --l1-iters, --l2-rounds and --judge-max must be positive')
     if a.out.exists() and (not a.out.is_dir() or any(a.out.iterdir())):

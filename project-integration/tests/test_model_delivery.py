@@ -234,3 +234,15 @@ def test_judge_failures_keep_the_delivery_and_its_request_budget(monkeypatch,tmp
     manifest=json.loads((out/'delivery.json').read_text())
     assert manifest['delivered_from']!='none' and manifest['model_run']['judge']['failures']>=1
     assert manifest['model_run']['fallback_reason'] is None
+
+
+@pytest.mark.parametrize('extra',[['--judge-max','11'],['--judge-keep','OUT/judge'],['--judge-keep','OUT'],
+                                  ['--judge-keep','OUT/..']])
+def test_judge_arguments_keep_the_request_cap_and_an_empty_delivery_directory(tmp_path,extra):
+    """--judge-max above 10 would exceed D4's 20 requests; a picture directory inside (or around) --out
+    would make the delivery directory non-empty and fail the whole delivery."""
+    out=tmp_path/'out'
+    extra=[x.replace('OUT',str(out)) for x in extra]
+    with pytest.raises(SystemExit):
+        deliver_schematic.main([str(SOURCE),'--out',str(out),'--model','--judge',*extra])
+    assert not out.exists()
