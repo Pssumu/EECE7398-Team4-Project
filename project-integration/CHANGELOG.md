@@ -25,6 +25,17 @@ Entry template:
 ## Log
 
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- MOS symbols in textbook (analog) style: Schemdraw `AnalogNFet`/`AnalogPFet` with the gate centred, an
+  arrow on the source (NMOS out, PMOS in), or on the body when the body is drawn. The plain `NFet`/`PFet`
+  drew an arrow only on a drawn body, so 3-terminal MOS had none. The symbol is scaled 2x to fill the
+  4-grid pin span (`MOS_SCALE`) and its arrowheads with it; under a drawn body arrow a plain line is
+  added so the body lead touches the symbol (else `pin_detached`, seen on ag-364). Shared renderer only:
+  formal SVG, model-mode PNG and L1 verification. proto20 rule mode (`final_eval.py run --ids`): same
+  layouts, delivery and scores as 75c86e6 (20/20 delivered, l2_rubric 0.9623); arrowheads 4 -> 166.
+  All 601 tests pass.
+- Files: `circuitviz/alessio.py`, `CHANGELOG.md`
+
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
 - Step 7 of the L2 rule learning: final evaluation on the 56 held-out test circuits. `scripts/pipeline/final_eval.py`
   (`freeze`, `run`, `score`); the rule files are frozen in `datasets/subsets/final_eval_freeze.json`, and
   `split_guard` lets a prompt name a test circuit only with `TEAM4_FINAL_EVAL=<freeze name>` and unchanged rule
