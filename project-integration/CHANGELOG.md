@@ -25,6 +25,22 @@ Entry template:
 ## Log
 
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- Step 6.4 of the L2 rule learning: stage 2 recognises a differential pair whose tail current is written as a port
+  (AnalogGenie "Source as port": IB1, IB2, IBIAS). New net attribute `current_port` (a whole IB<n> / IBIAS port
+  name, no other MOS body on the node) and template `diff_pair_port_tail`. Such a pair becomes a DIFF_PAIR block
+  and a symmetry group with nothing on its axis; a pair with both gates on clock / bias lines is a steering pair
+  (OTHER, R4's outward-gate test skipped) when both drains are off the rails, and no pair when one drain is on a
+  rail (charge pump). Groups stay exclusive and no growth splits a port-tail pair; `fully_diff` counts these pairs.
+- Why: 105 of 395 rule-pool netlists write the tail as a port, so SYM had nothing to check and the placement did
+  not mirror the pair (docs/L2_RULES_DISCUSSION_CN.md 10.7-10.8). The development set (189) has none: its
+  structures and its seeded L1 results (initial placement, L1 layout, accepted edits, stop) are identical.
+- Rule pool, 86 circuits change: ordinary rule-mode delivery 35 -> 45 (8 lost, accepted by Zhaoting; all 8
+  deliver with `--recover-congestion`); SYM violations on co-delivered circuits 47/191 -> 4/191 (ordinary) and
+  174/701 -> 11/706 (with recovery). Codex acceptance review, 5 rounds, accepted (run `20261207-044240-…-87eab4`).
+- Files: `agents/graph/typed_graph.py`, `agents/graph/blocks.py`, `agents/graph/analysis.py`,
+  `tests/test_graph.py`, `docs/L2_RULES_DISCUSSION_CN.md`
+
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
 - Step 6.3 of the L2 rule learning, the paired comparison: `scripts/datasets/rule_pair_compare.py` draws the comparable
   pilot circuits through the formal rule-mode delivery (`deliver_schematic.py --optimize`, net-label recovery only if
   ordinary delivery fails) and pairs each drawing with its original figure under `datasets/rule_pool/pairs/` (local
