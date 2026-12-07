@@ -18,7 +18,7 @@ from agents.l1.rule_agent import RuleL1Agent
 from agents.loop.loop import LoopConfig
 from agents.loop.rule_agents import RuleCritic, RuleRefiner
 from agents.pipeline import run_from_spice
-from agents.formal_support import RetryingModel, formal_report, model_image
+from agents.formal_support import DeliveryJudge, RetryingModel, formal_report, model_image
 from agents.ye_render import SchemdrawEnv  # Yaohui's SchemdrawEnv + the I-01 port-text fix
 
 
@@ -36,6 +36,10 @@ def main(argv=None):
     p.add_argument('--model-timeout',type=int,default=45,help='Timeout in seconds per live model request')
     p.add_argument('--l1-iters',type=int,default=3,help='Maximum L1 iterations')
     p.add_argument('--l2-rounds',type=int,default=2,help='Maximum L2 rounds')
+    p.add_argument('--judge',action='store_true',
+                   help='Model mode only: the pairwise vision judge breaks L2 ties (no rubric gain, nothing lost)')
+    p.add_argument('--judge-max',type=int,default=10,
+                   help='Most judge comparisons per circuit, two model calls each (default 10)')
     p.add_argument('--recover-congestion',action='store_true',
                    help='Opt in to wider placement and net-label fallback after normal delivery fails')
     p.add_argument('--local-ground',action='store_true',
@@ -49,8 +53,10 @@ def main(argv=None):
     use_model=not (a.optimize or a.no_optimize)
     if (a.model_offline or a.model_name) and not use_model:
         p.error('--model-offline and --model-name require model mode')
-    if min(a.model_attempts,a.model_timeout,a.l1_iters,a.l2_rounds)<1:
-        p.error('--model-attempts, --model-timeout, --l1-iters and --l2-rounds must be positive')
+    if a.judge and not use_model:
+        p.error('--judge requires model mode')
+    if min(a.model_attempts,a.model_timeout,a.l1_iters,a.l2_rounds,a.judge_max)<1:
+        p.error('--model-attempts, --model-timeout, --l1-iters, --l2-rounds and --judge-max must be positive')
     if a.out.exists() and (not a.out.is_dir() or any(a.out.iterdir())):
         p.error('--out must be empty')
     if a.recovery_max_crossings<0: p.error('--recovery-max-crossings must be nonnegative')
@@ -65,6 +71,7 @@ def main(argv=None):
     work=Path(run_tmp.name)
     llm=None
     retry=None
+    judge=None
     result=None
     try:
         env=SchemdrawEnv(formal_svg=True)
@@ -81,6 +88,12 @@ def main(argv=None):
             options.update(l1_agent=ModelL1Agent(render=render,llm=retry),
                            l2=(VisionCritic(render=render,llm=retry),LLMRefiner(llm=retry)),
                            fallback_on_model_error=True)
+            if a.judge:
+                from agents.judge.pairwise import PairwiseJudge
+                # each picture under its own name in the run folder (not current.png)
+                draw=lambda n, layout, path: model_image(env,n,layout,work,Path(path).stem)
+                judge=DeliveryJudge(PairwiseJudge(llm=retry,render=draw),max_comparisons=a.judge_max)
+                options.update(l2_judge=judge)
         if not a.no_optimize:
             options.update(l1_log=str(work/'l1.jsonl'),l2_log=str(work/'l2.jsonl'))
         result=run_from_spice(a.spice,env,trace_dir=work/'stages',strict_intermediate=True,**options)
@@ -180,6 +193,7 @@ def main(argv=None):
                                    'l2_accepted':len(l2.accepted) if l2 else None,
                                    'l2_stop':l2.stop if l2 else None,
                                    'calls':dict(llm.stats),'request_failures':retry.failures,
+                                   'judge':judge.stats() if judge else None,
                                    'failed_stage':result.pipeline.failed_stage,
                                    'blocked_stage':result.pipeline.blocked_stage,
                                    'fallback_reason':result.pipeline.agent_failure}

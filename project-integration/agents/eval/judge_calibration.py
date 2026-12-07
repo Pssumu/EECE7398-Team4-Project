@@ -19,14 +19,15 @@ from collections import Counter
 from pathlib import Path
 
 from agents.eval.gallery_adapter import load_gallery
-from agents.eval.perturb import BREAKS
+from agents.eval.perturb import L2_BREAKS
 from agents.loop.mocks import MockEnv
+from agents.rubric.l2_rules import l2_checks
 from agents.rubric.structural import ALL_CHECKS
 from agents.rubric.structure_lite import analyze
 
 ROOT = Path(__file__).resolve().parents[2]
 # R12 is left out: the stand-in router redraws every wire, so the added stub does not survive routing.
-JUDGE_BREAKS = [r for r in BREAKS if r != "R12"]
+JUDGE_BREAKS = [r for r in L2_BREAKS if r != "R12"]
 
 
 def dataset_circuits(ids: list[str] | None = None) -> list[tuple[str, Path]]:
@@ -42,8 +43,9 @@ def known_answer_pairs(per_rule: int = 2, seed: int = 0, ids: list[str] | None =
                        env=None, rules: list[str] = JUDGE_BREAKS) -> list[dict]:
     """For each rule, `per_rule` circuits (random order, fixed seed; circuits used least so far first)
     whose original passes the rule's check, whose broken copy fails it, and where both copies route
-    with every connection made."""
+    with every connection made. Checks and breaks are Level 2's (R14: clocks filled)."""
     env = env or MockEnv()
+    checks = {**ALL_CHECKS, **l2_checks()}      # the judge serves Level 2: its R14 (clocks filled)
     order = dataset_circuits(ids)
     random.Random(seed).shuffle(order)
     loaded: dict[str, tuple] = {}
@@ -56,10 +58,10 @@ def known_answer_pairs(per_rule: int = 2, seed: int = 0, ids: list[str] | None =
                 n, layout, _ = load_gallery(path)
                 loaded[cid] = (n, layout, analyze(n))
             n, layout, s = loaded[cid]
-            check = ALL_CHECKS[rule]
+            check = checks[rule]
             if check(n, layout, s).score != 1:
                 continue
-            broken = BREAKS[rule](n, layout, s)
+            broken = L2_BREAKS[rule](n, layout, s)
             if broken is None or check(n, broken, s).score == 1:
                 continue
             a, b = env.route(n, layout), env.route(n, broken)
@@ -138,3 +140,31 @@ def summarize(records: list[dict]) -> dict:
                      "no_difference_both_orders": sum(r["votes"] == ["tie", "tie"] for r in controls)},
         "errors": sum("error" in r for r in records),
     }
+
+
+# rules that describe the same break under another name: a differential pair turned around is both
+# R4 and SYM (ag-1053 in the first calibration, docs/PROGRESS.md)
+SAME_BREAK = {"R4": {"R4", "SYM"}, "SYM": {"SYM", "R4", "R11"}, "R11": {"R11", "SYM"}}
+
+
+def names_rule(rule: str, answers: list[dict]) -> bool:
+    """Does any answer list a difference under the broken rule (or a rule naming the same break)?"""
+    want = SAME_BREAK.get(rule, {rule})
+    return any(d.get("rule") in want for a in answers for d in a.get("differences", []))
+
+
+# what the judge must show before the formal delivery uses it (decision D3)
+THRESHOLDS = {"original_both_orders": 0.85, "broken": 0, "controls_no_difference": 0.75,
+              "picture1_share": (0.35, 0.65)}
+
+
+def passes(summary: dict, t: dict = THRESHOLDS) -> bool:
+    """Original preferred in both orders on at least 85 % of the pairs, never the broken copy, "no
+    difference" in both orders on at least 75 % of the controls, no position habit, no errors."""
+    ka, c, pos = summary["known_answer"], summary["controls"], summary["position"]
+    share = pos["picture1_share_of_sided"]
+    return (ka["pairs"] > 0 and ka["original_both_orders"] >= t["original_both_orders"] * ka["pairs"]
+            and ka["broken"] <= t["broken"]
+            and c["pairs"] > 0 and c["no_difference_both_orders"] >= t["controls_no_difference"] * c["pairs"]
+            and share is not None and t["picture1_share"][0] <= share <= t["picture1_share"][1]
+            and summary["errors"] == 0)

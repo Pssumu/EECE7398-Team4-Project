@@ -1,0 +1,49 @@
+{
+  "known_answer": {
+    "pairs": 20,
+    "original": 19,
+    "original_both_orders": 19,
+    "broken": 0,
+    "tie": 1,
+    "order_consistent": 19,
+    "names_the_broken_rule": 20
+  },
+  "per_rule": 2,
+  "position": {
+    "answers": 40,
+    "picture1": 21,
+    "picture2": 19,
+    "no_difference": 0,
+    "picture1_share_of_sided": 0.525
+  },
+  "controls": {
+    "pairs": 4,
+    "no_difference_both_orders": 4
+  },
+  "errors": 0,
+  "unrenderable": [
+    "ag-740 SYM"
+  ],
+  "subset": "proto20",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R9",
+    "R11",
+    "R13",
+    "R14",
+    "R15",
+    "SYM",
+    "GRP"
+  ],
+  "calls": {
+    "live": 0,
+    "cached": 48
+  },
+  "passes": true
+}

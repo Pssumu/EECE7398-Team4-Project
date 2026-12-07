@@ -25,6 +25,20 @@ Entry template:
 ## Log
 
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- Step 6.5 of the L2 rule learning: the pairwise judge in the formal delivery. `deliver_schematic.py --judge`
+  (model mode only) gives L2's gate a judge that breaks ties (no rubric gain, nothing lost), at most `--judge-max`
+  comparisons per circuit (default 10); a failed comparison counts as no preference. The judge's two pictures are
+  drawn under separate names (they overwrote each other as `current.png`). Calibration moved to L2's R14
+  (`perturb.L2_BREAKS`, L2 checks) and runs on the formal renderer (`scripts/pipeline/check_judge.py`).
+- Calibration on proto20 passes the thresholds (`judge_calibration.THRESHOLDS`): original preferred in both orders
+  19/20, broken copy 0, controls "no difference" 4/4, picture1 share 0.525 (44 live calls). Model-mode delivery of
+  ag-88, ag-142, ag-364 with the judge: all delivered, l2_rubric equal or higher. Rule mode and model mode without
+  `--judge` are unchanged.
+- Files: `agents/formal_support.py`, `agents/loop/loop.py`, `agents/pipeline.py`, `scripts/delivery/deliver_schematic.py`,
+  `agents/eval/perturb.py`, `agents/eval/judge_calibration.py`, `scripts/pipeline/check_judge.py`, `tests/test_judge.py`,
+  `tests/test_model_delivery.py`, `results/runs/judge_calibration_2026-12-07/`, `docs/L2_RULES_DISCUSSION_CN.md`
+
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
 - Step 6.4 of the L2 rule learning: stage 2 recognises a differential pair whose tail current is written as a port
   (AnalogGenie "Source as port": IB1, IB2, IBIAS). New net attribute `current_port` (a whole IB<n> / IBIAS port
   name, no other MOS body on the node) and template `diff_pair_port_tail`. Such a pair becomes a DIFF_PAIR block

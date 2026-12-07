@@ -13,7 +13,8 @@ worse than in the starting layout (the Level 1 output this stage receives; compa
 layout instead would make acceptance depend on the order of edits), and either a symmetry/grouping
 fault is removed or the rubric improves. With `judge` (agents/judge/pairwise.py; None by default) a
 candidate with no rubric gain, but none lost, is also accepted when the vision judge prefers it over
-the current layout in both picture orders. For each critique, compare the allowed candidates and select
+the current layout in both picture orders; a judge with an `exhausted` flag (a spent budget) is no
+longer asked. For each critique, compare the allowed candidates and select
 the best accepted one; `pick="first"` retains the earlier first-accepted behaviour. After an acceptance
 the critiques are recomputed; a critique already tried is not tried again.
 Rejected edit batches and gate decisions can be fed back to refiners that support
@@ -136,7 +137,8 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
                     # Level 1 vs the starting layout; symmetry and grouping vs the current one
                     prefer = None
                     if judge is not None:
-                        judge.last = None
+                        judge.last = None                 # so a verdict is logged only for this candidate
+                    if judge is not None and not getattr(judge, "exhausted", False):
                         prefer = lambda: judge.prefers(n, s, cand, cur)   # noqa: E731 (called at most once, here)
                     d = gate(cv, cm, cs, start_m, sc, cfg.gate, cf, f, prefer, cur_verify=start_v)   # shorts: vs the start
                     if judge is not None and judge.last is not None:

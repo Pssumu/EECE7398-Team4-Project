@@ -147,3 +147,47 @@ def test_l2_is_blocked_when_l1_input_cannot_pass_formal_gate(monkeypatch,tmp_pat
 def test_offline_requires_model(tmp_path):
     with pytest.raises(SystemExit):
         deliver_schematic.main([str(SOURCE),'--out',str(tmp_path/'delivery'),'--optimize','--model-offline'])
+
+
+def test_judge_requires_model_mode_and_reports_its_use(monkeypatch,tmp_path):
+    from agents.judge.pairwise import JUDGE_SCHEMA
+    with pytest.raises(SystemExit):
+        deliver_schematic.main([str(SOURCE),'--out',str(tmp_path/'rule'),'--optimize','--judge'])
+    pictures=[]
+
+    class FakeClaude:
+        def __init__(self,**kwargs):
+            self.stats={'live':0,'cached':0}
+
+        def ask(self,prompt,schema,system='',images=()):
+            if schema is JUDGE_SCHEMA:
+                # the two pictures are separate files (not both current.png), both present now
+                assert len(images)==2 and images[0]!=images[1] and all(Path(i).is_file() for i in images)
+                pictures.append([Path(i).name for i in images])
+                # prefers the candidate (drawn as a.png) in both orders
+                first='picture1' if Path(images[0]).name=='a.png' else 'picture2'
+                output={'differences':[],'winner':first,'confidence':'high','reason':'r'}
+            elif schema is L1_SCHEMA:
+                output={'candidates':[]}
+            elif schema is REFINER_SCHEMA:
+                output={'candidates':[{'why':'try moving a resistor','edits':[{'op':'MOVE','items':['R1'],'dx':dx,'dy':0}]}
+                                      for dx in (1,-1,2)]}
+            elif schema is CRITIQUE_SCHEMA:
+                output={'critiques':[{'rule':'R1','targets':['R1'],'message':'inspect R1',
+                                      'severity':'medium','source':'picture','code_ref':0}],
+                        'rejected_code_findings':[]}
+            else:
+                raise AssertionError('unexpected model schema')
+            jsonschema.validate(output,schema)
+            self.stats['cached']+=1
+            return LLMResult(output,True,'fake')
+
+    monkeypatch.setattr('agents.llm.claude_cli.ClaudeCLI',FakeClaude)
+    monkeypatch.setattr('agents.loop.loop.l2_score_all',lambda *a,**k:({},0.5))   # a flat rubric: ties go to the judge
+    out=tmp_path/'delivery'
+    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model','--model-offline','--judge','--judge-max','2'])==0
+    manifest=json.loads((out/'delivery.json').read_text())
+    stats=manifest['model_run']['judge']
+    assert stats['max_comparisons']==2 and 1<=stats['comparisons']==len(pictures)//2<=2 and stats['preferred']>=1
+    assert manifest['model_run']['l2_accepted']>=1
+    assert all(names in (['a.png','b.png'],['b.png','a.png']) for names in pictures)
