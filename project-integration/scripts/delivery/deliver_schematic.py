@@ -161,8 +161,9 @@ def main(argv=None):
                 got=deliver_verified(result.truth,result.netlist,candidates,env,Path(td)/'check')['delivered_from']
             # an unoptimised compact baseline must not replace an optimised normal-spacing drawing
             ok=got in ('final','last_ok') or (got=='baseline' and bool(a.no_optimize))
-            # a model failure would fail again (and spend the calls again): keep this attempt
-            ok=ok or bool(result.pipeline.agent_failure)
+            # a model failure would fail again (and spend the calls again): keep this attempt, unless
+            # it delivers nothing (the failure can be the compact layout's own, e.g. a render error)
+            ok=ok or (bool(result.pipeline.agent_failure) and got!='none')
             if ok:
                 spacing_used='compact'
                 for name in ('stages','l1.jsonl','l2.jsonl'):

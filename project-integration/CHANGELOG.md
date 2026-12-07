@@ -25,6 +25,31 @@ Entry template:
 ## Log
 
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- Device names beside their device again. The previous change put a transistor's name beside its
+  drain-source line, inside its pin box, but the clash test still counted the whole box as the
+  device's own symbol, so every near spot clashed and the name fell back to a far one (ag-120: M0-M4
+  away from their devices). `hits(..., owner=)` now tests a device's own name against what the symbol
+  draws (`_drawn_boxes`: the box up to the line and the source arrowhead); obstacles carry them
+  under `own`. Used by `place_text`/`text_clashes` and by `quality.labels`.
+- A resistor, capacitor or inductor between two internal signal nets lies down between two pins of
+  its nets at one height, so each side is one straight wire (`initial._lying_bridges`; ag-92's R0
+  had two bends). Not on a port's net, only into free space clear of port leads, with no other
+  net's pin on the line, and only when the wiring gets no longer.
+- A port at an upright transistor's gate (base) sits 1 unit out (`GATE_PORT_OUT`, was 3): the
+  symbol already draws ~2.3 units of lead, so its lead now looks as long as other ports' (ag-120 VIN1).
+- The compact try packs columns by row (`ROW_AWARE` in `COMPACT`, `initial._column_xs`): the gap is
+  kept between the real boxes of parts that share a row, in any two columns; columns sharing no row
+  keep their order, and a column sharing no row with any other (a tail source) is centred between
+  its neighbours. Normal spacing is unchanged.
+- Delivery reruns with normal spacing when the compact try delivers nothing, even after an agent
+  failure (that failure can be the compact layout's own, e.g. a render-time junction conflict).
+- Dev 189, rule mode, against the previous commit: delivered 189/189, ordinary/label recovery
+  172/17 -> 173/16, l2_rubric 0.9736 -> 0.9731, SYM/GRP 8/28 -> 7/23, compact used 161 -> 170,
+  median drawing area x0.90 (x0.54 against the normal-spacing drawings). Tests: 602 passed.
+- Files: `agents/loop/text_place.py`, `circuitviz/quality.py`, `agents/place/initial.py`,
+  `scripts/delivery/deliver_schematic.py`.
+
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
 - Tighter drawings. Delivery places with smaller gaps first (`--compact`, default on;
   `agents/place/initial.COMPACT`: COLUMN_GAP 2, GROUP_GAP 2, via the `spacing()` context manager)
   and keeps that run if ordinary delivery passes with an optimised drawing (final or last_ok);

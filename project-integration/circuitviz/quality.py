@@ -97,7 +97,7 @@ def labels(n, layout, *, port_fits=None):
     for kind,owner,text,spots,anchor in requests:
         best=None
         for box in spots:
-            count=len(hits(box,obs,placed))
+            count=len(hits(box,obs,placed,owner if kind=='device' else None))
             count+=sum(_seg_hits(a,b,box) for _,a,b in leaders)
             if anchor is not None:
                 count+=len(_leader_hits(layout,owner,anchor,_leader_end(anchor,box),obs,placed,leaders))
@@ -108,7 +108,7 @@ def labels(n, layout, *, port_fits=None):
     clashes=[]
     net_index=0
     for i,t in enumerate(placed):
-        findings=hits(t.box,obs,placed[:i]+placed[i+1:])
+        findings=hits(t.box,obs,placed[:i]+placed[i+1:],t.owner if t.kind=='device' else None)
         if t.kind=='net':
             own=leaders[net_index]; net_index+=1
             findings += ['net label leader '+x for x in _leader_hits(layout,own[0],own[1],own[2],obs,placed[:i]+placed[i+1:],leaders[:net_index-1]+leaders[net_index:])]

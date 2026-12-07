@@ -84,9 +84,18 @@ def obstacles(n: Netlist, layout: Layout) -> dict[str, list]:
     from agents.loop.mocks import _boxes, _segments
     dots = [(x - JUNCTION_R, y - JUNCTION_R, x + JUNCTION_R, y + JUNCTION_R) for x, y in _junctions(layout)]
     dots += [(p.x - PORT_R, p.y - PORT_R, p.x + PORT_R, p.y + PORT_R) for p in layout.ports]
+    types = {d.id: d.type for d in n.devices}
+    boxes = _boxes(n, layout)
+    own = {}
+    for p in layout.placements:
+        if types.get(p.device) in SYMBOLS:
+            drawn = _drawn_boxes(p, types[p.device])
+            if drawn is not None:
+                own[p.device] = (bbox(p, types[p.device]), drawn)
     return {"wire": [(a, b) for _, a, b in _segments(layout)],
-            "symbol": [box for _, box in _boxes(n, layout)],
-            "dot": dots}
+            "symbol": [box for _, box in boxes],
+            "dot": dots,
+            "own": own}
 
 
 def _grow(box, d):
@@ -119,11 +128,18 @@ def _seg_hits(a, b, box) -> bool:
     return True
 
 
-def hits(box, obs: dict[str, list], texts: list[Text] = ()) -> list[str]:
-    """Everything the box comes closer to than CLEAR (another name: NAME_CLEAR), as short descriptions."""
+def hits(box, obs: dict[str, list], texts: list[Text] = (), owner: str | None = None) -> list[str]:
+    """Everything the box comes closer to than CLEAR (another name: NAME_CLEAR), as short descriptions.
+    owner: the device whose own name this is; its own symbol counts as drawn (_drawn_boxes), not as
+    its whole pin box, so the name can sit beside its drain-source line."""
     g = _grow(box, CLEAR)
+    symbols = obs["symbol"]
+    own = obs.get("own", {}).get(owner)
+    if own is not None:
+        full, drawn = own
+        symbols = [s for s in symbols if s != full] + list(drawn)
     out = [f"wire {a}-{b}" for a, b in obs["wire"] if _seg_hits(a, b, g)]
-    out += [f"symbol {s}" for s in obs["symbol"] if _overlap(g, s)]
+    out += [f"symbol {s}" for s in symbols if _overlap(g, s)]
     out += [f"dot {d}" for d in obs["dot"] if _overlap(g, d)]
     gn = _grow(box, NAME_CLEAR)
     out += [f"{t.kind} name {t.text}" for t in texts if _overlap(gn, t.box)]
@@ -154,6 +170,42 @@ PORT_ORDER = {Side.LEFT: ("l", "al", "bl", "a", "b", "ar", "br", "r"),
               Side.BOTTOM: ("b", "br", "bl", "r", "l", "ar", "al", "a")}
 
 
+ARROW = (0.35, 0.6, 1.4)     # source arrowhead: reach beyond the line, its span from the centre (grid)
+
+
+def _line_cut(p, dtype):
+    """(line x, away side) for a transistor drawn up to its drain-source (collector-emitter) line
+    inside its box, else None. away: +1 when the control pin is on the left. Not with a drawn MOS
+    body, whose lead runs to the box edge."""
+    x0, _, x1, _ = bbox(p, dtype)
+    spec = SYMBOLS[dtype]
+    line = spec.pins.get("D", spec.pins.get("C"))
+    if line is None or getattr(p, "show_body", False) or p.rotation % 180:
+        return None
+    ctrl = spec.pins.get("G", spec.pins.get("B", (-1, 0)))
+    away = 1 if _transform(*ctrl, p)[0] <= 0 else -1
+    lx = p.x + _transform(*line, p)[0]
+    return (lx, away) if x0 < lx < x1 else None
+
+
+def _drawn_boxes(p, dtype):
+    """What a transistor actually draws inside its pin box: the box up to its drain-source line and
+    the source (emitter) arrowhead just beyond it; None when the whole box is drawn."""
+    cut = _line_cut(p, dtype)
+    if cut is None:
+        return None
+    lx, away = cut
+    x0, y0, x1, y1 = bbox(p, dtype)
+    cy = (y0 + y1) / 2
+    body = (x0, y0, lx, y1) if away > 0 else (lx, y0, x1, y1)
+    src = SYMBOLS[dtype].pins.get("S", SYMBOLS[dtype].pins.get("E"))
+    sy = 1 if _transform(*src, p)[1] > 0 else -1
+    reach, near, far = ARROW
+    ys = sorted((cy + sy * near, cy + sy * far))
+    xs = sorted((lx, lx + away * reach))
+    return [body, (xs[0], ys[0], xs[1], ys[1])]
+
+
 def _device_spots(p, dtype, w, h):
     """Beside the symbol, away from the gate / control pin first (as the old renderer did)."""
     x0, y0, x1, y1 = bbox(p, dtype)
@@ -162,15 +214,14 @@ def _device_spots(p, dtype, w, h):
     ctrl = SYMBOLS[dtype].pins.get("G", SYMBOLS[dtype].pins.get("B", (-1, 0)))
     away = 1 if _transform(*ctrl, p)[0] <= 0 else -1
     # A transistor is drawn up to its drain-source (collector-emitter) line, inside the box: on that
-    # side the name sits beside the line, not beside the box (2026-12-07). Not with a drawn MOS
-    # body, whose lead runs to the box edge on that side.
-    line = SYMBOLS[dtype].pins.get("D", SYMBOLS[dtype].pins.get("C"))
-    if line is not None and not getattr(p, "show_body", False) and p.rotation % 180 == 0:
-        lx = p.x + _transform(*line, p)[0]
-        if away > 0 and x0 < lx < x1:
-            x1 = lx
-        elif away < 0 and x0 < lx < x1:
-            x0 = lx
+    # side the name sits beside the line, not beside the box (2026-12-07); hits(owner=...) then
+    # tests it against what is drawn (_drawn_boxes), not the whole box.
+    cut = _line_cut(p, dtype)
+    if cut is not None:
+        if away > 0:
+            x1 = cut[0]
+        else:
+            x0 = cut[0]
     def side(s, v):            # s: +1 right of the box, -1 left; v: "c" centre, "t" top, "b" bottom
         x = x1 + GAP if s > 0 else x0 - GAP - w
         y = {"c": cy - h / 2, "t": y0, "b": y1 - h}[v]
@@ -214,7 +265,7 @@ def place_text(n: Netlist, layout: Layout, obs: dict | None = None) -> list[Text
     for kind, owner, s, spots in _requests(n, layout):
         best = None
         for box in spots:
-            k = len(hits(box, obs, placed))
+            k = len(hits(box, obs, placed, owner if kind == "device" else None))
             if best is None or k < best[0]:
                 best = (k, box)
             if k == 0:
@@ -229,7 +280,7 @@ def text_clashes(n: Netlist, layout: Layout, texts: list[Text] | None = None) ->
     texts = place_text(n, layout, obs) if texts is None else texts
     out = []
     for i, t in enumerate(texts):
-        h = hits(t.box, obs, texts[:i] + texts[i + 1:])
+        h = hits(t.box, obs, texts[:i] + texts[i + 1:], t.owner if t.kind == "device" else None)
         if h:
             out.append((t, h))
     return out
