@@ -191,3 +191,46 @@ def test_judge_requires_model_mode_and_reports_its_use(monkeypatch,tmp_path):
     assert stats['max_comparisons']==2 and 1<=stats['comparisons']==len(pictures)//2<=2 and stats['preferred']>=1
     assert manifest['model_run']['l2_accepted']>=1
     assert all(names in (['a.png','b.png'],['b.png','a.png']) for names in pictures)
+
+
+def test_judge_failures_keep_the_delivery_and_its_request_budget(monkeypatch,tmp_path):
+    """Codex review of 6.5: a failing picture folder counts as no preference (the drawing is still
+    delivered), and a flaky judge request is not retried, so the requests stay within 2 * --judge-max."""
+    from agents.judge.pairwise import JUDGE_SCHEMA
+    judge_requests=[]
+
+    class FakeClaude:
+        def __init__(self,**kwargs):
+            self.stats={'live':0,'cached':0}
+
+        def ask(self,prompt,schema,system='',images=()):
+            if schema is JUDGE_SCHEMA:
+                judge_requests.append(1)
+                raise LLMError('flaky')
+            if schema is L1_SCHEMA:
+                output={'candidates':[]}
+            elif schema is REFINER_SCHEMA:
+                output={'candidates':[{'why':'w','edits':[{'op':'MOVE','items':['R1'],'dx':dx,'dy':0}]}
+                                      for dx in (1,-1,2)]}
+            else:
+                output={'critiques':[{'rule':'R1','targets':['R1'],'message':'inspect R1',
+                                      'severity':'medium','source':'picture','code_ref':0}],
+                        'rejected_code_findings':[]}
+            self.stats['cached']+=1
+            return LLMResult(output,True,'fake')
+    monkeypatch.setattr('agents.llm.claude_cli.ClaudeCLI',FakeClaude)
+    monkeypatch.setattr('agents.loop.loop.l2_score_all',lambda *a,**k:({},0.5))
+    out=tmp_path/'flaky'
+    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model','--model-offline','--judge','--judge-max','3'])==0
+    stats=json.loads((out/'delivery.json').read_text())['model_run']['judge']
+    assert stats['comparisons']==3==stats['failures'] and len(judge_requests)<=2*3
+
+    def no_folder(*a,**k):
+        raise OSError('no space left')
+    import types
+    monkeypatch.setattr('agents.judge.pairwise.tempfile',types.SimpleNamespace(mkdtemp=no_folder))   # only the judge's folder
+    out=tmp_path/'nofolder'
+    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model','--model-offline','--judge'])==0
+    manifest=json.loads((out/'delivery.json').read_text())
+    assert manifest['delivered_from']!='none' and manifest['model_run']['judge']['failures']>=1
+    assert manifest['model_run']['fallback_reason'] is None

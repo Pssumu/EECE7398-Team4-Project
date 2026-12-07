@@ -28,7 +28,7 @@ sys.path.insert(0, str(PROJECT))
 
 from agents.eval import subsets  # noqa: E402
 from agents.eval.judge_calibration import JUDGE_BREAKS, known_answer_pairs, names_rule, passes, summarize  # noqa: E402
-from agents.formal_support import model_image  # noqa: E402
+from agents.formal_support import ModelUnavailable, model_image  # noqa: E402
 from agents.judge.pairwise import PairwiseJudge  # noqa: E402
 from agents.llm.claude_cli import ClaudeCLI  # noqa: E402
 from agents.ye_render import SchemdrawEnv  # noqa: E402
@@ -58,10 +58,14 @@ def main(argv=None) -> int:
         try:
             a_png = model_image(env, n, p["original"], pics, f"{stem}_original")
             b_png = model_image(env, n, p["broken"], pics, f"{stem}_broken")
-        except Exception as exc:          # noqa: BLE001  the formal renderer cannot draw this pair:
-            rec.update(kind="unrenderable", skipped=f"{type(exc).__name__}: {exc}")   # not a judge answer
+        except ModelUnavailable as exc:   # the formal renderer cannot draw this pair: not a judge answer
+            rec.update(kind="unrenderable", skipped=str(exc))
             records.append(rec)
             print(stem, "skipped:", rec["skipped"], flush=True)
+            continue
+        except Exception as exc:          # noqa: BLE001  anything else is a script error (fails the run)
+            rec["error"] = f"{type(exc).__name__}: {exc}"
+            records.append(rec)
             continue
         try:
             v = judge.compare_pictures(n, s, a_png, b_png)
@@ -88,8 +92,9 @@ def main(argv=None) -> int:
         for r in records:
             f.write(json.dumps(r, default=str) + "\n")
     summary = summarize(records)
-    summary.update(unrenderable=[f"{r['circuit']} {r['rule']}" for r in records if r["kind"] == "unrenderable"],
-                   subset=a.subset, per_rule=a.per_rule, rules=JUDGE_BREAKS, calls=dict(judge.llm.stats),
+    summary.update(scored=f"{summary['known_answer']['pairs']} of {len(pairs)} pairs",
+                   unrenderable=[f"{r['circuit']} {r['rule']}" for r in records if r["kind"] == "unrenderable"],
+                   subset=a.subset, per_rule_requested=a.per_rule, rules=JUDGE_BREAKS, calls=dict(judge.llm.stats),
                    passes=passes(summary))
     (a.out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("known_answer", "controls", "position", "errors", "passes", "calls")},
