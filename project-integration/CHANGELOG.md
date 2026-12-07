@@ -25,6 +25,34 @@ Entry template:
 ## Log
 
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- Short supply rails at delivery (`circuitviz/rail_trim.py`, `deliver_schematic.py --short-rails`,
+  default on): each rail reaches its outermost contacts plus 1 grid (one contact: a short bar, as
+  Razavi draws V_DD), lengthened step by step while it would leave more names touching something
+  (measured as render_svg places them; ag-177's V_DD name pushed VIN1 onto a wire), tried before the
+  full rail, which stays when the short one fails acceptance. L1 and L2 still route to full rails.
+- Dev 189, rule mode: all 178 rails shorter (median length x0.62); delivery and scores unchanged
+  (173/16, SYM/GRP 7/23, l2_rubric 0.9741). Tests: 602 passed.
+- Files: `circuitviz/rail_trim.py`, `scripts/delivery/deliver_schematic.py`.
+
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- One port for a pair's bias line, as in the textbook (Razavi's V_b1 in ag-92): when a mirrored
+  pair shares a bias line from a port that reaches only their two gates, and nothing stands between
+  the two on their row, both gates face left and one port sits at the left gate; the router joins
+  the right gate (`initial._one_port_gate`, `Plan.one_port`). Otherwise a port at each outward gate
+  as before (a line across ag-926 ran over the whole drawing). Clock ports are unchanged.
+- A transistor alone in its column whose drain (source) net is otherwise a bar of pins at one
+  height moves to the bar's middle (`initial._centre_on_bars`): the tail source of a pair.
+- Same-net wire loops are opened after routing (`agents/loop/wire_tidy.py`, called from
+  `circuitviz/alessio.SchemdrawEnv.route`): one edge of a cycle at a time, the one leaving the
+  shortest wiring and fewest corners after dropping dangling ends; connectivity is kept (ag-86).
+  A net of a bar of pins plus one pin above or below it is redrawn as one straight bar and one
+  straight drop when that is clear of symbols and other nets and no longer (ag-92, ag-120 tails).
+- Dev 189, rule mode, against the previous commit: ordinary/label recovery 173/16 (same), SYM/GRP
+  7/23 (same), l2_rubric 0.9731 -> 0.9741; circuits with a same-net wire loop 26 -> 0; with a repeated
+  non-clock port 22 -> 16. Tests: 602 passed.
+- Files: `agents/place/initial.py`, `agents/loop/wire_tidy.py`, `circuitviz/alessio.py`.
+
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
 - Device names beside their device again. The previous change put a transistor's name beside its
   drain-source line, inside its pin box, but the clash test still counted the whole box as the
   device's own symbol, so every near spot clashed and the name fell back to a far one (ag-120: M0-M4

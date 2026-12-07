@@ -284,6 +284,8 @@ class SchemdrawEnv:
     def route(self, n, layout):
         report = {}
         result = route_best(n, layout, self.backend, report)
+        from agents.loop.wire_tidy import tidy
+        result = tidy(n, result)            # open loops a net's own wires make (ag-86, 2026-12-07)
         self.last_route_report = report
         return result
 

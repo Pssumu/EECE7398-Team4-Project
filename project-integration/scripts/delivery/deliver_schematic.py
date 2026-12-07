@@ -51,6 +51,8 @@ def main(argv=None):
     p.add_argument('--local-ground',action=argparse.BooleanOptionalAction,default=True,
                    help='Draw textbook ground symbols (unnamed when the netlist has one ground net) in place '
                         'of the ground rail where they fit; keep the rail if checks fail (default: on)')
+    p.add_argument('--short-rails',action=argparse.BooleanOptionalAction,default=True,
+                   help='Cut each rail to its contacts (kept full width if the short one fails acceptance)')
     p.add_argument('--compact',action=argparse.BooleanOptionalAction,default=True,
                    help='Place with smaller gaps first (agents/place/initial.COMPACT) and keep it if ordinary '
                         'delivery passes; else place with the normal gaps (default: on)')
@@ -247,6 +249,16 @@ def main(argv=None):
                 expanded.append((origin,layout))
             candidates=expanded
             env=styled_env
+        if a.short_rails:
+            # each rail only as long as its contacts need, tried before the full-width rail
+            from circuitviz.rail_trim import trim_rails
+            trimmed=[]
+            for origin, layout in candidates:
+                short=trim_rails(result.netlist,layout)
+                if short is not layout:
+                    trimmed.append((origin,short))
+                trimmed.append((origin,layout))
+            candidates=trimmed
         manifest=deliver_verified(result.truth,result.netlist,candidates,env,a.out)
         if a.local_ground or a.local_supply:
             if manifest.get('drawing'):
