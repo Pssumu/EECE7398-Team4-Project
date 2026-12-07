@@ -155,15 +155,18 @@ def names_rule(rule: str, answers: list[dict]) -> bool:
 
 # what the judge must show before the formal delivery uses it (decision D3)
 THRESHOLDS = {"original_both_orders": 0.85, "broken": 0, "controls_no_difference": 0.75,
-              "picture1_share": (0.35, 0.65)}
+              "picture1_share": (0.35, 0.65), "min_pairs": 16, "min_rules": 8, "min_controls": 4}
 
 
 def passes(summary: dict, t: dict = THRESHOLDS) -> bool:
-    """Original preferred in both orders on at least 85 % of the pairs, never the broken copy, "no
-    difference" in both orders on at least 75 % of the controls, no position habit, no errors."""
+    """At least 16 scored pairs over at least 8 rules and 4 controls (Codex review: a pass needs a
+    sample); the original preferred in both orders on at least 85 % of the pairs, never the broken
+    copy, "no difference" in both orders on at least 75 % of the controls, no position habit, no errors."""
     ka, c, pos = summary["known_answer"], summary["controls"], summary["position"]
     share = pos["picture1_share_of_sided"]
-    return (ka["pairs"] > 0 and ka["original_both_orders"] >= t["original_both_orders"] * ka["pairs"]
+    return (ka["pairs"] >= t["min_pairs"] and len(summary["per_rule"]) >= t["min_rules"]
+            and c["pairs"] >= t["min_controls"]
+            and ka["original_both_orders"] >= t["original_both_orders"] * ka["pairs"]
             and ka["broken"] <= t["broken"]
             and c["pairs"] > 0 and c["no_difference_both_orders"] >= t["controls_no_difference"] * c["pairs"]
             and share is not None and t["picture1_share"][0] <= share <= t["picture1_share"][1]
