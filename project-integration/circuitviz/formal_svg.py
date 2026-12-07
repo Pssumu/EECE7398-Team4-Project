@@ -89,7 +89,28 @@ def _symbol_art(n, layout, placement, group):
     return pins
 
 
-PORT_REACH = 1.0      # grid units: acceptance/svg.py, a port's text within 1 grid of its anchor
+GROUND_LEAD = 1.0                                   # grid: pin to the top bar
+GROUND_BARS = ((1.0, .65), (1.3, .43), (1.6, .22))  # (below the pin, half width) of the three bars
+
+
+def unnamed_ground(n) -> bool:
+    """Draw ground symbols without a name: only when the netlist has exactly one ground net, the
+    one acceptance/svg.py then reads them as (more ground nets keep their names)."""
+    return len(set(n.ground_nets)) == 1
+
+
+def text_layout(n, layout, ground_symbols=frozenset()):
+    """The layout whose texts are placed: without the unnamed ground symbols' labels, which draw
+    no text (else their unseen names would push port texts out of reach)."""
+    if not ground_symbols or not unnamed_ground(n):
+        return layout
+    import copy
+    out = copy.copy(layout)
+    out.labels = [lb for lb in layout.labels if (lb.net, lb.x, lb.y) not in ground_symbols]
+    return out
+
+
+PORT_REACH = 1.0     # grid units: acceptance/svg.py, a port's text within 1 grid of its anchor
 PORT_MARGIN = 0.02    # kept inside the limit (the acceptance samples the box edge in 32 steps)
 _INK = {}
 
@@ -134,13 +155,14 @@ def render_svg(n, layout, path, *, ground_symbols=frozenset(), supply_symbols=fr
     if conflicts:
         raise ValueError(f'junction would visually connect different nets: {conflicts}')
     # a port's text within 1 grid of its circle, measured as the acceptance measures it (label_detached)
-    texts, clashes = labels(n, layout, port_fits=lambda v, b, x, y: port_text_fits(v, b, x, y, layout.grid))
+    placed = text_layout(n, layout, ground_symbols)
+    texts, clashes = labels(n, placed, port_fits=lambda v, b, x, y: port_text_fits(v, b, x, y, layout.grid))
     if any(any('leader' in hit for hit in findings) for _, findings in clashes):
         raise ValueError('cannot render an unambiguous net-label leader')
     grouped_text = defaultdict(list)
     for text in texts:
         grouped_text[(text.kind, text.owner)].append(text)
-    leaders = iter(net_label_leaders(layout, texts))
+    leaders = iter(net_label_leaders(placed, texts))
     grid = layout.grid
     root = ET.Element(f'{{{SVG}}}svg', {'data-grid': str(grid)})
     extent = []
@@ -149,7 +171,9 @@ def render_svg(n, layout, path, *, ground_symbols=frozenset(), supply_symbols=fr
         return grouped_text[(kind, owner)].pop(0)
 
     rail_count, rail_seen = Counter(r.net for r in layout.rails), defaultdict(int)
-    for r in layout.rails:
+    # the order quality.labels places texts in: a net with several rails or ports gets each text back
+    # at its own anchor (in layout order a port could take another port's text: label_detached, ag-88)
+    for r in sorted(layout.rails, key=lambda r: (r.y, r.x_min, r.net)):
         i = rail_seen[r.net]; rail_seen[r.net] += 1
         ident = f'rail--{enc(r.net)}' + (f'--{i}' if rail_count[r.net] > 1 else '')
         g = _group(root, ident, 'rail', data_net=r.net)
@@ -181,7 +205,7 @@ def render_svg(n, layout, path, *, ground_symbols=frozenset(), supply_symbols=fr
         g = _group(root, f'junction--{x}--{y}', 'junction')
         _elem(g, 'circle', cx=x*grid, cy=y*grid, r=0.15*grid, fill='black'); mark(x,y)
     port_count = Counter(p.net for p in layout.ports); port_seen = defaultdict(int)
-    for p in layout.ports:
+    for p in sorted(layout.ports, key=lambda p: (p.net, p.x, p.y)):
         i=port_seen[p.net]; port_seen[p.net]+=1
         ident=f'port--{enc(p.net)}'+(f'--{i}' if port_count[p.net]>1 else '')
         g=_group(root,ident,'port',data_net=p.net)
@@ -189,10 +213,22 @@ def render_svg(n, layout, path, *, ground_symbols=frozenset(), supply_symbols=fr
               fill='black' if p.style is PortStyle.FILLED else 'white',stroke='black',stroke_width=1)
         t=text_for('port',p.net); _text(g,p.net,t.centre,grid); mark(p.x,p.y)
     for i, lb in enumerate(sorted(layout.labels,key=lambda p:(p.net,p.x,p.y))):
-        name, anchor, end = next(leaders)
+        if placed is not layout and (lb.net, lb.x, lb.y) in ground_symbols:
+            name, anchor = lb.net, (lb.x, lb.y)     # unnamed ground: no text, no placed leader
+        else:
+            name, anchor, end = next(leaders)
+            t=text_for('net',name)
         g=_group(root,f'label--{enc(name)}--{i}','label',data_net=name)
-        t=text_for('net',name)
-        if (name, *anchor) in ground_symbols:
+        if (name, *anchor) in ground_symbols and unnamed_ground(n):
+            # Textbook ground: leader and three bars, no text. The SVG reader takes it as the
+            # netlist's one ground net (acceptance/svg.py, data-kind="ground").
+            g.set('data-kind', 'ground'); g.set('id', f'ground--{i}')
+            x,y=anchor; end=(x,y+GROUND_LEAD)
+            _line(g,anchor,end,grid,data_kind='label-leader')
+            for dy,half in GROUND_BARS:
+                _line(g,(x-half,y+dy),(x+half,y+dy),grid)
+            mark(x-0.8,y+GROUND_LEAD+0.8); mark(x+0.8,y+GROUND_LEAD+0.8)
+        elif (name, *anchor) in ground_symbols:
             # A visible net name keeps separate ground domains unambiguous and
             # allows the existing SVG reader to reconstruct the named net.
             x,y=anchor; end=(x,y+1.2)

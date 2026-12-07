@@ -45,7 +45,7 @@ def test_supply_and_ground_are_distinct_named_nets_in_real_svg(example, tmp_path
     tree = ET.parse(svg)
     groups = [g for g in tree.getroot() if g.get('data-kind') == 'label']
     supply = [g for g in groups if g.get('data-net') == 'VDD']
-    ground = [g for g in groups if g.get('data-net') == '0']
+    ground = [g for g in tree.getroot() if g.get('data-kind') == 'ground']   # one ground net: unnamed
     assert len(supply) == len(ground) == 2
     assert all(len([x for x in g if x.tag.endswith('line')]) == 2 for g in supply)
     assert all(any(x.tag.endswith('text') and x.text == 'VDD' for x in g) for g in supply)
@@ -114,8 +114,7 @@ def test_supply_cli_can_be_used_alone_or_with_ground(example, tmp_path, ground):
     out = tmp_path/'result'
     args = [sys.executable, str(script), str(ROOT/'tests/data/netlist_ir/l2_reference_style.sp'),
             '--out', str(out), '--optimize', '--l1-iters', '1', '--l2-rounds', '3', '--local-supply']
-    if ground:
-        args.append('--local-ground')
+    args.append('--local-ground' if ground else '--no-local-ground')
     subprocess.run(args, check=True, capture_output=True, text=True)
     manifest = json.loads((out/'delivery.json').read_text())
     assert manifest['ir_status'] == manifest['svg_status'] == 'pass'

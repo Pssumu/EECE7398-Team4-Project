@@ -8,7 +8,7 @@ import pytest
 pytest.importorskip('schemdraw')
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from agents.formal_support import formal_report
+from agents.formal_support import formal_report, merge_overlaps
 from agents.ir import Wire
 from agents.place import place
 from agents.rubric.structure_lite import analyze
@@ -39,19 +39,41 @@ def test_multiple_ground_symbols_survive_actual_svg_acceptance(example, tmp_path
     assert report['ir_status'] == report['svg_status'] == 'pass'
     path = tmp_path / 'drawn.svg'
     env.render(n, candidate, path)
-    # Each label carries one leader, three visible ground bars and a name.
+    # One ground net: each symbol is a textbook ground, one leader and three bars, no text.
     import xml.etree.ElementTree as ET
-    groups = [g for g in ET.parse(path).getroot() if g.get('data-kind') == 'label']
+    groups = [g for g in ET.parse(path).getroot() if g.get('data-kind') == 'ground']
     assert len(groups) == 2
     assert all(len([x for x in g if x.tag.endswith('line')]) == 4 for g in groups)
-    assert all(any(x.tag.endswith('text') and x.text == '0' for x in g) for g in groups)
-    # If a displayed ground name changes, the SVG checker must reject it.
+    assert not any(x.tag.endswith('text') for g in groups for x in g)
+    # A ground symbol moved off its pin must be rejected by the SVG checker.
     from acceptance.convert import verify_layout
     tree = ET.parse(path)
-    group = next(g for g in tree.getroot() if g.get('data-kind') == 'label')
-    next(x for x in group if x.tag.endswith('text')).text = 'VDD'
+    group = next(g for g in tree.getroot() if g.get('data-kind') == 'ground')
+    for x in group:
+        for k in ('x1', 'x2'):
+            x.set(k, str(float(x.get(k)) + 2 * candidate.grid))
     bad_svg = ET.tostring(tree.getroot(), encoding='unicode')
     assert verify_layout(truth, candidate, svg=bad_svg, n=n)['svg_status'] != 'pass'
+
+
+def test_unnamed_ground_needs_exactly_one_ground_net(example, tmp_path):
+    """The SVG reader names an unnamed ground symbol from the netlist's one ground net."""
+    import copy
+    truth, n, raw, layout = example
+    candidate, points = local_ground_candidate(n, layout)
+    candidate, _ = merge_overlaps(candidate)        # as formal_report exports it
+    env = GroundStyleEnv(raw)
+    env.register(candidate, points)
+    path = tmp_path / 'drawn.svg'
+    env.render(n, candidate, path)
+    from acceptance.convert import verify_layout
+    assert verify_layout(truth, candidate, svg=path.read_text(), n=n)['svg_status'] == 'pass'
+    two = copy.deepcopy(truth)          # the same drawing, judged against a truth with two ground nets
+    other = next(k for k, v in two['nets'].items() if (v.get('role') or {}).get('kind') != 'ground')
+    two['nets'][other]['role'] = {**(two['nets'][other].get('role') or {}), 'kind': 'ground'}
+    report = verify_layout(two, candidate, svg=path.read_text(), n=n)
+    assert report['svg_status'] == 'fail'
+    assert any(d['kind'] == 'ground_ambiguous' for d in report['diffs'])
 
 
 def test_obstructed_ground_falls_back_to_rail(example):

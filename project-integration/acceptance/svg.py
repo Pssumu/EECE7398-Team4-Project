@@ -47,6 +47,11 @@ What is read (ids only name things):
                            within 1 grid of the leader's other end (or of the anchor without a leader).
                            The leader is not a wire and connects nothing; touching a wire, pin or dot of
                            another drawn piece is an error (leader_touches_net) (Yaohui, question 8).
+  <g data-kind="ground">   a textbook ground symbol without text (2026-12-07): one label-leader line (its
+                           start is the anchor, read like a label's leader) and the bars, other <line>s
+                           that are not read and so must not touch the circuit. It names the netlist's
+                           one ground net (role hint "ground"); with no or several ground nets it is
+                           ground_ambiguous.
   <g data-kind="device" data-device data-type>   the symbol; a group with nothing painted is not drawn
 SVG coordinate = grid x data-grid (default 10, = Layout.grid), y down (decision 4).
 
@@ -82,6 +87,7 @@ from .geometry import plain_crossings, rebuild
 from .layout import Label, Layout, Wire
 
 TOL = 1e-6
+GROUND_SYMBOL = "\x00ground"        # an unnamed ground symbol, until svg_layer names it (never a net name)
 DRAWN_POLARITY = {"nmos": "n", "pmos": "p", "npn": "npn", "pnp": "pnp"}
 DRAWN_TYPES = {"nmos": "mosfet", "pmos": "mosfet", "npn": "bjt", "pnp": "bjt", "resistor": "resistor",
                "capacitor": "capacitor", "inductor": "inductor", "diode": "diode", "vsource": "vsource",
@@ -579,7 +585,7 @@ class _Drawing:
         self.consumed: set = set()                 # elements a reader actually used (round 5, finding 1)
         self.groups = [g for g in self.root.iter() if _local(g.tag) == "g" and g.get("data-kind") and g in self.ctx]
         # one role per element: no data-kind group inside another, and a label-leader only as a direct
-        # <line> child of a label group (Codex re-review round 5, findings 1 and plan point 1)
+        # <line> child of a label or ground group (Codex re-review round 5, findings 1 and plan point 1)
         parent = {c: q for q in self.root.iter() for c in q}
         for g in self.groups:
             up = parent.get(g)
@@ -590,9 +596,9 @@ class _Drawing:
         for el in self.root.iter():
             if el.get("data-kind") == "label-leader":
                 up = parent.get(el)
-                if _local(el.tag) != "line" or up is None or up.get("data-kind") != "label":
+                if _local(el.tag) != "line" or up is None or up.get("data-kind") not in ("label", "ground"):
                     _unsupported(el.get("id") or (up.get("id") if up is not None else "?"),
-                                 "data-kind=label-leader outside a label group")
+                                 "data-kind=label-leader outside a label or ground group")
 
     def grid_point(self, x: float, y: float, eid: str) -> tuple[int, int]:
         """x, y in root units -> grid point (off_grid if not on one). The tolerance is 1e-6 in root
@@ -1026,6 +1032,24 @@ def read_svg(text: str, layout: Layout):
             labels.append(Label(name, anchor))
             if lead:
                 leaders.append((eid, anchor, (lead[0][1][0] / G, lead[0][1][1] / G)))
+        elif kind == "ground":
+            lead, lead_els = [], []
+            for el in g:
+                cx = dr.shown(el)
+                if _local(el.tag) == "line" and el.get("data-kind") == "label-leader" and cx is not None \
+                        and cx.stroke_visible():
+                    lead_els.append(el)
+                    lead.append((_apply(cx.ctm, _num(el.get("x1", "0"), "x1"), _num(el.get("y1", "0"), "y1")),
+                                 _apply(cx.ctm, _num(el.get("x2", "0"), "x2"), _num(el.get("y2", "0"), "y2"))))
+            bars = [el for el in g if _local(el.tag) == "line" and el not in lead_els and dr.shown(el) is not None]
+            dr.consumed.update(lead_els)            # the bars stay unread: they must not touch the circuit
+            if len(lead) != 1 or not bars:
+                errors.append(_err("label_unreadable", element_ids=[eid],
+                                   message=f"{eid}: a ground symbol needs one label-leader line and its bars"))
+                continue
+            anchor = dr.grid_point(*lead[0][0], eid)
+            labels.append(Label(GROUND_SYMBOL, anchor))
+            leaders.append((eid, anchor, (lead[0][1][0] / G, lead[0][1][1] / G)))
         elif kind == "device":
             dev = g.get("data-device")
             box = dr.painted_box(g)
@@ -1160,6 +1184,16 @@ def _seg_touch(p, q, a, b) -> bool:
 def svg_layer(netlist: dict, layout: Layout, svg_text: str) -> tuple[list[dict], list[dict], dict]:
     """(errors, warnings, metrics) of the SVG layer; raises SVGError if it cannot be judged."""
     drawn, errors, warnings, leaders, pin_leads = read_svg(svg_text, layout)
+    # unnamed ground symbols name the netlist's one ground net (its role hint, as implied_bodies)
+    if any(lab.text == GROUND_SYMBOL for lab in drawn.labels):
+        grounds = sorted(n for n, v in netlist["nets"].items() if (v.get("role") or {}).get("kind") == "ground")
+        if len(grounds) == 1:
+            drawn.labels = [Label(grounds[0], lab.at) if lab.text == GROUND_SYMBOL else lab for lab in drawn.labels]
+        else:
+            errors.append(_err("ground_ambiguous", nets=grounds,
+                               message=f"unnamed ground symbols, but the circuit has {len(grounds)} ground nets "
+                                       f"{grounds}; name them"))
+            drawn.labels = [lab for lab in drawn.labels if lab.text != GROUND_SYMBOL]
     # a MOS or BJT with a known polarity must be drawn with it: a generic data-type cannot be checked
     # (Codex re-review round 5, finding 3)
     for d in netlist["devices"]:

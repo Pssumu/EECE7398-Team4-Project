@@ -44,8 +44,9 @@ def main(argv=None):
                    help='Save the judge\'s pictures (NN_a.png candidate, NN_b.png current) and verdicts here')
     p.add_argument('--recover-congestion',action='store_true',
                    help='Opt in to wider placement and net-label fallback after normal delivery fails')
-    p.add_argument('--local-ground',action='store_true',
-                   help='Try clear, named local ground symbols; retain the rail if checks fail')
+    p.add_argument('--local-ground',action=argparse.BooleanOptionalAction,default=True,
+                   help='Draw textbook ground symbols (unnamed when the netlist has one ground net) in place '
+                        'of the ground rail where they fit; keep the rail if checks fail (default: on)')
     p.add_argument('--local-supply',action='store_true',
                    help='Try clear, named local supply symbols; retain the rail if checks fail')
     p.add_argument('--recovery-max-crossings',type=int,default=20,

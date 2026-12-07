@@ -25,6 +25,24 @@ Entry template:
 ## Log
 
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- Textbook ground symbols, on by default. `--local-ground` (Yaohui's post-L2 conversion of the ground
+  rail into symbols under each ground pin) is now the default (`--no-local-ground` turns it off) and
+  also converts a single ground pin. With one ground net (role hint `ground`) the symbol has no text:
+  SVG group `data-kind="ground"` (leader + three bars), read by `acceptance/svg.py` as that net (else
+  `ground_ambiguous`); several ground nets keep their names. The layout keeps named `NetLabel`s, so the
+  IR layer is unchanged. Unnamed symbols reserve no text space (`formal_svg.text_layout`, also used by
+  the clearance check). Decided by Zhaoting (acceptance change approved; L1/L2 still see the rail;
+  side-facing ground pins later).
+- Fix: `render_svg` gave rail and port texts back in layout order, while `quality.labels` places them
+  sorted, so a net with several ports could get another port's text (`label_detached`, ag-88 VB1).
+  Both now use the same order.
+- proto20 rule mode: delivery 20/20 (19 ordinary + 1 label recovery) as before, l2_rubric mean 0.9623,
+  SYM/GRP 0; 16/20 circuits draw ground symbols (11 with the old named, opt-in version). 602 tests pass.
+- Files: `circuitviz/formal_svg.py`, `circuitviz/local_ground.py`, `circuitviz/local_supply.py`,
+  `acceptance/svg.py`, `scripts/delivery/deliver_schematic.py`, `tests/test_local_ground.py`,
+  `tests/test_local_supply.py`, `docs/LOCAL_GROUND_SYMBOLS.md`, `CHANGELOG.md`
+
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
 - MOS symbols in textbook (analog) style: Schemdraw `AnalogNFet`/`AnalogPFet` with the gate centred, an
   arrow on the source (NMOS out, PMOS in), or on the body when the body is drawn. The plain `NFet`/`PFet`
   drew an arrow only on a drawn body, so 3-terminal MOS had none. The symbol is scaled 2x to fill the

@@ -10,6 +10,7 @@ from agents.ir import NetLabel
 from agents.loop.mocks import _boxes, _segments, visible_pins
 from agents.loop.text_place import _overlap, _seg_hits
 from agents.rubric.structure_lite import rails
+from circuitviz.formal_svg import text_layout, unnamed_ground
 from circuitviz.quality import labels, net_label_leaders, _text_size
 
 
@@ -17,19 +18,23 @@ def _signature(layout):
     return frozenset((lb.net, lb.x, lb.y) for lb in layout.labels)
 
 
-def _bounds(net, x, y):
+def _bounds(net, x, y, named=True):
+    if not named:   # lead and three bars only (formal_svg GROUND_LEAD, GROUND_BARS), small clearance
+        return (x-.9, y+.2, x+.9, y+1.9)
     width, _ = _text_size(net)
     # Includes the lead, three bars and net name, with a small visual clearance.
     return (x-.9, y+.2, x+max(1.8, .95+width*.55/.7), y+2.1)
 
 
-def regions_clear(n, layout, points, regions, reserved=()):
-    """Conservative clearance against final text, wiring and symbol geometry."""
+def regions_clear(n, layout, points, regions, reserved=(), ground_points=frozenset()):
+    """Conservative clearance against final text, wiring and symbol geometry. ground_points: the
+    ground symbols of the same drawing (the points themselves when they are ground symbols)."""
     boxes = dict(_boxes(n, layout))
-    texts, _ = labels(n, layout)
+    placed = text_layout(n, layout, frozenset(ground_points))      # texts as render_svg places them
+    texts, _ = labels(n, placed)
     names = {p[0] for p in points}
     other_texts = [t.box for t in texts if not (t.kind == 'net' and t.owner in names)]
-    other_leaders = [(a, b) for net, a, b in net_label_leaders(layout, texts)
+    other_leaders = [(a, b) for net, a, b in net_label_leaders(placed, texts)
                      if (net, *a) not in points]
     for i, region in enumerate(regions):
         if any(_overlap(region, box) for box in boxes.values()):
@@ -60,7 +65,8 @@ def local_ground_candidate(n, layout):
     boxes = dict(_boxes(n, layout))
     for net in sorted(grounds):
         pins = visible.get(net, [])
-        if len(pins) < 2 or not any(r.net == net for r in layout.rails):
+        # one pin is enough: a textbook draws a ground symbol under a single grounded pin too
+        if not pins or not any(r.net == net for r in layout.rails):
             continue
         if any(p.net == net for p in layout.ports) or any(lb.net == net for lb in layout.labels):
             continue
@@ -75,8 +81,9 @@ def local_ground_candidate(n, layout):
         points.update((net, *pos) for _, _, pos in pins)
     if not points:
         return None, frozenset()
-    regions = [_bounds(net, x, y) for net, x, y in sorted(points)]
-    if not regions_clear(n, out, points, regions):
+    named = not unnamed_ground(n)
+    regions = [_bounds(net, x, y, named) for net, x, y in sorted(points)]
+    if not regions_clear(n, out, points, regions, ground_points=points):
         return None, frozenset()
     return out, frozenset(points)
 
