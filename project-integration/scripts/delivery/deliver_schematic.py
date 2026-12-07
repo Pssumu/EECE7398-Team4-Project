@@ -126,14 +126,30 @@ def main(argv=None):
                 ordinary=deliver_verified(result.truth,result.netlist,candidates,env,Path(td)/'check')
             if ordinary['delivered_from']=='none':
                 from circuitviz.congestion_recovery import RecoveryUnavailable, recover_congestion
-                try:
-                    recovered,recovery=recover_congestion(result.truth,result.netlist,result.pipeline.placed,env,
-                                                          structure=result.pipeline.structure,
-                                                          max_crossings=a.recovery_max_crossings)
+                # recover from the most finished layout first, so the L1 and L2 edits are kept
+                # (docs/L2_RULES_DISCUSSION_CN.md 10.9, D7): the final layout, then L1's, then the baseline
+                bases=[]
+                for origin,layout in (('final',result.pipeline.layout),
+                                      ('last_ok',result.pipeline.l1.layout if result.pipeline.l1 else None),
+                                      ('baseline',result.pipeline.placed)):
+                    if layout is not None and all(layout!=other for _,other in bases):
+                        bases.append((origin,layout))
+                reasons={}
+                for origin,layout in bases:
+                    try:
+                        recovered,recovery=recover_congestion(result.truth,result.netlist,layout,env,
+                                                              structure=result.pipeline.structure,
+                                                              max_crossings=a.recovery_max_crossings)
+                    except RecoveryUnavailable as exc:
+                        reasons[origin]=str(exc)
+                        continue
                     candidates.append(('label_recovery',recovered))
-                    recovery['status']='candidate_verified'
-                except RecoveryUnavailable as exc:
-                    recovery={'status':'unavailable','reason':str(exc)}
+                    recovery.update(status='candidate_verified',recovered_from=origin,
+                                    unavailable_from=reasons)
+                    break
+                else:
+                    recovery={'status':'unavailable','reason':'; '.join(f'{k}: {v}' for k,v in reasons.items()),
+                              'unavailable_from':reasons}
             else:
                 recovery={'status':'not_needed'}
         if a.local_ground or a.local_supply:

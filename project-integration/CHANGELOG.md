@@ -25,6 +25,18 @@ Entry template:
 ## Log
 
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
+- Step 6.6 of the L2 rule learning: the formal renderer keeps a port's text within 1 grid of its circle
+  (`labels(..., port_reach=1.0)` from `formal_svg.render_svg`), the limit the SVG acceptance enforces
+  (`label_detached`); before, a crowded port's text was pushed up to 3.45 grids away and the drawing failed.
+  L1 metrics and MockEnv do not pass `port_reach`, so `check_l1` is unchanged (proto20 identical). Net-label
+  recovery now starts from the final layout, then L1's, then the baseline, so L1/L2 edits are kept
+  (`congestion_recovery.recovered_from`).
+- Rule-mode delivery, old vs new: development set ordinary 158 -> 172, with recovery 188 -> 189; rule pool
+  ordinary 239 -> 303, with recovery 391 -> 394; no circuit lost; port-text detachment 15 -> 0 and 90 -> 0.
+- Files: `circuitviz/quality.py`, `circuitviz/formal_svg.py`, `scripts/delivery/deliver_schematic.py`,
+  `tests/test_label_reach.py`, `docs/L2_RULES_DISCUSSION_CN.md`
+
+### 2026-12-07 · Zhaoting Zhou (with Claude Code)
 - Step 6.5 of the L2 rule learning: the pairwise judge in the formal delivery. `deliver_schematic.py --judge`
   (model mode only) gives L2's gate a judge that breaks ties (no rubric gain, nothing lost), at most `--judge-max`
   comparisons per circuit (default 10); a failed comparison counts as no preference. The judge's two pictures are

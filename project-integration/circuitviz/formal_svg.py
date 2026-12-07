@@ -89,6 +89,9 @@ def _symbol_art(n, layout, placement, group):
     return pins
 
 
+PORT_REACH = 1.0      # grid units: acceptance/svg.py, a port's text within 1 grid of its anchor
+
+
 def render_svg(n, layout, path, *, ground_symbols=frozenset(), supply_symbols=frozenset()):
     """Render a layout as SVG; this function does not decide acceptance."""
     from circuitviz.alessio import _junction_conflicts, _unattached_labels
@@ -101,7 +104,8 @@ def render_svg(n, layout, path, *, ground_symbols=frozenset(), supply_symbols=fr
     conflicts = _junction_conflicts(n, layout, points)
     if conflicts:
         raise ValueError(f'junction would visually connect different nets: {conflicts}')
-    texts, clashes = labels(n, layout)
+    # a port's text within 1 grid of its circle, as the acceptance requires (label_detached)
+    texts, clashes = labels(n, layout, port_reach=PORT_REACH)
     if any(any('leader' in hit for hit in findings) for _, findings in clashes):
         raise ValueError('cannot render an unambiguous net-label leader')
     grouped_text = defaultdict(list)
