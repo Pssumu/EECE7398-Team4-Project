@@ -25,6 +25,18 @@ Entry template:
 ## Log
 
 ### 2026-12-08 · Zhaoting Zhou (with Claude Code)
+- Learned L2 rules, batch-2: 50 more unused rule-pool circuits (seed 73982, ledger now 100), rules
+  modified and extended in place to 50 (the cap). The loop may now also adjust a base rule's weight in
+  the L2 score (`W<id>` entries, 0.5-1.5, step 0.25, at most 5; never Level 1). The result: R13, R6
+  set to 1.5 and R12, R14 set to 1.25. Freeze `auto2-2026-12-08`.
+- Test set (rule mode, all six groups re-rated): similarity 3.04 with batch-1+2 rules vs 3.02 batch-1
+  only and 3.07 base only. Details and a known SYM-priority issue are in
+  `results/runs/l2-auto-rules/test-auto2-2026-12-08/README.md`.
+- Files: `agents/rubric/l2_auto_rules.{py,yaml}`, `agents/rubric/l2_rules.py`, `scripts/l2_auto/learn_rules.py`,
+  `datasets/rule_pool/auto_rules_ledger.json`, `datasets/subsets/final_eval_freeze.json`,
+  `tests/test_l2_auto_rules.py`, `docs/L2_AUTO_RULES.md`, `results/runs/l2-auto-rules/`.
+
+### 2026-12-08 · Zhaoting Zhou (with Claude Code)
 - Learned L2 rules: a second L2 rule file (`agents/rubric/l2_auto_rules.yaml`), peer of the hand-made
   rules, which stay unchanged as the base implementation. 14 check primitives with edit proposals
   (`agents/rubric/l2_auto_rules.py`); learned rules enter `load_l2_rules`/`l2_checks` and `RuleRefiner`;

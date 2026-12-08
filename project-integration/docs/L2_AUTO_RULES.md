@@ -121,3 +121,11 @@ agents never see the originals. The originals are used only at the end, when a s
 scores the similarity. The rater gets the anonymised drawings in a random order and does not know
 which group produced which drawing. The comparison report holds textbook figures, so it stays
 local.
+
+### Results
+
+- Batch-1 (30 rules): `results/runs/l2-auto-rules/test-auto-2026-12-08/README.md`.
+- Batch-2 (50 rules + 4 weight adjustments): `results/runs/l2-auto-rules/test-auto2-2026-12-08/README.md`.
+  Neither batch gave a measurable similarity gain over the base rules. The batch-2 test also found
+  that learned-rule critiques can crowd out the base symmetry repair (ag-1010). Repairing SYM/GRP
+  faults first is the next change.
