@@ -1,0 +1,57 @@
+{
+  "report_version": "0.2",
+  "ir_status": "pass",
+  "svg_status": "pass",
+  "ir_reason": null,
+  "svg_reason": null,
+  "metrics": {
+    "ir": {
+      "nets_total": 7,
+      "nets_matched": 7,
+      "net_match_rate": 1.0
+    },
+    "svg": {
+      "nets_total": 7,
+      "nets_matched": 7,
+      "net_match_rate": 1.0,
+      "text_measure": {
+        "font": "DejaVu Sans",
+        "file": "DejaVuSans.ttf",
+        "font_version": "Version 2.35",
+        "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+        "tool_version": "matplotlib 3.11.2"
+      }
+    }
+  },
+  "diffs": [
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VDD"
+      ],
+      "message": "wire rail--VDD ends on nothing",
+      "at": [
+        1,
+        -4
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "rail--VDD~1"
+      ],
+      "message": "wire rail--VDD~1 ends on nothing",
+      "at": [
+        1,
+        -4
+      ]
+    }
+  ],
+  "summary": "IR PASS: 7/7 nets match exactly; SVG PASS, 7/7 nets; 0 error(s), 2 warning(s)."
+}

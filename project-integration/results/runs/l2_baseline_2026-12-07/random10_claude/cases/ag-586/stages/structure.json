@@ -1,0 +1,78 @@
+{
+  "schema_version": "0.1",
+  "circuit": "ag_586",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "bias",
+      "devices": [
+        "C0",
+        "C1",
+        "C2",
+        "L0",
+        "M0",
+        "M1",
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "roles": {
+        "C0": "bias",
+        "C1": "bias",
+        "C2": "bias",
+        "L0": "bias",
+        "M0": "bias",
+        "M1": "bias",
+        "R0": "bias",
+        "R1": "bias",
+        "R2": "bias"
+      }
+    }
+  ],
+  "stages": [],
+  "symmetry": [],
+  "cascode_chains": [],
+  "bias_devices": [
+    "C0",
+    "C1",
+    "C2",
+    "L0",
+    "M0",
+    "M1",
+    "R0",
+    "R1",
+    "R2"
+  ],
+  "net_roles": {
+    "VSS": "ground",
+    "VIN1": "input",
+    "VB1": "bias",
+    "VDD": "supply"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "M1",
+      "M0",
+      "L0"
+    ],
+    [
+      "C2"
+    ],
+    [
+      "C1"
+    ],
+    [
+      "C0"
+    ],
+    [
+      "R2"
+    ],
+    [
+      "R1"
+    ],
+    [
+      "R0"
+    ]
+  ]
+}

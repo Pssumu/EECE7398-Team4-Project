@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1",
+  "circuit": "ag_386",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "bias",
+      "devices": [
+        "C0",
+        "M1",
+        "M2"
+      ],
+      "roles": {
+        "C0": "bias",
+        "M1": "bias",
+        "M2": "bias"
+      }
+    }
+  ],
+  "stages": [],
+  "symmetry": [],
+  "cascode_chains": [],
+  "bias_devices": [
+    "C0",
+    "M1",
+    "M2"
+  ],
+  "net_roles": {
+    "VOUT1": "output",
+    "VCLK1": "clock",
+    "VIN1": "input",
+    "VSS": "ground",
+    "VCLK2": "clock",
+    "VDD": "supply"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "M1",
+      "M2"
+    ],
+    [
+      "C0"
+    ]
+  ]
+}

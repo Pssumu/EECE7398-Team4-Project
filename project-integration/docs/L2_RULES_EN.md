@@ -57,7 +57,7 @@ All of R1–R15 have weight 1.0. "Scored" means there is a code check.
 
 **The environment variable `TEAM4_L2_RULES`** points L2 at another rule file, for comparison runs.
 
-## 3. Rule-level changes (L2 v1, PRs #6–#10, all unmerged)
+## 3. Rule-level changes (L2 v1, PRs #6–#10)
 
 In order:
 
@@ -139,4 +139,25 @@ Current Claude mode delivered all 10 as ordinary deliveries, using 98 model call
 3. Finding the cause of the extra Claude-mode crossings needs a `--no-compact` rerun of the three circuits, about 45 model calls.
 4. Should we run Claude mode on all of proto20 (about 200–300 model calls)?
 5. The model-mode rerun of main is paused, so the test table lacks that row.
-6. PRs #6–#11 are all unmerged and need team review.
+6. The content of PRs #6–#11 is merged into main as the L2 baseline (branch `zhaoting/l2-baseline`).
+
+## 6. Base implementation (human made)
+
+As of 2026-12-08, everything in sections 2–4 above is the **L2 base implementation**, made by humans. A rule file that an agent updates on its own sits next to the base implementation. Agents do not edit the base implementation.
+
+**The base implementation consists of**
+
+| Part | Location | Origin |
+|---|---|---|
+| Shared L1 rules R1–R15 | `agents/rubric/rubric.yaml` | Written by the team from the development set; R15 later fixed to the B+M1 rule |
+| L2 rule file | `agents/rubric/l2_rules.yaml` | R14 Razavi style: induced from 24 rule-pool textbook figures; R6 and R13 wording: by Yaohui |
+| L2 scoring checks | `agents/rubric/l2_rules.py` (R14 override) | Changed together with R14 |
+| Drawing conventions (in code, always on) | PR #11 drawing code (section 4) | Raised by Zhaoting after reviewing the output drawings, implemented by Claude |
+
+**Why `l2_rules.yaml` carries no "base implementation" comment.** Its sha256 is recorded in `datasets/subsets/final_eval_freeze.json` (frozen version `final-2026-12-07`). Any edit, even to a comment, breaks the freeze check, and the test-set results could no longer be reproduced. So the label lives here and the file stays as it is.
+
+**The automatic rule file** (built in a separate conversation, see PR #12 `zhaoting/l2-auto-rules`; outside the scope of this document):
+
+- It goes in `agents/rubric/`, next to `l2_rules.yaml`.
+- An agent updates it; the base implementation stays untouched.
+- How it merges, whether it may override the base, which data it learns from and when its rules take effect: see PR #12.
