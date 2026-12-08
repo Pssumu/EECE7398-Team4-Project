@@ -12,6 +12,9 @@ code from sibling repository folders. See [the change record](docs/项目整合�
 `requirements.txt` are installed separately; live Claude mode additionally needs Claude Code and account
 access, and the optional dataset download scripts need network access.
 
+**Project map:** [docs/STRUCTURE.md](docs/STRUCTURE.md) lists where the code, workflow, results, reports and
+documents are, and what is kept outside the repository. Start there.
+
 ## Install
 
     pip install -r requirements.txt
@@ -152,8 +155,8 @@ the paths of their time.
                          result; llm_cache/ holds run 2's sessions, run 1's are in its folder's llm_cache/),
                          final-2026-12-07/ (L2 test-set evaluation), l2_baseline_2026-12-07/ (L2 baseline),
                          l2_auto_rules_2026-12-08/ (learned-rule batches 1-3 and test rounds 1-3)
-    docs/              L2_RULES_EN.md / L2_RULES_CN.md (L2 rules and changes), L2_RULES_DISCUSSION_CN.md,
-                       L2_AUTO_RULES.md (learned-rule experiment),
+    docs/              STRUCTURE.md (project map), L2_RULES_EN.md / L2_RULES_CN.md (L2 rules and changes),
+                       L2_RULES_DISCUSSION_CN.md, L2_AUTO_RULES.md (learned-rule experiment),
                        DEVELOPMENT_PLAN.md (plan and status per stage), PROGRESS.md (work log),
                        MODEL_TESTING_EN.md and the three Chinese guides, contracts/ (agreed formats),
                        change_logs/ (detailed logs per piece of work)
