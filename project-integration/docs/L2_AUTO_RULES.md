@@ -141,3 +141,5 @@ local.
   Neither batch gave a measurable similarity gain over the base rules. The batch-2 test also found
   that learned-rule critiques can crowd out the base symmetry repair (ag-1010). Repairing SYM/GRP
   faults first is the next change.
+- Batch-3, after that fix, the harm check and pruning: `results/runs/l2-auto-rules/test-auto3-2026-12-08/README.md`.
+  The SYM regression is gone and learning is steadier. Similarity is still level with the base rules.

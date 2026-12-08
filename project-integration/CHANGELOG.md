@@ -25,6 +25,18 @@ Entry template:
 ## Log
 
 ### 2026-12-08 · Zhaoting Zhou (with Claude Code)
+- Learned L2 rules, fixes and batch-3. RuleCritic puts SYM/GRP critiques before every rule critique,
+  so a heavy learned rule can no longer use up the rounds (ag-1010). The learning loop undoes the rule
+  edits a drawing used when that drawing is rated less similar than the previous one. `learn_rules.py
+  prune` removes rules still at support 1 after a whole batch (7 removed). Batch-3: 50 more circuits
+  (150 used), 7 rules added, 50 rules total. Freeze `auto3-2026-12-08`.
+- Test set (rule mode, seven groups re-rated): base only 3.00, batch-1+2 3.02, batch-1..3 3.02, no SYM
+  regression. Details: `results/runs/l2-auto-rules/test-auto3-2026-12-08/README.md`.
+- Files: `agents/loop/rule_agents.py`, `scripts/l2_auto/learn_rules.py`, `agents/rubric/l2_auto_rules.yaml`,
+  `datasets/rule_pool/auto_rules_ledger.json`, `datasets/subsets/final_eval_freeze.json`,
+  `tests/test_l2_auto_rules.py`, `docs/L2_AUTO_RULES.md`, `results/runs/l2-auto-rules/`.
+
+### 2026-12-08 · Zhaoting Zhou (with Claude Code)
 - Learned L2 rules, batch-2: 50 more unused rule-pool circuits (seed 73982, ledger now 100), rules
   modified and extended in place to 50 (the cap). The loop may now also adjust a base rule's weight in
   the L2 score (`W<id>` entries, 0.5-1.5, step 0.25, at most 5; never Level 1). The result: R13, R6
