@@ -17,4 +17,4 @@ datasets/rule_pool/pairs/
 datasets/sources/
 
 # learned-rule loop (docs/L2_AUTO_RULES.md): drawings next to textbook figures stay local
-results/runs/l2-auto-rules/*/work/
+results/runs/l2_auto_rules_*/*/work/

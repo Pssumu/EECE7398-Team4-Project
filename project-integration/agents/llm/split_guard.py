@@ -29,8 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SPLIT_FILE = ROOT / "datasets" / "subsets" / "l2_rule_split.json"
 FREEZE_FILE = ROOT / "datasets" / "subsets" / "final_eval_freeze.json"
-FROZEN_FILES = ("agents/rubric/l2_rules.yaml", "agents/rubric/rubric.yaml", "agents/rubric/l2_auto_rules.yaml")
-AUTO_RULES_FILE = "agents/rubric/l2_auto_rules.yaml"
+FROZEN_FILES = ("agents/rubric/l2_rules.yaml", "agents/rubric/rubric.yaml")
 ID = re.compile(r"(?<![A-Za-z0-9])ag[-_](\d+)(?![0-9])", re.IGNORECASE)
 
 
@@ -63,16 +62,15 @@ def final_eval() -> dict | None:
     freeze = FREEZE_FILE
     records = json.loads(freeze.read_text(encoding="utf-8")) if freeze.exists() else {}
     rec = records.get(name)
+    # the learned-rule experiment (docs/L2_AUTO_RULES.md) keeps its records in its own file; with the
+    # experiment off its records are refused and baseline records are checked exactly as before
+    from agents.rubric.l2_auto_rules import auto_freeze_record, refuse_baseline_record
+    if rec is None and (auto := auto_freeze_record(name)) is not None:
+        return {"name": name, **auto}
     if rec is None:
         raise TestSetLeak(f"TEAM4_FINAL_EVAL={name!r} names no freeze record in {freeze.name}")
+    refuse_baseline_record(name)
     now = file_hashes()
-    # a record made before the learned rules existed (docs/L2_AUTO_RULES.md) froze the base rules
-    # only: it then holds only while the learned rules are switched off
-    if AUTO_RULES_FILE not in rec["files"]:
-        from agents.rubric.l2_auto_rules import auto_rules_enabled
-        if auto_rules_enabled():
-            raise TestSetLeak(f"final evaluation {name!r} predates the learned rules: set TEAM4_L2_AUTO_RULES=off")
-        now.pop(AUTO_RULES_FILE, None)
     if now != rec["files"]:
         changed = sorted(f for f in now if now[f] != rec["files"].get(f))
         raise TestSetLeak(f"final evaluation {name!r}: rule files changed since the freeze: {changed}")

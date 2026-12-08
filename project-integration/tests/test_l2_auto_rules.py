@@ -224,8 +224,9 @@ def test_l2_weight_adjustments(tmp_path, monkeypatch):
     assert not applied and "already 5" in refused[0]
 
 
-def test_structural_faults_come_before_heavy_learned_rules(monkeypatch):
-    """A learned rule of weight 3 must not outrank a symmetry fault (ag-1010, batch-2 test)."""
+def test_structural_faults_come_before_heavy_learned_rules(monkeypatch, rules_file):
+    """A learned rule of weight 3 must not outrank a symmetry fault (ag-1010, batch-2 test).
+    Experiment on (rules_file); in the baseline the ordering is main's."""
     from types import SimpleNamespace
 
     from agents.loop import rule_agents
@@ -237,3 +238,58 @@ def test_structural_faults_come_before_heavy_learned_rules(monkeypatch):
                         lambda n, l, s, r: ({"A9": SimpleNamespace(score=0.0, violations=[(("M3",), "far")])}, None))
     out = critic.critique(None, None, None)
     assert [c.rule for c in out] == ["SYM", "A9"] and out[1].severity > out[0].severity
+
+
+# ----------------------------------------------------------------------------- two separate experiments
+
+def test_baseline_is_the_default(monkeypatch):
+    # unset: the L2 baseline, exactly as main (no learned rule, no weight change, no extra check)
+    monkeypatch.delenv(ar.ENV, raising=False)
+    assert not ar.auto_rules_enabled() and ar.load_auto_rules() == []
+    ids = [r["id"] for r in load_l2_rules()]
+    assert not any(ar.is_auto_id(i) for i in ids)
+    from agents.rubric.checks import CHECKS
+    from agents.rubric.l2_rules import L2_CHECK_OVERRIDES
+    assert set(l2_checks()) == set(CHECKS) | set(L2_CHECK_OVERRIDES)
+    from agents.loop.gate import GateConfig
+    assert ar.soft_budget(GateConfig(), {"wire_length": 10}) is None
+
+
+def test_on_uses_the_repository_rule_file(monkeypatch):
+    monkeypatch.setenv(ar.ENV, "on")
+    assert ar.auto_rules_path() == ar.AUTO_RULES_FILE
+
+
+def test_critic_order_unchanged_in_baseline(monkeypatch):
+    # SYM/GRP-first ordering belongs to the experiment; base weights (<= 1.5) never outrank them anyway
+    monkeypatch.delenv(ar.ENV, raising=False)
+    import inspect
+    from agents.loop import rule_agents
+    src = inspect.getsource(rule_agents.RuleCritic.critique)
+    assert "auto_rules_enabled()" in src
+
+
+def test_freeze_records_are_separate(tmp_path, monkeypatch, rules_file):
+    import json
+    from agents.llm import split_guard
+    base = tmp_path / "final_eval_freeze.json"
+    auto = tmp_path / "l2_auto_freeze.json"
+    base.write_text(json.dumps({"b1": {"files": split_guard.file_hashes(), "log": str(tmp_path / "b.jsonl")}}))
+    monkeypatch.setattr(split_guard, "FREEZE_FILE", base)
+    monkeypatch.setattr(ar, "AUTO_FREEZE_FILE", auto)
+    ar.freeze_auto("x1", "abc")                                   # experiment on (rules_file)
+    assert "x1" in json.loads(auto.read_text()) and "x1" not in json.loads(base.read_text())
+    monkeypatch.setenv("TEAM4_FINAL_EVAL", "x1")
+    assert split_guard.final_eval()["name"] == "x1"
+    monkeypatch.setenv("TEAM4_FINAL_EVAL", "b1")                  # a baseline record needs the experiment off
+    with pytest.raises(split_guard.TestSetLeak):
+        split_guard.final_eval()
+    monkeypatch.setenv(ar.ENV, "off")
+    assert split_guard.final_eval()["name"] == "b1"
+    monkeypatch.setenv("TEAM4_FINAL_EVAL", "x1")                  # an experiment record needs it on
+    with pytest.raises(split_guard.TestSetLeak):
+        split_guard.final_eval()
+    rules_file.write_text(RULES.replace("1.5", "1.25"), encoding="utf-8")
+    monkeypatch.setenv(ar.ENV, str(rules_file))                   # a changed learned file is refused
+    with pytest.raises(split_guard.TestSetLeak):
+        split_guard.final_eval()

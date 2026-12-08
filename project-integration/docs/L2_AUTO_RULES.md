@@ -1,7 +1,61 @@
 # Learned L2 rules
 
-A second set of Level 2 rules, learned automatically from textbook figures. It sits beside the
-hand-made L2 rules (the base implementation) and does not replace or override them.
+Two separate experiments share this code:
+
+| Experiment | What it is | How it runs |
+|---|---|---|
+| **L2 baseline** | The hand-made L2 rules (`rubric.yaml` + `l2_rules.yaml`, merged to `main` by PR #13). | The default: `TEAM4_L2_AUTO_RULES` unset (or `off`). Behaviour and results are those of `main` `003226e`. |
+| **L2 learned rules** | The baseline plus rules learned automatically from textbook figures, in a file of their own. | Switched on explicitly: `TEAM4_L2_AUTO_RULES=on` (the repository file) or `=<path>` (another learned rule file); `final_eval.py run --auto-rules on|FILE`. |
+
+The learned rules sit beside the baseline rules and never replace or override them. The baseline
+files (`rubric.yaml`, `l2_rules.yaml`), the freeze record `final-2026-12-07` and the baseline results
+(`results/runs/l2_baseline_2026-12-07/`, `results/runs/final-2026-12-07/`) are not changed.
+
+## Running and comparing
+
+```bash
+cd project-integration
+# baseline (default)
+PYTHONHASHSEED=0 ../.venv/bin/python scripts/delivery/deliver_schematic.py x.sp --out OUT --optimize
+# learned-rule experiment
+TEAM4_L2_AUTO_RULES=on PYTHONHASHSEED=0 ../.venv/bin/python scripts/delivery/deliver_schematic.py x.sp --out OUT --optimize
+# both on the same circuits, scored the same way (development or rule-pool circuits only)
+PYTHONHASHSEED=0 ../.venv/bin/python scripts/pipeline/compare_l2_experiments.py --out OUT --ids datasets/proto20/*.sp
+```
+
+`compare_l2_experiments.py` delivers both groups with `final_eval.py run`, then scores both twice with
+the same structure analysis: with the **baseline rules** (comparable with every earlier baseline result)
+and with the **baseline + learned rules**. Each score names the rules it used (`_scored_with` in the
+report when learned rules score). Scores made with different rule sets are not comparable.
+
+## Where the experiment touches the shared code
+
+All learned-rule logic is in `agents/rubric/l2_auto_rules.py`. The shared files have only hooks, and
+each hook does nothing while the experiment is off:
+
+| Shared file | Hook | Off (baseline) |
+|---|---|---|
+| `agents/rubric/l2_rules.py` | `load_l2_rules()` merges the learned rules and `W<id>` weights; `l2_checks()` adds their checks | guarded by `auto_rules_enabled()`: returns main's rules and checks |
+| `agents/loop/loop.py` | `soft_budget()`: the 25 % soft-metric allowance for learned-rule edits | `None`: the gate gets main's config and no `soft_ref` |
+| `agents/loop/gate.py` | optional `soft_ref` argument | default `None` = `cur_metrics`, as before |
+| `agents/loop/rule_agents.py` | RuleCritic puts SYM/GRP critiques first; RuleRefiner sends `A<n>` critiques to their primitive | ordering guarded by `auto_rules_enabled()`; baseline ids are never `A<n>` |
+| `agents/llm/split_guard.py` | experiment freeze records are looked up in their own file | experiment records are refused; baseline records checked as before (and refused if the experiment is on) |
+| `scripts/pipeline/final_eval.py` | `run --auto-rules`, `score --auto-rules`, `freeze` writes experiment records to `l2_auto_freeze.json` | without the flag / switch: main's behaviour and output format |
+| `scripts/delivery/deliver_schematic.py` | `--no-l2` (L1 only, the loop's baseline drawing) | flag not given: unchanged |
+
+Checked on 2026-12-08: with the experiment off, the 189 development circuits in rule mode give the
+same delivery, l2_rubric and SYM/GRP per circuit as `dev_fix3` in
+`results/runs/l2_baseline_2026-12-07/dev189_rule/report.json`, and the same layout, SVG and L1/L2 logs
+as the code of `main` `003226e` (only timings and output paths differ). The test suite runs on the
+baseline by default; `tests/test_l2_auto_rules.py` switches the experiment on where it needs it.
+
+## Data
+
+The loop learns only from the 401 rule-pool figures (`datasets/subsets/l2_rule_split.json`,
+`rule_pool`). It never reads the development set (189) or the test set (56); `split_guard` refuses
+test-set ids in every prompt and the loop checks each circuit against the split.
+
+## Files
 
 | File | Role |
 |---|---|
@@ -10,7 +64,8 @@ hand-made L2 rules (the base implementation) and does not replace or override th
 | `agents/rubric/l2_auto_rules.py` | Check primitives used by the learned rules: a code check plus edit proposals for each. Also loading, validation and writing. |
 | `scripts/l2_auto/learn_rules.py` | The learning loop: `select`, `run`, `status`. |
 | `datasets/rule_pool/auto_rules_ledger.json` | Which rule-pool circuits the loop has used (batch-1, batch-2). A circuit listed here is never selected again. |
-| `results/runs/l2-auto-rules/<batch>/log.jsonl`, `rules/` | One log line per iteration, and a snapshot of the rule file after each one. Drawings are kept locally in `work/` and are not committed. |
+| `results/runs/l2_auto_rules_2026-12-08/` | Batches 1-3 (`log.jsonl`, `rules_final.yaml`) and the three test rounds; see its README. The loop also writes a rule snapshot after each iteration (`rules/`) and drawings (`work/`); only the final snapshot of each batch is kept in the repository, the rest stays local. |
+| `datasets/subsets/l2_auto_freeze.json` | Freeze records of the experiment (`auto-`, `auto2-`, `auto3-2026-12-08`): the baseline rule hashes plus the learned rule file. Apart from the baseline's `final_eval_freeze.json`. |
 
 ## How the learned rules enter L2
 
@@ -32,9 +87,9 @@ hand-made L2 rules (the base implementation) and does not replace or override th
   branches so that the input is on the left" moves several devices at once, and with only 10 % it
   was refused (wire length 63 -> 70 on a 4-transistor circuit). With learned rules switched off,
   the gate behaves exactly as before.
-- `TEAM4_L2_AUTO_RULES=off` runs the base rules alone. `TEAM4_L2_AUTO_RULES=<path>` points to a
-  different learned rule file. The test suite runs with the learned rules off
-  (`tests/conftest.py`).
+- Unset or `TEAM4_L2_AUTO_RULES=off` runs the baseline alone. `TEAM4_L2_AUTO_RULES=on` uses the
+  repository file, `=<path>` a different learned rule file. `learn_rules.py` always switches the
+  experiment on for itself.
 
 ## L2 weight adjustments (from batch-2)
 
@@ -136,10 +191,10 @@ local.
 
 ### Results
 
-- Batch-1 (30 rules): `results/runs/l2-auto-rules/test-auto-2026-12-08/README.md`.
-- Batch-2 (50 rules + 4 weight adjustments): `results/runs/l2-auto-rules/test-auto2-2026-12-08/README.md`.
+- Batch-1 (30 rules): `results/runs/l2_auto_rules_2026-12-08/test_round1/README.md`.
+- Batch-2 (50 rules + 4 weight adjustments): `results/runs/l2_auto_rules_2026-12-08/test_round2/README.md`.
   Neither batch gave a measurable similarity gain over the base rules. The batch-2 test also found
   that learned-rule critiques can crowd out the base symmetry repair (ag-1010). Repairing SYM/GRP
   faults first is the next change.
-- Batch-3, after that fix, the harm check and pruning: `results/runs/l2-auto-rules/test-auto3-2026-12-08/README.md`.
+- Batch-3, after that fix, the harm check and pruning: `results/runs/l2_auto_rules_2026-12-08/test_round3/README.md`.
   The SYM regression is gone and learning is steadier. Similarity is still level with the base rules.

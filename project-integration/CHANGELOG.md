@@ -25,6 +25,32 @@ Entry template:
 ## Log
 
 ### 2026-12-08 · Zhaoting Zhou (with Claude Code)
+- L2 baseline and learned rules become two separate experiments. The baseline (main `003226e`) is the
+  default; the learned rules run only when switched on (`TEAM4_L2_AUTO_RULES=on` or `=<file>`,
+  `final_eval.py run --auto-rules on|FILE`). Previously they were on unless set to `off`.
+- Learned-rule logic moved into `agents/rubric/l2_auto_rules.py` (`merge_auto_rules`, `SoftBudget` /
+  `soft_budget`, freeze helpers). The shared files keep small hooks that do nothing while the experiment
+  is off: `l2_rules.py`, `loop/loop.py`, `loop/gate.py` (`soft_ref`), `loop/rule_agents.py` (SYM/GRP-first
+  ordering now only in the experiment), `llm/split_guard.py`, `final_eval.py` (baseline `config.json` and
+  report format as main), `deliver_schematic.py --no-l2`. `learn_rules.py` switches the experiment on for
+  every subcommand. `tests/conftest.py` removed (the baseline is now the default).
+- Experiment freeze records moved to `datasets/subsets/l2_auto_freeze.json`; `final_eval_freeze.json` is
+  back to main's (baseline only). A baseline record is refused with the experiment on, an experiment record
+  with it off.
+- New `scripts/pipeline/compare_l2_experiments.py`: delivers both experiments on the same circuits and
+  scores both with the baseline rules and with baseline + learned rules.
+- Results reorganised into `results/runs/l2_auto_rules_2026-12-08/` (batch-1..3 `log.jsonl` +
+  `rules_final.yaml`, `test_round1..3/`, README); the other 518 per-iteration rule snapshots stay local.
+- Baseline check, experiment off: dev 189 rule mode matches `dev_fix3` of
+  `results/runs/l2_baseline_2026-12-07/` circuit by circuit (173/16, l2_rubric 0.9741, SYM/GRP 7/23), and
+  layouts, SVGs and L1/L2 logs equal those of main's code. Tests: 622 passed (602 of main + 20).
+- Files: `agents/rubric/l2_auto_rules.py`, `agents/rubric/l2_rules.py`, `agents/loop/{loop,gate,rule_agents}.py`,
+  `agents/llm/split_guard.py`, `scripts/pipeline/{final_eval,compare_l2_experiments}.py`,
+  `scripts/l2_auto/learn_rules.py`, `datasets/subsets/{final_eval_freeze,l2_auto_freeze}.json`,
+  `tests/test_l2_auto_rules.py`, `tests/conftest.py`, `docs/L2_AUTO_RULES.md`, `docs/L2_RULES_{CN,EN}.md`,
+  `README.md`, `.gitignore`, `results/runs/l2_auto_rules_2026-12-08/`.
+
+### 2026-12-08 · Zhaoting Zhou (with Claude Code)
 - Learned L2 rules, fixes and batch-3. RuleCritic puts SYM/GRP critiques before every rule critique,
   so a heavy learned rule can no longer use up the rounds (ag-1010). The learning loop undoes the rule
   edits a drawing used when that drawing is rated less similar than the previous one. `learn_rules.py

@@ -27,7 +27,7 @@ Every attempt is one JSON line in the log.
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass, field, replace
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from agents.dsl import apply
@@ -93,20 +93,8 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
     start_m, start_sc, start_f, start_v = dict(m), sc, dict(f), v
     write({"event": "start", "score": sc, "rules": rules, "faults": f, "metrics": m, "verify": asdict(v)})
     accepted, attempts, stale, stop, rnd = [], 0, 0, f"max rounds ({cfg.max_rounds})", 0
-    # learned rules (docs/L2_AUTO_RULES.md): the edits proposed for a learned rule that is switched on
-    # may grow the soft Level 1 metrics by up to AUTO_SOFT_TOLERANCE (the L1 gate's 25 %) over the
-    # start instead of 10 %. After one is accepted, later edits keep their 10 % over what it reached,
-    # but no edit ever goes past the 25 % budget over the start. Learned rules off: unchanged.
-    from agents.rubric.l2_auto_rules import AUTO_SOFT_TOLERANCE, active_auto_ids
-    auto_ids = active_auto_ids()
-    soft_ref = dict(start_m)
-    auto_gate = replace(cfg.gate, soft_tolerance=max(cfg.gate.soft_tolerance, AUTO_SOFT_TOLERANCE))
-
-    def base_soft_ref() -> dict:
-        """Reference for a base edit: 10 % over soft_ref, capped at the learned-rule budget."""
-        t = cfg.gate.soft_tolerance
-        return {k: min(soft_ref.get(k, 0) * (1 + t), start_m.get(k, 0) * (1 + auto_gate.soft_tolerance)) / (1 + t)
-                for k in set(soft_ref) | set(start_m)}
+    from agents.rubric.l2_auto_rules import soft_budget   # learned-rule experiment only (docs/L2_AUTO_RULES.md)
+    budget = soft_budget(cfg.gate, start_m)               # None in the baseline: gate exactly as before
     feedback: dict[tuple, list[dict]] = {}
     cursor = 0
     for rnd in range(1, cfg.max_rounds + 1):
@@ -154,10 +142,8 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
                         judge.last = None                 # so a verdict is logged only for this candidate
                     if judge is not None and not getattr(judge, "exhausted", False):
                         prefer = lambda: judge.prefers(n, s, cand, cur)   # noqa: E731 (called at most once, here)
-                    auto = c.rule in auto_ids
-                    d = gate(cv, cm, cs, start_m, sc, auto_gate if auto else cfg.gate, cf, f, prefer,
-                             cur_verify=start_v,
-                             soft_ref=start_m if auto else (base_soft_ref() if auto_ids else None))   # shorts: vs the start
+                    gcfg, sref = budget.gate_args(c.rule) if budget else (cfg.gate, None)
+                    d = gate(cv, cm, cs, start_m, sc, gcfg, cf, f, prefer, cur_verify=start_v, soft_ref=sref)   # shorts: vs the start
                     if judge is not None and judge.last is not None:
                         rec["judge"] = judge.last.summary()
                     write({**rec, "score": cs, "faults": cf, "metrics": cm, "decision": d.reason})
@@ -174,8 +160,8 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
                     feedback.setdefault(key, []).append({'edits': edits, 'reason': d.reason})
                 if best is not None:
                     _, cur, v, m, sc, rules, f, applied, reason = best
-                    if c.rule in auto_ids:
-                        soft_ref = {k: max(soft_ref.get(k, 0), m.get(k, 0)) for k in set(soft_ref) | set(m)}
+                    if budget:
+                        budget.accepted(c.rule, m)
                     chosen = [edit_to_dict(e) for e in applied]
                     accepted += chosen
                     write({'event': 'chosen', 'round': rnd, 'critique': asdict(c),

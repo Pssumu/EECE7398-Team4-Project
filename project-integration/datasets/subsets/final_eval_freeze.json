@@ -7,35 +7,5 @@
     "commit": "bcfa79e2e483c6fca600a98b209d15797b49773e",
     "frozen": "2026-12-07",
     "log": "results/runs/final-2026-12-07/model_prompts.jsonl"
-  },
-  "auto-2026-12-08": {
-    "files": {
-      "agents/rubric/l2_rules.yaml": "16f6fc3a718a0f0b0aad9223b630fa8fcd708c400c58e5c9c95c9f4cb8510055",
-      "agents/rubric/rubric.yaml": "7e3b32a6af9b5fb3aeffbc58a996194a100e37b6c54b32dd462d710b9a7d9d8b",
-      "agents/rubric/l2_auto_rules.yaml": "8c80517b52ae3dd89ca128a2fafcd7560913c469a54580050441e3111da16079"
-    },
-    "commit": "86bc652be069c71951d220bcf7f8d4010db538ee",
-    "frozen": "2026-12-08",
-    "log": "results/runs/auto-2026-12-08/model_prompts.jsonl"
-  },
-  "auto2-2026-12-08": {
-    "files": {
-      "agents/rubric/l2_rules.yaml": "16f6fc3a718a0f0b0aad9223b630fa8fcd708c400c58e5c9c95c9f4cb8510055",
-      "agents/rubric/rubric.yaml": "7e3b32a6af9b5fb3aeffbc58a996194a100e37b6c54b32dd462d710b9a7d9d8b",
-      "agents/rubric/l2_auto_rules.yaml": "2b2d41ec6ed334387b2f1b84bcfba02b488ddb5aed022575e846b6de5a11b16e"
-    },
-    "commit": "3f39846fc6d644034560193633982c61a21fa23d",
-    "frozen": "2026-12-08",
-    "log": "results/runs/auto2-2026-12-08/model_prompts.jsonl"
-  },
-  "auto3-2026-12-08": {
-    "files": {
-      "agents/rubric/l2_rules.yaml": "16f6fc3a718a0f0b0aad9223b630fa8fcd708c400c58e5c9c95c9f4cb8510055",
-      "agents/rubric/rubric.yaml": "7e3b32a6af9b5fb3aeffbc58a996194a100e37b6c54b32dd462d710b9a7d9d8b",
-      "agents/rubric/l2_auto_rules.yaml": "17172ac2501576466e43febfd62d335d3a665b23a58044fa1893e57c5c1856e7"
-    },
-    "commit": "5f1d53873d66babef4df56394b87380c3fad607d",
-    "frozen": "2026-12-08",
-    "log": "results/runs/auto3-2026-12-08/model_prompts.jsonl"
   }
 }

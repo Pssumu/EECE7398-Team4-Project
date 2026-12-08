@@ -24,11 +24,9 @@ CHECKS itself is never changed: it is also Level 1's rubric guard.
 
 TEAM4_L2_RULES=<path> points to another L2 rule file (experiments); unset, the default is used.
 
-Learned rules (agents/rubric/l2_auto_rules.yaml, docs/L2_AUTO_RULES.md) are a peer of this file:
-load_l2_rules() appends them after the base rules (their ids A1, A2, ... never touch a base id) and
-l2_checks() adds their primitive checks, so the critic, refiner, judge and L2 score see both sets
-the same way. W<id> entries of that file change a base rule's weight in the L2 score only (Level 1
-scores with rubric.yaml alone). TEAM4_L2_AUTO_RULES=off leaves all of it out (the base implementation alone).
+Learned-rule experiment (docs/L2_AUTO_RULES.md), off by default: with TEAM4_L2_AUTO_RULES=on (or a
+file) load_l2_rules() appends the learned rules A<n> and applies their L2-only weight entries W<id>,
+and l2_checks() adds their primitive checks. Unset or "off", both return exactly the baseline.
 """
 from __future__ import annotations
 
@@ -56,16 +54,9 @@ def load_l2_rules(path: Path | str | None = None) -> list[dict]:
         if "weight" in r and not isinstance(r["weight"], float):
             raise ValueError(f"L2 rule {rid}: weight must be a number, got {r['weight']!r}")
         merged.setdefault(rid, {}).update(r)
-    from agents.rubric.l2_auto_rules import WID, load_auto_rules
-    for r in load_auto_rules():
-        if (m := WID.match(r["id"])):                 # an L2 weight adjustment of a base rule
-            if m.group(1) not in merged:
-                raise ValueError(f"{r['id']}: no base rule {m.group(1)}")
-            merged[m.group(1)]["weight"] = float(r["weight"])
-            continue
-        if r["id"] in merged:
-            raise ValueError(f"learned rule {r['id']} reuses an id of the base rules")
-        merged[r["id"]] = dict(r)
+    from agents.rubric.l2_auto_rules import auto_rules_enabled, merge_auto_rules
+    if auto_rules_enabled():                  # learned-rule experiment only
+        merge_auto_rules(merged)
     return list(merged.values())
 
 
@@ -90,9 +81,9 @@ def l2_checks(rules: list[dict] | None = None) -> dict:
     ids = {r["id"] for r in (rules if rules is not None else load_l2_rules())}
     checks = {**CHECKS, **L2_CHECK_OVERRIDES}
     checks.update({cid: fn for cid, fn in L2_CHECK_ADDITIONS.items() if cid in ids})
-    from agents.rubric.l2_auto_rules import auto_checks
-    rules = rules if rules is not None else load_l2_rules()
-    checks.update(auto_checks(rules))
+    from agents.rubric.l2_auto_rules import auto_checks, auto_rules_enabled
+    if auto_rules_enabled():                  # learned-rule experiment only
+        checks.update(auto_checks(rules if rules is not None else load_l2_rules()))
     return checks
 
 

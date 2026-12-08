@@ -23,13 +23,21 @@ L2 weight adjustments (allowed by Zhaoting 2026-12-08 for L2 scoring only): an e
 MAX_REWEIGHTS rules that have a code check. rubric.yaml and l2_rules.yaml are not edited, and Level 1
 never reads this file (it scores with rubric.yaml alone), so Level 1 is unchanged.
 
-TEAM4_L2_AUTO_RULES=<path> points to another learned rule file; TEAM4_L2_AUTO_RULES=off leaves the
-learned rules out (the base implementation alone, for comparisons).
+Two experiments (docs/L2_AUTO_RULES.md). The L2 baseline (the hand-made rules alone) is the default:
+with TEAM4_L2_AUTO_RULES unset or "off", nothing in this file takes part and every hook returns what
+the baseline does. The learned-rule experiment is switched on explicitly: TEAM4_L2_AUTO_RULES=on uses
+agents/rubric/l2_auto_rules.yaml, TEAM4_L2_AUTO_RULES=<path> another learned rule file.
+
+The hooks used by the shared L2 code: load_auto_rules / auto_checks (agents/rubric/l2_rules.py),
+auto_propose (agents/loop/rule_agents.py), soft_budget (agents/loop/loop.py), auto_freeze_record and
+freeze_auto (agents/llm/split_guard.py, scripts/pipeline/final_eval.py). Freeze records of the
+experiment live in datasets/subsets/l2_auto_freeze.json, apart from the baseline's final_eval_freeze.json.
 
 Same small YAML subset as rubric.yaml: one "key: value" per line, numbers read as floats.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import statistics
@@ -44,6 +52,7 @@ from agents.rubric.structure_lite import MOS, rails
 AUTO_RULES_FILE = Path(__file__).with_name("l2_auto_rules.yaml")
 ENV = "TEAM4_L2_AUTO_RULES"
 OFF = ("off", "none", "0")
+ON = ("on", "1", "auto")                    # the default learned rule file
 ID = re.compile(r"^A\d+$")
 WID = re.compile(r"^W(R\d+)$")              # L2 weight adjustment of a base rule
 REWEIGHT_RANGE = (0.5, 1.5)
@@ -77,10 +86,11 @@ def weight_overrides(rules: list[dict] | None = None) -> dict[str, float]:
 
 
 def auto_rules_path() -> Path | None:
-    v = os.environ.get(ENV)
-    if v and v.strip().lower() in OFF:
+    """The learned rule file in use, or None: the baseline (unset or "off") is the default."""
+    v = (os.environ.get(ENV) or "").strip()
+    if not v or v.lower() in OFF:
         return None
-    return Path(v) if v else AUTO_RULES_FILE
+    return AUTO_RULES_FILE if v.lower() in ON else Path(v)
 
 
 def auto_rules_enabled() -> bool:
@@ -93,7 +103,7 @@ def load_auto_rules(path: Path | str | None = None) -> list[dict]:
     if p is None:
         return []
     if not p.exists():
-        if path is None and os.environ.get(ENV):
+        if path is None:
             raise FileNotFoundError(f"{ENV}={os.environ[ENV]}: no such learned rule file")
         return []
     rules = load_rubric(p)
@@ -756,3 +766,106 @@ def dump_auto_rules(rules: list[dict], path: Path | str | None = None, note: str
     tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
     os.replace(tmp, p)                         # never a half-written rule file
     return p
+
+
+# ----------------------------------------------------------------------------- hooks for the shared L2 code
+
+def merge_auto_rules(merged: dict) -> None:
+    """Add the learned rules to load_l2_rules()'s {id: rule} (agents/rubric/l2_rules.py): W<id> entries
+    set a base rule's L2 weight, A<n> rules are appended; a learned id never replaces a base id."""
+    for r in load_auto_rules():
+        if (m := WID.match(r["id"])):
+            if m.group(1) not in merged:
+                raise ValueError(f"{r['id']}: no base rule {m.group(1)}")
+            merged[m.group(1)]["weight"] = float(r["weight"])
+            continue
+        if r["id"] in merged:
+            raise ValueError(f"learned rule {r['id']} reuses an id of the base rules")
+        merged[r["id"]] = dict(r)
+
+
+class SoftBudget:
+    """The L2 gate allowance for learned-rule edits (agents/loop/loop.py). An edit proposed for a
+    learned rule may grow the soft Level 1 metrics by up to AUTO_SOFT_TOLERANCE (the L1 gate's 25 %)
+    over the L2 start instead of the gate's 10 %. After one is accepted, later edits keep their 10 %
+    over what it reached, but no edit goes past the 25 % budget over the start."""
+
+    def __init__(self, gate_cfg, start_metrics: dict, auto_ids: set[str]):
+        from dataclasses import replace
+        self.cfg, self.start, self.ids = gate_cfg, dict(start_metrics), auto_ids
+        self.ref = dict(start_metrics)
+        self.auto_cfg = replace(gate_cfg, soft_tolerance=max(gate_cfg.soft_tolerance, AUTO_SOFT_TOLERANCE))
+
+    def gate_args(self, rule_id: str):
+        """(gate config, soft_ref) for a critique of this rule."""
+        if rule_id in self.ids:
+            return self.auto_cfg, self.start
+        t, cap = self.cfg.soft_tolerance, self.auto_cfg.soft_tolerance
+        keys = set(self.ref) | set(self.start)
+        return self.cfg, {k: min(self.ref.get(k, 0) * (1 + t), self.start.get(k, 0) * (1 + cap)) / (1 + t) for k in keys}
+
+    def accepted(self, rule_id: str, metrics: dict) -> None:
+        if rule_id in self.ids:
+            self.ref = {k: max(self.ref.get(k, 0), metrics.get(k, 0)) for k in set(self.ref) | set(metrics)}
+
+
+def soft_budget(gate_cfg, start_metrics: dict) -> SoftBudget | None:
+    """None in the baseline (no learned rule switched on): the loop then gates exactly as before."""
+    ids = active_auto_ids()
+    return SoftBudget(gate_cfg, start_metrics, ids) if ids else None
+
+
+AUTO_FREEZE_FILE = Path(__file__).resolve().parents[2] / "datasets" / "subsets" / "l2_auto_freeze.json"
+FREEZE_KEY = "agents/rubric/l2_auto_rules.yaml"     # the learned rule file's hash in a freeze record
+
+
+def _sha256(p: Path) -> str:
+    import hashlib
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def auto_freeze_record(name: str) -> dict | None:
+    """The experiment's freeze record `name` (datasets/subsets/l2_auto_freeze.json), checked, or None
+    when there is no such record (split_guard then refuses as before). The base rule files must match
+    the hashes recorded, and the learned rule file in use must match the one frozen."""
+    from agents.llm.split_guard import TestSetLeak, file_hashes
+    records = json.loads(AUTO_FREEZE_FILE.read_text(encoding="utf-8")) if AUTO_FREEZE_FILE.exists() else {}
+    rec = records.get(name)
+    if rec is None:
+        return None
+    path = auto_rules_path()
+    if path is None:
+        raise TestSetLeak(f"final evaluation {name!r} freezes learned rules: set {ENV}=on or to the frozen file")
+    base = {k: v for k, v in rec["files"].items() if k != FREEZE_KEY}
+    now = file_hashes()
+    if now != base:
+        raise TestSetLeak(f"final evaluation {name!r}: base rule files changed since the freeze: "
+                          f"{sorted(f for f in now if now[f] != base.get(f))}")
+    if _sha256(path) != rec["files"][FREEZE_KEY]:
+        raise TestSetLeak(f"final evaluation {name!r}: learned rule file {path} is not the one frozen")
+    return rec
+
+
+def refuse_baseline_record(name: str) -> None:
+    """A baseline freeze record holds only with the learned rules off."""
+    if auto_rules_enabled():
+        from agents.llm.split_guard import TestSetLeak
+        raise TestSetLeak(f"final evaluation {name!r} is a baseline record: unset {ENV} or set it to off")
+
+
+def freeze_auto(name: str, commit: str) -> None:
+    """Record the base rule hashes plus the learned rule file in use, in l2_auto_freeze.json."""
+    import time
+    from agents.llm.split_guard import FREEZE_FILE, file_hashes
+    path = auto_rules_path()
+    if path is None or not path.is_file():
+        raise SystemExit(f"set {ENV}=on or to a learned rule file to freeze the learned-rule experiment")
+    load_auto_rules(path)
+    base = json.loads(FREEZE_FILE.read_text(encoding="utf-8")) if FREEZE_FILE.exists() else {}
+    records = json.loads(AUTO_FREEZE_FILE.read_text(encoding="utf-8")) if AUTO_FREEZE_FILE.exists() else {}
+    if name in records or name in base:
+        raise SystemExit(f"freeze record {name!r} exists already")
+    records[name] = {"files": {**file_hashes(), FREEZE_KEY: _sha256(path)}, "commit": commit,
+                     "frozen": time.strftime("%Y-%m-%d"), "log": f"results/runs/{name}/model_prompts.jsonl"}
+    AUTO_FREEZE_FILE.write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
+    print(f"frozen {name}: {records[name]['files']} at {commit[:10]}")

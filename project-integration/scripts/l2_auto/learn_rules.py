@@ -19,8 +19,8 @@ run     for each selected circuit, in order, a feedback loop of at most 3 iterat
              are never edited), so the next iteration and every later circuit use them.
         The loop stops early when the agent finds nothing more to learn. If a rule edit makes the
         circuit undeliverable, the edit is reverted. The circuit is then marked learned.
-        Each iteration is logged to results/runs/l2-auto-rules/<batch>/log.jsonl and the rule file is
-        snapshotted to results/runs/l2-auto-rules/<batch>/rules/; drawings and textbook figures stay
+        Each iteration is logged to results/runs/l2_auto_rules_2026-12-08/<batch>/log.jsonl and the rule file is
+        snapshotted to results/runs/l2_auto_rules_2026-12-08/<batch>/rules/; drawings and textbook figures stay
         in the local work folder (gitignored).
 status  ledger counts and the current learned rules.
 
@@ -47,7 +47,7 @@ sys.path.insert(0, str(PROJECT / "scripts" / "datasets"))
 POOL = PROJECT / "datasets" / "rule_pool"
 SPLIT = PROJECT / "datasets" / "subsets" / "l2_rule_split.json"
 LEDGER = POOL / "auto_rules_ledger.json"
-RUNS = PROJECT / "results" / "runs" / "l2-auto-rules"
+RUNS = PROJECT / "results" / "runs" / "l2_auto_rules_2026-12-08"   # batch-1..3; --runs for a new folder
 DELIVER = PROJECT / "scripts" / "delivery" / "deliver_schematic.py"
 MAX_ITERS = 3
 MAX_EDITS = 3
@@ -596,12 +596,8 @@ def check_sample(cid: str) -> None:
 
 def run(batch: str, limit: int | None = None) -> None:
     from agents.llm.claude_cli import ClaudeCLI
-    from agents.rubric.l2_auto_rules import AUTO_RULES_FILE, ENV
     if os.environ.get("TEAM4_FINAL_EVAL"):
         raise SystemExit("unset TEAM4_FINAL_EVAL: the learning loop never runs with the test-set switch")
-    if os.environ.get(ENV) and Path(os.environ[ENV]).resolve() != AUTO_RULES_FILE.resolve():
-        raise SystemExit(f"unset {ENV}: the loop reads, writes and draws with {AUTO_RULES_FILE} only")
-    os.environ[ENV] = str(AUTO_RULES_FILE)      # one rule file for reading, scoring, drawing and writing
     lock = RUNS / batch / ".lock"
     (RUNS / batch).mkdir(parents=True, exist_ok=True)
     try:
@@ -638,6 +634,7 @@ def status() -> None:
 
 
 def main(argv=None) -> int:
+    global RUNS
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("select")
@@ -651,7 +648,16 @@ def main(argv=None) -> int:
     pr = sub.add_parser("prune", help="drop rules a whole batch never confirmed")
     pr.add_argument("--since", required=True, help="the finished batch the rules had to be confirmed in")
     pr.add_argument("--apply", action="store_true")
+    ap.add_argument("--runs", type=Path, default=None, help=f"results folder (default {RUNS.relative_to(PROJECT)})")
     a = ap.parse_args(argv)
+    if a.runs is not None:
+        RUNS = a.runs.resolve()
+    # every subcommand works on the learned-rule experiment, whatever the default (the baseline) is
+    from agents.rubric.l2_auto_rules import AUTO_RULES_FILE, ENV, ON
+    v = (os.environ.get(ENV) or "").strip()
+    if v and v.lower() not in ON and Path(v).resolve() != AUTO_RULES_FILE.resolve():
+        raise SystemExit(f"unset {ENV}: the loop reads, writes and draws with {AUTO_RULES_FILE} only")
+    os.environ[ENV] = str(AUTO_RULES_FILE)      # one rule file for reading, scoring, drawing and writing
     if a.cmd == "select":
         select(a.n, a.seed, a.batch)
     elif a.cmd == "run":
