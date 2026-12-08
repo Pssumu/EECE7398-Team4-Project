@@ -40,6 +40,8 @@ def main(argv=None):
     p.add_argument('--model-timeout',type=int,default=45,help='Timeout in seconds per live model request')
     p.add_argument('--l1-iters',type=int,default=3,help='Maximum L1 iterations')
     p.add_argument('--l2-rounds',type=int,default=2,help='Maximum L2 rounds')
+    p.add_argument('--no-l2',action='store_true',
+                   help='Run L1 only and deliver its output (the L1 baseline of the learned-rule loop, docs/L2_AUTO_RULES.md)')
     p.add_argument('--judge',action='store_true',
                    help='Model mode only: the pairwise vision judge breaks L2 ties (no rubric gain, nothing lost)')
     p.add_argument('--judge-max',type=int,default=10,
@@ -67,6 +69,8 @@ def main(argv=None):
         p.error('--model-offline and --model-name require model mode')
     if (a.judge or a.judge_keep) and not use_model:
         p.error('--judge requires model mode')
+    if a.no_l2 and (a.no_optimize or a.judge):
+        p.error('--no-l2 needs --optimize or --model, without --judge')
     if a.judge_keep and not a.judge:
         p.error('--judge-keep requires --judge')
     if a.judge_max>10:
@@ -125,6 +129,8 @@ def main(argv=None):
                 options.update(l2_judge=judge)
         if not a.no_optimize:
             options.update(l1_log=str(work/'l1.jsonl'),l2_log=str(work/'l2.jsonl'))
+        if a.no_l2:
+            options.pop('l2',None); options.pop('l2_judge',None)
         def ordinary_candidates(result):
             candidates=[('baseline' if result.pipeline.agent_failure else 'final',result.pipeline.layout)]
             # Only expose L1 as last_ok if the existing pipeline actually accepted

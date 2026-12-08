@@ -44,6 +44,10 @@ class RuleCritic:
 
 class RuleRefiner:
     def propose(self, c: Critique, n: Netlist, layout: Layout, s: Structure | None) -> list[list[dict]]:
+        from agents.rubric.l2_auto_rules import auto_propose, is_auto_id, load_auto_rules
+        if is_auto_id(c.rule):                                   # a learned rule (l2_auto_rules.py)
+            rule = next((r for r in load_auto_rules() if r["id"] == c.rule), None)
+            return auto_propose(rule, c, n, layout, s) if rule else []
         fn = getattr(self, f"_{c.rule.lower()}", None)
         return fn(c, n, layout, s) if fn else []
 

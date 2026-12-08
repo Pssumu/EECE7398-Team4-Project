@@ -1,0 +1,68 @@
+# Learned L2 rules (docs/L2_AUTO_RULES.md). Written by scripts/l2_auto/learn_rules.py: a vision model
+# compares our drawing with the textbook original and adds, modifies or removes rules here. A peer of
+# agents/rubric/l2_rules.yaml (the hand-made base rules), read by agents/rubric/l2_rules.py
+# load_l2_rules(); ids A1, A2, ... never change a base rule. `check` names a primitive in
+# agents/rubric/l2_auto_rules.py (scored and fixed by code); no `check` = text-only (model prompts).
+# TEAM4_L2_AUTO_RULES=off leaves this file out. YAML subset: one "key: value" per line.
+# last update: ag-546 iteration 2
+
+- id: A1
+  name: mirror_reference_left
+  definition: In a current mirror the diode-connected reference device is drawn to the left of the devices that copy its current, so the reference (input) branch is on the left and the copied (output) branch is on the right.
+  check: mirror_reference_side
+  side: left
+  weight: 1.5
+  support: 1
+  learned_from: ag-284
+
+- id: A2
+  name: inputs_on_left_edge
+  definition: Single-ended signal input ports are placed at the left edge of the drawing, outside the devices they drive.
+  check: port_side
+  role: input
+  side: left
+  weight: 1.2
+  support: 1
+  learned_from: ag-284
+
+- id: A3
+  name: outputs_on_right_edge
+  definition: Single-ended signal outputs are placed at the right edge of the drawing, tapped from the output node by a short outward lead. Differential outputs may instead be mirrored about the axis, for example tapped with short leads ending between the two halves. They are never buried inside a stage, and their wires never detour.
+  check: port_side
+  role: output
+  side: right
+  weight: 0.4
+  support: 1
+  learned_from: ag-284
+  updated_by: ag-546
+
+- id: A4
+  name: mirror_gates_face_each_other
+  definition: In any current mirror (not only loads above a differential pair), the reference and copy devices are drawn as mirror images with their gates facing each other. The common gate net is one short straight horizontal wire between the two gates, and the diode connection is a short vertical drop from that wire to the reference drain. No loops on the outer side, and no detours.
+  weight: 1
+  support: 1
+  learned_from: ag-284
+
+- id: A5
+  name: loop_filter_with_control_input_left
+  definition: Auxiliary passive networks that set a control or bias voltage (loop filters, series RC to ground, decoupling capacitors) are grouped on one side (the left) of the signal core, together with the control input port. All their grounded legs hang downward from one straight horizontal control line, side by side in the order input, filter, core. That same line runs on to feed the core. The network is never split onto both sides of the core, and it never uses wires that run around the circuit.
+  check: bias_side
+  side: left
+  weight: 1.5
+  support: 1
+  learned_from: ag-546
+  updated_by: ag-546
+
+- id: A6
+  name: series_rc_single_column
+  definition: A series resistor–capacitor branch to ground is drawn as one vertical column hanging below the node it loads: resistor on top, capacitor below, ground symbol at the bottom. It does not use two separate columns joined by a wire.
+  weight: 0.8
+  support: 1
+  learned_from: ag-546
+
+- id: A7
+  name: varactors_flank_core_symmetrically
+  definition: Tuning varactors (MOS devices with drain and source tied, or varactor diodes) that load a differential pair of nodes are drawn as a mirrored pair: one just outside each half of the core, next to the node it loads. Each varactor is drawn inverted, with its gate (or signal plate) up toward the node it loads by a short lead. Its tied drain/source goes down onto one shared horizontal control line that runs under the core. Varactors are never bunched on one side, and they never have long wires crossing the core.
+  weight: 1.2
+  support: 1
+  learned_from: ag-546

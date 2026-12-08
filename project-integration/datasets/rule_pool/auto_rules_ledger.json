@@ -1,0 +1,733 @@
+{
+ "note": "Rule-pool circuits used by the learned-rule loop (docs/L2_AUTO_RULES.md). A circuit listed here is never selected again.",
+ "batches": {
+  "batch-1": {
+   "seed": 7398,
+   "n": 50,
+   "selected": [
+    "ag-284",
+    "ag-546",
+    "ag-302",
+    "ag-542",
+    "ag-961",
+    "ag-475",
+    "ag-194",
+    "ag-957",
+    "ag-808",
+    "ag-884",
+    "ag-562",
+    "ag-723",
+    "ag-510",
+    "ag-247",
+    "ag-702",
+    "ag-134",
+    "ag-456",
+    "ag-457",
+    "ag-710",
+    "ag-531",
+    "ag-116",
+    "ag-908",
+    "ag-1003",
+    "ag-192",
+    "ag-108",
+    "ag-82",
+    "ag-920",
+    "ag-434",
+    "ag-332",
+    "ag-409",
+    "ag-1035",
+    "ag-596",
+    "ag-132",
+    "ag-366",
+    "ag-352",
+    "ag-472",
+    "ag-572",
+    "ag-553",
+    "ag-1043",
+    "ag-774",
+    "ag-599",
+    "ag-570",
+    "ag-432",
+    "ag-172",
+    "ag-346",
+    "ag-396",
+    "ag-964",
+    "ag-933",
+    "ag-921",
+    "ag-331"
+   ],
+   "date": "2026-12-08",
+   "free_before": 245
+  }
+ },
+ "samples": {
+  "ag-284": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "350",
+   "status": "learned",
+   "started": "2026-12-08T06:12",
+   "iterations": 3,
+   "finished": "2026-12-08T06:14",
+   "similarity": [
+    4,
+    5,
+    5
+   ]
+  },
+  "ag-546": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "626",
+   "status": "learned",
+   "started": "2026-12-08T06:14",
+   "iterations": 3,
+   "finished": "2026-12-08T06:15",
+   "similarity": [
+    2,
+    2,
+    2
+   ]
+  },
+  "ag-302": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "368",
+   "status": "learned",
+   "started": "2026-12-08T06:15",
+   "iterations": 3,
+   "finished": "2026-12-08T06:16",
+   "similarity": [
+    5,
+    4,
+    4
+   ]
+  },
+  "ag-542": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "582",
+   "status": "learned",
+   "started": "2026-12-08T06:16",
+   "iterations": 3,
+   "finished": "2026-12-08T06:17",
+   "similarity": [
+    2,
+    2,
+    2
+   ]
+  },
+  "ag-961": {
+   "batch": "batch-1",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "248",
+   "status": "learned",
+   "started": "2026-12-08T06:17",
+   "iterations": 3,
+   "finished": "2026-12-08T06:19",
+   "similarity": [
+    6,
+    6,
+    6
+   ]
+  },
+  "ag-475": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "292",
+   "status": "learned",
+   "started": "2026-12-08T06:19",
+   "iterations": 3,
+   "finished": "2026-12-08T06:21",
+   "similarity": [
+    4,
+    4,
+    3
+   ]
+  },
+  "ag-194": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "267",
+   "status": "learned",
+   "started": "2026-12-08T06:21",
+   "iterations": 3,
+   "finished": "2026-12-08T06:22",
+   "similarity": [
+    3,
+    3,
+    3
+   ]
+  },
+  "ag-957": {
+   "batch": "batch-1",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "236",
+   "status": "learned",
+   "started": "2026-12-08T06:22",
+   "iterations": 3,
+   "finished": "2026-12-08T06:23",
+   "similarity": [
+    3,
+    4,
+    4
+   ]
+  },
+  "ag-808": {
+   "batch": "batch-1",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "597",
+   "status": "learned",
+   "started": "2026-12-08T06:23",
+   "iterations": 3,
+   "finished": "2026-12-08T06:25",
+   "similarity": [
+    2,
+    2,
+    2
+   ]
+  },
+  "ag-884": {
+   "batch": "batch-1",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "421",
+   "status": "learned",
+   "started": "2026-12-08T06:25",
+   "iterations": 3,
+   "finished": "2026-12-08T06:27",
+   "similarity": [
+    5,
+    5,
+    5
+   ]
+  },
+  "ag-562": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "691",
+   "status": "learned",
+   "started": "2026-12-08T06:27",
+   "iterations": 3,
+   "finished": "2026-12-08T06:28",
+   "similarity": [
+    2,
+    2,
+    2
+   ]
+  },
+  "ag-723": {
+   "batch": "batch-1",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "297",
+   "status": "learned",
+   "started": "2026-12-08T06:28",
+   "iterations": 3,
+   "finished": "2026-12-08T06:30",
+   "similarity": [
+    5,
+    4,
+    4
+   ]
+  },
+  "ag-510": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "403",
+   "status": "learned",
+   "started": "2026-12-08T06:30",
+   "iterations": 1,
+   "finished": "2026-12-08T06:30",
+   "similarity": [
+    4
+   ]
+  },
+  "ag-247": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "298",
+   "status": "learned",
+   "started": "2026-12-08T06:30",
+   "iterations": 3,
+   "finished": "2026-12-08T06:31",
+   "similarity": [
+    4,
+    5,
+    5
+   ]
+  },
+  "ag-702": {
+   "batch": "batch-1",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "233",
+   "status": "learned",
+   "started": "2026-12-08T06:31",
+   "iterations": 3,
+   "finished": "2026-12-08T06:32",
+   "similarity": [
+    3,
+    3,
+    3
+   ]
+  },
+  "ag-134": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "165",
+   "status": "learned",
+   "started": "2026-12-08T06:32",
+   "iterations": 3,
+   "finished": "2026-12-08T06:34",
+   "similarity": [
+    4,
+    4,
+    4
+   ]
+  },
+  "ag-456": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "90",
+   "status": "learned",
+   "started": "2026-12-08T06:34",
+   "iterations": 1,
+   "finished": "2026-12-08T06:34",
+   "similarity": [
+    5
+   ]
+  },
+  "ag-457": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "90",
+   "status": "learned",
+   "started": "2026-12-08T06:34",
+   "iterations": 1,
+   "finished": "2026-12-08T06:35",
+   "similarity": [
+    5
+   ]
+  },
+  "ag-710": {
+   "batch": "batch-1",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "265",
+   "status": "learned",
+   "started": "2026-12-08T06:35",
+   "iterations": 3,
+   "finished": "2026-12-08T06:36",
+   "similarity": [
+    2,
+    2,
+    2
+   ]
+  },
+  "ag-531": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "527",
+   "status": "learned",
+   "started": "2026-12-08T06:36",
+   "iterations": 3,
+   "finished": "2026-12-08T06:38",
+   "similarity": [
+    2,
+    2,
+    2
+   ]
+  },
+  "ag-116": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "146",
+   "status": "learned",
+   "started": "2026-12-08T06:38",
+   "iterations": 1,
+   "finished": "2026-12-08T06:38",
+   "similarity": [
+    3
+   ]
+  },
+  "ag-908": {
+   "batch": "batch-1",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "646",
+   "status": "learned",
+   "started": "2026-12-08T06:38",
+   "iterations": 3,
+   "finished": "2026-12-08T06:40",
+   "similarity": [
+    5,
+    5,
+    5
+   ]
+  },
+  "ag-1003": {
+   "batch": "batch-1",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "382",
+   "status": "learned",
+   "started": "2026-12-08T06:40",
+   "iterations": 1,
+   "finished": "2026-12-08T06:40",
+   "similarity": [
+    3
+   ]
+  },
+  "ag-192": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "260",
+   "status": "learned",
+   "started": "2026-12-08T06:40",
+   "iterations": 3,
+   "finished": "2026-12-08T06:41",
+   "similarity": [
+    5,
+    5,
+    6
+   ]
+  },
+  "ag-108": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "140",
+   "status": "learned",
+   "started": "2026-12-08T06:41",
+   "iterations": 1,
+   "finished": "2026-12-08T06:42",
+   "similarity": [
+    4
+   ]
+  },
+  "ag-82": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "128",
+   "status": "learned",
+   "started": "2026-12-08T06:42",
+   "iterations": 1,
+   "finished": "2026-12-08T06:42",
+   "similarity": [
+    3
+   ]
+  },
+  "ag-920": {
+   "batch": "batch-1",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "734",
+   "status": "learned",
+   "started": "2026-12-08T06:42",
+   "iterations": 3,
+   "finished": "2026-12-08T06:44",
+   "similarity": [
+    3,
+    3,
+    3
+   ]
+  },
+  "ag-434": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "640",
+   "status": "learned",
+   "started": "2026-12-08T06:44",
+   "iterations": 3,
+   "finished": "2026-12-08T06:46",
+   "similarity": [
+    2,
+    2,
+    2
+   ]
+  },
+  "ag-332": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "407",
+   "status": "learned",
+   "started": "2026-12-08T06:46",
+   "iterations": 3,
+   "finished": "2026-12-08T06:47",
+   "similarity": [
+    4,
+    4,
+    4
+   ]
+  },
+  "ag-409": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "618",
+   "status": "learned",
+   "started": "2026-12-08T06:47",
+   "iterations": 2,
+   "finished": "2026-12-08T06:48",
+   "similarity": [
+    6,
+    6
+   ]
+  },
+  "ag-1035": {
+   "batch": "batch-1",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "480",
+   "status": "learned",
+   "started": "2026-12-08T06:48",
+   "iterations": 1,
+   "finished": "2026-12-08T06:49",
+   "similarity": [
+    4
+   ]
+  },
+  "ag-596": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "853",
+   "status": "learned",
+   "started": "2026-12-08T06:49",
+   "iterations": 3,
+   "finished": "2026-12-08T06:50",
+   "similarity": [
+    2,
+    2,
+    2
+   ]
+  },
+  "ag-132": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "164",
+   "status": "learned",
+   "started": "2026-12-08T06:50",
+   "iterations": 3,
+   "finished": "2026-12-08T06:52",
+   "similarity": [
+    3,
+    3,
+    3
+   ]
+  },
+  "ag-366": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "501",
+   "status": "skipped: no drawing",
+   "started": "2026-12-08T06:52",
+   "iterations": 0,
+   "finished": "2026-12-08T06:52",
+   "similarity": []
+  },
+  "ag-352": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "456",
+   "status": "learned",
+   "started": "2026-12-08T06:52",
+   "iterations": 1,
+   "finished": "2026-12-08T06:52",
+   "similarity": [
+    4
+   ]
+  },
+  "ag-472": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "280",
+   "status": "learned",
+   "started": "2026-12-08T06:52",
+   "iterations": 1,
+   "finished": "2026-12-08T06:53",
+   "similarity": [
+    3
+   ]
+  },
+  "ag-572": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "703",
+   "status": "learned",
+   "started": "2026-12-08T06:53",
+   "iterations": 3,
+   "finished": "2026-12-08T06:55",
+   "similarity": [
+    2,
+    2,
+    2
+   ]
+  },
+  "ag-553": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "632",
+   "status": "learned",
+   "started": "2026-12-08T06:55",
+   "iterations": 3,
+   "finished": "2026-12-08T06:56",
+   "similarity": [
+    4,
+    4,
+    3
+   ]
+  },
+  "ag-1043": {
+   "batch": "batch-1",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "582",
+   "status": "learned",
+   "started": "2026-12-08T06:56",
+   "iterations": 3,
+   "finished": "2026-12-08T06:58",
+   "similarity": [
+    2,
+    2,
+    2
+   ]
+  },
+  "ag-774": {
+   "batch": "batch-1",
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "497",
+   "status": "learned",
+   "started": "2026-12-08T06:58",
+   "iterations": 2,
+   "finished": "2026-12-08T06:59",
+   "similarity": [
+    2,
+    2
+   ]
+  },
+  "ag-599": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "860",
+   "status": "learned",
+   "started": "2026-12-08T06:59",
+   "iterations": 3,
+   "finished": "2026-12-08T07:00",
+   "similarity": [
+    2,
+    2,
+    2
+   ]
+  },
+  "ag-570": {
+   "batch": "batch-1",
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "699",
+   "status": "learned",
+   "started": "2026-12-08T07:00",
+   "iterations": 3,
+   "finished": "2026-12-08T07:02",
+   "similarity": [
+    3,
+    3,
+    3
+   ]
+  },
+  "ag-432": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "637",
+   "status": "learned",
+   "started": "2026-12-08T07:02",
+   "iterations": 3,
+   "finished": "2026-12-08T07:04",
+   "similarity": [
+    3,
+    3,
+    3
+   ]
+  },
+  "ag-172": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "215",
+   "status": "learned",
+   "started": "2026-12-08T07:04",
+   "iterations": 3,
+   "finished": "2026-12-08T07:05",
+   "similarity": [
+    4,
+    4,
+    4
+   ]
+  },
+  "ag-346": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "434",
+   "status": "learned",
+   "started": "2026-12-08T07:05",
+   "iterations": 3,
+   "finished": "2026-12-08T07:07",
+   "similarity": [
+    5,
+    5,
+    5
+   ]
+  },
+  "ag-396": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "587",
+   "status": "learned",
+   "started": "2026-12-08T07:07",
+   "iterations": 3,
+   "finished": "2026-12-08T07:09",
+   "similarity": [
+    4,
+    3,
+    3
+   ]
+  },
+  "ag-964": {
+   "batch": "batch-1",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "251",
+   "status": "learned",
+   "started": "2026-12-08T07:09",
+   "iterations": 1,
+   "finished": "2026-12-08T07:09",
+   "similarity": [
+    4
+   ]
+  },
+  "ag-933": {
+   "batch": "batch-1",
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "134",
+   "status": "learned",
+   "started": "2026-12-08T07:09",
+   "iterations": 1,
+   "finished": "2026-12-08T07:10",
+   "similarity": [
+    3
+   ]
+  },
+  "ag-921": {
+   "batch": "batch-1",
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "797",
+   "status": "learned",
+   "started": "2026-12-08T07:10",
+   "iterations": 1,
+   "finished": "2026-12-08T07:10",
+   "similarity": [
+    3
+   ]
+  },
+  "ag-331": {
+   "batch": "batch-1",
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "405",
+   "status": "learned",
+   "started": "2026-12-08T07:10",
+   "iterations": 3,
+   "finished": "2026-12-08T07:12",
+   "similarity": [
+    5,
+    5,
+    5
+   ]
+  }
+ }
+}
