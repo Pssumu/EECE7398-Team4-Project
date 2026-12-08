@@ -25,6 +25,13 @@ Entry template:
 ## Log
 
 ### 2026-12-08 · Zhaoting Zhou (with Claude Code)
+- Project map for team members and their agents: `docs/STRUCTURE.md` lists the workflow and the code of each
+  step, the two L2 experiments, data, every results folder with what it holds and its headline number,
+  the documents, what is kept outside the repository (textbook figures, reports and pages that show them,
+  model caches) and where new things go. README links it at the top and in "Layout". Documentation only.
+- Files: `docs/STRUCTURE.md`, `README.md`
+
+### 2026-12-08 · Zhaoting Zhou (with Claude Code)
 - L2 baseline and learned rules become two separate experiments. The baseline (main `003226e`) is the
   default; the learned rules run only when switched on (`TEAM4_L2_AUTO_RULES=on` or `=<file>`,
   `final_eval.py run --auto-rules on|FILE`). Previously they were on unless set to `off`.
