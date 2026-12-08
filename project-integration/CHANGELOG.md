@@ -24,6 +24,13 @@ Entry template:
 
 ## Log
 
+### 2026-12-08 · Zhaoting Zhou (with Claude Code)
+- L2 rules summary, section 6: the current L2 rules (rubric.yaml, l2_rules.yaml, the R14 check and the
+  PR #11 drawing conventions) are marked as the human-made base implementation, with the origin of
+  each part; the agent-updated rule file is its peer (PR #12). l2_rules.yaml itself is not edited: its
+  hash is frozen in datasets/subsets/final_eval_freeze.json.
+- Files: `docs/L2_RULES_CN.md`, `docs/L2_RULES_EN.md`
+
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
 - Team summary of the L2 rules and what changed, in Chinese and English: how L2 uses the rules,
   the current rule table with the R6/R13/R14 overrides, the rule-level changes of L2 v1 (PRs #6-#10)
