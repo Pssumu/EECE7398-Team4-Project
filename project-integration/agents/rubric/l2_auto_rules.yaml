@@ -5,7 +5,7 @@
 # agents/rubric/l2_auto_rules.py (scored and fixed by code); no `check` = text-only (model prompts).
 # W<base id> entries (e.g. WR13) change that base rule's weight in the L2 score only (never Level 1).
 # TEAM4_L2_AUTO_RULES=off leaves this file out. YAML subset: one "key: value" per line.
-# last update: ag-343 iteration 3
+# pruned after batch-2: A3, A5, A15, A17, A19, A24, A26 (support 1 for a whole batch)
 
 - id: A1
   name: bias_network_placement
@@ -25,17 +25,6 @@
   learned_from: ag-284
   updated_by: ag-1002
 
-- id: A3
-  name: outputs_short_lead
-  definition: Signal outputs are tapped from the output node by a short lead. They are never buried inside a stage and never have other wires passing through the port. Single-ended outputs sit at the right edge, for example at the top of the right-most output column. Differential outputs may be mirrored about the axis, ending between the two halves.
-  check: port_lead
-  role: output
-  max_length: 10
-  weight: 0.8
-  support: 1
-  learned_from: ag-284
-  updated_by: ag-710
-
 - id: A4
   name: mirror_gates_face_each_other
   definition: In any current mirror, the reference-column devices and their copies are drawn as mirror images with their gates facing each other. This includes source-degenerated mirrors, cascode mirrors, and wide-swing or low-voltage cascode mirrors whose diode connection spans several devices of the reference column. In a standalone mirror the reference column normally sits left of the copy column. When the mirror only biases a signal device, the reference may sit right of it instead. When a mirror is the active load of a differential pair whose single-ended output feeds a following stage, the diode device sits above the pair half whose drain is not the output, on either side. The copy then sits above the output half. When the diode-connected loads of a differential pair are each mirrored to a copy device in a separate output branch (symmetrical or cascode-output OTA), each copy goes on its own half's outer side: the left diode's copy at the left edge, the right diode's copy in the output column at the right. Each diode turns its gate outward, toward its own copy and away from the axis. A copy is never placed on the other half's side, so no load gate net crosses the core or another mirror's gate net. The copy is raised so that its gate is level with the diode's drain node. The diode tie and the gate net are then one straight horizontal wire from that drain node outward to the copy gate, never a U-shaped loop below the drains and never a dangling name stub. When one reference feeds several copies, the reference sits at the outer edge, each copy on the shared gate row, with the nearest copy beside it. Each shared gate net is one straight horizontal wire between the facing gates. The diode tap leaves the reference drain toward the copy side and drops onto that wire. It never loops around the outer side of the column or over the top, and it never crosses a column or a drain lead. A mirror loading a symmetric core sits centred above it on the core's axis, with each column directly above the branch it loads. A bias or input current feeding the reference enters at the top reference drain, as a current source from the supply or a port right at that drain, never at the copy's gate.
@@ -43,14 +32,6 @@
   support: 17
   learned_from: ag-284
   updated_by: ag-1013
-
-- id: A5
-  name: loop_filter_with_control_input
-  definition: Auxiliary passive networks that set a control voltage (loop filters, series RC to ground, decoupling capacitors) are grouped on one side of the core, together with the control port they belong to. When the control port is an input, the order is input, filter, core. When the core produces the control voltage (a charge pump, or the output node between stacked up/down switches driving a filter), the order is bias mirrors, core, filter, port. In that case the switch gates' up/down ports are on the left of the switch column, and the bias mirrors are left of them. One straight horizontal control line leaves the output node rightward. The series RC column (resistor above capacitor) and any shunt capacitor hang from it side by side, each with its own ground below. The line ends at an open-circle control port at the right edge, even when the netlist declares that port as a bias. The network is never split across the core, never placed left of the core or between bias devices and mirror halves, and never fed by wires that run around the circuit or cross other branches.
-  weight: 1.8
-  support: 1
-  learned_from: ag-546
-  updated_by: ag-553
 
 - id: A6
   name: series_passive_chain_single_column
@@ -137,17 +118,6 @@
   learned_from: ag-542
   updated_by: ag-112
 
-- id: A15
-  name: row_neighbours_close
-  definition: Devices drawn on one row (the halves of a pair, devices sharing a gate net, a mirror reference and its copies, adjacent branches of one stage, a varactor bank and the core it loads) sit close together. Between neighbouring symbols there is only about one or two device widths of clear space, plus room for gate-tap wires, a diode tie and series bridges (for example a capacitor rung between the two halves) running between them. There are no large empty stretches inside a stage or between an auxiliary bank and the core it couples to.
-  check: row_gap
-  min_gap: 1
-  max_gap: 6
-  weight: 1.6
-  support: 1
-  learned_from: ag-542
-  updated_by: ag-540
-
 - id: A16
   name: coupled_lc_core_layout
   definition: In a cross-coupled LC core (an LC VCO or negative-resistance cell), draw each cross-coupled pair as true mirror images about the core's axis, with the left device's gate facing right and the right device's gate facing left. Never draw both devices facing the same way. The drain-gate cross is a small X of wires just between the two devices, just above an NMOS pair or below a PMOS pair. It is never long vertical wires, a loop over the top or around an outer edge, or a mesh across the core. The halves sit about two device widths apart. The tank or load inductors hang directly above the drains, about one device height up, under one supply bar. In a complementary core, the PMOS pair hangs from the supply bar and the NMOS pair sits below it on the same axis and columns. A floating tank inductor is a horizontal rung between the two drain columns, between the pairs, and its nodes carry short names (X, Y). The sources join on one short horizontal wire, and the common-source node carries a short name (P) on the axis. Any series tail filter (an inductor) hangs directly below that node in the axis column, not below one half, even when the netlist puts the inductor between the source node and a bias port. Below it are the tail current-source symbol(s) with ground beneath, even when the netlist declares the tail net a bias port. A grounded tail capacitor hangs beside them, to their right, on a short horizontal wire from the tail node. A grounded capacitor on the common-source node itself is a short drop just outside the left source, at the outer left edge of the core, with its own ground, never a long column at a far edge. A capacitor from the supply to the common-source node is likewise a short vertical drop at the outer left edge of the core, from the supply bar to the extended source wire. Varactors flank the core outside each column. Extra coupling or injection transistors go on the outer sides, sharing drains with the core devices, with gates facing outward. Each pair has its own tail. Wires between coupled cores run around the outside of the blocks.
@@ -155,13 +125,6 @@
   support: 3
   learned_from: ag-542
   updated_by: ag-539
-
-- id: A17
-  name: diode_load_beside_gain_device
-  definition: A diode-connected load on a gain stage's output node sits directly beside the gain device's column and is joined to the output node by one short wire. The output port is tapped beyond it at the right edge, so the output lead never passes through the load's node. Bias-mirror devices go on the far side of the stage.
-  weight: 1
-  support: 1
-  learned_from: ag-961
 
 - id: A18
   name: series_coupling_caps_horizontal
@@ -174,14 +137,6 @@
   support: 10
   learned_from: ag-475
   updated_by: ag-343
-
-- id: A19
-  name: series_inductors_horizontal
-  definition: Floating inductors in a signal path (series gate or matching inductors) are drawn horizontally, in line with the signal wire they interrupt, like series coupling capacitors. A floating inductor that bridges the two halves of a symmetric (differential or LC-tank) core is a horizontal rung on the core's axis, between the two drain columns at the height of the nodes it joins, and those nodes carry short names. A floating inductor in series with a tail or bias path (a tail noise filter between a common-source node and its current source) hangs vertically on the core's axis, directly below the common-source node. Inductors to ground or supply (degeneration, loads) hang vertically in their branch column. This includes an inductor in a series LC or RL branch to a rail: the whole branch is one vertical column below the node it loads, with the inductor on top, the capacitor below and the ground symbol at the bottom.
-  weight: 1
-  support: 1
-  learned_from: ag-475
-  updated_by: ag-540
 
 - id: A20
   name: inputs_at_left_edge
@@ -221,25 +176,11 @@
   support: 7
   learned_from: ag-957
 
-- id: A24
-  name: switched_cap_branch_layout
-  definition: A switched-capacitor branch is drawn as one horizontal line: series clocked switch, then a horizontal capacitor, then a series clocked switch, bridging the two nodes it connects (often as a feedback bridge above the amplifier). Shunt switches to ground hang directly below each capacitor plate, with a ground symbol under each one. Each switch gate carries its clock-phase label rather than a wire.
-  weight: 1.2
-  support: 1
-  learned_from: ag-808
-
 - id: A25
   name: tied_gate_local_rail_symbol
   definition: A gate (or other pin) tied permanently to ground or the supply gets its own small ground or supply symbol right at that pin. It is never wired down or up to a distant rail or ground symbol by a long lead that crosses other branches.
   weight: 1
   support: 2
-  learned_from: ag-808
-
-- id: A26
-  name: latch_comparator_compact_block
-  definition: A clocked latch comparator is drawn as one compact symmetric block. The cross-coupled inverter pair is in the middle with its cross drawn as a small X. The input pair is directly below the latch NMOS on the same axis, and the clocked tail is on the axis at the bottom. The clocked reset or precharge switches sit beside the outputs at the top, next to the supply. The output is tapped from one latch node at the right edge. No bias or switched-capacitor device sits inside the block.
-  weight: 1.2
-  support: 1
   learned_from: ag-808
 
 - id: A27
