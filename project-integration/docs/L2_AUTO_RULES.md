@@ -36,6 +36,22 @@ hand-made L2 rules (the base implementation) and does not replace or override th
   different learned rule file. The test suite runs with the learned rules off
   (`tests/conftest.py`).
 
+## L2 weight adjustments (from batch-2)
+
+Zhaoting allowed small changes to the L2 scoring (2026-12-08); Level 1 is not to change. The learned
+rule file may hold entries `W<base id>` (for example `WR13`, weight 0.75). Each one sets that base
+rule's weight **in the L2 score only**. Limits:
+
+- only base rules with a code check (R1–R7, R9, R11–R15);
+- weights stay within 0.5–1.5 and change by at most 0.25 per edit;
+- at most 5 base rules are adjusted;
+- one circuit gives one vote per rule.
+
+`rubric.yaml` and `l2_rules.yaml` stay as they are. Level 1 scores with `rubric.yaml` alone
+(`agents/l1/loop.py` `_default_score`), so it is unaffected. With `TEAM4_L2_AUTO_RULES=off` the
+adjustments are off too, so the base-rule score stays comparable. The vision agent proposes an
+adjustment with the action `reweight`.
+
 ## Primitives
 
 | Primitive | Parameters | Fix proposed |

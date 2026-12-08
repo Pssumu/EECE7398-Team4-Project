@@ -199,3 +199,26 @@ def test_missing_learned_rule_file_is_an_error(tmp_path, monkeypatch):
     monkeypatch.setenv(ar.ENV, str(tmp_path / "missing.yaml"))
     with pytest.raises(FileNotFoundError):
         load_l2_rules()
+
+
+def test_l2_weight_adjustments(tmp_path, monkeypatch):
+    # Zhaoting 2026-12-08: small L2 scoring changes allowed (base-rule weights in L2 only, never Level 1)
+    p = tmp_path / "w.yaml"
+    p.write_text(RULES + "- id: WR13\n  weight: 0.75\n", encoding="utf-8")
+    monkeypatch.setenv(ar.ENV, str(p))
+    rules = {r["id"]: r for r in load_l2_rules()}
+    assert rules["R13"]["weight"] == 0.75 and "WR13" not in rules
+    assert ar.active_auto_ids() == {"A1", "A2"}
+    from agents.l1.loop import _default_score                 # Level 1 scores with rubric.yaml alone
+    import inspect
+    assert "l2" not in inspect.getsource(_default_score)
+    assert ar.validate({"id": "WR8", "weight": 1.0})          # R8 has no check: its weight scores nothing
+    assert ar.validate({"id": "WR13", "weight": 2.0})         # outside the range
+    seen, against = set(), set()
+    e = {"action": "reweight", "id": "R13", "name": "", "definition": "", "check": "", "params": {},
+         "weight": 0.2, "reason": ""}
+    out, applied, refused = learn.apply_edits([], [e, e], "ag-1", seen, against)
+    assert applied == ["reweight R13 1->0.75"] and out[0]["id"] == "WR13" and refused   # one step, one vote
+    many = [{"id": f"WR{i}", "weight": 0.75} for i in (1, 2, 3, 4, 5)]
+    _, applied, refused = learn.apply_edits(many, [{**e, "id": "R6"}], "ag-2", set(), set())
+    assert not applied and "already 5" in refused[0]

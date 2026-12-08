@@ -225,10 +225,19 @@ def rules_block(scores: dict, outcomes: dict | None = None) -> tuple[str, str]:
     from agents.rubric.l2_auto_rules import load_auto_rules, params_of
     from agents.rubric.l2_rules import load_l2_rules
     from agents.rubric.structural import DEFINITIONS, KIND
+    from agents.rubric.l2_auto_rules import scored_base_ids
+    scored = scored_base_ids()
     base = [f"  {k} ({KIND[k]}): {v}" for k, v in DEFINITIONS.items()]
-    base += [f"  {r['id']}: {r.get('definition') or r['name']}" for r in load_l2_rules() if not r["id"].startswith("A")]
+    for r in load_l2_rules():
+        if r["id"].startswith("A"):
+            continue
+        tag = (f" [L2 weight {float(r.get('weight', 1.0)):g}; score on picture2: {scores.get(r['id'])}]"
+               if r["id"] in scored else " [no code check: prompts only]")
+        base.append(f"  {r['id']}{tag}: {r.get('definition') or r['name']}")
     learned = []
     for r in load_auto_rules():
+        if r["id"].startswith("W"):
+            continue
         sc = scores.get(r["id"])
         how = (f"check {r['check']}({', '.join(f'{k}={v}' for k, v in params_of(r).items())})"
                if r.get("check") else "text only")
@@ -242,7 +251,9 @@ def rules_block(scores: dict, outcomes: dict | None = None) -> tuple[str, str]:
 def build_prompt(cid_book: str, facts: str, scores: dict, history: list[dict], iteration: int,
                  outcomes: dict | None = None) -> str:
     from agents.loop.gate import GateConfig
-    from agents.rubric.l2_auto_rules import AUTO_SOFT_TOLERANCE, MAX_RULES, catalogue_text
+    from agents.rubric.l2_auto_rules import (AUTO_SOFT_TOLERANCE, MAX_REWEIGHTS, MAX_RULES, REWEIGHT_RANGE,
+                                             REWEIGHT_STEP, catalogue_text)
+    rw, step, maxrw = REWEIGHT_RANGE, REWEIGHT_STEP, MAX_REWEIGHTS
     tol_base, tol_auto = round(GateConfig().soft_tolerance * 100), round(AUTO_SOFT_TOLERANCE * 100)
     base, learned = rules_block(scores["rules"], outcomes)
     hist = "\n".join(
@@ -286,8 +297,13 @@ Level 1 metrics: no new crossings, overlaps or wires through symbols; wire lengt
 by at most {tol_auto} % over the L1 output for a learned rule's edit ({tol_base} % for a base rule's). If a \
 learned rule "could not improve it", confirming it again changes nothing: change its parameters or \
 primitive, lower its weight, or express the convention with another primitive that can act.
+L2 scoring: you may also "reweight" a base rule's weight in the L2 score (only rules showing an L2 weight; \
+range {rw[0]:g}-{rw[1]:g}, at most {step:g} per edit, at most {maxrw} base rules adjusted in total). Use it rarely: \
+only when this figure shows that a base rule's score pulls the drawing away from the textbook look (lower it) \
+or matters more than its weight says (raise it). The base rule's text and check stay as they are.
 4. converged = true when no further rule would make picture2 noticeably closer to picture1.
-Fields: for "add" leave id empty; for modify/confirm/remove give the learned id. check is "" for text only; \
+Fields: for "add" leave id empty; for modify/confirm/remove give the learned id; for reweight give the base \
+id (e.g. R13) and the new weight (name, definition, check empty, params {{}}). check is "" for text only; \
 params holds the primitive's parameters ({{}} for text only)."""
 
 
@@ -304,7 +320,7 @@ SCHEMA = {
             "type": "object", "additionalProperties": False,
             "required": ["action", "id", "name", "definition", "check", "params", "weight", "reason"],
             "properties": {
-                "action": {"type": "string", "enum": ["add", "modify", "confirm", "remove"]},
+                "action": {"type": "string", "enum": ["add", "modify", "confirm", "remove", "reweight"]},
                 "id": {"type": "string"}, "name": {"type": "string"}, "definition": {"type": "string"},
                 "check": {"type": "string"},
                 "params": {"type": "object", "additionalProperties": {"type": ["string", "number"]}},
@@ -330,11 +346,12 @@ def apply_edits(rules: list[dict], edits: list[dict], cid: str,
         supported.add(r["id"])
         r["support"] = int(r.get("support", 1)) + 1
         return True
-    from agents.rubric.l2_auto_rules import MAX_RULES, PRIMITIVES, coerce_params, validate
+    from agents.rubric.l2_auto_rules import (MAX_REWEIGHTS, MAX_RULES, PRIMITIVES, REWEIGHT_RANGE, REWEIGHT_STEP,
+                                             WID, coerce_params, scored_base_ids, validate)
     rules = [dict(r) for r in rules]
     byid = {r["id"]: r for r in rules}
     applied, refused = [], []
-    next_id = max([int(r["id"][1:]) for r in rules] + [0]) + 1
+    next_id = max([int(r["id"][1:]) for r in rules if r["id"].startswith("A")] + [0]) + 1
     for e in edits[:MAX_EDITS]:
         act, rid = e["action"], e.get("id", "").strip()
         check = (e.get("check") or "").strip()
@@ -345,8 +362,34 @@ def apply_edits(rules: list[dict], edits: list[dict], cid: str,
                                     (kv.split("=", 1) for kv in m.group(2).split(",") if "=" in kv)},
                                  **(e.get("params") or {})}}
         try:
-            if act == "add":
-                if len(rules) >= MAX_RULES:
+            if act == "reweight":
+                target = rid[1:] if WID.match(rid) else rid
+                if target not in scored_base_ids():
+                    raise ValueError(f"{target or '?'} is not a base rule with a code check")
+                key = f"W{target}"
+                if key in supported or key in opposed:
+                    raise ValueError(f"{cid} already reweighted {target}")
+                cur = next((float(r["weight"]) for r in rules if r["id"] == key), 1.0)
+                want = float(e.get("weight", cur))
+                new_w = round(min(max(want, cur - REWEIGHT_STEP, REWEIGHT_RANGE[0]), cur + REWEIGHT_STEP,
+                                  REWEIGHT_RANGE[1]), 2)
+                if new_w == cur:
+                    raise ValueError(f"{target} weight stays {cur:g}")
+                old = byid.get(key)
+                if old is None and sum(1 for r in rules if WID.match(r["id"])) >= MAX_REWEIGHTS:
+                    raise ValueError(f"already {MAX_REWEIGHTS} base rules reweighted")
+                (supported if new_w > cur else opposed).add(key)
+                r = {"id": key, "name": f"L2 weight of {target}", "weight": new_w,
+                     "support": int(old.get("support", 0)) + 1 if old else 1,
+                     "learned_from": old.get("learned_from", cid) if old else cid, "updated_by": cid}
+                if old is None:
+                    rules.append(r)
+                else:
+                    rules[rules.index(old)] = r
+                byid[key] = r
+                applied.append(f"reweight {target} {cur:g}->{new_w:g}")
+            elif act == "add":
+                if len([r for r in rules if r["id"].startswith("A")]) >= MAX_RULES:
                     raise ValueError(f"already {MAX_RULES} learned rules")
                 params = {}
                 if check:
@@ -492,13 +535,14 @@ def learn_one(cid: str, batch: str, llm, log) -> dict:
                "delivered_from": rep.get("delivered_from"), "similarity": o["similarity"],
                "converged": o["converged"], "differences": o["differences"], "edits": o["edits"],
                "applied": applied, "refused": refused, "l2_score": scores["total"], "l2_outcomes": outcomes,
-               "rules_after": len(new), "cached": r.cached,
+               "rules_after": sum(1 for x in new if x["id"].startswith("A")),
+               "reweights": {x["id"][1:]: x["weight"] for x in new if x["id"].startswith("W")}, "cached": r.cached,
                "meta": {k: r.meta.get(k) for k in ("wall_s", "cost_estimate_usd")}}
         log.write(json.dumps(rec, ensure_ascii=False) + "\n")
         log.flush()
         history.append({"iteration": it, "similarity": o["similarity"], "applied": applied})
         print(f"  {cid} it{it}: sim {o['similarity']}/10, applied {applied}, refused {len(refused)}, "
-              f"rules {len(new)}", flush=True)
+              f"rules {sum(1 for x in new if x['id'].startswith('A'))}", flush=True)
         if o["converged"] or not changed:            # confirmations alone do not change the drawing
             break
     if pending:

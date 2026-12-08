@@ -16,7 +16,12 @@ rules; it never draws. A rule is either
     judge) like every other L2 rule, but cannot by itself get an edit accepted.
 
 Learned ids are A1, A2, ...; they never reuse a base id (R*, SYM, GRP), so a learned rule cannot
-change a base rule. The learning loop may add, modify and remove learned rules only.
+change a base rule's check or text. The learning loop may add, modify and remove learned rules.
+
+L2 weight adjustments (allowed by Zhaoting 2026-12-08 for L2 scoring only): an entry "W<base id>"
+(e.g. WR13) sets that base rule's weight in the L2 score, within REWEIGHT_RANGE, for at most
+MAX_REWEIGHTS rules that have a code check. rubric.yaml and l2_rules.yaml are not edited, and Level 1
+never reads this file (it scores with rubric.yaml alone), so Level 1 is unchanged.
 
 TEAM4_L2_AUTO_RULES=<path> points to another learned rule file; TEAM4_L2_AUTO_RULES=off leaves the
 learned rules out (the base implementation alone, for comparisons).
@@ -40,6 +45,10 @@ AUTO_RULES_FILE = Path(__file__).with_name("l2_auto_rules.yaml")
 ENV = "TEAM4_L2_AUTO_RULES"
 OFF = ("off", "none", "0")
 ID = re.compile(r"^A\d+$")
+WID = re.compile(r"^W(R\d+)$")              # L2 weight adjustment of a base rule
+REWEIGHT_RANGE = (0.5, 1.5)
+REWEIGHT_STEP = 0.25                         # at most this much per edit
+MAX_REWEIGHTS = 5
 CORE_KEYS = ("id", "name", "definition", "weight", "check", "support", "learned_from", "updated_by")
 MAX_RULES = 50                  # raised from 30 for batch-2 (batch-1 hit 30 at its 15th circuit)
 AUTO_SOFT_TOLERANCE = 0.25      # soft Level 1 growth allowed for a learned rule's edit (agents/loop/loop.py)
@@ -51,7 +60,20 @@ def is_auto_id(rule_id: str) -> bool:
 
 def active_auto_ids() -> set[str]:
     """Ids of the learned rules switched on now (empty with TEAM4_L2_AUTO_RULES=off)."""
-    return {r["id"] for r in load_auto_rules()}
+    return {r["id"] for r in load_auto_rules() if ID.match(r["id"])}
+
+
+def scored_base_ids() -> set[str]:
+    """Base rules with a code check in L2 (the ones whose weight changes the L2 score)."""
+    from agents.rubric.checks import CHECKS
+    from agents.rubric.l2_rules import L2_CHECK_OVERRIDES
+    return set(CHECKS) | set(L2_CHECK_OVERRIDES)
+
+
+def weight_overrides(rules: list[dict] | None = None) -> dict[str, float]:
+    """{base id: L2 weight} from the W entries of the learned rule file."""
+    rules = load_auto_rules() if rules is None else rules
+    return {WID.match(r["id"]).group(1): float(r["weight"]) for r in rules if WID.match(str(r.get("id", "")))}
 
 
 def auto_rules_path() -> Path | None:
@@ -79,6 +101,8 @@ def load_auto_rules(path: Path | str | None = None) -> list[dict]:
         errs = validate(r)
         if errs:
             raise ValueError(f"learned rule {r.get('id')}: {'; '.join(errs)}")
+    if sum(1 for r in rules if WID.match(r["id"])) > MAX_REWEIGHTS:
+        raise ValueError(f"more than {MAX_REWEIGHTS} L2 weight adjustments")
     return rules
 
 
@@ -630,6 +654,16 @@ def coerce_params(check: str, params: dict) -> tuple[dict, list[str]]:
 def validate(rule: dict) -> list[str]:
     errs = []
     rid = str(rule.get("id", ""))
+    if WID.match(rid):
+        target, w = WID.match(rid).group(1), rule.get("weight")
+        if target not in scored_base_ids():
+            errs.append(f"{rid}: {target} has no code check in L2, its weight scores nothing")
+        if not isinstance(w, (int, float)) or not REWEIGHT_RANGE[0] <= float(w) <= REWEIGHT_RANGE[1]:
+            errs.append(f"{rid}: weight {w!r} outside {REWEIGHT_RANGE[0]}-{REWEIGHT_RANGE[1]}")
+        extra = set(rule) - {"id", "name", "definition", "weight", "support", "learned_from", "updated_by"}
+        if extra:
+            errs.append(f"{rid}: unexpected fields {sorted(extra)}")
+        return errs
     if not ID.match(rid):
         errs.append(f"id {rid!r} is not A<number>")
     for k in ("name", "definition"):
@@ -690,6 +724,7 @@ HEADER = """# Learned L2 rules (docs/L2_AUTO_RULES.md). Written by scripts/l2_au
 # agents/rubric/l2_rules.yaml (the hand-made base rules), read by agents/rubric/l2_rules.py
 # load_l2_rules(); ids A1, A2, ... never change a base rule. `check` names a primitive in
 # agents/rubric/l2_auto_rules.py (scored and fixed by code); no `check` = text-only (model prompts).
+# W<base id> entries (e.g. WR13) change that base rule's weight in the L2 score only (never Level 1).
 # TEAM4_L2_AUTO_RULES=off leaves this file out. YAML subset: one "key: value" per line.
 """
 
