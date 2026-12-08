@@ -156,7 +156,7 @@ As of 2026-12-08, everything in sections 2–4 above is the **L2 base implementa
 
 **Why `l2_rules.yaml` carries no "base implementation" comment.** Its sha256 is recorded in `datasets/subsets/final_eval_freeze.json` (frozen version `final-2026-12-07`). Any edit, even to a comment, breaks the freeze check, and the test-set results could no longer be reproduced. So the label lives here and the file stays as it is.
 
-**The automatic rule file** (built in a separate conversation, see PR #12 `zhaoting/l2-auto-rules`; outside the scope of this document):
+**The automatic rule file** (built in a separate conversation, see PR #12 `zhaoting/l2-auto-rules`; outside the scope of this document; how it works now: [L2_AUTO_RULES.md](L2_AUTO_RULES.md)):
 
 - It goes in `agents/rubric/`, next to `l2_rules.yaml`.
 - An agent updates it; the base implementation stays untouched.

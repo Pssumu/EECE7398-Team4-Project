@@ -25,6 +25,73 @@ Entry template:
 ## Log
 
 ### 2026-12-08 · Zhaoting Zhou (with Claude Code)
+- L2 baseline and learned rules become two separate experiments. The baseline (main `003226e`) is the
+  default; the learned rules run only when switched on (`TEAM4_L2_AUTO_RULES=on` or `=<file>`,
+  `final_eval.py run --auto-rules on|FILE`). Previously they were on unless set to `off`.
+- Learned-rule logic moved into `agents/rubric/l2_auto_rules.py` (`merge_auto_rules`, `SoftBudget` /
+  `soft_budget`, freeze helpers). The shared files keep small hooks that do nothing while the experiment
+  is off: `l2_rules.py`, `loop/loop.py`, `loop/gate.py` (`soft_ref`), `loop/rule_agents.py` (SYM/GRP-first
+  ordering now only in the experiment), `llm/split_guard.py`, `final_eval.py` (baseline `config.json` and
+  report format as main), `deliver_schematic.py --no-l2`. `learn_rules.py` switches the experiment on for
+  every subcommand. `tests/conftest.py` removed (the baseline is now the default).
+- Experiment freeze records moved to `datasets/subsets/l2_auto_freeze.json`; `final_eval_freeze.json` is
+  back to main's (baseline only). A baseline record is refused with the experiment on, an experiment record
+  with it off.
+- New `scripts/pipeline/compare_l2_experiments.py`: delivers both experiments on the same circuits and
+  scores both with the baseline rules and with baseline + learned rules.
+- Results reorganised into `results/runs/l2_auto_rules_2026-12-08/` (batch-1..3 `log.jsonl` +
+  `rules_final.yaml`, `test_round1..3/`, README); the other 518 per-iteration rule snapshots stay local.
+- Baseline check, experiment off: dev 189 rule mode matches `dev_fix3` of
+  `results/runs/l2_baseline_2026-12-07/` circuit by circuit (173/16, l2_rubric 0.9741, SYM/GRP 7/23), and
+  layouts, SVGs and L1/L2 logs equal those of main's code. Tests: 622 passed (602 of main + 20).
+- Files: `agents/rubric/l2_auto_rules.py`, `agents/rubric/l2_rules.py`, `agents/loop/{loop,gate,rule_agents}.py`,
+  `agents/llm/split_guard.py`, `scripts/pipeline/{final_eval,compare_l2_experiments}.py`,
+  `scripts/l2_auto/learn_rules.py`, `datasets/subsets/{final_eval_freeze,l2_auto_freeze}.json`,
+  `tests/test_l2_auto_rules.py`, `tests/conftest.py`, `docs/L2_AUTO_RULES.md`, `docs/L2_RULES_{CN,EN}.md`,
+  `README.md`, `.gitignore`, `results/runs/l2_auto_rules_2026-12-08/`.
+
+### 2026-12-08 · Zhaoting Zhou (with Claude Code)
+- Learned L2 rules, fixes and batch-3. RuleCritic puts SYM/GRP critiques before every rule critique,
+  so a heavy learned rule can no longer use up the rounds (ag-1010). The learning loop undoes the rule
+  edits a drawing used when that drawing is rated less similar than the previous one. `learn_rules.py
+  prune` removes rules still at support 1 after a whole batch (7 removed). Batch-3: 50 more circuits
+  (150 used), 7 rules added, 50 rules total. Freeze `auto3-2026-12-08`.
+- Test set (rule mode, seven groups re-rated): base only 3.00, batch-1+2 3.02, batch-1..3 3.02, no SYM
+  regression. Details: `results/runs/l2-auto-rules/test-auto3-2026-12-08/README.md`.
+- Files: `agents/loop/rule_agents.py`, `scripts/l2_auto/learn_rules.py`, `agents/rubric/l2_auto_rules.yaml`,
+  `datasets/rule_pool/auto_rules_ledger.json`, `datasets/subsets/final_eval_freeze.json`,
+  `tests/test_l2_auto_rules.py`, `docs/L2_AUTO_RULES.md`, `results/runs/l2-auto-rules/`.
+
+### 2026-12-08 · Zhaoting Zhou (with Claude Code)
+- Learned L2 rules, batch-2: 50 more unused rule-pool circuits (seed 73982, ledger now 100), rules
+  modified and extended in place to 50 (the cap). The loop may now also adjust a base rule's weight in
+  the L2 score (`W<id>` entries, 0.5-1.5, step 0.25, at most 5; never Level 1). The result: R13, R6
+  set to 1.5 and R12, R14 set to 1.25. Freeze `auto2-2026-12-08`.
+- Test set (rule mode, all six groups re-rated): similarity 3.04 with batch-1+2 rules vs 3.02 batch-1
+  only and 3.07 base only. Details and a known SYM-priority issue are in
+  `results/runs/l2-auto-rules/test-auto2-2026-12-08/README.md`.
+- Files: `agents/rubric/l2_auto_rules.{py,yaml}`, `agents/rubric/l2_rules.py`, `scripts/l2_auto/learn_rules.py`,
+  `datasets/rule_pool/auto_rules_ledger.json`, `datasets/subsets/final_eval_freeze.json`,
+  `tests/test_l2_auto_rules.py`, `docs/L2_AUTO_RULES.md`, `results/runs/l2-auto-rules/`.
+
+### 2026-12-08 · Zhaoting Zhou (with Claude Code)
+- Learned L2 rules: a second L2 rule file (`agents/rubric/l2_auto_rules.yaml`), peer of the hand-made
+  rules, which stay unchanged as the base implementation. 14 check primitives with edit proposals
+  (`agents/rubric/l2_auto_rules.py`); learned rules enter `load_l2_rules`/`l2_checks` and `RuleRefiner`;
+  their edits get a 25 % soft-metric budget over the L2 start. `TEAM4_L2_AUTO_RULES=off` = base only.
+- Learning loop `scripts/l2_auto/learn_rules.py`: 50 unused rule-pool circuits (ledger
+  `datasets/rule_pool/auto_rules_ledger.json`), up to 3 iterations each of draw (L1 baseline, then
+  L1+L2) -> vision Claude comparison with the textbook figure -> rule edits. 30 rules learned.
+- `deliver_schematic.py --no-l2`; `final_eval.py run --auto-rules` (pinned copy + hash), `score` uses
+  the base rules by default; freeze `auto-2026-12-08` covers the learned rule file.
+- Test set (rule mode): similarity 2.88 with learned rules vs 2.91 base only (21/56 drawings
+  differ); details in `results/runs/l2-auto-rules/test-auto-2026-12-08/README.md`.
+- Codex review (12 findings) fixed before the final learning run. Docs: `docs/L2_AUTO_RULES.md`.
+- Files: `agents/rubric/l2_auto_rules.*`, `agents/rubric/l2_rules.py`, `agents/loop/{loop,gate,rule_agents}.py`,
+  `agents/llm/split_guard.py`, `scripts/l2_auto/`, `scripts/pipeline/final_eval.py`,
+  `scripts/delivery/deliver_schematic.py`, `tests/test_l2_auto_rules.py`, `tests/conftest.py`.
+
+### 2026-12-08 · Zhaoting Zhou (with Claude Code)
 - L2 baseline for main: the L2 rule work (PRs #6-#10) and the textbook drawing changes (PR #11) become the
   usable baseline. README gains an "L2 baseline" section (rules, data split, commands, delivery defaults)
   and its layout list names the new rule, dataset and result files; the L2 rules summary drops "unmerged".

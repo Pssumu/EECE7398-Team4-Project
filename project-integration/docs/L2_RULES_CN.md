@@ -156,7 +156,7 @@ main 的模型模式重跑目前暂停，还没有这一行。
 
 **为什么不在 `l2_rules.yaml` 里加"基础实现"注释**：这个文件的 sha256 记录在 `datasets/subsets/final_eval_freeze.json`（冻结版本 `final-2026-12-07`）。改动任何内容（包括注释）都会让冻结校验失败，测试集结果也就无法复现。所以标记写在这里，文件本身保持原样。
 
-**自动规则文件**（在另一个对话里做，见 PR #12 `zhaoting/l2-auto-rules`，不在本文档范围）：
+**自动规则文件**（在另一个对话里做，见 PR #12 `zhaoting/l2-auto-rules`，不在本文档范围；现在的做法见 [L2_AUTO_RULES.md](L2_AUTO_RULES.md)）：
 
 - 放在 `agents/rubric/` 下，和 `l2_rules.yaml` 平级。
 - 由 agent 自动更新，基础实现不动。

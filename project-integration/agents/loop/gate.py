@@ -52,10 +52,14 @@ class Decision:
 def gate(verify: VerifyResult, metrics: dict, score: float | None,
          cur_metrics: dict, cur_score: float | None, cfg: GateConfig = GateConfig(),
          faults: dict | None = None, cur_faults: dict | None = None,
-         prefer: Callable[[], bool] | None = None, cur_verify: VerifyResult | None = None) -> Decision:
+         prefer: Callable[[], bool] | None = None, cur_verify: VerifyResult | None = None,
+         soft_ref: dict | None = None) -> Decision:
     """metrics / cur_metrics: Level 1 of the candidate and of the reference (starting) layout.
     faults / cur_faults: violated structural items ({"SYM": k, "GRP": m}) of the candidate and of
-    the current layout. prefer: asks the judge whether it prefers the candidate (None: no judge)."""
+    the current layout. prefer: asks the judge whether it prefers the candidate (None: no judge).
+    soft_ref: the reference for the soft metrics only (default cur_metrics); the loop raises it after
+    accepting a learned-rule edit (docs/L2_AUTO_RULES.md), hard metrics always compare with cur_metrics."""
+    soft_ref = cur_metrics if soft_ref is None else soft_ref
     faults, cur_faults = faults or {}, cur_faults or {}
     if not verify.ok:
         return Decision(False, f"connectivity: {verify.differences[0]}")
@@ -69,7 +73,7 @@ def gate(verify: VerifyResult, metrics: dict, score: float | None,
         if metrics.get(k, 0) > cur_metrics.get(k, 0):
             return Decision(False, f"Level 1: {k} {cur_metrics.get(k, 0):g} -> {metrics[k]:g}")
     for k in SOFT:
-        before, after = cur_metrics.get(k, 0), metrics.get(k, 0)
+        before, after = soft_ref.get(k, 0), metrics.get(k, 0)
         if after > before * (1 + cfg.soft_tolerance) + 1e-9:
             return Decision(False, f"Level 1: {k} {before:g} -> {after:g} (over {cfg.soft_tolerance:.0%})")
     before = sum(cur_faults.get(k, 0) for k in cfg.structural)

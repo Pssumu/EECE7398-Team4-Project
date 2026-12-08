@@ -93,6 +93,8 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
     start_m, start_sc, start_f, start_v = dict(m), sc, dict(f), v
     write({"event": "start", "score": sc, "rules": rules, "faults": f, "metrics": m, "verify": asdict(v)})
     accepted, attempts, stale, stop, rnd = [], 0, 0, f"max rounds ({cfg.max_rounds})", 0
+    from agents.rubric.l2_auto_rules import soft_budget   # learned-rule experiment only (docs/L2_AUTO_RULES.md)
+    budget = soft_budget(cfg.gate, start_m)               # None in the baseline: gate exactly as before
     feedback: dict[tuple, list[dict]] = {}
     cursor = 0
     for rnd in range(1, cfg.max_rounds + 1):
@@ -140,7 +142,8 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
                         judge.last = None                 # so a verdict is logged only for this candidate
                     if judge is not None and not getattr(judge, "exhausted", False):
                         prefer = lambda: judge.prefers(n, s, cand, cur)   # noqa: E731 (called at most once, here)
-                    d = gate(cv, cm, cs, start_m, sc, cfg.gate, cf, f, prefer, cur_verify=start_v)   # shorts: vs the start
+                    gcfg, sref = budget.gate_args(c.rule) if budget else (cfg.gate, None)
+                    d = gate(cv, cm, cs, start_m, sc, gcfg, cf, f, prefer, cur_verify=start_v, soft_ref=sref)   # shorts: vs the start
                     if judge is not None and judge.last is not None:
                         rec["judge"] = judge.last.summary()
                     write({**rec, "score": cs, "faults": cf, "metrics": cm, "decision": d.reason})
@@ -157,6 +160,8 @@ def run(n: Netlist, layout: Layout, s: Structure | None, env: Env, critic: Criti
                     feedback.setdefault(key, []).append({'edits': edits, 'reason': d.reason})
                 if best is not None:
                     _, cur, v, m, sc, rules, f, applied, reason = best
+                    if budget:
+                        budget.accepted(c.rule, m)
                     chosen = [edit_to_dict(e) for e in applied]
                     accepted += chosen
                     write({'event': 'chosen', 'round': rnd, 'critique': asdict(c),

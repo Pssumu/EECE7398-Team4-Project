@@ -62,8 +62,14 @@ def final_eval() -> dict | None:
     freeze = FREEZE_FILE
     records = json.loads(freeze.read_text(encoding="utf-8")) if freeze.exists() else {}
     rec = records.get(name)
+    # the learned-rule experiment (docs/L2_AUTO_RULES.md) keeps its records in its own file; with the
+    # experiment off its records are refused and baseline records are checked exactly as before
+    from agents.rubric.l2_auto_rules import auto_freeze_record, refuse_baseline_record
+    if rec is None and (auto := auto_freeze_record(name)) is not None:
+        return {"name": name, **auto}
     if rec is None:
         raise TestSetLeak(f"TEAM4_FINAL_EVAL={name!r} names no freeze record in {freeze.name}")
+    refuse_baseline_record(name)
     now = file_hashes()
     if now != rec["files"]:
         changed = sorted(f for f in now if now[f] != rec["files"].get(f))

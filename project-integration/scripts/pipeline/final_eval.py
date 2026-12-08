@@ -14,6 +14,8 @@ run     delivers every test circuit with the code in DIR (this project, or a wor
         (model, plus --judge if asked), PYTHONHASHSEED=0. The SPICE files are written from the cached
         AnalogGenie netlists by this project's converter; a netlist it cannot convert is listed as
         not convertible. Results go to OUT/<id>/ and OUT/runs.jsonl.
+        --auto-rules on|FILE runs the learned-rule experiment (TEAM4_L2_AUTO_RULES, docs/L2_AUTO_RULES.md);
+        without it the runs are the L2 baseline.
 score   scores every delivered layout with THIS project's structure analysis and L2 rubric, so the
         two code versions are measured the same way, and writes per-circuit rows and a summary
         (ordinary delivery = delivered without label recovery).
@@ -45,6 +47,9 @@ def test_ids() -> list[str]:
 def freeze(name: str) -> None:
     from agents.llm import split_guard
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=PROJECT, capture_output=True, text=True).stdout.strip()
+    from agents.rubric.l2_auto_rules import auto_rules_enabled, freeze_auto
+    if auto_rules_enabled():      # learned-rule experiment: its own record file (docs/L2_AUTO_RULES.md)
+        return freeze_auto(name, commit)
     dirty = subprocess.run(["git", "status", "--porcelain", "--", *split_guard.FROZEN_FILES], cwd=PROJECT,
                            capture_output=True, text=True).stdout.strip()
     if dirty:
@@ -68,10 +73,32 @@ def spice_for(cid: str) -> str | None:
         return None
 
 
-def run(code: Path, mode: str, judge: bool, out: Path, jobs: int, timeout: int, ids: list[str] | None = None) -> None:
+def run(code: Path, mode: str, judge: bool, out: Path, jobs: int, timeout: int, ids: list[str] | None = None,
+        auto_rules: str | None = None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     flags = ["--optimize"] if mode == "rule" else ["--model", "--model-timeout", "180"] + (["--judge"] if judge else [])
     env = {**os.environ, "PYTHONHASHSEED": "0"}
+    rules_hash = None
+    if auto_rules is not None and auto_rules.strip().lower() in ("on", "1", "auto"):
+        from agents.rubric.l2_auto_rules import AUTO_RULES_FILE
+        auto_rules = str(AUTO_RULES_FILE)
+    if auto_rules is not None and auto_rules.strip().lower() != "off":
+        # learned rules (docs/L2_AUTO_RULES.md): the runs read a copy kept with the results, so the
+        # whole group uses one version even if the file changes meanwhile; its hash is recorded
+        import hashlib
+        import shutil
+        src = Path(auto_rules).resolve()
+        if not src.is_file():
+            raise SystemExit(f"--auto-rules {auto_rules}: no such file")
+        from agents.rubric.l2_auto_rules import load_auto_rules
+        load_auto_rules(src)                 # valid before anything runs
+        copy = out / "auto_rules.yaml"
+        if copy.resolve() != src:
+            shutil.copyfile(src, copy)
+        rules_hash = hashlib.sha256(copy.read_bytes()).hexdigest()
+        auto_rules = str(copy)
+    if auto_rules is not None:
+        env["TEAM4_L2_AUTO_RULES"] = auto_rules
 
     def one(cid: str) -> dict:
         text = spice_for(cid) if not cid.endswith(".sp") else Path(cid).read_text()
@@ -103,11 +130,21 @@ def run(code: Path, mode: str, judge: bool, out: Path, jobs: int, timeout: int, 
             f.write(json.dumps(row, default=str) + "\n")
             f.flush()
             print(row["id"], row["delivered_from"], flush=True)
-    (out / "config.json").write_text(json.dumps({"code": str(code), "mode": mode, "judge": judge,
-                                                 "flags": flags}, indent=2) + "\n", encoding="utf-8")
+    config = {"code": str(code), "mode": mode, "judge": judge, "flags": flags}
+    if rules_hash is not None:            # learned-rule experiment: the pinned rule file
+        config.update(auto_rules=auto_rules, auto_rules_sha256=rules_hash)
+    (out / "config.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 
 
-def score(outs: list[Path], report: Path) -> None:
+def score(outs: list[Path], report: Path, auto_rules: str = "off") -> None:
+    """auto_rules: the learned rules the score uses: "off" (the default: base rules only, comparable
+    with every earlier result) or a learned rule file."""
+    if auto_rules.strip().lower() in ("on", "1", "auto"):
+        from agents.rubric.l2_auto_rules import AUTO_RULES_FILE
+        auto_rules = str(AUTO_RULES_FILE)
+    if auto_rules.strip().lower() != "off" and not Path(auto_rules).is_file():
+        raise SystemExit(f"--auto-rules {auto_rules}: no such file")
+    os.environ["TEAM4_L2_AUTO_RULES"] = auto_rules
     from agents.ir import Layout, load_json
     from agents.rubric.l2_rules import l2_score_all
     from agents.rubric.structural import faults
@@ -140,9 +177,14 @@ def score(outs: list[Path], report: Path) -> None:
             "rubric_mean": mean([r["rubric"] for r in delivered]),
             "SYM": sum(r["faults"]["SYM"] for r in delivered), "GRP": sum(r["faults"]["GRP"] for r in delivered),
             "rows": rows}
+    if auto_rules.strip().lower() != "off":   # learned-rule experiment: say which rules scored
+        from agents.rubric.l2_rules import load_l2_rules
+        result["_scored_with"] = {"auto_rules": auto_rules, "rules": [r["id"] for r in load_l2_rules()]}
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(json.dumps(result, indent=2, default=str) + "\n", encoding="utf-8")
     for k, v in result.items():
+        if k.startswith("_"):
+            continue
         print(k, {x: v[x] for x in ("circuits", "not_convertible", "delivered", "ordinary", "label_recovery",
                                     "l2_rubric_mean", "rubric_mean", "SYM", "GRP")}, "failed:", len(v["failed"]))
 
@@ -160,16 +202,22 @@ def main(argv=None) -> int:
     r.add_argument("--jobs", type=int, default=4)
     r.add_argument("--timeout", type=int, default=3600)
     r.add_argument("--ids", nargs="*", help="SPICE files instead of the test set (a smoke run on development circuits)")
+    r.add_argument("--auto-rules", default=None,
+                   help="learned-rule experiment: 'on' (agents/rubric/l2_auto_rules.yaml) or a learned rule file; "
+                        "default: the L2 baseline")
     s = sub.add_parser("score")
     s.add_argument("outs", type=Path, nargs="+")
     s.add_argument("--report", type=Path, required=True)
+    s.add_argument("--auto-rules", default="off",
+                   help="rules the score uses: off (default, the baseline rules) or on / a learned rule file "
+                        "(baseline + learned rules)")
     a = ap.parse_args(argv)
     if a.cmd == "freeze":
         freeze(a.name)
     elif a.cmd == "run":
-        run(a.code.resolve(), a.mode, a.judge, a.out.resolve(), a.jobs, a.timeout, a.ids)
+        run(a.code.resolve(), a.mode, a.judge, a.out.resolve(), a.jobs, a.timeout, a.ids, a.auto_rules)
     else:
-        score([o.resolve() for o in a.outs], a.report)
+        score([o.resolve() for o in a.outs], a.report, a.auto_rules)
     return 0
 
 

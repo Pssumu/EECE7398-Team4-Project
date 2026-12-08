@@ -34,16 +34,24 @@ class RuleCritic:
         out = []
         for cid, r in structural_checks(n, layout, s).items():   # correctness before style
             out += [Critique(cid, list(t), msg, 2.0 + (1 - (r.score or 0))) for t, msg in r.violations]
+        k = len(out)                                             # structural critiques come first in out
         for cid, r in results.items():
             if r.score is None or r.score >= 1:
                 continue
             sev = self.weights.get(cid, 1.0) * (1 - r.score)
             out += [Critique(cid, list(t), msg, sev) for t, msg in r.violations]
+        from agents.rubric.l2_auto_rules import auto_rules_enabled
+        if auto_rules_enabled():     # learned-rule experiment (docs/L2_AUTO_RULES.md): SYM/GRP always first
+            return sorted(out[:k], key=lambda c: -c.severity) + sorted(out[k:], key=lambda c: -c.severity)
         return sorted(out, key=lambda c: -c.severity)
 
 
 class RuleRefiner:
     def propose(self, c: Critique, n: Netlist, layout: Layout, s: Structure | None) -> list[list[dict]]:
+        from agents.rubric.l2_auto_rules import auto_propose, is_auto_id, load_auto_rules
+        if is_auto_id(c.rule):           # a learned rule (experiment only; baseline ids are never A<n>)
+            rule = next((r for r in load_auto_rules() if r["id"] == c.rule), None)
+            return auto_propose(rule, c, n, layout, s) if rule else []
         fn = getattr(self, f"_{c.rule.lower()}", None)
         return fn(c, n, layout, s) if fn else []
 
