@@ -1,0 +1,8 @@
+{
+  "code": ".",
+  "mode": "rule",
+  "judge": false,
+  "flags": [
+    "--optimize"
+  ]
+}

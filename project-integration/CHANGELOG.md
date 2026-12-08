@@ -25,6 +25,16 @@ Entry template:
 ## Log
 
 ### 2026-12-08 · Zhaoting Zhou (with Claude Code)
+- L2 baseline for main: the L2 rule work (PRs #6-#10) and the textbook drawing changes (PR #11) become the
+  usable baseline. README gains an "L2 baseline" section (rules, data split, commands, delivery defaults)
+  and its layout list names the new rule, dataset and result files; the L2 rules summary drops "unmerged".
+- Results of the baseline kept in `results/runs/l2_baseline_2026-12-07/`: dev 189 rule-mode scores, the
+  random10 Claude run (inputs, cases, logs, scores, run script), Alessio's original code rerun on random10,
+  and the four-group comparison. Local paths removed; pictures with textbook figures stay local.
+- No code change. Tests: 602 passed.
+- Files: `README.md`, `docs/L2_RULES_CN.md`, `docs/L2_RULES_EN.md`, `results/runs/l2_baseline_2026-12-07/`
+
+### 2026-12-08 · Zhaoting Zhou (with Claude Code)
 - L2 rules summary, section 6: the current L2 rules (rubric.yaml, l2_rules.yaml, the R14 check and the
   PR #11 drawing conventions) are marked as the human-made base implementation, with the origin of
   each part; the agent-updated rule file is its peer (PR #12). l2_rules.yaml itself is not edited: its

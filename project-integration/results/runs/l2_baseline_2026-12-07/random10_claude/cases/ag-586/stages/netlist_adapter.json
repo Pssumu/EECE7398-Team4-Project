@@ -1,0 +1,114 @@
+{
+  "schema_version": "0.1",
+  "name": "ag_586",
+  "devices": [
+    {
+      "id": "M1",
+      "type": "nmos",
+      "pins": {
+        "D": "net13",
+        "G": "net8",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M0",
+      "type": "nmos",
+      "pins": {
+        "D": "net13",
+        "G": "net7",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "C2",
+      "type": "capacitor",
+      "pins": {
+        "P": "VIN1",
+        "N": "net7"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "C1",
+      "type": "capacitor",
+      "pins": {
+        "P": "VIN1",
+        "N": "net8"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "C0",
+      "type": "capacitor",
+      "pins": {
+        "P": "net13",
+        "N": "net18"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "pins": {
+        "P": "net7",
+        "N": "VB1"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "P": "net8",
+        "N": "VSS"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "R0",
+      "type": "resistor",
+      "pins": {
+        "P": "net18",
+        "N": "VSS"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "L0",
+      "type": "inductor",
+      "pins": {
+        "P": "VDD",
+        "N": "net13"
+      },
+      "params": {},
+      "model": null
+    }
+  ],
+  "ports": [
+    "VDD",
+    "VSS",
+    "VIN1",
+    "VB1"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "ag-586.sp",
+  "hierarchy": []
+}

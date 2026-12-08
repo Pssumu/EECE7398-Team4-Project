@@ -1,0 +1,520 @@
+{
+  "schema_version": "0.1",
+  "circuit": "i2n-1889",
+  "placements": [
+    {
+      "device": "M8",
+      "x": 9,
+      "y": 12,
+      "rotation": 0,
+      "mirror": "horizontal",
+      "group": null,
+      "show_body": true
+    },
+    {
+      "device": "M2",
+      "x": 9,
+      "y": 18,
+      "rotation": 0,
+      "mirror": "horizontal",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "M7",
+      "x": 3,
+      "y": 6,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": true
+    },
+    {
+      "device": "M9",
+      "x": -1,
+      "y": 12,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": true
+    },
+    {
+      "device": "M3",
+      "x": -1,
+      "y": 18,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "I0",
+      "x": 4,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "M4",
+      "x": 16,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "M1",
+      "x": 16,
+      "y": 18,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "M5",
+      "x": 22,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "M0",
+      "x": 22,
+      "y": 18,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "M6",
+      "x": 28,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "R0",
+      "x": 29,
+      "y": 18,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    }
+  ],
+  "ports": [
+    {
+      "net": "VOUT",
+      "x": 32,
+      "y": 16,
+      "side": "right",
+      "style": "open"
+    }
+  ],
+  "rails": [
+    {
+      "net": "AVDD",
+      "y": -4,
+      "x_min": -4,
+      "x_max": 31
+    },
+    {
+      "net": "AGND",
+      "y": 22,
+      "x_min": -4,
+      "x_max": 31
+    }
+  ],
+  "labels": [
+    {
+      "net": "net2",
+      "x": -3,
+      "y": 18
+    },
+    {
+      "net": "net2",
+      "x": 0,
+      "y": 14
+    },
+    {
+      "net": "net2",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "net": "net2",
+      "x": 20,
+      "y": 18
+    }
+  ],
+  "wires": [
+    {
+      "net": "AGND",
+      "points": [
+        [
+          0,
+          20
+        ],
+        [
+          0,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "AGND",
+      "points": [
+        [
+          8,
+          20
+        ],
+        [
+          8,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "AGND",
+      "points": [
+        [
+          17,
+          20
+        ],
+        [
+          17,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "AGND",
+      "points": [
+        [
+          23,
+          20
+        ],
+        [
+          23,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "AGND",
+      "points": [
+        [
+          29,
+          20
+        ],
+        [
+          29,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "AVDD",
+      "points": [
+        [
+          4,
+          -2
+        ],
+        [
+          4,
+          -4
+        ]
+      ]
+    },
+    {
+      "net": "AVDD",
+      "points": [
+        [
+          17,
+          -2
+        ],
+        [
+          17,
+          -4
+        ]
+      ]
+    },
+    {
+      "net": "AVDD",
+      "points": [
+        [
+          23,
+          -2
+        ],
+        [
+          23,
+          -4
+        ]
+      ]
+    },
+    {
+      "net": "AVDD",
+      "points": [
+        [
+          29,
+          -2
+        ],
+        [
+          29,
+          -4
+        ]
+      ]
+    },
+    {
+      "net": "VOUT",
+      "points": [
+        [
+          29,
+          16
+        ],
+        [
+          32,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "VOUT",
+      "points": [
+        [
+          29,
+          2
+        ],
+        [
+          29,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "net1",
+      "points": [
+        [
+          14,
+          0
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          17,
+          2
+        ]
+      ]
+    },
+    {
+      "net": "net1",
+      "points": [
+        [
+          17,
+          2
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          20,
+          0
+        ]
+      ]
+    },
+    {
+      "net": "net1",
+      "points": [
+        [
+          17,
+          2
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "net3",
+      "points": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "net": "net3",
+      "points": [
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "net": "net4",
+      "points": [
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          12
+        ]
+      ]
+    },
+    {
+      "net": "net4",
+      "points": [
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ]
+      ]
+    },
+    {
+      "net": "net4",
+      "points": [
+        [
+          0,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          8
+        ]
+      ]
+    },
+    {
+      "net": "net4",
+      "points": [
+        [
+          1,
+          12
+        ],
+        [
+          7,
+          12
+        ]
+      ]
+    },
+    {
+      "net": "net5",
+      "points": [
+        [
+          8,
+          14
+        ],
+        [
+          8,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "net5",
+      "points": [
+        [
+          11,
+          18
+        ],
+        [
+          14,
+          18
+        ]
+      ]
+    },
+    {
+      "net": "net5",
+      "points": [
+        [
+          8,
+          16
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          11,
+          18
+        ]
+      ]
+    },
+    {
+      "net": "net6",
+      "points": [
+        [
+          23,
+          2
+        ],
+        [
+          26,
+          2
+        ],
+        [
+          26,
+          0
+        ]
+      ]
+    },
+    {
+      "net": "net6",
+      "points": [
+        [
+          23,
+          2
+        ],
+        [
+          23,
+          16
+        ]
+      ]
+    }
+  ],
+  "grid": 10,
+  "produced_by": "baseline_placement"
+}

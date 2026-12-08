@@ -57,7 +57,7 @@ All of R1–R15 have weight 1.0. "Scored" means there is a code check.
 
 **The environment variable `TEAM4_L2_RULES`** points L2 at another rule file, for comparison runs.
 
-## 3. Rule-level changes (L2 v1, PRs #6–#10, all unmerged)
+## 3. Rule-level changes (L2 v1, PRs #6–#10)
 
 In order:
 
@@ -139,7 +139,7 @@ Current Claude mode delivered all 10 as ordinary deliveries, using 98 model call
 3. Finding the cause of the extra Claude-mode crossings needs a `--no-compact` rerun of the three circuits, about 45 model calls.
 4. Should we run Claude mode on all of proto20 (about 200–300 model calls)?
 5. The model-mode rerun of main is paused, so the test table lacks that row.
-6. PRs #6–#11 are all unmerged and need team review.
+6. The content of PRs #6–#11 is merged into main as the L2 baseline (branch `zhaoting/l2-baseline`).
 
 ## 6. Base implementation (human made)
 
