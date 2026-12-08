@@ -24,6 +24,23 @@ Entry template:
 
 ## Log
 
+### 2026-12-08 · Zhaoting Zhou (with Claude Code)
+- Learned L2 rules: a second L2 rule file (`agents/rubric/l2_auto_rules.yaml`), peer of the hand-made
+  rules, which stay unchanged as the base implementation. 14 check primitives with edit proposals
+  (`agents/rubric/l2_auto_rules.py`); learned rules enter `load_l2_rules`/`l2_checks` and `RuleRefiner`;
+  their edits get a 25 % soft-metric budget over the L2 start. `TEAM4_L2_AUTO_RULES=off` = base only.
+- Learning loop `scripts/l2_auto/learn_rules.py`: 50 unused rule-pool circuits (ledger
+  `datasets/rule_pool/auto_rules_ledger.json`), up to 3 iterations each of draw (L1 baseline, then
+  L1+L2) -> vision Claude comparison with the textbook figure -> rule edits. 30 rules learned.
+- `deliver_schematic.py --no-l2`; `final_eval.py run --auto-rules` (pinned copy + hash), `score` uses
+  the base rules by default; freeze `auto-2026-12-08` covers the learned rule file.
+- Test set (rule mode): similarity 2.88 with learned rules vs 2.91 base only (21/56 drawings
+  differ); details in `results/runs/l2-auto-rules/test-auto-2026-12-08/README.md`.
+- Codex review (12 findings) fixed before the final learning run. Docs: `docs/L2_AUTO_RULES.md`.
+- Files: `agents/rubric/l2_auto_rules.*`, `agents/rubric/l2_rules.py`, `agents/loop/{loop,gate,rule_agents}.py`,
+  `agents/llm/split_guard.py`, `scripts/l2_auto/`, `scripts/pipeline/final_eval.py`,
+  `scripts/delivery/deliver_schematic.py`, `tests/test_l2_auto_rules.py`, `tests/conftest.py`.
+
 ### 2026-12-07 · Zhaoting Zhou (with Claude Code)
 - Team summary of the L2 rules and what changed, in Chinese and English: how L2 uses the rules,
   the current rule table with the R6/R13/R14 overrides, the rule-level changes of L2 v1 (PRs #6-#10)
