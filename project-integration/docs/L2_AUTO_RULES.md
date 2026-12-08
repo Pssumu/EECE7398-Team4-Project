@@ -9,7 +9,7 @@ hand-made L2 rules (the base implementation) and does not replace or override th
 | `agents/rubric/l2_auto_rules.yaml` | The learned rules A1, A2, ... Written by the learning loop. |
 | `agents/rubric/l2_auto_rules.py` | Check primitives used by the learned rules: a code check plus edit proposals for each. Also loading, validation and writing. |
 | `scripts/l2_auto/learn_rules.py` | The learning loop: `select`, `run`, `status`. |
-| `datasets/rule_pool/auto_rules_ledger.json` | Which rule-pool circuits the loop has used. A circuit listed here is never selected again. |
+| `datasets/rule_pool/auto_rules_ledger.json` | Which rule-pool circuits the loop has used (batch-1, batch-2). A circuit listed here is never selected again. |
 | `results/runs/l2-auto-rules/<batch>/log.jsonl`, `rules/` | One log line per iteration, and a snapshot of the rule file after each one. Drawings are kept locally in `work/` and are not committed. |
 
 ## How the learned rules enter L2

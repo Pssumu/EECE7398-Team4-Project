@@ -41,7 +41,7 @@ ENV = "TEAM4_L2_AUTO_RULES"
 OFF = ("off", "none", "0")
 ID = re.compile(r"^A\d+$")
 CORE_KEYS = ("id", "name", "definition", "weight", "check", "support", "learned_from", "updated_by")
-MAX_RULES = 30
+MAX_RULES = 50                  # raised from 30 for batch-2 (batch-1 hit 30 at its 15th circuit)
 AUTO_SOFT_TOLERANCE = 0.25      # soft Level 1 growth allowed for a learned rule's edit (agents/loop/loop.py)
 
 
