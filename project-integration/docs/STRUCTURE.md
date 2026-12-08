@@ -1,6 +1,6 @@
 # Project map: where code, workflow, results and reports are
 
-Updated 2026-12-08 (main `a4f097f`). Written for team members and their coding agents: read this
+Updated 2026-12-08. Chinese version: [STRUCTURE_CN.md](STRUCTURE_CN.md) (same content). Written for team members and their coding agents: read this
 first to find a file, a result or a document. Paths are relative to `project-integration/` unless they
 start with the repository root (`Final Project/`).
 
@@ -116,7 +116,7 @@ the baseline rules; SYM / GRP = symmetry / grouping faults (fewer is better).
 
 | File | What |
 |---|---|
-| `STRUCTURE.md` | This map |
+| `STRUCTURE.md` / `STRUCTURE_CN.md` | This map (English / Chinese) |
 | `L2_RULES_EN.md` / `L2_RULES_CN.md` | L2 rules, how L2 uses them, every change and result (team summary) |
 | `L2_AUTO_RULES.md` | Learned-rule experiment: design, how to run and compare, hooks, data, results |
 | `L2_RULES_DISCUSSION_CN.md` | Full L2 discussion record |

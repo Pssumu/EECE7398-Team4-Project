@@ -25,6 +25,11 @@ Entry template:
 ## Log
 
 ### 2026-12-08 · Zhaoting Zhou (with Claude Code)
+- Chinese version of the project map, `docs/STRUCTURE_CN.md` (same content as `docs/STRUCTURE.md`);
+  both link each other and README links both. Documentation only.
+- Files: `docs/STRUCTURE_CN.md`, `docs/STRUCTURE.md`, `README.md`
+
+### 2026-12-08 · Zhaoting Zhou (with Claude Code)
 - Project map for team members and their agents: `docs/STRUCTURE.md` lists the workflow and the code of each
   step, the two L2 experiments, data, every results folder with what it holds and its headline number,
   the documents, what is kept outside the repository (textbook figures, reports and pages that show them,
