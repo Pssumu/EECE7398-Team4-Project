@@ -222,3 +222,18 @@ def test_l2_weight_adjustments(tmp_path, monkeypatch):
     many = [{"id": f"WR{i}", "weight": 0.75} for i in (1, 2, 3, 4, 5)]
     _, applied, refused = learn.apply_edits(many, [{**e, "id": "R6"}], "ag-2", set(), set())
     assert not applied and "already 5" in refused[0]
+
+
+def test_structural_faults_come_before_heavy_learned_rules(monkeypatch):
+    """A learned rule of weight 3 must not outrank a symmetry fault (ag-1010, batch-2 test)."""
+    from types import SimpleNamespace
+
+    from agents.loop import rule_agents
+    critic = rule_agents.RuleCritic.__new__(rule_agents.RuleCritic)
+    critic.rules, critic.weights = [], {"A9": 3.0}
+    monkeypatch.setattr(rule_agents, "structural_checks",
+                        lambda n, l, s: {"SYM": SimpleNamespace(score=0.9, violations=[(("M1", "M2"), "mirror")])})
+    monkeypatch.setattr(rule_agents, "l2_score_all",
+                        lambda n, l, s, r: ({"A9": SimpleNamespace(score=0.0, violations=[(("M3",), "far")])}, None))
+    out = critic.critique(None, None, None)
+    assert [c.rule for c in out] == ["SYM", "A9"] and out[1].severity > out[0].severity

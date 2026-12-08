@@ -34,12 +34,16 @@ class RuleCritic:
         out = []
         for cid, r in structural_checks(n, layout, s).items():   # correctness before style
             out += [Critique(cid, list(t), msg, 2.0 + (1 - (r.score or 0))) for t, msg in r.violations]
+        n_structural = len(out)
         for cid, r in results.items():
             if r.score is None or r.score >= 1:
                 continue
             sev = self.weights.get(cid, 1.0) * (1 - r.score)
             out += [Critique(cid, list(t), msg, sev) for t, msg in r.violations]
-        return sorted(out, key=lambda c: -c.severity)
+        # symmetry / grouping faults always come first: a heavy learned rule (weight up to 3) must not
+        # outrank them and use up the rounds (ag-1010, batch-2 test). Base weights (<= 1.5) never did.
+        return (sorted(out[:n_structural], key=lambda c: -c.severity)
+                + sorted(out[n_structural:], key=lambda c: -c.severity))
 
 
 class RuleRefiner:

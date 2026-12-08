@@ -98,6 +98,9 @@ text-only rule.
    - Every edit that changes the drawing is checked by drawing the circuit again: by the next
      iteration, or by an extra delivery after the last one. If the circuit can no longer be
      delivered, the edit is reverted.
+   - Harm check (from batch-3): when the vision call rates a drawing lower than the previous one,
+     the rule edits that drawing used are undone. The next prompt says so. In batch-2, all 12
+     drops and all 4 gains were one step, and drops outnumbered gains, so a drop counts as harm.
    - Robustness: the loop pins one rule file for reading, scoring, drawing and writing. It refuses
      to run when `TEAM4_FINAL_EVAL` is set, and checks again that every circuit is in the rule
      pool and not in the test set. It holds a lock, so only one run of a batch goes at a time. The
@@ -105,6 +108,15 @@ text-only rule.
      to `rules/start_<id>.yaml`, so an interrupted circuit restarts from the rules it began with.
 3. Every circuit uses the rules as they stand at that moment, so later circuits refine what
    earlier ones taught.
+4. `prune --since batch-N --apply` (from batch-3) removes the learned rules that were already
+   there when batch N started and still have support 1 after it: a whole batch of figures never
+   confirmed them. Weight entries are kept. This keeps the file small and frees room under the
+   50-rule cap.
+
+In L2, critiques for symmetry and grouping faults always come before rule critiques. A learned
+rule can weigh up to 3, so its critiques could outrank a symmetry fault and use up the rounds
+(ag-1010 in the batch-2 test). Base rules weigh at most 1.5, below every structural critique, so
+the base-only behaviour does not change.
 
 The split guard refuses test-set ids in every prompt. The loop only reads rule-pool figures.
 

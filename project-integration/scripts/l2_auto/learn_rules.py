@@ -258,7 +258,7 @@ def build_prompt(cid_book: str, facts: str, scores: dict, history: list[dict], i
     base, learned = rules_block(scores["rules"], outcomes)
     hist = "\n".join(
         f"  iteration {h['iteration']}: similarity {h['similarity']}/10; edits applied: "
-        f"{', '.join(h['applied']) or 'none'}" for h in history) or "  (this is the first look at this circuit)"
+        f"{', '.join(h['applied']) or 'none'}{h.get('note', '')}" for h in history) or "  (this is the first look at this circuit)"
     what = ("the program's Level 1 output (layout clean-up only, no style rules applied yet)" if iteration == 1
             else "the program's output with the current rules (base + learned) applied")
     return f"""picture1.png: a figure from {cid_book}.
@@ -507,7 +507,7 @@ def learn_one(cid: str, batch: str, llm, log) -> dict:
                 status = "skipped: no drawing"
             pending = None
             break
-        pending = None             # this drawing used the edits: they are checked
+        drawn_with, pending = pending, None     # this drawing used the edits: they are checked
         png = work / f"iter{it}.png"
         to_png(out / rep["drawing"], png)
         facts, scores = circuit_facts(sp, out / "layout.json")
@@ -522,6 +522,15 @@ def learn_one(cid: str, batch: str, llm, log) -> dict:
             status = f"error: {str(exc)[:200]}"
             break
         o = r.output
+        harm = None
+        if drawn_with and history and o["similarity"] < history[-1]["similarity"]:
+            # the edits of the previous iteration made the drawing less like the figure: undo them
+            # (batch-2 lost similarity on 11 circuits and gained on 3; every change was one step)
+            dump_auto_rules(drawn_with[0], note=f"reverted after {cid}: iteration {drawn_with[1]} edits "
+                                                f"lowered the similarity")
+            harm = {"reverted_iteration": drawn_with[1], "similarity": [history[-1]["similarity"], o["similarity"]]}
+            log.write(json.dumps({"id": cid, "iteration": it, "event": "harm_reverted", **harm}) + "\n")
+            history[-1]["note"] = " (these edits lowered the similarity and were undone)"
         rules = load_auto_rules()
         new, applied, refused = apply_edits(rules, o["edits"], cid, supported, opposed)
         changed = [a for a in applied if not a.startswith("confirm")]
@@ -534,7 +543,7 @@ def learn_one(cid: str, batch: str, llm, log) -> dict:
         rec = {"id": cid, "iteration": it, "baseline": "L1" if it == 1 else "L1+L2",
                "delivered_from": rep.get("delivered_from"), "similarity": o["similarity"],
                "converged": o["converged"], "differences": o["differences"], "edits": o["edits"],
-               "applied": applied, "refused": refused, "l2_score": scores["total"], "l2_outcomes": outcomes,
+               "applied": applied, "refused": refused, "harm_reverted": harm, "l2_score": scores["total"], "l2_outcomes": outcomes,
                "rules_after": sum(1 for x in new if x["id"].startswith("A")),
                "reweights": {x["id"][1:]: x["weight"] for x in new if x["id"].startswith("W")}, "cached": r.cached,
                "meta": {k: r.meta.get(k) for k in ("wall_s", "cost_estimate_usd")}}
@@ -555,6 +564,27 @@ def learn_one(cid: str, batch: str, llm, log) -> dict:
                                similarity=[h["similarity"] for h in history])
     save_ledger(led)
     return led["samples"][cid]
+
+
+def prune(since: str, apply: bool) -> list[str]:
+    """Drop learned rules that a whole batch never confirmed: present when batch `since` started and
+    still at support 1 after it. Keeps the file to fewer, better-supported rules and frees room under
+    MAX_RULES. Weight entries (W...) are not touched."""
+    from agents.rubric.l2_auto_rules import dump_auto_rules, load_auto_rules
+    led = load_ledger()
+    first = led["batches"][since]["selected"][0]
+    snap = RUNS / since / "rules" / f"start_{first}.yaml"
+    if not snap.exists():
+        raise SystemExit(f"{snap} missing: batch {since} has not started")
+    old = {r["id"] for r in load_auto_rules(snap)}
+    rules = load_auto_rules()
+    drop = [r["id"] for r in rules
+            if r["id"].startswith("A") and r["id"] in old and int(r.get("support", 1)) <= 1]
+    print(("pruning" if apply else "would prune"), drop)
+    if apply and drop:
+        dump_auto_rules([r for r in rules if r["id"] not in drop],
+                        note=f"pruned after {since}: {', '.join(drop)} (support 1 for a whole batch)")
+    return drop
 
 
 def check_sample(cid: str) -> None:
@@ -618,11 +648,16 @@ def main(argv=None) -> int:
     r.add_argument("--batch", required=True)
     r.add_argument("--limit", type=int, default=None, help="process at most this many circuits")
     sub.add_parser("status")
+    pr = sub.add_parser("prune", help="drop rules a whole batch never confirmed")
+    pr.add_argument("--since", required=True, help="the finished batch the rules had to be confirmed in")
+    pr.add_argument("--apply", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "select":
         select(a.n, a.seed, a.batch)
     elif a.cmd == "run":
         run(a.batch, a.limit)
+    elif a.cmd == "prune":
+        prune(a.since, a.apply)
     else:
         status()
     return 0
