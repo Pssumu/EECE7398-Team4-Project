@@ -59,6 +59,8 @@ through symbols and names in the way are left for the L1 agent (agents/l1/).
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
+
 from collections import deque
 from dataclasses import dataclass, field
 
@@ -70,7 +72,25 @@ from agents.rubric.structure_lite import CHANNEL, CONTROL, MOS, body_shown, chan
 PITCH_Y = 6          # row spacing: a MOS is 4 tall, so 2 units of wire between stacked devices
 COLUMN_GAP = 4       # between the symbols of neighbouring columns (room for a gate lead and a name)
 GROUP_GAP = 4        # extra space between groups (bias, stage 1, stage 2, ...)
+ROW_AWARE = False    # columns need the gap only where their parts share a row (_column_xs)
+COMPACT = dict(COLUMN_GAP=2, GROUP_GAP=2, ROW_AWARE=True)   # tried first by delivery (deliver_schematic --compact)
+
+
+@contextmanager
+def spacing(**values):
+    """Place with other gaps for a while (names as the module constants above), e.g.
+    `with spacing(**COMPACT): place(n, s)`. Delivery tries COMPACT first and keeps it when the
+    drawing passes ordinary delivery (2026-12-07: proto20 median area -14% where it does)."""
+    g = globals()
+    old = {k: g[k] for k in values}
+    g.update(values)
+    try:
+        yield
+    finally:
+        g.update(old)
 PORT_OUT = 3         # a port sits this far outward from its pin
+GATE_PORT_OUT = 1    # ... from an upright transistor's gate (base): its symbol already draws ~2.3 units
+                     # of lead, so the lead looks as long as another port's (2026-12-07; was PORT_OUT)
 PORT_ROOM = 2        # extra space where a port sits between two columns (the port and its name)
 PORT_ROLES = (NetRole.INPUT, NetRole.OUTPUT, NetRole.BIAS, NetRole.CLOCK)
 FROM_PORT = (NetRole.INPUT, NetRole.BIAS, NetRole.CLOCK)     # gate lines that come from a port
@@ -102,6 +122,7 @@ class Plan:
     align: dict[str, str] = field(default_factory=dict)          # lying switch -> net whose pins set its height
     half: dict[str, int] = field(default_factory=dict)           # mirrored blocks: -1 left, 0 axis, +1 right
     room: dict[int, int] = field(default_factory=dict)           # extra space before column k (a port in the gap)
+    one_port: dict[str, tuple[str, str]] = field(default_factory=dict)  # bias line -> pair drawn with one port
     ports: list[Port] = field(default_factory=list)
 
 
@@ -282,6 +303,21 @@ def _axis_columns(ids: list[str], lvl: dict, ends: dict, rail_nets: set[str]) ->
     return _columns(ids, lvl, ends, rail_nets)
 
 
+def _one_port_gate(n: Netlist, a, b, roles: dict) -> str | None:
+    """The bias line of a mirrored pair drawn as in the textbook: one port at the left gate and a line
+    across to the right gate, which faces the same way (Razavi's V_b1 of ag-92's cascodes), instead of
+    a port at each outward gate. Only a bias (not input, not clock) line from a port that reaches
+    these two gates and nothing else (2026-12-07)."""
+    if a.type not in CONTROL or b.type not in CONTROL:
+        return None
+    g = a.pins.get(CONTROL[a.type])
+    if g != b.pins.get(CONTROL[b.type]) or roles.get(g) is not NetRole.BIAS:
+        return None
+    if any(m == g for d in n.devices for pin, m in d.pins.items() if d.id not in (a.id, b.id)):
+        return None
+    return g
+
+
 def _faces_inward(a, b, roles: dict, internal: set | None = None) -> bool:
     """Gates face each other when the pair drives its own gates: a cross-coupled pair, or a shared
     gate line that does not come from a port (a mirror, an internal bias line), or two gates on nodes
@@ -370,6 +406,10 @@ def plan(n: Netlist, s: Structure | None = None) -> Plan:
             for a, b in pairs:
                 if a in lying:
                     continue
+                g = _one_port_gate(n, dev[a], dev[b], roles)
+                if g is not None:          # both gates left: one port at a, a line across to b
+                    p.one_port[g] = (a, b)
+                    continue
                 p.gate_right.add(a if _faces_inward(dev[a], dev[b], roles, nodes) else b)
             blocks.append({"left": [a for a, _ in pairs], "partner": dict(pairs), "axis": axis,
                            "first": pairs[0][0], "side": paired})
@@ -434,6 +474,14 @@ def plan(n: Netlist, s: Structure | None = None) -> Plan:
             for i in c:
                 p.group[i] = stage_id.get(i, gid)
     _bridge_columns(p, dev, rail_nets)
+    # one port only when nothing stands between the pair on its row (else the line would run across
+    # the drawing: ag-926); otherwise both gates face out to a port each, as before
+    col_of = {i: k for k, c in enumerate(p.columns) for i in c}
+    for g, (a, b) in list(p.one_port.items()):
+        lo, hi = sorted((col_of[a], col_of[b]))
+        if any(abs(p.row[i] - p.row[a]) < 1 for c in p.columns[lo + 1:hi] for i in c):
+            del p.one_port[g]
+            p.gate_right.add(b if col_of[b] > col_of[a] else a)
     p.ports = _plan_ports(n, s, p, dev, rail_nets, roles)
     # a port at a gate that faces a neighbouring column needs room in that gap (Razavi's ag-364 V_b3)
     # (in a mirrored block the gap is widened on both sides, so the block stays symmetric; never at the axis)
@@ -540,15 +588,62 @@ def _width(t: DeviceType) -> int:
     return spec.height if t is DeviceType.DIODE else spec.width      # a diode is turned upright
 
 
+def _column_xs(p: Plan, dev: dict) -> list[int]:
+    """x of each column. Neighbouring columns keep COLUMN_GAP between their symbols (plus group gap
+    and port room). With ROW_AWARE (the compact try), that holds between the real boxes of parts
+    that share a row, in any two columns; columns sharing no row just keep their order, and a
+    column sharing no row with any other (a tail source under a pair, ag-120) is centred between
+    its neighbours (2026-12-07)."""
+    halves = [max(_width(dev[i].type) for i in c) / 2 for c in p.columns]
+    extra = [(GROUP_GAP if p.gap_before[k] else 0) + p.room.get(k, 0) for k in range(len(p.columns))]
+
+    def need(j, k):
+        return round(halves[j] + COLUMN_GAP + halves[k]) + sum(extra[j + 1:k + 1])
+
+    xs: list[int] = []
+    if not ROW_AWARE:
+        for k in range(len(p.columns)):
+            xs.append(xs[-1] + need(k - 1, k) if k else 0)
+        return xs
+    boxes = []                                          # each part's box, column at x = 0
+    for c in p.columns:
+        col = []
+        for i in c:
+            q = _symbol(dev[i], 0, round(p.row[i] * PITCH_Y), p, (set(), set()))
+            x0, y0, x1, y1 = bbox(q, dev[i].type)
+            if i in p.flat or i in p.align:             # moved later: shares every row
+                y0, y1 = -FAR, FAR
+            col.append((x0, y0 - 1, x1, y1 + 1))
+        boxes.append(col)
+
+    def share(j, k):
+        return any(a[1] < b[3] and b[1] < a[3] for a in boxes[j] for b in boxes[k])
+
+    def need_boxes(j, k):                               # real boxes: a MOS sits 1 off its column
+        return max(a[2] - b[0] for a in boxes[j] for b in boxes[k] if a[1] < b[3] and b[1] < a[3]) \
+            + COLUMN_GAP + sum(extra[j + 1:k + 1])
+
+    for k in range(len(p.columns)):
+        if not k:
+            xs.append(0)
+            continue
+        x = xs[-1] + 2
+        for j in range(k):
+            if share(j, k):
+                x = max(x, xs[j] + need_boxes(j, k))
+        xs.append(x)
+    for k in range(1, len(p.columns) - 1):
+        if not any(share(j, k) for j in range(len(p.columns)) if j != k):
+            mid = round((xs[k - 1] + xs[k + 1]) / 2)
+            if xs[k - 1] < mid < xs[k + 1]:
+                xs[k] = mid
+    return xs
+
+
 def _placements(n: Netlist, p: Plan, dev: dict) -> list[Placement]:
     supply, ground = rails(n)
     xs: dict[str, int] = {}
-    x, prev_half = 0, 0.0
-    for k, c in enumerate(p.columns):
-        half = max(_width(dev[i].type) for i in c) / 2
-        if k:
-            x += round(prev_half + COLUMN_GAP + half) + (GROUP_GAP if p.gap_before[k] else 0) + p.room.get(k, 0)
-        prev_half = half
+    for c, x in zip(p.columns, _column_xs(p, dev)):
         for i in c:
             xs[i] = x
     out: dict[str, Placement] = {}
@@ -570,6 +665,8 @@ def _placements(n: Netlist, p: Plan, dev: dict) -> list[Placement]:
     _shunts_on_line(n, p, dev, out, supply, ground)
     _parallel_ends(dev, out, supply, ground)
     _bridges(dev, out, supply, ground, p)
+    _lying_bridges(dev, out, supply, ground, p)
+    _centre_on_bars(dev, out, supply, ground, p)
     return [out[i] for c in p.columns for i in c]
 
 
@@ -667,6 +764,112 @@ def _bridges(dev: dict, out: dict[str, Placement], supply: set, ground: set, p: 
                     best, best_cost = cand, c
         if best is not None:
             q.x, q.y, q.rotation = best.x, best.y, best.rotation
+
+
+def _centre_on_bars(dev: dict, out: dict[str, Placement], supply: set, ground: set, p: Plan) -> None:
+    """A transistor alone in its column whose drain (source) net is otherwise a bar of pins at one
+    height moves under (over) the middle of that bar: a tail source meets the pair's source line in
+    its middle (Razavi's M7 in ag-92). Only into free space (2026-12-07)."""
+    pins_of: dict[str, list[tuple[str, tuple[int, int]]]] = {}
+    for j, o in out.items():
+        for pn, m in dev[j].pins.items():
+            if pn in SYMBOLS[dev[j].type].pins and not (dev[j].type in MOS and pn == "B"):
+                pins_of.setdefault(m, []).append((j, pin_position(o, dev[j].type, pn)))
+    for c in p.columns:
+        if len(c) != 1:
+            continue
+        i = c[0]
+        d, q = dev[i], out[i]
+        if d.type not in CHANNEL or i in p.flat or q.rotation % 180:
+            continue
+        for pn in CHANNEL[d.type]:
+            m = d.pins.get(pn)
+            if m is None or m in supply | ground:
+                continue
+            px, py = pin_position(q, d.type, pn)
+            bar = [pos for j, pos in pins_of.get(m, []) if j != i]
+            if len(bar) < 2 or len({y for _, y in bar}) != 1:
+                continue
+            xl, xr = min(x for x, _ in bar), max(x for x, _ in bar)
+            if (xl + xr) % 2 or not xl < px < xr:
+                continue
+            dx = (xl + xr) // 2 - px
+            if not dx:
+                break
+            cand = Placement(i, q.x + dx, q.y, q.rotation, q.mirror)
+            if _free(bbox(cand, d.type), out, dev, i, margin=1):
+                q.x += dx
+            break
+
+
+LIE_TYPES = (DeviceType.RESISTOR, DeviceType.CAPACITOR, DeviceType.INDUCTOR)
+
+
+def _lying_bridges(dev: dict, out: dict[str, Placement], supply: set, ground: set, p: Plan) -> None:
+    """A resistor, capacitor or inductor between two signal nets lies down between two pins of its
+    nets at one height, so each side is one straight wire (Razavi's resistor between the cascode
+    sources, fig. ag-92; upright it needed two bends). Not on a port's net; only into free space,
+    clear of port leads, with no pin of another net on the line, and only when the wiring gets no
+    longer (2026-12-07)."""
+    pins_of: dict[str, list[tuple[str, tuple[int, int]]]] = {}
+    for j, o in out.items():
+        for pn, m in dev[j].pins.items():
+            if pn in SYMBOLS[dev[j].type].pins and not (dev[j].type in MOS and pn == "B"):
+                pins_of.setdefault(m, []).append((j, pin_position(o, dev[j].type, pn)))
+    step = {Side.LEFT: (-1, 0), Side.RIGHT: (1, 0), Side.TOP: (0, -1), Side.BOTTOM: (0, 1)}
+    leads = set()                                       # where ground() will put the ports' wire in
+    for spec in p.ports:
+        if spec.device in out:
+            (px, py), (dx, dy) = pin_position(out[spec.device], dev[spec.device].type, spec.pin), step[spec.side]
+            leads |= {(px + dx * k, py + dy * k) for k in range(1, spec.out + 1)}
+    port_nets = {spec.net for spec in p.ports}
+    for i, q in out.items():
+        d = dev[i]
+        if d.type not in LIE_TYPES or q.rotation % 180 or i in p.flat:
+            continue
+        pins = list(SYMBOLS[d.type].pins)
+        nets = [d.pins.get(pn) for pn in pins]
+        if len(set(nets)) != 2 or any(m in supply | ground or m in port_nets for m in nets):
+            continue
+        others = [[pos for j, pos in pins_of.get(m, []) if j != i] for m in nets]
+        if not all(others):
+            continue
+        here = [pin_position(q, d.type, pn) for pn in pins]
+        best_cost = sum(min(abs(a[0] - b[0]) + abs(a[1] - b[1]) for b in o) for a, o in zip(here, others))
+        best = None
+        half = SYMBOLS[d.type].height // 2
+        for k in (0, 1):                                # the net on the left
+            for lx, y in others[k]:
+                for rx, ry in others[1 - k]:
+                    if ry != y or rx - lx < 2 * half + 2:
+                        continue
+                    cx = (lx + rx) // 2
+                    for rot in (90, 270):
+                        cand = Placement(i, cx, y, rot, Mirror.NONE)
+                        ends = [pin_position(cand, d.type, pn) for pn in pins]
+                        if ends[k][0] > ends[1 - k][0]:
+                            continue
+                        c = (ends[k][0] - lx) + (rx - ends[1 - k][0])
+                        if c > best_cost or (best is not None and c == best_cost
+                                             and abs(y - q.y) >= abs(best.y - q.y)):
+                            continue
+                        box = bbox(cand, d.type)
+                        if not _free(box, out, dev, i, margin=1):
+                            continue
+                        if any(box[0] - 2 <= px <= box[2] + 2 and box[1] - 2 <= py <= box[3] + 2
+                               for px, py in leads):
+                            continue
+                        if any(b[1] < y < b[3] and b[0] < rx and lx < b[2]
+                               for j, o in out.items() if j != i for b in [bbox(o, dev[j].type)]):
+                            continue
+                        if any(py == y and lx <= px <= rx for m, ps in pins_of.items() if m not in nets
+                               for _, (px, py) in ps):
+                            continue
+                        if any(py == y and lx <= px <= rx for px, py in leads):
+                            continue
+                        best, best_cost = cand, c
+        if best is not None:
+            q.x, q.y, q.rotation, q.mirror = best.x, best.y, best.rotation, best.mirror
 
 
 def _shunts_on_line(n: Netlist, p: Plan, dev: dict, out: dict[str, Placement], supply: set, ground: set) -> None:
@@ -785,15 +988,19 @@ def _plan_ports(n: Netlist, s: Structure | None, p: Plan, dev: dict, rail_nets: 
             if not upright:
                 continue
             halves = {p.half.get(d.id) for d, _ in upright}
+            if net in p.one_port and len(upright) == 2 and halves == {-1, 1}:
+                d, pin = min(upright, key=lambda dp: (at[(dp[0].id, dp[1])][0], dp[0].id))
+                out.append(Port(net, d.id, pin, gate_side(d, pin), GATE_PORT_OUT, style=style))
+                continue
             if role is not NetRole.INPUT and -1 in halves and 1 in halves:
                 # feeds both halves of a mirrored block: a port on each side and at each axis device
                 for h, pick in ((-1, min), (1, max)):
                     d, pin = pick((dp for dp in upright if p.half.get(dp[0].id) == h),
                                   key=lambda dp: (at[(dp[0].id, dp[1])][0], dp[0].id))
-                    out.append(Port(net, d.id, pin, gate_side(d, pin), style=style))
+                    out.append(Port(net, d.id, pin, gate_side(d, pin), GATE_PORT_OUT, style=style))
                 for d, pin in upright:
                     if p.half.get(d.id) == 0:
-                        out.append(Port(net, d.id, pin, gate_side(d, pin), style=style))
+                        out.append(Port(net, d.id, pin, gate_side(d, pin), GATE_PORT_OUT, style=style))
                 continue
             pins = upright
         elif role is NetRole.OUTPUT:
@@ -845,5 +1052,6 @@ def _plan_ports(n: Netlist, s: Structure | None, p: Plan, dev: dict, rail_nets: 
             port_side = side
         else:
             port_side = Side.LEFT if px < mid else Side.RIGHT
-        out.append(Port(net, d.id, pin, port_side, style=style))
+        lead = GATE_PORT_OUT if CONTROL.get(d.type) == pin and d.id not in p.flat else PORT_OUT
+        out.append(Port(net, d.id, pin, port_side, lead, style=style))
     return out

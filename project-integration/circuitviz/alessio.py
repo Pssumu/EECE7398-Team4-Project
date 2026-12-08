@@ -15,6 +15,7 @@ import warnings
 
 import schemdraw
 import schemdraw.elements as elm
+from schemdraw.segments import Segment
 
 from agents.ir import DeviceType, PortStyle, pin_position
 from agents.loop.mocks import MockEnv, visible_pins, _on
@@ -84,6 +85,10 @@ def _orientation(actual, templates, ident):
     raise ValueError(f'{ident}: placement does not match Schemdraw terminal geometry')
 
 
+MOS_SCALE = 2.0     # Schemdraw AnalogNFet/PFet: 3.33 grid tall between pins 4 grid apart
+BJT_SCALE = 2.0     # Schemdraw BjtNpn/Pnp: 2.79 grid tall between pins 4 grid apart, base 1.5 of 3
+
+
 def _symbol(drawing, device, placement):
     kind = device.type
     def pos(pin):
@@ -110,7 +115,9 @@ def _symbol(drawing, device, placement):
     if mos:
         first, second, side = 'D', 'S', 'G'
         anchor_names = {'D':'drain', 'S':'source', 'G':'gate'}
-        cls = elm.NFet if kind == DeviceType.NMOS else elm.PFet
+        # Analog (textbook) style: an arrow on the source, or on the body when the body is drawn.
+        # The plain NFet/PFet draw an arrow only on a drawn body, so 3-terminal MOS had none.
+        cls = elm.AnalogNFet if kind == DeviceType.NMOS else elm.AnalogPFet
         draw_body = bool(placement.show_body)
         if draw_body and 'B' not in device.pins:
             raise ValueError(f'{device.id}: body requested but B is absent from netlist')
@@ -138,7 +145,17 @@ def _symbol(drawing, device, placement):
         template = {'C': (0, 1 if kind == DeviceType.NPN else -1),
                     'E': (0, -1 if kind == DeviceType.NPN else 1), 'B': (-1, 0)}
     reversed_, angle = _orientation(terminal_dirs, template, device.id)
-    symbol = cls(bulk=draw_body) if mos else cls()
+    # Scaled to fill the 4-grid pin span (MOS 1.67, BJT 1.39 grid tall unscaled), so the arrow is visible.
+    k = MOS_SCALE if mos else BJT_SCALE
+    symbol = (cls(bulk=draw_body, offset_gate=False) if mos else cls()).scale(k)
+    for seg in list(symbol.segments):       # Schemdraw's scale() leaves arrowheads at their unscaled size
+        if getattr(seg, 'arrow', None):
+            seg.arrowwidth *= k
+            seg.arrowlength *= k
+            if draw_body:
+                # The PMOS body arrow points at the bulk anchor and Schemdraw shortens the line
+                # under its head, so the body lead would touch only the tip (pin_detached).
+                symbol.segments.append(Segment(list(seg.path)))
     symbol = symbol.anchor('center').at(centre).theta(angle)
     if reversed_:
         symbol = symbol.reverse()
@@ -267,6 +284,8 @@ class SchemdrawEnv:
     def route(self, n, layout):
         report = {}
         result = route_best(n, layout, self.backend, report)
+        from agents.loop.wire_tidy import tidy
+        result = tidy(n, result)            # open loops a net's own wires make (ag-86, 2026-12-07)
         self.last_route_report = report
         return result
 

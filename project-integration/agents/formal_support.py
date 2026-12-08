@@ -33,13 +33,15 @@ class RetryingModel:
         raise ModelUnavailable(f'model failed after {self.attempts} attempts: {self.failures[-1]}')
 
 
-def model_image(env, n, layout, directory):
-    """Rasterize the same exported SVG geometry used in final acceptance."""
+def model_image(env, n, layout, directory, name='current'):
+    """Rasterize the same exported SVG geometry used in final acceptance, as <name>.svg / <name>.png
+    in `directory` (the judge draws its two pictures under different names, so one does not
+    overwrite the other)."""
     try:
         import resvg_py
         exported, _ = merge_overlaps(layout)
-        svg = Path(directory) / 'current.svg'
-        png = Path(directory) / 'current.png'
+        svg = Path(directory) / f'{name}.svg'
+        png = Path(directory) / f'{name}.png'
         env.render(n, exported, str(svg))
         view = ET.parse(svg).getroot().get('viewBox', '').split()
         if len(view) != 4 or float(view[2]) <= 0 or float(view[3]) <= 0:
@@ -49,6 +51,48 @@ def model_image(env, n, layout, directory):
         return str(png)
     except (ImportError, OSError, RuntimeError, ValueError, ET.ParseError) as exc:
         raise ModelUnavailable(f'cannot render model image from formal SVG: {exc}') from exc
+
+
+class DeliveryJudge:
+    """The pairwise judge as the formal delivery uses it (docs/L2_RULES_DISCUSSION_CN.md 10.9):
+    it only breaks ties in the gate (step 6: no rubric gain, nothing lost), at most `max_comparisons`
+    comparisons per circuit (two model requests each: the delivery gives the judge a client without
+    retries, so the requests stay within 2 * max_comparisons); once they are spent, the loop stops
+    asking (`exhausted`) and such candidates are rejected as without a judge. A comparison whose
+    model request, picture or picture folder fails counts as no preference, so a judge failure never
+    drops the L1 or L2 result."""
+    def __init__(self, judge, max_comparisons=10):
+        if max_comparisons < 1:
+            raise ValueError('max_comparisons must be positive')
+        self.judge, self.max_comparisons = judge, max_comparisons
+        self.comparisons = self.preferred = 0
+        self.failures = []
+        self.verdicts = []                   # one per comparison: votes and reasons, or the failure
+        self.last = None
+
+    @property
+    def exhausted(self):
+        return self.comparisons >= self.max_comparisons
+
+    def prefers(self, n, s, candidate, current):
+        self.last = None
+        if self.exhausted:
+            return False
+        self.comparisons += 1
+        try:
+            ok = self.judge.prefers(n, s, candidate, current)
+        except (ModelUnavailable, OSError) as exc:
+            self.failures.append(f'{type(exc).__name__}: {exc}')
+            self.verdicts.append({'comparison': self.comparisons, 'failure': self.failures[-1]})
+            return False
+        self.last = self.judge.last
+        self.verdicts.append({'comparison': self.comparisons, **self.last.summary()})
+        self.preferred += bool(ok)
+        return ok
+
+    def stats(self):
+        return {'comparisons': self.comparisons, 'max_comparisons': self.max_comparisons,
+                'preferred': self.preferred, 'failures': len(self.failures)}
 
 
 class StrictFormalEnv:

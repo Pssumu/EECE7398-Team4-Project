@@ -17,18 +17,20 @@ from agents.dsl import EditError, apply_one
 from agents.dsl.geometry import channel_x
 from agents.ir import BlockKind, DeviceType, Layout, NetRole, Netlist, Structure, bbox, pin_position
 from agents.loop.interfaces import Critique
-from agents.rubric.checks import _Geo, load_rubric, port_roles, score_all
+from agents.rubric.checks import _Geo, port_roles
+from agents.rubric.l2_rules import L2_PORT_STYLE, l2_score_all, load_l2_rules
 from agents.rubric.structural import check_all as structural_checks
 from agents.rubric.structural import stage_regions
-from agents.rubric.structure_lite import MOS, rails
+from agents.rubric.structure_lite import MOS, body_shown, rails
 
 
 class RuleCritic:
     def __init__(self) -> None:
-        self.weights = {r["id"]: float(r.get("weight", 1.0)) for r in load_rubric()}
+        self.rules = load_l2_rules()           # L2 rules: rubric.yaml + agents/rubric/l2_rules.yaml
+        self.weights = {r["id"]: float(r.get("weight", 1.0)) for r in self.rules}
 
     def critique(self, n: Netlist, layout: Layout, s: Structure | None) -> list[Critique]:
-        results, _ = score_all(n, layout, s)
+        results, _ = l2_score_all(n, layout, s, self.rules)
         out = []
         for cid, r in structural_checks(n, layout, s).items():   # correctness before style
             out += [Critique(cid, list(t), msg, 2.0 + (1 - (r.score or 0))) for t, msg in r.violations]
@@ -196,14 +198,17 @@ class RuleRefiner:
                 [{"op": "ALIGN", "devices": [i, *others], "axis": "row", "ref": i}]]
 
     def _r14(self, c, n, layout, s):
+        """The L2 target style of the port's role (L2_PORT_STYLE: the Razavi house style, clocks
+        filled), the same map the L2 R14 check scores; no proposal for a role it does not list."""
         net = c.targets[0]
-        role = port_roles(n, s).get(net)
-        return [[{"op": "SET_PORT_STYLE", "net": net, "style": "filled" if role is NetRole.BIAS else "open"}]]
+        want = L2_PORT_STYLE.get(port_roles(n, s).get(net))
+        return [[{"op": "SET_PORT_STYLE", "net": net, "style": want.value}]] if want else []
 
     def _r15(self, c, n, layout, s):
         d = n.device(c.targets[0])
         if d.type not in MOS or "B" not in d.pins:
             return []
         supply, ground = rails(n)
-        on_rail = d.pins["B"] in (ground if d.type is DeviceType.NMOS else supply)
-        return [[{"op": "SHOW_BODY", "device": d.id, "show": not on_rail}]]
+        # rule B + M1, the same rule as the R15 check and acceptance (2026-12-06: the old test only
+        # asked "on a rail?" and hid bodies the check wants drawn when there are several ground nets)
+        return [[{"op": "SHOW_BODY", "device": d.id, "show": body_shown(d, supply, ground)}]]

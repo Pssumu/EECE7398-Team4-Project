@@ -35,6 +35,7 @@ from agents.loop.evaluate import heuristics  # noqa: E402
 from agents.loop.mocks import MockEnv  # noqa: E402
 from agents.place import place  # noqa: E402
 from agents.rubric.checks import score_all  # noqa: E402
+from agents.rubric.l2_rules import l2_score_all  # noqa: E402
 from agents.rubric.structural import faults  # noqa: E402
 from agents.rubric.structure_lite import analyze  # noqa: E402
 from agents.spice import read_spice  # noqa: E402
@@ -47,6 +48,7 @@ CODE_ONLY = ROOT / "results" / "l1_check_proto20.json"
 def measure(env, n, layout, s) -> dict:
     m = env.metrics(n, layout)
     return {"metrics": m, "problems": problems(m), "rubric": score_all(n, layout, s)[1],
+            "l2_rubric": l2_score_all(n, layout, s)[1],
             "faults": faults(n, layout, s), "verify": (v := env.verify(n, layout)).ok,
             "shorts": v.shorts, "netlist_matches": not v.mismatches,
             "mismatches": [x.text() for x in v.mismatches],

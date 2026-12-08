@@ -24,11 +24,12 @@ from agents.ir import Layout, Netlist, Structure
 from agents.llm.claude_cli import ClaudeCLI, LLMResult
 from agents.loop.interfaces import Critique
 from agents.loop.rule_agents import RuleCritic
-from agents.rubric.checks import load_rubric, port_roles
+from agents.rubric.checks import port_roles
+from agents.rubric.l2_rules import load_l2_rules
 from agents.rubric.structural import DEFINITIONS, KIND
 
 SYSTEM = (Path(__file__).with_name("prompts") / "critic_system.md").read_text(encoding="utf-8")
-RULE_IDS = ["SYM", "GRP"] + [f"R{i}" for i in range(1, 16)]
+RULE_IDS = ["SYM", "GRP"] + [r["id"] for r in load_l2_rules()]   # R1-R15 and any new L2 rule (read at import)
 SEVERITY = {"high": 1.0, "medium": 0.6, "low": 0.3}
 MAX_CRITIQUES = 15
 
@@ -84,9 +85,10 @@ def circuit_text(n: Netlist, s: Structure | None) -> str:
 
 
 def rules_text() -> str:
-    """SYM, GRP and R1-R15 with their full definitions (rubric.yaml), textbook exceptions included."""
+    """SYM, GRP and the L2 rules with their full definitions (rubric.yaml with agents/rubric/l2_rules.yaml
+    on top), textbook exceptions included. Used by the critic, refiner and judge prompts."""
     lines = [f"  {k} ({KIND[k]}): {v}" for k, v in DEFINITIONS.items()]
-    lines += [f"  {r['id']}: {r.get('definition') or r['name']}" for r in load_rubric()]
+    lines += [f"  {r['id']}: {r.get('definition') or r['name']}" for r in load_l2_rules()]
     return "\n".join(lines)
 
 

@@ -1,0 +1,8 @@
+{
+  "code": "<scratch>/final_new/project-integration",
+  "mode": "rule",
+  "judge": false,
+  "flags": [
+    "--optimize"
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "known_answer": {
+    "pairs": 20,
+    "original": 19,
+    "original_both_orders": 19,
+    "broken": 0,
+    "tie": 1,
+    "order_consistent": 19,
+    "names_the_broken_rule": 20
+  },
+  "per_rule": {
+    "R1": {
+      "pairs": 2,
+      "original": 2,
+      "original_both_orders": 2,
+      "broken": 0,
+      "tie": 0,
+      "order_consistent": 2,
+      "names_the_broken_rule": 2
+    },
+    "R2": {
+      "pairs": 2,
+      "original": 2,
+      "original_both_orders": 2,
+      "broken": 0,
+      "tie": 0,
+      "order_consistent": 2,
+      "names_the_broken_rule": 2
+    },
+    "R3": {
+      "pairs": 2,
+      "original": 2,
+      "original_both_orders": 2,
+      "broken": 0,
+      "tie": 0,
+      "order_consistent": 2,
+      "names_the_broken_rule": 2
+    },
+    "R4": {
+      "pairs": 2,
+      "original": 2,
+      "original_both_orders": 2,
+      "broken": 0,
+      "tie": 0,
+      "order_consistent": 2,
+      "names_the_broken_rule": 2
+    },
+    "R6": {
+      "pairs": 2,
+      "original": 2,
+      "original_both_orders": 2,
+      "broken": 0,
+      "tie": 0,
+      "order_consistent": 2,
+      "names_the_broken_rule": 2
+    },
+    "R9": {
+      "pairs": 2,
+      "original": 1,
+      "original_both_orders": 1,
+      "broken": 0,
+      "tie": 1,
+      "order_consistent": 1,
+      "names_the_broken_rule": 2
+    },
+    "R11": {
+      "pairs": 2,
+      "original": 2,
+      "original_both_orders": 2,
+      "broken": 0,
+      "tie": 0,
+      "order_consistent": 2,
+      "names_the_broken_rule": 2
+    },
+    "R14": {
+      "pairs": 2,
+      "original": 2,
+      "original_both_orders": 2,
+      "broken": 0,
+      "tie": 0,
+      "order_consistent": 2,
+      "names_the_broken_rule": 2
+    },
+    "R15": {
+      "pairs": 2,
+      "original": 2,
+      "original_both_orders": 2,
+      "broken": 0,
+      "tie": 0,
+      "order_consistent": 2,
+      "names_the_broken_rule": 2
+    },
+    "SYM": {
+      "pairs": 1,
+      "original": 1,
+      "original_both_orders": 1,
+      "broken": 0,
+      "tie": 0,
+      "order_consistent": 1,
+      "names_the_broken_rule": 1
+    },
+    "GRP": {
+      "pairs": 1,
+      "original": 1,
+      "original_both_orders": 1,
+      "broken": 0,
+      "tie": 0,
+      "order_consistent": 1,
+      "names_the_broken_rule": 1
+    }
+  },
+  "position": {
+    "answers": 40,
+    "picture1": 21,
+    "picture2": 19,
+    "no_difference": 0,
+    "picture1_share_of_sided": 0.525
+  },
+  "controls": {
+    "pairs": 4,
+    "no_difference_both_orders": 4
+  },
+  "errors": 0,
+  "scored": "20 of 21 pairs",
+  "unrenderable": [
+    "ag-740 SYM"
+  ],
+  "subset": "proto20",
+  "per_rule_requested": 2,
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R9",
+    "R11",
+    "R13",
+    "R14",
+    "R15",
+    "SYM",
+    "GRP"
+  ],
+  "calls": {
+    "live": 0,
+    "cached": 48
+  },
+  "passes": true
+}

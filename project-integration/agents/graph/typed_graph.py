@@ -13,6 +13,8 @@ a bulk is tied says nothing about what the device is for.
 """
 from __future__ import annotations
 
+import re
+
 import networkx as nx
 
 from agents.ir import DeviceType, Netlist
@@ -20,6 +22,12 @@ from agents.rubric.structure_lite import net_role, rails, switches
 
 ROLE_OF_PIN = {"D": "D", "G": "G", "S": "S", "C": "D", "B": "G", "E": "S"}
 THREE_PIN = (DeviceType.NMOS, DeviceType.PMOS, DeviceType.NPN, DeviceType.PNP)
+
+
+def is_current_port(m: str) -> bool:
+    """A port that stands for an ideal current source: the AnalogGenie netlists have no current
+    source device and write each one as a port, IB1, IB2, ... or IBIAS ("Source as port")."""
+    return re.fullmatch(r"ib(ias|\d+)", re.sub(r"[_\s]", "", m.lower())) is not None
 
 
 def dev(i: str) -> tuple[str, str]:
@@ -36,9 +44,14 @@ def typed_graph(n: Netlist, roles: dict | None = None) -> nx.Graph:
     sw = switches(n, roles)
     G = nx.Graph()
     ports = set(n.ports)
+    # the graph leaves MOS bodies out, so a body on a port would escape the "exact" node test: a
+    # current port carrying another device's body is not a bare tail node (a body tied to the
+    # device's own source on that node is fine: a PMOS pair with bulks on the tail, ag-596)
+    bodies = {d.pins.get("B") for d in n.devices
+              if d.type in (DeviceType.NMOS, DeviceType.PMOS) and d.pins.get("B") != d.pins.get("S")}
     for m in n.nets():
         G.add_node(net(m), kind="net", rail="supply" if m in supply else "ground" if m in ground else None,
-                   port=m in ports, role=roles.get(m))
+                   port=m in ports, role=roles.get(m), current_port=m in ports and m not in bodies and is_current_port(m))
     for d in n.devices:
         G.add_node(dev(d.id), kind="dev", type=d.type, switch=d.id in sw)
         pins: dict[str, set[str]] = {}

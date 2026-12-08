@@ -1,0 +1,150 @@
+{
+  "schema_version": "0.1",
+  "circuit": "ag_734",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "current_mirror",
+      "devices": [
+        "M8",
+        "M9"
+      ],
+      "roles": {
+        "M9": "reference",
+        "M8": "output"
+      }
+    },
+    {
+      "id": "B2",
+      "kind": "current_mirror",
+      "devices": [
+        "M0",
+        "M1"
+      ],
+      "roles": {
+        "M1": "output",
+        "M0": "reference"
+      }
+    },
+    {
+      "id": "B3",
+      "kind": "bias",
+      "devices": [
+        "C0",
+        "C1",
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "M0",
+        "M1",
+        "M10",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "R0",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "roles": {
+        "C0": "bias",
+        "C1": "bias",
+        "D0": "bias",
+        "D1": "bias",
+        "D2": "bias",
+        "D3": "bias",
+        "M0": "bias",
+        "M1": "bias",
+        "M10": "bias",
+        "M2": "bias",
+        "M3": "bias",
+        "M4": "bias",
+        "M5": "bias",
+        "M6": "bias",
+        "M7": "bias",
+        "M8": "bias",
+        "M9": "bias",
+        "R0": "bias",
+        "R1": "bias",
+        "R2": "bias",
+        "R3": "bias"
+      }
+    }
+  ],
+  "stages": [],
+  "symmetry": [],
+  "cascode_chains": [],
+  "bias_devices": [
+    "C0",
+    "C1",
+    "D0",
+    "D1",
+    "D2",
+    "D3",
+    "M0",
+    "M1",
+    "M10",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "R0",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "net_roles": {
+    "VDD": "supply",
+    "VREF1": "output",
+    "VCONT1": "bias",
+    "VSS": "ground"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "M7",
+      "M6",
+      "M1",
+      "M0",
+      "M10",
+      "M8"
+    ],
+    [
+      "M5",
+      "R3"
+    ],
+    [
+      "M4",
+      "R2",
+      "R1",
+      "D3",
+      "D2",
+      "D1"
+    ],
+    [
+      "M3",
+      "R0",
+      "D0"
+    ],
+    [
+      "M2",
+      "M9"
+    ],
+    [
+      "C1"
+    ],
+    [
+      "C0"
+    ]
+  ]
+}

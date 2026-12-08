@@ -1,0 +1,178 @@
+{
+  "schema_version": "0.1",
+  "circuit": "i2n-1889",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "diff_pair",
+      "devices": [
+        "M8",
+        "M9"
+      ],
+      "roles": {
+        "M8": "input",
+        "M9": "input"
+      }
+    },
+    {
+      "id": "B2",
+      "kind": "tail_source",
+      "devices": [
+        "M7"
+      ],
+      "roles": {
+        "M7": "tail"
+      }
+    },
+    {
+      "id": "B3",
+      "kind": "current_mirror",
+      "devices": [
+        "M0",
+        "M3"
+      ],
+      "roles": {
+        "M0": "output",
+        "M3": "reference"
+      }
+    },
+    {
+      "id": "B4",
+      "kind": "current_mirror",
+      "devices": [
+        "M1",
+        "M2"
+      ],
+      "roles": {
+        "M1": "output",
+        "M2": "reference"
+      }
+    },
+    {
+      "id": "B5",
+      "kind": "current_mirror",
+      "devices": [
+        "M4",
+        "M5"
+      ],
+      "roles": {
+        "M4": "reference",
+        "M5": "output"
+      }
+    },
+    {
+      "id": "B6",
+      "kind": "active_load",
+      "devices": [
+        "M2"
+      ],
+      "roles": {
+        "M2": "diode load"
+      }
+    },
+    {
+      "id": "B7",
+      "kind": "active_load",
+      "devices": [
+        "M3"
+      ],
+      "roles": {
+        "M3": "diode load"
+      }
+    },
+    {
+      "id": "B8",
+      "kind": "bias",
+      "devices": [
+        "I0",
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "R0"
+      ],
+      "roles": {
+        "I0": "bias",
+        "M0": "bias",
+        "M1": "bias",
+        "M2": "bias",
+        "M3": "bias",
+        "M4": "bias",
+        "M5": "bias",
+        "M6": "bias",
+        "M7": "bias",
+        "M8": "bias",
+        "M9": "bias",
+        "R0": "bias"
+      }
+    }
+  ],
+  "stages": [],
+  "symmetry": [
+    {
+      "id": "AX1",
+      "pairs": [
+        [
+          "M8",
+          "M9"
+        ],
+        [
+          "M2",
+          "M3"
+        ]
+      ],
+      "on_axis": [
+        "M7"
+      ]
+    }
+  ],
+  "cascode_chains": [],
+  "bias_devices": [
+    "I0",
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "R0"
+  ],
+  "net_roles": {
+    "AGND": "ground",
+    "AVDD": "supply",
+    "VOUT": "output"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "M0",
+      "M5"
+    ],
+    [
+      "M1",
+      "M4"
+    ],
+    [
+      "M2",
+      "M3",
+      "I0",
+      "M7",
+      "M8",
+      "M9"
+    ],
+    [
+      "R0",
+      "M6"
+    ]
+  ]
+}

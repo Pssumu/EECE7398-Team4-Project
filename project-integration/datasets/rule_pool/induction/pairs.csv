@@ -1,0 +1,15 @@
+id,book,comparable,delivered_from,l2_rubric,n1,n2,main_difference,gap
+ag-1023,Allen-Holberg,yes,label_recovery,0.937,na,na,"ours one wide row (aspect 6.5): Q0 and the M0/M1 mirror side by side, IOUT on top; original stacks Q3 over the mirror with the sources above",R13 spread; ordinary delivery failed (wire overlaps)
+ag-690,Johns-Martin,yes,final,0.990,na,comply,"close: cascode column M5 over M0, CL right of the output column; input resistor R2 drawn as a loop to the left",-
+ag-790,Johns-Martin,no,label_recovery,0.867,na,na,"netlist expands the op-amp to 16 devices; the figure draws an op-amp symbol: not comparable (verdict none hides a block expansion)",label recovery kept the pre-L2 layout: clocks drawn open
+ag-910,Gray-Meyer,yes,final,0.863,violate,na,"input pair M0/M1 split over two rows (top and bottom); the figure draws the three stages left to right on one row; many crossings",pair split not seen by SYM (sources written as ports); R6 0.0
+ag-161,Razavi CMOS,yes,final,1.000,na,comply,"close: M0 over M1 and R1, CL right of the output; input resistor drawn as a loop",-
+ag-421,Razavi CMOS,yes,final,0.964,na,na,"close: M1 over M0 in one column; ideal sources written as ports IB1/IB2 (filled dots)",-
+ag-320,Razavi CMOS,yes,final,0.940,na,na,"the figure mirrors the NMOS and PMOS input pairs and stacks the folded cascode in two columns; ours scatters the pairs (VIN2 bottom right), many crossings",symmetry and crossings barely lower the score (0.94)
+ag-1029,Allen-Holberg,yes,final,0.997,na,na,"close: four PMOS on one row, M5/M4 mirror below; output ports sit between devices",-
+ag-947,Allen-Holberg,yes,final,0.889,na,na,"close: three columns of cascoded PMOS over resistors and diodes, as in the figure; VREF port inside the left column",R3 flags VREF on the left
+ag-924,Gray-Meyer,no,final,0.920,na,na,"netlist has 10 devices (bias network included); the figure draws 5: not comparable",-
+ag-444,Razavi RF,yes,final,0.975,na,na,"input pair and loads close to the figure; the tail mirror M0/M1 and LA sit far below with long detours",tail mirror placement; crossings
+ag-189,Razavi CMOS,yes,label_recovery,0.812,na,na,"mirror M1/M0 side by side as in the figure; the output current (IB1) is drawn as a filled bias dot, the figure draws an output arrow",IB-named current output read as a bias port; R6 0.0
+ag-470,Razavi RF,yes,final,0.991,na,na,"close: L0 over M2 over R1, mirror M0 beside; input chain R0-C0 on the left",-
+ag-569,Razavi RF,yes,final,0.988,comply,na,"stage input devices M0, M3, M5 on one row (N1 holds) but in reverse order: D enters in the middle, Q leaves on the far left",ports LOGICD1/LOGICQ1 get no role: R3 not applicable

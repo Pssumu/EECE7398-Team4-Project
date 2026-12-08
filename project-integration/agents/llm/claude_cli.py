@@ -34,6 +34,8 @@ from pathlib import Path
 
 import jsonschema
 
+from agents.llm import split_guard
+
 ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = ROOT / "results" / "runs" / "llm_cache"
 USAGE_LOG = ROOT / "results" / "runs" / "llm_usage.jsonl"
@@ -111,6 +113,7 @@ class ClaudeCLI:
         """`images` are copied into the call's folder as picture1.png, picture2.png, ...; the prompt
         should refer to them by those names."""
         images = [Path(p) for p in images]
+        split_guard.check(prompt, system, images)   # held-out test circuits never reach a prompt
         k = self.key(prompt, schema, system, images)
         hit = self.cache_dir / f"{k}.json"
         if hit.exists():

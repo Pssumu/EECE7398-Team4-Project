@@ -1,0 +1,505 @@
+id,rule,applies_to,status,evidence
+ag-1023,R1,circuit,comply,VDD rail across the top; one ground symbol under a ground bus at the bottom
+ag-1023,R2,"M1,M2",comply,"both NMOS upright, source (arrow) down"
+ag-1023,R3,circuit,comply,"input current source on the left, output current lead on the right"
+ag-1023,R4,M1/M2 mirror,comply,"mirror pair on one row, gates facing each other (mirror-load habit)"
+ag-1023,R5,,na,
+ag-1023,R6,branches,comply,"i_in over M1, IBIAS over Q3, iout lead over M2: one column each"
+ag-1023,R7,,na,
+ag-1023,R8,,na,
+ag-1023,R9,,na,
+ag-1023,R9G,rails,comply,"VDD rail named, ground symbol"
+ag-1023,R11,"M1,M2",comply,"same gate/source net, same row"
+ag-1023,R12,circuit,comply,"dots on every T-join, no four-way join"
+ag-1023,R13,circuit,comply,"compact, near square"
+ag-1023,R14,,na,"current output, no voltage ports"
+ag-1023,R14L2,,na,
+ag-1023,R15,"M1,M2",comply,"three-terminal symbols, single ground net"
+ag-1023,N1,,na,no transistor stage driving another transistor stage's gate
+ag-1023,N2,,na,
+ag-1023,N3,M1,comply,diode connection drawn as a short drain-gate jumper beside M1
+ag-1023,N4,grounds,violate,one shared ground bus with a single symbol
+ag-1023,N5,,na,
+ag-994,R1,circuit,comply,"VDD rail on top, VSS rail at the bottom; local grounds for RL and the bias source"
+ag-994,R2,M1-M7,comply,"PMOS source up, NMOS source down, M6 above M5"
+ag-994,R3,circuit,comply,"input stage on the left, vout open circle on the right"
+ag-994,R4,,na,input pair hidden in the op-amp symbol
+ag-994,R5,3 stages,comply,"input, crossover, output stages left to right, boxed and named; C1/C2 between devices"
+ag-994,R6,branches,comply,"M3/M1, M4/M2, M6/M5 each one column"
+ag-994,R7,M7 + 100uA,comply,bias branch at the left edge of the crossover stage
+ag-994,R8,"C1,C2",comply,"Miller capacitors drawn above the forward wire, bridging gate and drain"
+ag-994,R9,nodes,violate,"vin' named, but the crossover-to-output nodes are not"
+ag-994,R9G,rails,comply,VDD/VSS rails named
+ag-994,R11,"M7,M3,M4 / M1,M2",comply,gate-sharing devices on one row each
+ag-994,R12,circuit,comply,"crossing drawn as a hop (bridge), joins dotted"
+ag-994,R13,circuit,comply,compact
+ag-994,R14,ports,comply,vin and vout open circles
+ag-994,R14L2,ports,comply,signal ports open
+ag-994,R15,all MOS,comply,arrows sit on the source leads; no separate body terminal drawn
+ag-994,N1,"M1,M2 -> M5",comply,crossover NMOS and output NMOS (all to VSS) on one row
+ag-994,N2,RL,comply,"load resistor right of the output node, to its own ground"
+ag-994,N3,M7,comply,diode connection as a short drain-gate jumper
+ag-994,N4,grounds,comply,local ground symbols under RL and the current source
+ag-994,N5,,na,
+ag-690,R1,circuit,comply,"supply arrow at the top, ground symbols at the bottom"
+ag-690,R2,"Q1,Q2",comply,"NMOS upright, source down"
+ag-690,R3,circuit,comply,"Vin left, Vout right"
+ag-690,R4,,na,
+ag-690,R5,,na,single stage
+ag-690,R6,Ibias/Q2/Q1,comply,one vertical column
+ag-690,R7,,na,
+ag-690,R8,,na,
+ag-690,R9,,na,single stage
+ag-690,R9G,"supply,bias",comply,supply arrow; Vbias as a named port
+ag-690,R11,,na,
+ag-690,R12,circuit,comply,dots on joins
+ag-690,R13,circuit,comply,compact
+ag-690,R14,Vbias,violate,"bias input drawn as an open circle, same as signal ports"
+ag-690,R14L2,Vbias,violate,bias open circle
+ag-690,R15,"Q1,Q2",comply,no bodies
+ag-690,N1,,na,no transistor stage driving another transistor stage's gate
+ag-690,N2,CL,comply,"load capacitor right of the output column, to its own ground"
+ag-690,N3,,na,
+ag-690,N4,grounds,comply,separate ground symbol under Q1 and under CL
+ag-690,N5,,na,
+ag-790,R1,circuit,comply,all grounds at the bottom; no supply drawn
+ag-790,R2,switches,comply,series switches horizontal (clocked pass switch exception); shunt switches upright
+ag-790,R3,circuit,comply,"vci left, vco right"
+ag-790,R4,,na,
+ag-790,R5,circuit,comply,"input switches, C1, switches, integrator left to right"
+ag-790,R6,,na,no DC branches
+ag-790,R7,,na,
+ag-790,R8,C2,comply,"feedback capacitor bridged above the op-amp, outside the forward path"
+ag-790,R9,nodes,violate,switch-to-integrator nodes not named
+ag-790,R9G,clocks,comply,phases written on the gates
+ag-790,R11,,na,
+ag-790,R12,circuit,comply,"dots on joins, no crossings"
+ag-790,R13,circuit,comply,wide (about 3:1) but the circuit is a chain
+ag-790,R14,ports,comply,vci and vco open circles; clocks as gate labels
+ag-790,R14L2,ports,comply,signal ports open; clocks as gate labels
+ag-790,R15,switches,comply,no bodies
+ag-790,N1,,na,no transistor stage driving another transistor stage's gate
+ag-790,N2,,na,
+ag-790,N3,,na,
+ag-790,N4,grounds,comply,one ground symbol under each shunt switch and at the op-amp + input
+ag-790,N5,,na,
+ag-782,R1,circuit,comply,"VDD arrow at the top, one ground on the source bus at the bottom"
+ag-782,R2,"Q1-Q4,Q7,Q8",comply,NMOS upright source down; reset switches Q7/Q8 horizontal
+ag-782,R3,inputs,violate,"all four inputs enter from below the pairs (ports under each gate), not from the left"
+ag-782,R4,Q1-Q4,violate,"positions mirrored about the axis, but every gate faces left instead of outward"
+ag-782,R5,circuit,comply,"input/cascode stage left, integrator right"
+ag-782,R6,"IB/Q5/Q1, IB/Q6/Q2",comply,one column each
+ag-782,R7,,na,
+ag-782,R8,CI x2,comply,"feedback capacitors above and below the op-amp, symmetric, outside the forward path"
+ag-782,R9,nodes,violate,input-stage outputs into the integrator not named
+ag-782,R9G,"supply,bias",comply,"VDD arrow; VB, VN named ports"
+ag-782,R11,,na,pairs have separate gates; Q5/Q6 share a base but not an emitter
+ag-782,R12,circuit,comply,"crossings without dots, joins dotted"
+ag-782,R13,circuit,comply,compact
+ag-782,R14,"VB,VN",violate,bias inputs drawn as open circles
+ag-782,R14L2,"VB,VN",violate,bias open circles
+ag-782,R15,MOS,comply,no bodies
+ag-782,N1,,na,no transistor stage driving another transistor stage's gate
+ag-782,N2,,na,
+ag-782,N3,,na,
+ag-782,N4,grounds,violate,one ground symbol on a shared bus
+ag-782,N5,,na,
+ag-910,R1,circuit,comply,supply rail across the top; grounds as short bars at the bottom
+ag-910,R2,MOS,comply,NMOS upright source down
+ag-910,R3,circuit,comply,"Vin +/- on the left, Vo on the right"
+ag-910,R4,input pair,comply,"gates outward, tail source 2I1 centred below the pair"
+ag-910,R5,3 stages,comply,left to right; Miller capacitors above
+ag-910,R6,branches,comply,I1/I2/I3 sources over their devices
+ag-910,R7,,na,
+ag-910,R8,"Cm1,Cm2",comply,"nested Miller capacitors drawn as return paths ABOVE the forward path, the outer one higher"
+ag-910,R9,nodes,violate,no node names
+ag-910,R9G,"supply,bias",comply,supply/ground bars; VBB labelled bar
+ag-910,R11,,na,"I1-I3 are ideal sources, no MOS group"
+ag-910,R12,circuit,comply,"crossing drawn as a hop, joins dotted"
+ag-910,R13,circuit,comply,compact
+ag-910,R14,ports,violate,"Vin+/- and Vo without open circles (VBB is a labelled bar, not a port)"
+ag-910,R14L2,ports,violate,signal ports without circles
+ag-910,R15,MOS,comply,no bodies
+ag-910,N1,3 stages,comply,"input pair, second pair and output device (tails to ground) on one row"
+ag-910,N2,,na,
+ag-910,N3,,na,
+ag-910,N4,grounds,comply,separate ground bar under each branch
+ag-910,N5,,na,
+ag-861,R1,,na,no supply or ground symbol (op-amp output is the top rail)
+ag-861,R2,"Q1,Q2",comply,BJT emitter down
+ag-861,R3,circuit,comply,"core left, op-amp and output on the right"
+ag-861,R4,,na,
+ag-861,R5,circuit,comply,"core then op-amp, left to right"
+ag-861,R6,"R2/R3/Q2, R1/Q1",comply,one column each
+ag-861,R7,,na,
+ag-861,R8,feedback,comply,op-amp output returned over the top as the top rail
+ag-861,R9,,na,
+ag-861,R9G,,na,no supply or bias net
+ag-861,R11,,na,"Q1, Q2 each diode-connected, separate bases"
+ag-861,R12,circuit,comply,crossing drawn as a hop
+ag-861,R13,circuit,comply,compact
+ag-861,R14,ports,comply,output terminals open circles
+ag-861,R14L2,ports,comply,output terminals open
+ag-861,R15,,na,no MOS
+ag-861,N1,,na,no transistor stage driving another transistor stage's gate
+ag-861,N2,,na,
+ag-861,N3,"Q1,Q2",comply,diode connections as a loop on the left of each BJT
+ag-861,N4,,na,no ground
+ag-861,N5,,na,
+ag-161,R1,circuit,comply,"VDD T-bar on top, grounds at the bottom"
+ag-161,R2,"M1,M2",comply,NMOS source down
+ag-161,R3,circuit,comply,"source Vin left, Vout right"
+ag-161,R4,,na,
+ag-161,R5,,na,
+ag-161,R6,M1/current source,comply,one column
+ag-161,R7,,na,
+ag-161,R8,,na,
+ag-161,R9,"X,Y",comply,nodes named
+ag-161,R9G,rails,comply,"VDD symbol, grounds"
+ag-161,R11,,na,
+ag-161,R12,circuit,comply,dots on joins
+ag-161,R13,circuit,comply,compact
+ag-161,R14,Vout,comply,open circle
+ag-161,R14L2,Vout,comply,open
+ag-161,R15,MOS,comply,no bodies
+ag-161,N1,,na,no transistor stage driving another transistor stage's gate
+ag-161,N2,CL,comply,"load capacitor right of the output column, own ground"
+ag-161,N3,,na,
+ag-161,N4,grounds,comply,"one ground symbol per branch (source, M2, current source, CL)"
+ag-161,N5,,na,
+ag-421,R1,circuit,comply,"VDD rail on top, ground at the bottom"
+ag-421,R2,"M1,M2",comply,NMOS source down
+ag-421,R3,circuit,comply,input on the left
+ag-421,R4,,na,
+ag-421,R5,,na,
+ag-421,R6,M1/current source,comply,one column
+ag-421,R7,,na,
+ag-421,R8,,na,
+ag-421,R9,,na,
+ag-421,R9G,bias,comply,Vb as a labelled dot
+ag-421,R11,,na,
+ag-421,R12,circuit,comply,dots on joins
+ag-421,R13,circuit,comply,compact
+ag-421,R14,ports,comply,"input open circle, Vb filled dot"
+ag-421,R14L2,ports,comply,"input open, Vb filled"
+ag-421,R15,MOS,comply,no bodies
+ag-421,N1,,na,no transistor stage driving another transistor stage's gate
+ag-421,N2,,na,
+ag-421,N3,,na,
+ag-421,N4,,na,single ground
+ag-421,N5,,na,
+ag-320,R1,circuit,comply,"VDD rail on top, grounds at the bottom"
+ag-320,R2,MOS,comply,"PMOS source up, NMOS source down"
+ag-320,R3,circuit,comply,"Vin1 left, Vin2 beside the pairs, Vout right"
+ag-320,R4,pairs,comply,"NMOS and PMOS pairs mirrored, gates outward; ISS1 below the NMOS pair, ISS2 above the PMOS pair; folded cascode on a second axis with M3/M4 gates both left"
+ag-320,R5,circuit,comply,"input pairs left, folded cascode right"
+ag-320,R6,"M9-M7, M10-M8",comply,one column each
+ag-320,R7,,na,
+ag-320,R8,,na,
+ag-320,R9,"X,Y",comply,fold nodes named
+ag-320,R9G,bias,violate,bias gates left as unlabeled stubs
+ag-320,R11,"M9/M10, M3/M4, M5/M6, M7/M8",comply,one row each
+ag-320,R12,circuit,comply,crossings without dots
+ag-320,R13,circuit,comply,long wires from the pairs to X/Y kept for structure
+ag-320,R14,ports,comply,open circles
+ag-320,R14L2,ports,comply,open
+ag-320,R15,MOS,comply,no bodies
+ag-320,N1,,na,no transistor stage driving another transistor stage's gate
+ag-320,N2,,na,
+ag-320,N3,,na,
+ag-320,N4,grounds,comply,ground symbol under each source / tail
+ag-320,N5,input pairs,comply,"NMOS pair above, PMOS pair below, tails between (folded cascode not mirrored)"
+ag-479,R1,circuit,comply,"VDD rail on top, grounds at the bottom"
+ag-479,R2,MOS,comply,NMOS source down
+ag-479,R3,circuit,comply,"Vin left, output buffer right"
+ag-479,R4,,na,
+ag-479,R5,3 stages,comply,side by side left to right
+ag-479,R6,branches,comply,resistor over each device
+ag-479,R7,,na,
+ag-479,R8,RF,comply,feedback resistor drawn as a return path BELOW the forward path
+ag-479,R9,"A,B,X,Y",comply,stage nodes named
+ag-479,R9G,rails,comply,"VDD rail, grounds"
+ag-479,R11,,na,
+ag-479,R12,circuit,comply,dots on joins
+ag-479,R13,circuit,comply,compact
+ag-479,R14,outputs,violate,"outputs drawn as square pads, not open circles"
+ag-479,R14L2,outputs,violate,square pads
+ag-479,R15,MOS,comply,no bodies
+ag-479,N1,M1 -> M2 -> M3,comply,common-source stages to ground on one row
+ag-479,N2,,na,
+ag-479,N3,,na,
+ag-479,N4,grounds,comply,ground symbol under each source
+ag-479,N5,,na,
+ag-563,R1,circuit,comply,"VDD rails on top, grounds at the bottom"
+ag-563,R2,MOS,comply,NMOS source down
+ag-563,R3,circuit,comply,D and CK inputs on the left
+ag-563,R4,pairs,comply,"M1/M2 gates outward; M3/M4 cross-coupled with crossed wires; tails M5, M6 centred below their pairs"
+ag-563,R5,circuit,comply,"input pair left, latch pair right"
+ag-563,R6,branches,comply,"RD/M1, RD/M2 columns; tails below"
+ag-563,R7,bias generator,comply,"bias branch alone at the right edge, feeding through RB1/RB2"
+ag-563,R8,,na,
+ag-563,R9,"X,Y",comply,latch nodes named
+ag-563,R9G,"clocks,supply",comply,CK labels; local VDD symbol for the bias
+ag-563,R11,,na,pairs have separate gates
+ag-563,R12,circuit,comply,cross-coupling drawn as crossed wires without a dot
+ag-563,R13,circuit,comply,compact
+ag-563,R14,CK,violate,clock inputs drawn as filled dots; D as open circles
+ag-563,R14L2,ports,comply,"D open, CK filled"
+ag-563,R15,MOS,comply,no bodies
+ag-563,N1,,na,no transistor stage driving another transistor stage's gate
+ag-563,N2,,na,
+ag-563,N3,bias MOS,comply,diode connection as a short jumper
+ag-563,N4,grounds,comply,ground symbol under each tail and the bias device
+ag-563,N5,,na,
+ag-1029,R1,circuit,comply,"VDD rail on top, VSS rail at the bottom"
+ag-1029,R2,MOS,comply,"PMOS source up, NMOS source down"
+ag-1029,R3,circuit,comply,"vo1/vo2 mirrored on both sides, output arrow to the right"
+ag-1029,R4,"M1/M2, M5/M6",comply,"M1/M2 mirrored, gates outward; M5/M6 mirror gates facing each other"
+ag-1029,R5,,na,
+ag-1029,R6,"M1,M2/M5, M3,M4/M6",comply,each branch over its NMOS
+ag-1029,R7,,na,
+ag-1029,R8,,na,
+ag-1029,R9,,na,
+ag-1029,R9G,rails,comply,VDD/VSS named
+ag-1029,R11,"M5,M6",comply,one row
+ag-1029,R12,circuit,comply,dots on joins
+ag-1029,R13,circuit,comply,compact
+ag-1029,R14,"vo1,vo2",comply,open circles
+ag-1029,R14L2,ports,comply,open
+ag-1029,R15,MOS,comply,"arrows on the source, no body terminals"
+ag-1029,N1,,na,no transistor stage driving another transistor stage's gate
+ag-1029,N2,,na,
+ag-1029,N3,M5,comply,diode connection as a short jumper
+ag-1029,N4,,na,
+ag-1029,N5,,na,
+ag-947,R1,circuit,comply,"VDD rail on top, grounds at the bottom"
+ag-947,R2,MOS,comply,"PMOS source up, NMOS source down"
+ag-947,R3,circuit,comply,VREF output terminals at the right
+ag-947,R4,M1/M2,comply,mirror gates facing each other on one row
+ag-947,R5,,na,
+ag-947,R6,3 branches,comply,"M6/M3/M1/D1, M7/M4/M2/R1/D2, M8/M5/R2/D3 one column each"
+ag-947,R7,battery bias,comply,cascode bias source at the left edge
+ag-947,R8,,na,
+ag-947,R9,,na,
+ag-947,R9G,rails,comply,"VDD rail, grounds"
+ag-947,R11,M6-M8,comply,"same gate and source (VDD), one row; M3-M5 also on one row"
+ag-947,R12,circuit,comply,"hop at a crossing, dots on joins"
+ag-947,R13,circuit,comply,compact
+ag-947,R14,VREF,comply,open circles
+ag-947,R14L2,VREF,comply,open
+ag-947,R15,MOS,comply,no body terminals
+ag-947,N1,,na,no transistor stage driving another transistor stage's gate
+ag-947,N2,,na,
+ag-947,N3,"M1,M4",comply,diode connections as short jumpers
+ag-947,N4,grounds,comply,one ground symbol per branch
+ag-947,N5,,na,
+ag-1042,R1,circuit,comply,"VDD arrows on top, VSS arrow at the bottom"
+ag-1042,R2,"M1,M2",comply,NMOS upright source down
+ag-1042,R3,circuit,comply,"vin left, vout right"
+ag-1042,R4,M1/M2,comply,"switch pair mirrored, gates outward, tail 2IB centred below"
+ag-1042,R5,circuit,comply,"bridge then buffer, left to right"
+ag-1042,R6,IB/diodes/M,comply,one column per side
+ag-1042,R7,,na,
+ag-1042,R8,"D5,D6, buffer",comply,clamp diodes D5 above and D6 below; op-amp output returned along the bottom to its + input
+ag-1042,R9,nodes,violate,no internal node names
+ag-1042,R9G,"supply,clocks",comply,VDD/VSS arrows; Hold/Sample named
+ag-1042,R11,,na,"IB sources are ideal, no MOS group"
+ag-1042,R12,circuit,comply,hops at crossings
+ag-1042,R13,circuit,comply,compact
+ag-1042,R14,"vin,vout,Hold,Sample",comply,"open circles (clocks open, matching R14)"
+ag-1042,R14L2,"Hold,Sample",violate,clock inputs open circles
+ag-1042,R15,MOS,comply,no body terminals
+ag-1042,N1,,na,no transistor stage driving another transistor stage's gate
+ag-1042,N2,,na,
+ag-1042,N3,,na,
+ag-1042,N4,CH,comply,hold capacitor to its own ground
+ag-1042,N5,,na,
+ag-750,R1,circuit,comply,ground at the bottom
+ag-750,R2,Q1,comply,pass switch horizontal
+ag-750,R3,circuit,comply,"Vin left, Vout right"
+ag-750,R4,,na,
+ag-750,R5,circuit,comply,"switch, hold node, buffer left to right"
+ag-750,R6,,na,
+ag-750,R7,,na,
+ag-750,R8,,na,
+ag-750,R9,V',comply,hold node named
+ag-750,R9G,clock,comply,phi_clk named
+ag-750,R11,,na,
+ag-750,R12,circuit,comply,dot on the join
+ag-750,R13,circuit,comply,compact
+ag-750,R14,ports,comply,"Vin, Vout and the clock as open circles"
+ag-750,R14L2,phi_clk,violate,clock open circle
+ag-750,R15,Q1,comply,no body
+ag-750,N1,,na,no transistor stage driving another transistor stage's gate
+ag-750,N2,,na,
+ag-750,N3,,na,
+ag-750,N4,,na,
+ag-750,N5,,na,
+ag-796,R1,circuit,comply,grounds at the bottom
+ag-796,R2,,na,
+ag-796,R3,circuit,comply,"Vin left, Vout right"
+ag-796,R4,,na,
+ag-796,R5,2 integrators,comply,left to right on one row
+ag-796,R6,,na,
+ag-796,R7,,na,
+ag-796,R8,feedback,comply,"nested return paths above, the outer one higher (k2 below is feed-forward, not a return path)"
+ag-796,R9,nodes,violate,integrator outputs not named
+ag-796,R9G,grounds,comply,ground symbols
+ag-796,R11,,na,
+ag-796,R12,circuit,comply,dots on joins
+ag-796,R13,circuit,comply,wide but a chain
+ag-796,R14,ports,comply,open circles
+ag-796,R14L2,ports,comply,open
+ag-796,R15,,na,
+ag-796,N1,,na,no transistor stage driving another transistor stage's gate
+ag-796,N2,,na,
+ag-796,N3,,na,
+ag-796,N4,grounds,comply,ground under each + input
+ag-796,N5,,na,
+ag-924,R1,circuit,comply,"VDD rail on top, -VSS bar at the bottom"
+ag-924,R2,MOS,comply,"PMOS source up, NMOS source down"
+ag-924,R3,ports,comply,inputs and outputs mirrored on both sides
+ag-924,R4,"M1/M2, M5",comply,"pair mirrored, gates outward, tail M5 on the axis; M3/M4 gates both right (one bias line)"
+ag-924,R5,,na,
+ag-924,R6,"M3/M1, M4/M2",comply,one column each
+ag-924,R7,,na,
+ag-924,R8,,na,
+ag-924,R9,,na,single stage
+ag-924,R9G,bias,comply,VBIAS labelled bar
+ag-924,R11,"M3,M4",comply,one row
+ag-924,R12,circuit,comply,hop at the crossing
+ag-924,R13,circuit,comply,compact
+ag-924,R14,ports,comply,signal ports open circles; Vcmc (CMFB control) also open
+ag-924,R14L2,ports,comply,signal ports open (Vcmc control also open)
+ag-924,R15,MOS,comply,no body terminals
+ag-924,N1,,na,no transistor stage driving another transistor stage's gate
+ag-924,N2,,na,
+ag-924,N3,,na,
+ag-924,N4,,na,
+ag-924,N5,,na,
+ag-881,R1,circuit,comply,"VDD rail on top, -VSS rail at the bottom"
+ag-881,R2,"M11,M12",comply,PMOS above NMOS in one column
+ag-881,R3,circuit,comply,"Vi left, Vo on RL at the right"
+ag-881,R4,,na,
+ag-881,R5,circuit,comply,"A1, M1/M2, A2, output devices left to right"
+ag-881,R6,M11/M12,comply,one column
+ag-881,R7,,na,
+ag-881,R8,Vo,comply,output returned to the A1 inputs along the central line
+ag-881,R9,"V2t,Vg11",comply,internal nodes named
+ag-881,R9G,rails,comply,VDD/-VSS rails named
+ag-881,R11,,na,
+ag-881,R12,circuit,comply,hops at every crossing
+ag-881,R13,circuit,comply,compact
+ag-881,R14,Vo,violate,"output marked by +/- text, no open circle (Vi has one)"
+ag-881,R14L2,Vo,violate,output without a circle
+ag-881,R15,MOS,comply,no body terminals
+ag-881,N1,,na,no transistor stage driving another transistor stage's gate
+ag-881,N2,RL,comply,"load right of the output, own ground"
+ag-881,N3,,na,
+ag-881,N4,grounds,comply,local ground symbols
+ag-881,N5,halves,comply,upper PMOS half and lower NMOS half mirrored; output devices in one column
+ag-444,R1,circuit,comply,"VDD rail on top, ground (through LA) at the bottom"
+ag-444,R2,MOS,comply,NMOS source down
+ag-444,R3,circuit,comply,both inputs on the left; differential output between the drains
+ag-444,R4,M1/M2,comply,"gates outward (M2 input wire routed round to keep it), tail mirror below"
+ag-444,R5,,na,
+ag-444,R6,"RD/M1, RD/M2",comply,one column each
+ag-444,R7,tail reference,comply,reference branch below-left of the pair
+ag-444,R8,,na,
+ag-444,R9,,na,single stage
+ag-444,R9G,supply,comply,local VDD symbol for the reference
+ag-444,R11,mirror,comply,one row
+ag-444,R12,circuit,comply,dots on joins
+ag-444,R13,circuit,comply,compact
+ag-444,R14,Vin,violate,inputs drawn as square pads; Vout open circles
+ag-444,R14L2,Vin,violate,square pads
+ag-444,R15,MOS,comply,no bodies (Vsub dotted annotation only)
+ag-444,N1,,na,no transistor stage driving another transistor stage's gate
+ag-444,N2,,na,
+ag-444,N3,mirror,comply,diode connection as a short jumper
+ag-444,N4,,na,
+ag-444,N5,,na,
+ag-189,R1,circuit,comply,"VDD T-bar on top, grounds at the bottom"
+ag-189,R2,MOS,comply,NMOS source down
+ag-189,R3,circuit,comply,"reference left, output current right"
+ag-189,R4,MREF/M1,comply,mirror gates facing each other
+ag-189,R5,,na,
+ag-189,R6,IREF/MREF,comply,one column
+ag-189,R7,,na,
+ag-189,R8,,na,
+ag-189,R9,,na,
+ag-189,R9G,rails,comply,"VDD symbol, grounds"
+ag-189,R11,"MREF,M1",comply,one row
+ag-189,R12,circuit,comply,dots on joins
+ag-189,R13,circuit,comply,compact
+ag-189,R14,,na,
+ag-189,R14L2,,na,
+ag-189,R15,MOS,comply,no bodies
+ag-189,N1,,na,no transistor stage driving another transistor stage's gate
+ag-189,N2,,na,
+ag-189,N3,MREF,comply,diode connection as a short jumper
+ag-189,N4,grounds,comply,one ground per branch and for CB
+ag-189,N5,,na,
+ag-470,R1,circuit,comply,"VDD rail on top, grounds at the bottom"
+ag-470,R2,MOS,comply,NMOS source down
+ag-470,R3,circuit,comply,"Vin left, Vout right of the signal column"
+ag-470,R4,M1/M3,comply,mirror gates facing each other
+ag-470,R5,,na,
+ag-470,R6,"L1/M1/RB, I1/M3/RB",comply,one column each
+ag-470,R7,bias mirror,comply,on the right of the signal path
+ag-470,R8,,na,
+ag-470,R9,,na,single stage
+ag-470,R9G,rails,comply,"VDD rail, grounds"
+ag-470,R11,,na,"M1, M3 share a gate but not a source"
+ag-470,R12,circuit,comply,dots on joins
+ag-470,R13,circuit,comply,compact
+ag-470,R14,Vout,comply,open circle
+ag-470,R14L2,Vout,comply,open
+ag-470,R15,MOS,comply,no bodies
+ag-470,N1,,na,no transistor stage driving another transistor stage's gate
+ag-470,N2,,na,
+ag-470,N3,M3,comply,diode connection as a short jumper
+ag-470,N4,grounds,comply,one ground per branch
+ag-470,N5,,na,
+ag-569,R1,circuit,comply,"VDD rail on top, grounds at the bottom"
+ag-569,R2,MOS,comply,"PMOS source up, NMOS source down"
+ag-569,R3,circuit,comply,"D left, Q right"
+ag-569,R4,,na,
+ag-569,R5,3 stages,comply,left to right
+ag-569,R6,3 columns,comply,"M1/M2/M3, M4/M5, M6/M7"
+ag-569,R7,,na,
+ag-569,R8,,na,
+ag-569,R9,"A,B",comply,stage nodes named
+ag-569,R9G,clocks,comply,CK labels
+ag-569,R11,,na,
+ag-569,R12,circuit,comply,dots on joins
+ag-569,R13,circuit,comply,compact
+ag-569,R14,CK,violate,clock inputs as filled dots (Razavi habit)
+ag-569,R14L2,ports,comply,"D, Q open; CK filled"
+ag-569,R15,MOS,comply,no bodies
+ag-569,N1,M1 -> M4,comply,PMOS input devices of stages 1 and 2 (to VDD) on one row
+ag-569,N2,,na,
+ag-569,N3,,na,
+ag-569,N4,grounds,comply,one ground per column
+ag-569,N5,,na,
+ag-577,R1,circuit,comply,"VDD rail on top of each block, grounds at the bottom"
+ag-577,R2,MOS,comply,NMOS source down
+ag-577,R3,ports,violate,inputs 'From Latch 2' enter at the right; Dout at the top centre
+ag-577,R4,pairs,comply,"pairs mirrored, gates outward; cross-coupled pairs with crossed wires; tails centred"
+ag-577,R5,circuit,comply,"latch then MUX, left to right, boxed"
+ag-577,R6,branches,comply,resistor over each pair device; tails below
+ag-577,R7,,na,
+ag-577,R8,,na,
+ag-577,R9,nodes,violate,latch-to-MUX nodes not named
+ag-577,R9G,"clocks,supply",comply,CK labels; one VDD rail per block
+ag-577,R11,,na,pairs have separate gates
+ag-577,R12,circuit,comply,crossings without dots
+ag-577,R13,circuit,comply,about 2.5:1
+ag-577,R14,CK,violate,clock inputs as filled dots (Razavi habit); data ports open circles
+ag-577,R14L2,ports,comply,data open; CK filled
+ag-577,R15,MOS,comply,no bodies
+ag-577,N1,latch -> MUX,comply,latch outputs drive the MUX pairs; both blocks' pairs on one row
+ag-577,N2,,na,
+ag-577,N3,,na,
+ag-577,N4,grounds,comply,one ground per block
+ag-577,N5,,na,

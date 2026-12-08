@@ -1,0 +1,8 @@
+{
+  "code": "<scratch>/main_wt/project-integration",
+  "mode": "rule",
+  "judge": false,
+  "flags": [
+    "--optimize"
+  ]
+}

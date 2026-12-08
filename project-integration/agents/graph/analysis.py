@@ -174,9 +174,32 @@ def analyze(n: Netlist) -> Structure:
 
     # ---- pairs on their tails, in the order the rules used (device type, then shared source net)
     stage_of, driven = _stages(n, roles, rail)
-    tailed_ids = {m[v] for t, X, m in matches if t.tail for v in ("A", "B", "A1", "A2", "B1", "B2") if v in m}
-    fully_diff = any(t.kind is BlockKind.DIFF_PAIR and t.tail for t, X, m in matches) and \
+    # pairs on a tail written as a port (diff_pair_port_tail): a differential pair unless both gates
+    # sit on clock / bias / control lines (one input on a bias reference is still a differential
+    # pair, ag-242). Both gates control: a symmetric current-steering pair when both drains are off
+    # the rails (CML clocked pairs), kept as OTHER, so R4's outward-gate test for a differential pair
+    # skips it (its group is still checked for symmetry about its axis); no pair when the current is
+    # steered to a rail (a charge pump, ag-552)
+    def port_tail_kind(m):
+        if not all(roles.get(m[v]) in (NetRole.CLOCK, NetRole.BIAS) for v in ("ga", "gb")):
+            return BlockKind.DIFF_PAIR
+        return BlockKind.OTHER if m["da"] not in rail and m["db"] not in rail else None
+    # a candidate with a device in a tailed pair (on the pair or as its tail) never becomes its own
+    # pair (ag-554), so it is dropped before it can count for fully_diff below
+    tailed_devs = {m[v] for t, X, m in matches if t.tail for v in ("A", "B", "A1", "A2", "B1", "B2", "T") if v in m}
+    port_tailed = sorted(((t, X, m, k) for t, X, m in matches
+                          if t.name == "diff_pair_port_tail" and (k := port_tail_kind(m))
+                          and not {m["A"], m["B"]} & tailed_devs),
+                         key=lambda tm: (devs[tm[2]["A"]].type.value, tm[2]["t"]))
+    port_diff = [m for t, X, m, k in port_tailed if k is BlockKind.DIFF_PAIR]
+    tailed_ids = {m[v] for t, X, m in matches if t.tail for v in ("A", "B", "A1", "A2", "B1", "B2") if v in m} | \
+        {m[v] for m in port_diff for v in ("A", "B")}
+    fully_diff = (any(t.kind is BlockKind.DIFF_PAIR and t.tail for t, X, m in matches) or bool(port_diff)) and \
         sum(1 for r in roles.values() if r is NetRole.OUTPUT) >= 2
+    # each device of a port-tail candidate pairs only with its partner: no group's growth may split a
+    # candidate (Codex review rounds 3-4), so every candidate counted above keeps its pair; empty
+    # without such a candidate, so other circuits grow as before
+    partner = {m[x]: m[y] for t, X, m, k in port_tailed for x, y in (("A", "B"), ("B", "A"))}
     seed_stage = [0]
     port_pairs = {pr for role in (NetRole.INPUT, NetRole.OUTPUT)
                   for pr in differential_port_pairs([m for m in n.nets() if roles.get(m) is role])}
@@ -202,19 +225,22 @@ def analyze(n: Netlist) -> Structure:
             return False
         return (gx, gy) in mirrored or (gy, gx) in mirrored
 
-    def grow(seeds, on_axis) -> SymmetryGroup:
-        """Symmetry group: the seed pairs, then same-type pairs hanging off their drain nets, upward."""
+    def grow(seeds, on_axis, exclude=frozenset()) -> SymmetryGroup:
+        """Symmetry group: the seed pairs, then same-type pairs hanging off their drain nets, upward.
+        exclude: devices that belong to another group already and may not join this one."""
         pairs = [(a.id, b.id) for a, b in seeds]
         seed_stage[0] = min(stage_of.get(a.id, 0) for a, _ in seeds)
         frontier = [(a.pins[CHANNEL[a.type][0]], b.pins[CHANNEL[b.type][0]]) for a, b in seeds]
         mirrored = set(port_pairs) | set(frontier)
-        used = {x.id for ab in seeds for x in ab} | set(on_axis)
+        used = {x.id for ab in seeds for x in ab} | set(on_axis) | set(exclude)
         visited: list[tuple[str, str]] = []
 
         def scan(na, nb):
             for u, v in combinations([d for d in n.devices if d.id not in used], 2):
                 if u.id in used or v.id in used:
                     continue                             # paired already in this scan: one pair per device
+                if partner.get(u.id, v.id) != v.id or partner.get(v.id, u.id) != u.id:
+                    continue                             # would split a port-tail candidate
                 hit = next(((x, y) for x, y in ((u, v), (v, u)) if attached(x, y, na, nb, mirrored)), None)
                 if hit:
                     x, y = hit
@@ -268,6 +294,30 @@ def analyze(n: Netlist) -> Structure:
         add(BlockKind.TAIL_SOURCE, [tail.id], {tail.id: "tail"})
         symmetry.append(grow([(a, b)], [tail.id]))
 
+    # ---- pairs on a tail written as a port (no tail device; classified above): a symmetry group
+    # with nothing on the axis, exclusive of every device already in a group, on a pair or on an
+    # axis (ag-554: M1 is another pair's tail; ag-785: two groups would share the loads R0/R1).
+    # A cross-coupled pair cannot match this template (its gate nets are the other's drain nets),
+    # so a latch on a port tail stays unpaired for now.
+    # A pair already grown into an earlier group as this very pair (ag-320: the PMOS input pair
+    # M10/M11 under the NMOS pair's group; an input pair under a latch on its drains) keeps its
+    # block, so R4 and SYM still see a differential pair, and joins no second group.
+    taken = {i for g in symmetry for p in g.pairs for i in p} | {i for g in symmetry for i in g.on_axis}
+    port_groups: list[SymmetryGroup] = []
+    for t, X, m, kind in port_tailed:
+        a, b = sorted((devs[m["A"]], devs[m["B"]]), key=lambda d: d.id)
+        role = "input" if kind is BlockKind.DIFF_PAIR else "steering"
+        if any({a.id, b.id} == set(p) for g in symmetry for p in g.pairs):
+            add(kind, [a.id, b.id], {a.id: role, b.id: role})        # in a group already, as this pair
+            continue
+        if a.id in taken or b.id in taken:
+            continue
+        add(kind, [a.id, b.id], {a.id: role, b.id: role})
+        symmetry.append(grow([(a, b)], [], exclude=taken))
+        port_groups.append(symmetry[-1])
+        taken |= {i for p in symmetry[-1].pairs for i in p}
+    port_owned = {i for g in port_groups for p in g.pairs for i in p}
+
     # ---- current mirrors: transistors sharing gate and source, one diode-connected
     by_gate = defaultdict(list)
     for d in n.devices:
@@ -287,7 +337,9 @@ def analyze(n: Netlist) -> Structure:
         a, b = sorted((devs[m["A"]], devs[m["B"]]), key=lambda d: d.id)
         add(BlockKind.OTHER, [a.id, b.id], {a.id: "cross-coupled", b.id: "cross-coupled"})
         if a.id not in in_groups and b.id not in in_groups:
-            symmetry.append(grow([(a, b)], []))
+            # never into a port-tail group's devices (empty unless such a group exists, so the
+            # groups of circuits without one are as before)
+            symmetry.append(grow([(a, b)], [], exclude=port_owned))
             in_groups |= {i for p in symmetry[-1].pairs for i in p}
 
     # ---- stages and signal flow

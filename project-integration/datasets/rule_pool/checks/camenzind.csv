@@ -1,0 +1,7 @@
+id,check,confidence,note
+ag-665,ok,medium,"20 MOS, D1 and Rext match (two PMOS diff pairs with grounded/V1 references, NMOS diode mirrors, M17/M18 stack, M19/M20 inverter to Pulse=VOUT1, M1/M2 diode clamp on In); I1->port IB1, V1 200mV->port VB2, AC pin->port VB1."
+ag-630,ok,medium,"28 MOS, R1 and C1/C2 match after tracing the dense LTspice drawing (cascode mirrors, PMOS pair M9/M10 folded into M15-M18, class-AB M19/M23 bias and M27/M28 output); I1 5u->port IB1, bodies ignored."
+ag-642,ok,high,"18 MOS (Q18 is a PMOS enable switch named Q), Rext, R1, R4, Cext and LED diode match connection for connection; difference is naming only (Enable->VCONT1, LED node->VOUT1, RC label not a port)."
+ag-635,ok,high,"7 MOS match (M1 diode, M2, M3, M4/M5 PMOS mirror with Ibias on diode M5, M6/M7 inverter); I1/I2->ports IIN1/IIN2 and Ibias->IB1; the M5-gate wire crosses the M4-drain wire without a junction, consistent with the netlist."
+ag-661,ok,high,"6 MOS, R1 and C1 match (PMOS pair with Peak feedback, NMOS mirror, M5 driving M6 follower into R1/C1 peak detector, M1/M2 bodies to supply); I1->port IB1 and I2->port IB2."
+ag-633,ok,high,"13 MOS and R1 match including the M4/M5 cross-coupled PMOS loads, M6/M7 mirror feeding R1 to Ref and M2 gate, M8 second stage and M9/M10 inverter; Ibias->port IB1."

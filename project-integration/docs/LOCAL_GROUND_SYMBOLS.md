@@ -1,10 +1,22 @@
-# Local ground symbols (opt-in)
+# Local ground symbols (on by default since 2026-12-07)
 
-`--local-ground` asks the final delivery step to replace a ground rail and its ground wires with separately drawn ground symbols when doing so is safe. The original netlist and L1/L2 decisions do not change. This is a post-L2 rendering/export option, not a new L2 edit or a claim that the model saw the symbols during optimization.
+`--local-ground` (default on; `--no-local-ground` turns it off) asks the final delivery step to replace a ground rail and its ground wires with separately drawn ground symbols when doing so is safe. The original netlist and L1/L2 decisions do not change. This is a post-L2 rendering/export option, not a new L2 edit or a claim that the model saw the symbols during optimization.
 
-For each eligible ground net, the implementation requires at least two distinct visible pin positions, a ground rail, no ground port or pre-existing label, and downward-facing terminals. It creates a named `NetLabel` at every visible pin on the net, and checks the area around the symbols against devices, wire segments, other symbols, text, ports and other label leaders. If a check fails, it keeps the ordinary rail. More complicated geometries are intentionally not converted yet.
+For each eligible ground net (at least one visible pin, a ground rail, no ground port or pre-existing label), it tries two placements and takes the first whose symbols are clear of devices, wire segments, other symbols, text, ports and other label leaders:
 
-The ground symbol consists of a visible leader and three bars, with the ground net name beside it. The existing verifier reads the net name and the leader as a normal named label; its current schema does not independently classify the three bars as a ground symbol. This makes different named ground nets distinguishable and avoids introducing a new geometry contract. Actual SVG and original netlist must both pass the existing acceptance checks. If the converted layout or rendering fails, delivery tries the unmodified layout. The JSON manifest records `local_ground.applied` and the number of symbols. Stage JSON files remain the original L1/L2 stages; `layout.json` corresponds to the selected delivered SVG.
+1. **Under the pins:** every pin faces down and has room below it; the rail and the net's wires go and each pin gets a named `NetLabel`.
+2. **At the rail taps** (2026-12-07): the rail goes, the net's routed wires stay, and each point where a wire ends on the rail (or a pin sits on it) gets the label. This covers side-facing pins (BJT bases) and wires of other nets passing just under the pins, and adds no crossing, since the wires are the ones already routed to the rail.
+
+If neither fits, it keeps the ordinary rail.
+
+The ground symbol consists of a visible leader and three bars.
+
+- **One ground net (the usual case, 2026-12-07):** the symbol carries no text, as in the textbooks. The SVG group is `data-kind="ground"` (a `label-leader` line, whose start is the anchor, and the bars). `acceptance/svg.py` reads it as the netlist's one ground net, i.e. the net whose role hint is `ground`, the same rule `implied_bodies` uses; with no or several ground nets the drawing fails with `ground_ambiguous`. The bars are not read, so they must not touch the circuit. The layout still stores a named `NetLabel` at each pin, so the IR layer is unchanged. The unnamed symbols place no text, so other texts are placed as if they were absent (`formal_svg.text_layout`), and their clearance box is the symbol alone.
+- **Several ground nets:** the ground net name is written beside each symbol, as before, so different ground nets stay distinguishable.
+
+Actual SVG and original netlist must both pass the existing acceptance checks. If the converted layout or rendering fails, delivery tries the unmodified layout. The JSON manifest records `local_ground.applied` and the number of symbols. Stage JSON files remain the original L1/L2 stages; `layout.json` corresponds to the selected delivered SVG.
+
+proto20, rule mode (2026-12-07): all 20 circuits draw ground symbols and none keeps a ground rail; delivery unchanged (20/20). 16 have them under the pins, 4 at the rail taps (ag-376 side-facing BJT bases; ag-749, ag-983, ag-1006 other nets' wires under the pins).
 
 ## Run
 

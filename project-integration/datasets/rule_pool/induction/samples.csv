@@ -1,0 +1,25 @@
+id,batch,book,page,tier,family,figure_quality,multi_panel,notes
+ag-1023,1,Allen-Holberg,428,easy,current_mirror_bias,clean line art,no,"current-mode output drawn as a dashed lead with a current arrow, no port"
+ag-994,1,Allen-Holberg,356,medium,opamp_ota,clean line art,no,"input stage abstracted as an op-amp symbol; dashed boxes name the stages; W/L fractions beside devices; figure caption in image"
+ag-690,1,Johns-Martin,181,easy,amplifier_basic,clean line art,no,MOS named Q1/Q2 (book habit)
+ag-790,1,Johns-Martin,566,medium,other (switched-capacitor integrator),clean line art,no,"extra annotations: sampled-signal equations and a legend switch symbol, not part of the circuit"
+ag-782,1,Johns-Martin,507,hard,opamp_ota,clean line art,no,"text annotation with arrow ('Two differential inputs'); BJT cascodes"
+ag-910,1,Gray-Meyer,655,easy,opamp_ota,clean line art,no,"panel label (a) at top; supply and ground drawn as bare bars, no symbols or names"
+ag-861,1,Gray-Meyer,320,medium,bandgap_reference,clean line art,no,no supply or ground symbol: the op-amp output is the top rail and the bottom rail is the output (-) terminal
+ag-161,1,Razavi CMOS,191,easy,amplifier_basic,clean line art,no,input drawn as a voltage source with its own ground
+ag-421,1,Razavi CMOS,627,easy,amplifier_basic,clean line art,no,"test-fixture arrow 'Rin' at the input; no output port"
+ag-320,1,Razavi CMOS,390,medium,opamp_ota,clean line art,no,"bias gates of M3-M10 left as unlabeled wire stubs"
+ag-479,1,Razavi RF,304,easy,amplifier_basic,clean line art,no,"output buffer abstracted as a triangle with square output pads; W/L fractions beside devices"
+ag-563,1,Razavi RF,(none),medium,comparator (CML latch),clean line art,no,bias generator (current source + diode MOS) drawn at the far right with its own VDD symbol
+ag-1029,2,Allen-Holberg,441,easy,other (CMFB sensing),clean line art,no,"figure number in image; output drawn as an arrow 'To correction circuitry', no port"
+ag-947,2,Allen-Holberg,165,medium,bandgap_reference,clean line art,no,"panel label (b); cascode bias from a battery symbol at the left; current arrows I1-I3"
+ag-1042,2,Allen-Holberg,547,hard,other (sample-and-hold),clean line art,no,"panel label (b); diode bridge; supplies as arrows on the current sources"
+ag-750,2,Johns-Martin,446,easy,other (sample-and-hold),clean line art,no,buffer abstracted as a triangle marked 1
+ag-796,2,Johns-Martin,582,hard,other (active-RC biquad),clean line art,no,"no MOS; element values written as labels (1/Q, k2)"
+ag-924,2,Gray-Meyer,797,medium,opamp_ota,clean line art,no,"VBIAS drawn as a labelled bar like a rail"
+ag-881,2,Gray-Meyer,391,hard,other (class-AB output stage),clean line art,no,"op-amps abstracted; upper and lower halves mirrored about a horizontal axis; many hops"
+ag-444,2,Razavi CMOS,764,easy,amplifier_basic,clean line art,no,"panel label (b); substrate-noise annotations (dotted Vsub, noise squiggle); inputs as square pads"
+ag-189,2,Razavi CMOS,255,easy,current_mirror_bias,clean line art,no,"current output drawn as a lead with a current arrow"
+ag-470,2,Razavi RF,274,easy,rf,grey background,no,bias mirror (I1/M3/RB/CB) on the right
+ag-569,2,Razavi RF,698,easy,other (TSPC flip-flop),clean line art,no,
+ag-577,2,Razavi RF,743,hard,comparator (CML latch + MUX),clean line art,no,"dashed boxes name the blocks (Latch 1, MUX); one VDD rail per block; inputs 'From Latch 2' enter at the right"

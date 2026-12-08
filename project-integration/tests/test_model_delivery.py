@@ -119,7 +119,8 @@ def test_no_unverified_baseline_is_delivered(monkeypatch,tmp_path):
 
     monkeypatch.setattr(deliver_schematic,'SchemdrawEnv',BrokenRenderer)
     out=tmp_path/'delivery'
-    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model-offline'])==1
+    # --no-local-ground: ground symbols render through formal_svg, not this broken renderer
+    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model-offline','--no-local-ground'])==1
     manifest=json.loads((out/'delivery.json').read_text())
     assert manifest['delivered_from']=='none' and not (out/'drawing.svg').exists()
     assert json.loads((out/'stages/baseline.verification.json').read_text())['svg_status']!='pass'
@@ -147,3 +148,102 @@ def test_l2_is_blocked_when_l1_input_cannot_pass_formal_gate(monkeypatch,tmp_pat
 def test_offline_requires_model(tmp_path):
     with pytest.raises(SystemExit):
         deliver_schematic.main([str(SOURCE),'--out',str(tmp_path/'delivery'),'--optimize','--model-offline'])
+
+
+def test_judge_requires_model_mode_and_reports_its_use(monkeypatch,tmp_path):
+    from agents.judge.pairwise import JUDGE_SCHEMA
+    with pytest.raises(SystemExit):
+        deliver_schematic.main([str(SOURCE),'--out',str(tmp_path/'rule'),'--optimize','--judge'])
+    pictures=[]
+
+    class FakeClaude:
+        def __init__(self,**kwargs):
+            self.stats={'live':0,'cached':0}
+
+        def ask(self,prompt,schema,system='',images=()):
+            if schema is JUDGE_SCHEMA:
+                # the two pictures are separate files (not both current.png), both present now
+                assert len(images)==2 and images[0]!=images[1] and all(Path(i).is_file() for i in images)
+                pictures.append([Path(i).name for i in images])
+                # prefers the candidate (drawn as a.png) in both orders
+                first='picture1' if Path(images[0]).name=='a.png' else 'picture2'
+                output={'differences':[],'winner':first,'confidence':'high','reason':'r'}
+            elif schema is L1_SCHEMA:
+                output={'candidates':[]}
+            elif schema is REFINER_SCHEMA:
+                output={'candidates':[{'why':'try moving a resistor','edits':[{'op':'MOVE','items':['R1'],'dx':dx,'dy':0}]}
+                                      for dx in (1,-1,2)]}
+            elif schema is CRITIQUE_SCHEMA:
+                output={'critiques':[{'rule':'R1','targets':['R1'],'message':'inspect R1',
+                                      'severity':'medium','source':'picture','code_ref':0}],
+                        'rejected_code_findings':[]}
+            else:
+                raise AssertionError('unexpected model schema')
+            jsonschema.validate(output,schema)
+            self.stats['cached']+=1
+            return LLMResult(output,True,'fake')
+
+    monkeypatch.setattr('agents.llm.claude_cli.ClaudeCLI',FakeClaude)
+    monkeypatch.setattr('agents.loop.loop.l2_score_all',lambda *a,**k:({},0.5))   # a flat rubric: ties go to the judge
+    out=tmp_path/'delivery'
+    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model','--model-offline','--judge','--judge-max','2'])==0
+    manifest=json.loads((out/'delivery.json').read_text())
+    stats=manifest['model_run']['judge']
+    assert stats['max_comparisons']==2 and 1<=stats['comparisons']==len(pictures)//2<=2 and stats['preferred']>=1
+    assert manifest['model_run']['l2_accepted']>=1
+    assert all(names in (['a.png','b.png'],['b.png','a.png']) for names in pictures)
+
+
+def test_judge_failures_keep_the_delivery_and_its_request_budget(monkeypatch,tmp_path):
+    """Codex review of 6.5: a failing picture folder counts as no preference (the drawing is still
+    delivered), and a flaky judge request is not retried, so the requests stay within 2 * --judge-max."""
+    from agents.judge.pairwise import JUDGE_SCHEMA
+    judge_requests=[]
+
+    class FakeClaude:
+        def __init__(self,**kwargs):
+            self.stats={'live':0,'cached':0}
+
+        def ask(self,prompt,schema,system='',images=()):
+            if schema is JUDGE_SCHEMA:
+                judge_requests.append(1)
+                raise LLMError('flaky')
+            if schema is L1_SCHEMA:
+                output={'candidates':[]}
+            elif schema is REFINER_SCHEMA:
+                output={'candidates':[{'why':'w','edits':[{'op':'MOVE','items':['R1'],'dx':dx,'dy':0}]}
+                                      for dx in (1,-1,2)]}
+            else:
+                output={'critiques':[{'rule':'R1','targets':['R1'],'message':'inspect R1',
+                                      'severity':'medium','source':'picture','code_ref':0}],
+                        'rejected_code_findings':[]}
+            self.stats['cached']+=1
+            return LLMResult(output,True,'fake')
+    monkeypatch.setattr('agents.llm.claude_cli.ClaudeCLI',FakeClaude)
+    monkeypatch.setattr('agents.loop.loop.l2_score_all',lambda *a,**k:({},0.5))
+    out=tmp_path/'flaky'
+    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model','--model-offline','--judge','--judge-max','3'])==0
+    stats=json.loads((out/'delivery.json').read_text())['model_run']['judge']
+    assert stats['comparisons']==3==stats['failures'] and len(judge_requests)<=2*3
+
+    def no_folder(*a,**k):
+        raise OSError('no space left')
+    import types
+    monkeypatch.setattr('agents.judge.pairwise.tempfile',types.SimpleNamespace(mkdtemp=no_folder))   # only the judge's folder
+    out=tmp_path/'nofolder'
+    assert deliver_schematic.main([str(SOURCE),'--out',str(out),'--model','--model-offline','--judge'])==0
+    manifest=json.loads((out/'delivery.json').read_text())
+    assert manifest['delivered_from']!='none' and manifest['model_run']['judge']['failures']>=1
+    assert manifest['model_run']['fallback_reason'] is None
+
+
+@pytest.mark.parametrize('extra',[['--judge-max','11'],['--judge-keep','OUT/judge'],['--judge-keep','OUT'],
+                                  ['--judge-keep','OUT/..']])
+def test_judge_arguments_keep_the_request_cap_and_an_empty_delivery_directory(tmp_path,extra):
+    """--judge-max above 10 would exceed D4's 20 requests; a picture directory inside (or around) --out
+    would make the delivery directory non-empty and fail the whole delivery."""
+    out=tmp_path/'out'
+    extra=[x.replace('OUT',str(out)) for x in extra]
+    with pytest.raises(SystemExit):
+        deliver_schematic.main([str(SOURCE),'--out',str(out),'--model','--judge',*extra])
+    assert not out.exists()

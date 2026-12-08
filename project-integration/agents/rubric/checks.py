@@ -589,22 +589,34 @@ def r9_named_nodes(n: Netlist, layout: Layout, s: Structure | None = None) -> Ch
 
 # ----------------------------------------------------------------------------- R14
 
-def r14_port_styles(n: Netlist, layout: Layout, s: Structure | None = None) -> CheckResult:
-    """Signal inputs, outputs and clocks as open circles; bias inputs as filled dots (Razavi)."""
+# R14's target style per port role. Level 2 overrides it (agents/rubric/l2_rules.py L2_PORT_STYLE:
+# clocks filled, the Razavi house style); this one stays the rubric's and Level 1's.
+PORT_STYLE = {NetRole.INPUT: PortStyle.OPEN, NetRole.OUTPUT: PortStyle.OPEN,
+              NetRole.CLOCK: PortStyle.OPEN, NetRole.BIAS: PortStyle.FILLED}
+
+
+def port_style_check(n: Netlist, layout: Layout, s: Structure | None,
+                     target: dict[NetRole, PortStyle]) -> CheckResult:
+    """R14 with a given target style per role; ports without a style or a listed role are not scored."""
     roles = port_roles(n, s)
     passed = items = 0
     bad = []
     for p in layout.ports:
         role = roles.get(p.net)
-        if p.style is None or role not in (NetRole.INPUT, NetRole.OUTPUT, NetRole.CLOCK, NetRole.BIAS):
+        if p.style is None or role not in target:
             continue
-        want = PortStyle.FILLED if role is NetRole.BIAS else PortStyle.OPEN
+        want = target[role]
         items += 1
         if p.style is want:
             passed += 1
         else:
             bad.append(([p.net], f"{role.value} port {p.net} drawn as {p.style.value}, expected {want.value}"))
     return _result("R14", passed, items, bad)
+
+
+def r14_port_styles(n: Netlist, layout: Layout, s: Structure | None = None) -> CheckResult:
+    """Signal inputs, outputs and clocks as open circles; bias inputs as filled dots (Razavi)."""
+    return port_style_check(n, layout, s, PORT_STYLE)
 
 
 # ----------------------------------------------------------------------------- R15
@@ -663,11 +675,13 @@ def load_rubric(path: Path = RUBRIC_FILE) -> list[dict]:
 
 
 def score_all(n: Netlist, layout: Layout, s: Structure | None = None,
-              rubric: list[dict] | None = None) -> tuple[dict[str, CheckResult], float | None]:
-    """All implemented checks, and their weighted mean over the ones that apply."""
+              rubric: list[dict] | None = None,
+              checks: dict | None = None) -> tuple[dict[str, CheckResult], float | None]:
+    """All implemented checks (CHECKS unless another registry is given: Level 2's,
+    agents/rubric/l2_rules.py l2_checks), and their weighted mean over the ones that apply."""
     rubric = rubric or load_rubric()
     weights = {r["id"]: float(r.get("weight", 1.0)) for r in rubric}
-    results = {cid: fn(n, layout, s) for cid, fn in CHECKS.items()}
+    results = {cid: fn(n, layout, s) for cid, fn in (CHECKS if checks is None else checks).items()}
     applied = [(weights.get(cid, 1.0), r.score) for cid, r in results.items() if r.score is not None]
     total = sum(w * v for w, v in applied) / sum(w for w, _ in applied) if applied else None
     return results, total

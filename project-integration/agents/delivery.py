@@ -112,13 +112,16 @@ def _commit_stage(outdir: Path, origin: str, layout: Layout, kept: bool, input_o
 
 
 def _measure(outdir: Path, origin: str, layout: Layout, env, n, s) -> None:
-    """L1 problem count (L1's objective, lower is better) and rubric score (L2's objective,
-    agents/rubric/checks.py score_all, higher is better), on the raw stage layout."""
+    """L1 problem count (L1's objective, lower is better) and rubric scores (higher is better), on
+    the raw stage layout: `rubric` the shared rubric (agents/rubric/checks.py score_all: history and
+    L1 comparison), `l2_rubric` the score the L2 gate uses (agents/rubric/l2_rules.py l2_score_all)."""
     from agents.l1.loop import problems
     from agents.rubric.checks import score_all
+    from agents.rubric.l2_rules import l2_score_all
     m = env.metrics(n, layout)
     _write(outdir / "stages" / f"{origin}.metrics.json",
-           {"metrics": m, "problems": problems(m), "rubric": score_all(n, layout, s)[1]})
+           {"metrics": m, "problems": problems(m), "rubric": score_all(n, layout, s)[1],
+            "l2_rubric": l2_score_all(n, layout, s)[1]})
 
 
 def make_env():
@@ -236,7 +239,7 @@ def _evaluate(outdir: Path, name: str, origin: str, truth: dict, n, env) -> dict
            "ir_reason": None, "svg_reason": None, "errors": [], "nets": None, "svg": None, "svg_sha256": None,
            "same_as": None, "layout_key": None}
     metrics = _read(outdir / "stages" / f"{origin}.metrics.json") or {}
-    rec.update({k: metrics.get(k) for k in ("problems", "rubric")})
+    rec.update({k: metrics.get(k) for k in ("problems", "rubric", "l2_rubric")})
     try:
         lay = layout_from(_read(outdir / "stages" / f"{origin}.json")["layout"])
         exported, merged = merge_overlaps(lay)
@@ -339,7 +342,8 @@ def assemble(outdir: str | Path, run_status: str | None = None) -> dict:
         m = _read(outdir / "stages" / f"{stg['origin']}.metrics.json") or {}
         result["stages"][stg["origin"]] = {"kept": stg.get("kept"), "input": stg.get("input"),
                                            "handed_on": stg.get("handed_on"),
-                                           "problems": m.get("problems"), "rubric": m.get("rubric")}
+                                           "problems": m.get("problems"), "rubric": m.get("rubric"),
+                                           "l2_rubric": m.get("l2_rubric")}
     for name in CHAIN:
         rec = result["candidates"].get(name)
         if rec is None:

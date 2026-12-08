@@ -1,0 +1,74 @@
+{
+  "schema_version": "0.1",
+  "circuit": "ag_52",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "cascode",
+      "devices": [
+        "M1",
+        "M0"
+      ],
+      "roles": {
+        "M1": "cascode",
+        "M0": "lower"
+      }
+    },
+    {
+      "id": "B2",
+      "kind": "common_source",
+      "devices": [
+        "M0"
+      ],
+      "roles": {
+        "M0": "gain"
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "S1",
+      "order": 0,
+      "role": "input",
+      "blocks": [
+        "B1",
+        "B2"
+      ],
+      "devices": [
+        "M0",
+        "M1",
+        "M2"
+      ],
+      "input_nets": [
+        "VIN1"
+      ],
+      "output_nets": [
+        "VOUT1"
+      ]
+    }
+  ],
+  "symmetry": [],
+  "cascode_chains": [
+    [
+      "M1",
+      "M0"
+    ]
+  ],
+  "bias_devices": [],
+  "net_roles": {
+    "VIN1": "input",
+    "VSS": "ground",
+    "VOUT1": "output",
+    "VB1": "bias",
+    "VB2": "bias",
+    "VDD": "supply"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "M0",
+      "M1",
+      "M2"
+    ]
+  ]
+}

@@ -49,8 +49,17 @@ def _leader_hits(layout, net, anchor, end, obs, texts, previous=()):
     return bad
 
 
-def labels(n, layout):
-    """Place labels and report text or net-label leader collisions."""
+def _point_dist(box, x, y):
+    """Distance from a text box to a point (0 inside)."""
+    x0, y0, x1, y1 = box
+    return (max(x0 - x, 0, x - x1) ** 2 + max(y0 - y, 0, y - y1) ** 2) ** .5
+
+
+def labels(n, layout, *, port_fits=None):
+    """Place labels and report text or net-label leader collisions.
+    port_fits(text, box, x, y): if given, a port's text only takes the spots it accepts, even when
+    every such spot clashes. The formal renderer passes the SVG acceptance's own test (the glyph ink
+    box within 1 grid of the port's circle, else label_detached)."""
     obs = obstacles(n, layout)
     from circuitviz.alessio import _junctions
     for x,y in _junctions(n, layout):
@@ -65,6 +74,8 @@ def labels(n, layout):
     for p in sorted(layout.ports,key=lambda p:(p.net,p.x,p.y)):
         w,h = _text_size(p.net)
         spots=[b for extra in (0, .5, 1, 2, 3) for b in _around_point(p.x,p.y,w,h,PORT_GAP+extra,PORT_ORDER[p.side])]
+        if port_fits is not None:
+            spots=[b for b in spots if port_fits(p.net,b,p.x,p.y)] or spots
         requests.append(('port',p.net,p.net,spots,None))
     for lb in sorted(layout.labels,key=lambda p:(p.net,p.x,p.y)):
         w,h=_text_size(lb.net)
@@ -86,7 +97,7 @@ def labels(n, layout):
     for kind,owner,text,spots,anchor in requests:
         best=None
         for box in spots:
-            count=len(hits(box,obs,placed))
+            count=len(hits(box,obs,placed,owner if kind=='device' else None))
             count+=sum(_seg_hits(a,b,box) for _,a,b in leaders)
             if anchor is not None:
                 count+=len(_leader_hits(layout,owner,anchor,_leader_end(anchor,box),obs,placed,leaders))
@@ -97,7 +108,7 @@ def labels(n, layout):
     clashes=[]
     net_index=0
     for i,t in enumerate(placed):
-        findings=hits(t.box,obs,placed[:i]+placed[i+1:])
+        findings=hits(t.box,obs,placed[:i]+placed[i+1:],t.owner if t.kind=='device' else None)
         if t.kind=='net':
             own=leaders[net_index]; net_index+=1
             findings += ['net label leader '+x for x in _leader_hits(layout,own[0],own[1],own[2],obs,placed[:i]+placed[i+1:],leaders[:net_index-1]+leaders[net_index:])]

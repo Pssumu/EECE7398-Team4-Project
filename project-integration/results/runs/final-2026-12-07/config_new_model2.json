@@ -1,0 +1,11 @@
+{
+  "code": "<scratch>/final_new/project-integration",
+  "mode": "model",
+  "judge": true,
+  "flags": [
+    "--model",
+    "--model-timeout",
+    "180",
+    "--judge"
+  ]
+}
