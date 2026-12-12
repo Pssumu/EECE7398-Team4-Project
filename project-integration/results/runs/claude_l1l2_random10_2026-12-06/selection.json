@@ -1,0 +1,117 @@
+{
+ "seed": 20261206,
+ "pool_size": 189,
+ "method": "random.Random(seed).sample(pool sorted by (dataset,id), 10)",
+ "circuits": [
+  {
+   "dataset": "verified93",
+   "id": "ag-734",
+   "name": "AnalogGenie #734 \u00b7 Sub-1V resistive-divider bandgap reference with power-on reset",
+   "tier": "hard",
+   "device_count": 21,
+   "book": "Chan Carusone, Johns, Martin, Analog Integrated Circuit Design, 2nd ed.",
+   "page": "320",
+   "spice": "spice/ag-734.sp",
+   "source_figure": "original/ag-734/figure.png"
+  },
+  {
+   "dataset": "razavi_cmos96",
+   "id": "ag-20",
+   "name": "AnalogGenie #20 \u00b7 Source follower with NMOS current source and load resistor",
+   "tier": "easy",
+   "device_count": 3,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "72",
+   "spice": "spice/ag-20.sp",
+   "source_figure": "original/ag-20/figure.png"
+  },
+  {
+   "dataset": "razavi_cmos96",
+   "id": "ag-386",
+   "name": "AnalogGenie #386 \u00b7 CMOS transmission-gate sampler",
+   "tier": "easy",
+   "device_count": 3,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "549",
+   "spice": "spice/ag-386.sp",
+   "source_figure": "original/ag-386/figure.png"
+  },
+  {
+   "dataset": "verified93",
+   "id": "ag-867",
+   "name": "AnalogGenie #867 \u00b7 PTAT bias with self-biased MOS loop and 1x/10x PNPs",
+   "tier": "easy",
+   "device_count": 6,
+   "book": "Gray, Hurst, Lewis, Meyer, Analysis and Design of Analog Integrated Circuits, 5th ed.",
+   "page": "339",
+   "spice": "spice/ag-867.sp",
+   "source_figure": "original/ag-867/figure.png"
+  },
+  {
+   "dataset": "razavi_cmos96",
+   "id": "ag-52",
+   "name": "AnalogGenie #52 \u00b7 Cascode amplifier with PMOS current-source load",
+   "tier": "easy",
+   "device_count": 3,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "95",
+   "spice": "spice/ag-52.sp",
+   "source_figure": "original/ag-52/figure.png"
+  },
+  {
+   "dataset": "verified93",
+   "id": "ag-586",
+   "name": "AnalogGenie #586 \u00b7 Class-A and class-C stages combined on a shared inductor load",
+   "tier": "easy",
+   "device_count": 9,
+   "book": "Razavi, RF Microelectronics, 2nd ed.",
+   "page": "811",
+   "spice": "spice/ag-586.sp",
+   "source_figure": "original/ag-586/figure.png"
+  },
+  {
+   "dataset": "razavi_cmos96",
+   "id": "ag-86",
+   "name": "AnalogGenie #86 \u00b7 Differential pair with PMOS loads and resistive common-mode sensing",
+   "tier": "easy",
+   "device_count": 7,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "130",
+   "spice": "spice/ag-86.sp",
+   "source_figure": "original/ag-86/figure.png"
+  },
+  {
+   "dataset": "verified93",
+   "id": "ag-1024",
+   "name": "AnalogGenie #1024 \u00b7 PTAT and VBE current reference with two resistor outputs",
+   "tier": "medium",
+   "device_count": 13,
+   "book": "Allen, Holberg, CMOS Analog Circuit Design, 3rd ed.",
+   "page": "430",
+   "spice": "spice/ag-1024.sp",
+   "source_figure": "original/ag-1024/figure.png"
+  },
+  {
+   "dataset": "verified93",
+   "id": "i2n-1889",
+   "name": "Image2Net #1889 \u00b7 PMOS-input two-stage amplifier with enable switch",
+   "tier": "medium",
+   "device_count": 12,
+   "book": "Image2Net (papers / web)",
+   "page": null,
+   "spice": "spice/i2n-1889.sp",
+   "source_figure": "original/i2n-1889/figure.png"
+  },
+  {
+   "dataset": "razavi_cmos96",
+   "id": "ag-376",
+   "name": "AnalogGenie #376 \u00b7 Self-biased PTAT current reference with output mirror",
+   "tier": "easy",
+   "device_count": 8,
+   "book": "Razavi, Design of Analog CMOS Integrated Circuits, 2nd ed.",
+   "page": "523",
+   "spice": "spice/ag-376.sp",
+   "source_figure": "original/ag-376/figure.png"
+  }
+ ]
+}

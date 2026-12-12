@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1",
+  "circuit": "reference",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "common_source",
+      "devices": [
+        "M1"
+      ],
+      "roles": {
+        "M1": "gain"
+      }
+    },
+    {
+      "id": "B2",
+      "kind": "common_source",
+      "devices": [
+        "M3"
+      ],
+      "roles": {
+        "M3": "gain"
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "S1",
+      "order": 0,
+      "role": "input",
+      "blocks": [
+        "B1"
+      ],
+      "devices": [
+        "I1",
+        "I2",
+        "M1",
+        "M2"
+      ],
+      "input_nets": [
+        "Vin"
+      ],
+      "output_nets": [
+        "P",
+        "Vout"
+      ]
+    },
+    {
+      "id": "S2",
+      "order": 1,
+      "role": "output",
+      "blocks": [
+        "B2"
+      ],
+      "devices": [
+        "M3"
+      ],
+      "input_nets": [
+        "P"
+      ],
+      "output_nets": []
+    }
+  ],
+  "symmetry": [],
+  "cascode_chains": [],
+  "bias_devices": [],
+  "net_roles": {
+    "Vin": "input",
+    "0": "ground",
+    "Vout": "output",
+    "VDD": "supply"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "M1",
+      "M2",
+      "I2"
+    ],
+    [
+      "M3",
+      "I1"
+    ]
+  ]
+}

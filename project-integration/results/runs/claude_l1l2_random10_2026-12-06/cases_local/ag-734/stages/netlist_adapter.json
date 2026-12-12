@@ -1,0 +1,252 @@
+{
+  "schema_version": "0.1",
+  "name": "ag_734",
+  "devices": [
+    {
+      "id": "M7",
+      "type": "pmos",
+      "pins": {
+        "D": "net7",
+        "G": "net14",
+        "S": "net15",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M6",
+      "type": "pmos",
+      "pins": {
+        "D": "net7",
+        "G": "net24",
+        "S": "net8",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M5",
+      "type": "pmos",
+      "pins": {
+        "D": "VREF1",
+        "G": "net15",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M4",
+      "type": "pmos",
+      "pins": {
+        "D": "net24",
+        "G": "net15",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M3",
+      "type": "pmos",
+      "pins": {
+        "D": "net14",
+        "G": "net15",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M2",
+      "type": "pmos",
+      "pins": {
+        "D": "net10",
+        "G": "net15",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M1",
+      "type": "pmos",
+      "pins": {
+        "D": "net15",
+        "G": "net8",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M0",
+      "type": "pmos",
+      "pins": {
+        "D": "net8",
+        "G": "net8",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M10",
+      "type": "nmos",
+      "pins": {
+        "D": "net15",
+        "G": "VCONT1",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M9",
+      "type": "nmos",
+      "pins": {
+        "D": "net10",
+        "G": "net10",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M8",
+      "type": "nmos",
+      "pins": {
+        "D": "net7",
+        "G": "net10",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "C1",
+      "type": "capacitor",
+      "pins": {
+        "P": "net14",
+        "N": "VSS"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "C0",
+      "type": "capacitor",
+      "pins": {
+        "P": "VDD",
+        "N": "net15"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "R3",
+      "type": "resistor",
+      "pins": {
+        "P": "VREF1",
+        "N": "VSS"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "pins": {
+        "P": "net24",
+        "N": "VSS"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "P": "net24",
+        "N": "net21"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "R0",
+      "type": "resistor",
+      "pins": {
+        "P": "net14",
+        "N": "VSS"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "D3",
+      "type": "diode",
+      "pins": {
+        "A": "net21",
+        "K": "VSS"
+      },
+      "params": {},
+      "model": "diode"
+    },
+    {
+      "id": "D2",
+      "type": "diode",
+      "pins": {
+        "A": "net21",
+        "K": "VSS"
+      },
+      "params": {},
+      "model": "diode"
+    },
+    {
+      "id": "D1",
+      "type": "diode",
+      "pins": {
+        "A": "net21",
+        "K": "VSS"
+      },
+      "params": {},
+      "model": "diode"
+    },
+    {
+      "id": "D0",
+      "type": "diode",
+      "pins": {
+        "A": "net14",
+        "K": "VSS"
+      },
+      "params": {},
+      "model": "diode"
+    }
+  ],
+  "ports": [
+    "VDD",
+    "VSS",
+    "VCONT1",
+    "VREF1"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "ag-734.sp",
+  "hierarchy": []
+}

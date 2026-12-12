@@ -1,0 +1,705 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "ag-734.sp",
+    "sha256": "55f8c4d4f200327d30ddfdf53ffcc4b3fc0e8b4a0d588520eadcae17682a758e"
+  },
+  "title": "* ag-734: AnalogGenie #734 - Sub-1V resistive-divider bandgap reference with power-on reset",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "ag_734",
+  "ports": [
+    "VDD",
+    "VSS",
+    "VCONT1",
+    "VREF1"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "M7",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net7",
+        "g": "net14",
+        "s": "net15",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 9,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "M6",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net7",
+        "g": "net24",
+        "s": "net8",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 10,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "M5",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "VREF1",
+        "g": "net15",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 11,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "M4",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net24",
+        "g": "net15",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 12,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "M3",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net14",
+        "g": "net15",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 13,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "M2",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net10",
+        "g": "net15",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 14,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "M1",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net15",
+        "g": "net8",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 15,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "M0",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net8",
+        "g": "net8",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 16,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "M10",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "net15",
+        "g": "VCONT1",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 17,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "M9",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "net10",
+        "g": "net10",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 18,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "M8",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "net7",
+        "g": "net10",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 19,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "C1",
+      "type": "capacitor",
+      "pins": {
+        "p": "net14",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 20,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "C0",
+      "type": "capacitor",
+      "pins": {
+        "p": "VDD",
+        "n": "net15"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 21,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "R3",
+      "type": "resistor",
+      "pins": {
+        "p": "VREF1",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 22,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "pins": {
+        "p": "net24",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 23,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "p": "net24",
+        "n": "net21"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 24,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "R0",
+      "type": "resistor",
+      "pins": {
+        "p": "net14",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 25,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "D3",
+      "type": "diode",
+      "model": "diode",
+      "pins": {
+        "a": "net21",
+        "k": "VSS"
+      },
+      "params": {},
+      "line": 26,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "D2",
+      "type": "diode",
+      "model": "diode",
+      "pins": {
+        "a": "net21",
+        "k": "VSS"
+      },
+      "params": {},
+      "line": 27,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "D1",
+      "type": "diode",
+      "model": "diode",
+      "pins": {
+        "a": "net21",
+        "k": "VSS"
+      },
+      "params": {},
+      "line": 28,
+      "subckt": "ag_734"
+    },
+    {
+      "id": "D0",
+      "type": "diode",
+      "model": "diode",
+      "pins": {
+        "a": "net14",
+        "k": "VSS"
+      },
+      "params": {},
+      "line": 29,
+      "subckt": "ag_734"
+    }
+  ],
+  "nets": {
+    "VCONT1": {
+      "pins": [
+        [
+          "M10",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VDD": {
+      "pins": [
+        [
+          "C0",
+          "p"
+        ],
+        [
+          "M0",
+          "b"
+        ],
+        [
+          "M0",
+          "s"
+        ],
+        [
+          "M1",
+          "b"
+        ],
+        [
+          "M1",
+          "s"
+        ],
+        [
+          "M2",
+          "b"
+        ],
+        [
+          "M2",
+          "s"
+        ],
+        [
+          "M3",
+          "b"
+        ],
+        [
+          "M3",
+          "s"
+        ],
+        [
+          "M4",
+          "b"
+        ],
+        [
+          "M4",
+          "s"
+        ],
+        [
+          "M5",
+          "b"
+        ],
+        [
+          "M5",
+          "s"
+        ],
+        [
+          "M6",
+          "b"
+        ],
+        [
+          "M7",
+          "b"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VREF1": {
+      "pins": [
+        [
+          "M5",
+          "d"
+        ],
+        [
+          "R3",
+          "p"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VSS": {
+      "pins": [
+        [
+          "C1",
+          "n"
+        ],
+        [
+          "D0",
+          "k"
+        ],
+        [
+          "D1",
+          "k"
+        ],
+        [
+          "D2",
+          "k"
+        ],
+        [
+          "D3",
+          "k"
+        ],
+        [
+          "M10",
+          "b"
+        ],
+        [
+          "M10",
+          "s"
+        ],
+        [
+          "M8",
+          "b"
+        ],
+        [
+          "M8",
+          "s"
+        ],
+        [
+          "M9",
+          "b"
+        ],
+        [
+          "M9",
+          "s"
+        ],
+        [
+          "R0",
+          "n"
+        ],
+        [
+          "R2",
+          "n"
+        ],
+        [
+          "R3",
+          "n"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    },
+    "net10": {
+      "pins": [
+        [
+          "M2",
+          "d"
+        ],
+        [
+          "M8",
+          "g"
+        ],
+        [
+          "M9",
+          "d"
+        ],
+        [
+          "M9",
+          "g"
+        ]
+      ]
+    },
+    "net14": {
+      "pins": [
+        [
+          "C1",
+          "p"
+        ],
+        [
+          "D0",
+          "a"
+        ],
+        [
+          "M3",
+          "d"
+        ],
+        [
+          "M7",
+          "g"
+        ],
+        [
+          "R0",
+          "p"
+        ]
+      ]
+    },
+    "net15": {
+      "pins": [
+        [
+          "C0",
+          "n"
+        ],
+        [
+          "M1",
+          "d"
+        ],
+        [
+          "M10",
+          "d"
+        ],
+        [
+          "M2",
+          "g"
+        ],
+        [
+          "M3",
+          "g"
+        ],
+        [
+          "M4",
+          "g"
+        ],
+        [
+          "M5",
+          "g"
+        ],
+        [
+          "M7",
+          "s"
+        ]
+      ]
+    },
+    "net21": {
+      "pins": [
+        [
+          "D1",
+          "a"
+        ],
+        [
+          "D2",
+          "a"
+        ],
+        [
+          "D3",
+          "a"
+        ],
+        [
+          "R1",
+          "n"
+        ]
+      ]
+    },
+    "net24": {
+      "pins": [
+        [
+          "M4",
+          "d"
+        ],
+        [
+          "M6",
+          "g"
+        ],
+        [
+          "R1",
+          "p"
+        ],
+        [
+          "R2",
+          "p"
+        ]
+      ]
+    },
+    "net7": {
+      "pins": [
+        [
+          "M6",
+          "d"
+        ],
+        [
+          "M7",
+          "d"
+        ],
+        [
+          "M8",
+          "d"
+        ]
+      ]
+    },
+    "net8": {
+      "pins": [
+        [
+          "M0",
+          "d"
+        ],
+        [
+          "M0",
+          "g"
+        ],
+        [
+          "M1",
+          "g"
+        ],
+        [
+          "M6",
+          "s"
+        ]
+      ]
+    }
+  },
+  "warnings": [
+    {
+      "code": "value_missing",
+      "line": 20,
+      "device": "C1",
+      "message": "C1: no value given"
+    },
+    {
+      "code": "value_missing",
+      "line": 21,
+      "device": "C0",
+      "message": "C0: no value given"
+    },
+    {
+      "code": "value_missing",
+      "line": 22,
+      "device": "R3",
+      "message": "R3: no value given"
+    },
+    {
+      "code": "value_missing",
+      "line": 23,
+      "device": "R2",
+      "message": "R2: no value given"
+    },
+    {
+      "code": "value_missing",
+      "line": 24,
+      "device": "R1",
+      "message": "R1: no value given"
+    },
+    {
+      "code": "value_missing",
+      "line": 25,
+      "device": "R0",
+      "message": "R0: no value given"
+    },
+    {
+      "code": "model_not_defined",
+      "line": 26,
+      "device": "D3",
+      "message": "D3: diode model 'diode' has no .model card"
+    },
+    {
+      "code": "model_not_defined",
+      "line": 27,
+      "device": "D2",
+      "message": "D2: diode model 'diode' has no .model card"
+    },
+    {
+      "code": "model_not_defined",
+      "line": 28,
+      "device": "D1",
+      "message": "D1: diode model 'diode' has no .model card"
+    },
+    {
+      "code": "model_not_defined",
+      "line": 29,
+      "device": "D0",
+      "message": "D0: diode model 'diode' has no .model card"
+    }
+  ]
+}

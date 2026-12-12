@@ -1,0 +1,215 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "l2_reference_style.sp",
+    "sha256": "888e297392c8d9bbf57a8ecbc0a360e69960328ae28efd04b18a7f8af1c01c5d"
+  },
+  "title": "* Small feedback/cascode example inspired by a reference schematic.",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "reference",
+  "ports": [
+    "VDD",
+    "Vin",
+    "Vout",
+    "G",
+    "P"
+  ],
+  "globals": [
+    "0"
+  ],
+  "devices": [
+    {
+      "id": "M1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos",
+      "pins": {
+        "d": "P",
+        "g": "Vin",
+        "s": "0",
+        "b": "0"
+      },
+      "params": {},
+      "line": 6,
+      "subckt": "reference"
+    },
+    {
+      "id": "M2",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos",
+      "pins": {
+        "d": "Vout",
+        "g": "G",
+        "s": "P",
+        "b": "0"
+      },
+      "params": {},
+      "line": 7,
+      "subckt": "reference"
+    },
+    {
+      "id": "M3",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos",
+      "pins": {
+        "d": "G",
+        "g": "P",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 8,
+      "subckt": "reference"
+    },
+    {
+      "id": "I1",
+      "type": "isource",
+      "pins": {
+        "p": "G",
+        "n": "0"
+      },
+      "value": {
+        "raw": "DC 1u",
+        "number": 1e-06
+      },
+      "params": {},
+      "line": 9,
+      "subckt": "reference"
+    },
+    {
+      "id": "I2",
+      "type": "isource",
+      "pins": {
+        "p": "VDD",
+        "n": "Vout"
+      },
+      "value": {
+        "raw": "DC 1u",
+        "number": 1e-06
+      },
+      "params": {},
+      "line": 10,
+      "subckt": "reference"
+    }
+  ],
+  "nets": {
+    "0": {
+      "pins": [
+        [
+          "I1",
+          "n"
+        ],
+        [
+          "M1",
+          "b"
+        ],
+        [
+          "M1",
+          "s"
+        ],
+        [
+          "M2",
+          "b"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 1.0
+      }
+    },
+    "G": {
+      "pins": [
+        [
+          "I1",
+          "p"
+        ],
+        [
+          "M2",
+          "g"
+        ],
+        [
+          "M3",
+          "d"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "P": {
+      "pins": [
+        [
+          "M1",
+          "d"
+        ],
+        [
+          "M2",
+          "s"
+        ],
+        [
+          "M3",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VDD": {
+      "pins": [
+        [
+          "I2",
+          "p"
+        ],
+        [
+          "M3",
+          "b"
+        ],
+        [
+          "M3",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "Vin": {
+      "pins": [
+        [
+          "M1",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "Vout": {
+      "pins": [
+        [
+          "I2",
+          "n"
+        ],
+        [
+          "M2",
+          "d"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    }
+  },
+  "warnings": []
+}

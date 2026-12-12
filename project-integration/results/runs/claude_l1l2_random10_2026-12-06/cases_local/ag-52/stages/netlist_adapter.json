@@ -1,0 +1,58 @@
+{
+  "schema_version": "0.1",
+  "name": "ag_52",
+  "devices": [
+    {
+      "id": "M0",
+      "type": "nmos",
+      "pins": {
+        "D": "net18",
+        "G": "VIN1",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M1",
+      "type": "nmos",
+      "pins": {
+        "D": "VOUT1",
+        "G": "VB1",
+        "S": "net18",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M2",
+      "type": "pmos",
+      "pins": {
+        "D": "VOUT1",
+        "G": "VB2",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    }
+  ],
+  "ports": [
+    "VDD",
+    "VSS",
+    "VIN1",
+    "VOUT1",
+    "VB1",
+    "VB2"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "ag-52.sp",
+  "hierarchy": []
+}

@@ -1,0 +1,155 @@
+{
+  "schema_version": "0.1",
+  "name": "i2n-1889",
+  "devices": [
+    {
+      "id": "M0",
+      "type": "nmos",
+      "pins": {
+        "D": "net6",
+        "G": "net2",
+        "S": "AGND",
+        "B": "AGND"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M1",
+      "type": "nmos",
+      "pins": {
+        "D": "net1",
+        "G": "net5",
+        "S": "AGND",
+        "B": "AGND"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M2",
+      "type": "nmos",
+      "pins": {
+        "D": "net5",
+        "G": "net5",
+        "S": "AGND",
+        "B": "AGND"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M3",
+      "type": "nmos",
+      "pins": {
+        "D": "net2",
+        "G": "net2",
+        "S": "AGND",
+        "B": "AGND"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "I0",
+      "type": "isource",
+      "pins": {
+        "P": "AVDD",
+        "N": "net3"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "R0",
+      "type": "resistor",
+      "pins": {
+        "P": "VOUT",
+        "N": "AGND"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "M4",
+      "type": "pmos",
+      "pins": {
+        "D": "net1",
+        "G": "net1",
+        "S": "AVDD",
+        "B": "AVDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M5",
+      "type": "pmos",
+      "pins": {
+        "D": "net6",
+        "G": "net1",
+        "S": "AVDD",
+        "B": "AVDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M6",
+      "type": "pmos",
+      "pins": {
+        "D": "VOUT",
+        "G": "net6",
+        "S": "AVDD",
+        "B": "AVDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M7",
+      "type": "pmos",
+      "pins": {
+        "D": "net4",
+        "G": "enb",
+        "S": "net3",
+        "B": "net3"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M8",
+      "type": "pmos",
+      "pins": {
+        "D": "net5",
+        "G": "vp",
+        "S": "net4",
+        "B": "net4"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M9",
+      "type": "pmos",
+      "pins": {
+        "D": "net2",
+        "G": "vn",
+        "S": "net4",
+        "B": "net4"
+      },
+      "params": {},
+      "model": "pmos4"
+    }
+  ],
+  "ports": [],
+  "supply_nets": [
+    "AVDD"
+  ],
+  "ground_nets": [
+    "AGND"
+  ],
+  "source_file": "i2n-1889.sp",
+  "hierarchy": []
+}

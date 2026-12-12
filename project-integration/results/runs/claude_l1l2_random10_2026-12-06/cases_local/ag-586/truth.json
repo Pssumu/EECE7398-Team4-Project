@@ -1,0 +1,339 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "ag-586.sp",
+    "sha256": "beed7ef1cbadf1b5aa26b013e116d34ee277d01252b46d70169dfd56f7ff181a"
+  },
+  "title": "* ag-586: AnalogGenie #586 - Class-A and class-C stages combined on a shared inductor load",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "ag_586",
+  "ports": [
+    "VDD",
+    "VSS",
+    "VIN1",
+    "VB1"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "M1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "net13",
+        "g": "net8",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 9,
+      "subckt": "ag_586"
+    },
+    {
+      "id": "M0",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "net13",
+        "g": "net7",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 10,
+      "subckt": "ag_586"
+    },
+    {
+      "id": "C2",
+      "type": "capacitor",
+      "pins": {
+        "p": "VIN1",
+        "n": "net7"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 11,
+      "subckt": "ag_586"
+    },
+    {
+      "id": "C1",
+      "type": "capacitor",
+      "pins": {
+        "p": "VIN1",
+        "n": "net8"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 12,
+      "subckt": "ag_586"
+    },
+    {
+      "id": "C0",
+      "type": "capacitor",
+      "pins": {
+        "p": "net13",
+        "n": "net18"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 13,
+      "subckt": "ag_586"
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "pins": {
+        "p": "net7",
+        "n": "VB1"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 14,
+      "subckt": "ag_586"
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "p": "net8",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 15,
+      "subckt": "ag_586"
+    },
+    {
+      "id": "R0",
+      "type": "resistor",
+      "pins": {
+        "p": "net18",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 16,
+      "subckt": "ag_586"
+    },
+    {
+      "id": "L0",
+      "type": "inductor",
+      "pins": {
+        "p": "VDD",
+        "n": "net13"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 17,
+      "subckt": "ag_586"
+    }
+  ],
+  "nets": {
+    "VB1": {
+      "pins": [
+        [
+          "R2",
+          "n"
+        ]
+      ],
+      "role": {
+        "kind": "bias",
+        "confidence": 0.7
+      }
+    },
+    "VDD": {
+      "pins": [
+        [
+          "L0",
+          "p"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VIN1": {
+      "pins": [
+        [
+          "C1",
+          "p"
+        ],
+        [
+          "C2",
+          "p"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VSS": {
+      "pins": [
+        [
+          "M0",
+          "b"
+        ],
+        [
+          "M0",
+          "s"
+        ],
+        [
+          "M1",
+          "b"
+        ],
+        [
+          "M1",
+          "s"
+        ],
+        [
+          "R0",
+          "n"
+        ],
+        [
+          "R1",
+          "n"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    },
+    "net13": {
+      "pins": [
+        [
+          "C0",
+          "p"
+        ],
+        [
+          "L0",
+          "n"
+        ],
+        [
+          "M0",
+          "d"
+        ],
+        [
+          "M1",
+          "d"
+        ]
+      ]
+    },
+    "net18": {
+      "pins": [
+        [
+          "C0",
+          "n"
+        ],
+        [
+          "R0",
+          "p"
+        ]
+      ]
+    },
+    "net7": {
+      "pins": [
+        [
+          "C2",
+          "n"
+        ],
+        [
+          "M0",
+          "g"
+        ],
+        [
+          "R2",
+          "p"
+        ]
+      ]
+    },
+    "net8": {
+      "pins": [
+        [
+          "C1",
+          "n"
+        ],
+        [
+          "M1",
+          "g"
+        ],
+        [
+          "R1",
+          "p"
+        ]
+      ]
+    }
+  },
+  "warnings": [
+    {
+      "code": "value_missing",
+      "line": 11,
+      "device": "C2",
+      "message": "C2: no value given"
+    },
+    {
+      "code": "value_missing",
+      "line": 12,
+      "device": "C1",
+      "message": "C1: no value given"
+    },
+    {
+      "code": "value_missing",
+      "line": 13,
+      "device": "C0",
+      "message": "C0: no value given"
+    },
+    {
+      "code": "value_missing",
+      "line": 14,
+      "device": "R2",
+      "message": "R2: no value given"
+    },
+    {
+      "code": "value_missing",
+      "line": 15,
+      "device": "R1",
+      "message": "R1: no value given"
+    },
+    {
+      "code": "value_missing",
+      "line": 16,
+      "device": "R0",
+      "message": "R0: no value given"
+    },
+    {
+      "code": "value_missing",
+      "line": 17,
+      "device": "L0",
+      "message": "L0: no value given"
+    }
+  ]
+}

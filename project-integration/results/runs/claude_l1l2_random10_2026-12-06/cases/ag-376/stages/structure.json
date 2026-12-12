@@ -1,0 +1,79 @@
+{
+  "schema_version": "0.1",
+  "circuit": "ag_376",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "current_mirror",
+      "devices": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "roles": {
+        "M4": "reference",
+        "M6": "output",
+        "M5": "output"
+      }
+    },
+    {
+      "id": "B2",
+      "kind": "bias",
+      "devices": [
+        "M1",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "Q0",
+        "Q1",
+        "R0"
+      ],
+      "roles": {
+        "M1": "bias",
+        "M3": "bias",
+        "M4": "bias",
+        "M5": "bias",
+        "M6": "bias",
+        "Q0": "bias",
+        "Q1": "bias",
+        "R0": "bias"
+      }
+    }
+  ],
+  "stages": [],
+  "symmetry": [],
+  "cascode_chains": [],
+  "bias_devices": [
+    "M1",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "Q0",
+    "Q1",
+    "R0"
+  ],
+  "net_roles": {
+    "VSS": "ground",
+    "VDD": "supply",
+    "IOUT1": "output"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "R0",
+      "M1",
+      "Q1",
+      "M4"
+    ],
+    [
+      "M3",
+      "Q0",
+      "M5"
+    ],
+    [
+      "M6"
+    ]
+  ]
+}

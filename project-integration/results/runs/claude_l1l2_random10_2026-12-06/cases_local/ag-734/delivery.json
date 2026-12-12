@@ -1,0 +1,51 @@
+{
+  "delivered_from": "final",
+  "drawing": "drawing.svg",
+  "ir_status": "pass",
+  "svg_status": "pass",
+  "attempts": [
+    {
+      "origin": "final",
+      "overlaps_merged": 0,
+      "ir_status": "pass",
+      "svg_status": "pass",
+      "reason": null,
+      "report": "attempt-00-final.json"
+    }
+  ],
+  "local_ground": {
+    "requested": true,
+    "applied": true,
+    "symbols": 11
+  },
+  "local_supply": {
+    "requested": true,
+    "applied": true,
+    "symbols": 7
+  },
+  "pipeline": {
+    "blocked_stage": null,
+    "notes": []
+  },
+  "model_run": {
+    "l1_attempts": 9,
+    "l1_accepted": 6,
+    "l1_stop": "no accepted edit for 2 iterations",
+    "l2_attempts": 26,
+    "l2_accepted": 5,
+    "l2_stop": "max rounds (2)",
+    "calls": {
+      "live": 0,
+      "cached": 20
+    },
+    "request_failures": [],
+    "failed_stage": null,
+    "blocked_stage": null,
+    "fallback_reason": null
+  },
+  "source": "ag-734.sp",
+  "optimized": true,
+  "optimization_attempted": true,
+  "optimization_mode": "model",
+  "elapsed_seconds": 5.67
+}

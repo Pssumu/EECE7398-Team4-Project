@@ -18,3 +18,7 @@ datasets/sources/
 
 # learned-rule loop (docs/L2_AUTO_RULES.md): drawings next to textbook figures stay local
 results/runs/l2_auto_rules_*/*/work/
+
+# Claude random10 run: textbook reference figures and the page that embeds them stay local
+results/runs/claude_l1l2_random10_2026-12-06/reference/
+results/runs/claude_l1l2_random10_2026-12-06/report_CN.html
