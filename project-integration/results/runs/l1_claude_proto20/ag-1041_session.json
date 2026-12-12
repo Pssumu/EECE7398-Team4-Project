@@ -98,7 +98,7 @@
    "args": {
     "candidate": ""
    },
-   "result": "C:\\Users\\marella.a\\Desktop\\Alessio\\course materials\\Deep Learning\\Final Project\\runs\\l1_claude_proto20\\ag-1041_tries\\step0.png"
+   "result": "<repo>/project-integration/results/runs/l1_claude_proto20/ag-1041_tries/step0.png"
   },
   {
    "tool": "try_edits",
@@ -131,7 +131,7 @@
    "args": {
     "candidate": "c1"
    },
-   "result": "C:\\Users\\marella.a\\Desktop\\Alessio\\course materials\\Deep Learning\\Final Project\\runs\\l1_claude_proto20\\ag-1041_tries\\c1.png"
+   "result": "<repo>/project-integration/results/runs/l1_claude_proto20/ag-1041_tries/c1.png"
   },
   {
    "tool": "keep",
@@ -182,7 +182,7 @@
    "args": {
     "candidate": "c4"
    },
-   "result": "C:\\Users\\marella.a\\Desktop\\Alessio\\course materials\\Deep Learning\\Final Project\\runs\\l1_claude_proto20\\ag-1041_tries\\c4.png"
+   "result": "<repo>/project-integration/results/runs/l1_claude_proto20/ag-1041_tries/c4.png"
   },
   {
    "tool": "try_edits",
@@ -207,7 +207,7 @@
    "args": {
     "candidate": "c5"
    },
-   "result": "C:\\Users\\marella.a\\Desktop\\Alessio\\course materials\\Deep Learning\\Final Project\\runs\\l1_claude_proto20\\ag-1041_tries\\c5.png"
+   "result": "<repo>/project-integration/results/runs/l1_claude_proto20/ag-1041_tries/c5.png"
   },
   {
    "tool": "keep",
@@ -336,7 +336,7 @@
    "args": {
     "candidate": "c11"
    },
-   "result": "C:\\Users\\marella.a\\Desktop\\Alessio\\course materials\\Deep Learning\\Final Project\\runs\\l1_claude_proto20\\ag-1041_tries\\c11.png"
+   "result": "<repo>/project-integration/results/runs/l1_claude_proto20/ag-1041_tries/c11.png"
   },
   {
    "tool": "try_edits",
@@ -429,7 +429,7 @@
    "args": {
     "candidate": "c16"
    },
-   "result": "C:\\Users\\marella.a\\Desktop\\Alessio\\course materials\\Deep Learning\\Final Project\\runs\\l1_claude_proto20\\ag-1041_tries\\c16.png"
+   "result": "<repo>/project-integration/results/runs/l1_claude_proto20/ag-1041_tries/c16.png"
   }
  ]
 }

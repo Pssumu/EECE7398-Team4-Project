@@ -24,6 +24,12 @@ Entry template:
 
 ## Log
 
+### 2026-12-06 · Zhaoting Zhou: local-path fixes (PR #3, merged 2026-12-12)
+- Claude L1 sessions (`results/runs/*/<id>_session.json` and the cache) are now stored with this checkout's path written as `<repo>`; the 53 Windows paths of one machine in Alessio's `results/runs/l1_claude_proto20/` sessions were rewritten the same way (`<repo>/project-integration/results/runs/...`, where the pictures are now). Only path strings changed.
+- `scripts/pipeline/diff_parsers.py --out` is now relative to the current directory (it was joined to the project folder, so a relative path wrote into `project-integration/`); the default is unchanged.
+- `scripts/reports/make_repo_bundle.py` parses its arguments: `--help` printed nothing and copied the project into a folder named `--help`; a relative OUT_DIR is resolved from the current directory.
+- Files: `agents/l1/claude_agent.py`, `scripts/pipeline/diff_parsers.py`, `scripts/reports/make_repo_bundle.py`, `tests/test_local_paths.py`, `results/runs/l1_claude_proto20/*_session.json`. Tests: 563 passed; after merging into the final main: 626 passed.
+
 ### 2026-12-12 · Zhaoting Zhou (with Claude Code)
 - Final sync after the report: commit three run folders that were only on the local machine.
   `results/runs/claude_l1l2_random10_2026-12-06/` (Claude L1+L2 on 10 random circuits: inputs, cases, logs,
