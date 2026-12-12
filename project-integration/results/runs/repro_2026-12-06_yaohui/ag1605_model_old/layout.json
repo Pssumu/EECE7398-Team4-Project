@@ -1,0 +1,931 @@
+{
+  "schema_version": "0.1",
+  "circuit": "dut",
+  "placements": [
+    {
+      "device": "X1.XM4",
+      "x": 1,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "horizontal",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "X1.XM1",
+      "x": -1,
+      "y": 6,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "X1.XM5",
+      "x": 7,
+      "y": 18,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "X1.XM3",
+      "x": 15,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "X1.XM2",
+      "x": 17,
+      "y": 6,
+      "rotation": 0,
+      "mirror": "horizontal",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "X1.XM10",
+      "x": -7,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "X1.XM13",
+      "x": -7,
+      "y": 18,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "X1.XM11",
+      "x": -23,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "X1.XM14",
+      "x": -23,
+      "y": 18,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "X1.XM12",
+      "x": -15,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "X1.XM15",
+      "x": -15,
+      "y": 18,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "X1.XM6",
+      "x": 23,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "X1.XM9",
+      "x": 23,
+      "y": 18,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "X1.XM7",
+      "x": 32,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "R1",
+      "x": 43,
+      "y": 6,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "XQ1",
+      "x": 43,
+      "y": 18,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "R2",
+      "x": 53,
+      "y": 6,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "R3",
+      "x": 53,
+      "y": 12,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "XQ2",
+      "x": 53,
+      "y": 18,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "X1.XM8",
+      "x": 32,
+      "y": 18,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    }
+  ],
+  "ports": [
+    {
+      "net": "Vout",
+      "x": 55,
+      "y": 16,
+      "side": "right",
+      "style": "open"
+    }
+  ],
+  "rails": [
+    {
+      "net": "VDD",
+      "y": -4,
+      "x_min": -25,
+      "x_max": 57
+    },
+    {
+      "net": "VSS",
+      "y": 22,
+      "x_min": -25,
+      "x_max": 57
+    }
+  ],
+  "labels": [
+    {
+      "net": "Y",
+      "x": -3,
+      "y": 6
+    },
+    {
+      "net": "Y",
+      "x": 53,
+      "y": 8
+    },
+    {
+      "net": "Y",
+      "x": 53,
+      "y": 10
+    },
+    {
+      "net": "X",
+      "x": 19,
+      "y": 6
+    },
+    {
+      "net": "X",
+      "x": 43,
+      "y": 8
+    },
+    {
+      "net": "X",
+      "x": 43,
+      "y": 16
+    }
+  ],
+  "wires": [
+    {
+      "net": "VSS",
+      "points": [
+        [
+          -22,
+          20
+        ],
+        [
+          -22,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          -14,
+          20
+        ],
+        [
+          -14,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          -6,
+          20
+        ],
+        [
+          -6,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          8,
+          20
+        ],
+        [
+          8,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          24,
+          20
+        ],
+        [
+          24,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          33,
+          20
+        ],
+        [
+          33,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          43,
+          20
+        ],
+        [
+          43,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          53,
+          20
+        ],
+        [
+          53,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          40,
+          18
+        ],
+        [
+          40,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          50,
+          18
+        ],
+        [
+          50,
+          22
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          -22,
+          -2
+        ],
+        [
+          -22,
+          -4
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          -14,
+          -2
+        ],
+        [
+          -14,
+          -4
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          -6,
+          -2
+        ],
+        [
+          -6,
+          -4
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -4
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          16,
+          -2
+        ],
+        [
+          16,
+          -4
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          24,
+          -2
+        ],
+        [
+          24,
+          -4
+        ]
+      ]
+    },
+    {
+      "net": "VDD",
+      "points": [
+        [
+          33,
+          -2
+        ],
+        [
+          33,
+          -4
+        ]
+      ]
+    },
+    {
+      "net": "Vout",
+      "points": [
+        [
+          43,
+          4
+        ],
+        [
+          53,
+          4
+        ]
+      ]
+    },
+    {
+      "net": "Vout",
+      "points": [
+        [
+          33,
+          2
+        ],
+        [
+          43,
+          2
+        ],
+        [
+          43,
+          4
+        ]
+      ]
+    },
+    {
+      "net": "Vout",
+      "points": [
+        [
+          33,
+          2
+        ],
+        [
+          33,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "Vout",
+      "points": [
+        [
+          53,
+          4
+        ],
+        [
+          55,
+          4
+        ],
+        [
+          55,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "X1.net2",
+      "points": [
+        [
+          -25,
+          0
+        ],
+        [
+          -25,
+          2
+        ],
+        [
+          -22,
+          2
+        ]
+      ]
+    },
+    {
+      "net": "X1.net2",
+      "points": [
+        [
+          -22,
+          2
+        ],
+        [
+          -17,
+          2
+        ],
+        [
+          -17,
+          0
+        ]
+      ]
+    },
+    {
+      "net": "X1.net2",
+      "points": [
+        [
+          -17,
+          0
+        ],
+        [
+          -18,
+          0
+        ],
+        [
+          -18,
+          3
+        ],
+        [
+          -10,
+          3
+        ],
+        [
+          -10,
+          0
+        ],
+        [
+          -9,
+          0
+        ]
+      ]
+    },
+    {
+      "net": "X1.net2",
+      "points": [
+        [
+          -22,
+          2
+        ],
+        [
+          -22,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "X1.VB2",
+      "points": [
+        [
+          -9,
+          18
+        ],
+        [
+          -9,
+          16
+        ],
+        [
+          -6,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "X1.VB2",
+      "points": [
+        [
+          -6,
+          16
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          5,
+          18
+        ]
+      ]
+    },
+    {
+      "net": "X1.VB2",
+      "points": [
+        [
+          -6,
+          2
+        ],
+        [
+          -6,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "X1.VB1",
+      "points": [
+        [
+          -17,
+          18
+        ],
+        [
+          -17,
+          16
+        ],
+        [
+          -14,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "X1.VB1",
+      "points": [
+        [
+          -25,
+          18
+        ],
+        [
+          -26,
+          18
+        ],
+        [
+          -26,
+          15
+        ],
+        [
+          -19,
+          15
+        ],
+        [
+          -19,
+          18
+        ],
+        [
+          -17,
+          18
+        ]
+      ]
+    },
+    {
+      "net": "X1.VB1",
+      "points": [
+        [
+          -14,
+          2
+        ],
+        [
+          -14,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "X1.VX",
+      "points": [
+        [
+          21,
+          18
+        ],
+        [
+          21,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "X1.VX",
+      "points": [
+        [
+          24,
+          16
+        ],
+        [
+          30,
+          16
+        ],
+        [
+          30,
+          18
+        ]
+      ]
+    },
+    {
+      "net": "X1.VX",
+      "points": [
+        [
+          24,
+          2
+        ],
+        [
+          24,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "X1.net1",
+      "points": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "net": "X1.net1",
+      "points": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "net": "X1.net1",
+      "points": [
+        [
+          3,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          20,
+          3
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          21,
+          0
+        ]
+      ]
+    },
+    {
+      "net": "X1.net0",
+      "points": [
+        [
+          13,
+          2
+        ],
+        [
+          16,
+          2
+        ]
+      ]
+    },
+    {
+      "net": "X1.net0",
+      "points": [
+        [
+          16,
+          4
+        ],
+        [
+          30,
+          4
+        ]
+      ]
+    },
+    {
+      "net": "X1.net0",
+      "points": [
+        [
+          13,
+          0
+        ],
+        [
+          13,
+          2
+        ]
+      ]
+    },
+    {
+      "net": "X1.net0",
+      "points": [
+        [
+          16,
+          2
+        ],
+        [
+          16,
+          4
+        ]
+      ]
+    },
+    {
+      "net": "X1.net0",
+      "points": [
+        [
+          30,
+          0
+        ],
+        [
+          30,
+          4
+        ]
+      ]
+    },
+    {
+      "net": "X1.net3",
+      "points": [
+        [
+          0,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ]
+    },
+    {
+      "net": "X1.net3",
+      "points": [
+        [
+          8,
+          8
+        ],
+        [
+          16,
+          8
+        ]
+      ]
+    },
+    {
+      "net": "X1.net3",
+      "points": [
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          16
+        ]
+      ]
+    },
+    {
+      "net": "net0",
+      "points": [
+        [
+          53,
+          14
+        ],
+        [
+          53,
+          16
+        ]
+      ]
+    }
+  ],
+  "grid": 10,
+  "produced_by": "baseline_placement"
+}

@@ -1,0 +1,306 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "ag-86.sp",
+    "sha256": "779949f89ffed5a15f7dc00111a1e50895a4042d5088be9d51eacd60c297bcc1"
+  },
+  "title": "* ag-86: AnalogGenie #86 - Differential pair with PMOS loads and resistive common-mode sensing",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "ag_86",
+  "ports": [
+    "VDD",
+    "VSS",
+    "VIN1",
+    "VIN2",
+    "VOUT1",
+    "VOUT2",
+    "VB1"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "M2",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "VOUT2",
+        "g": "VIN2",
+        "s": "net08",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 9,
+      "subckt": "ag_86"
+    },
+    {
+      "id": "M0",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "VOUT1",
+        "g": "VIN1",
+        "s": "net08",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 10,
+      "subckt": "ag_86"
+    },
+    {
+      "id": "M1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "net08",
+        "g": "VB1",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 11,
+      "subckt": "ag_86"
+    },
+    {
+      "id": "M4",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "VOUT2",
+        "g": "net010",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 12,
+      "subckt": "ag_86"
+    },
+    {
+      "id": "M3",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "VOUT1",
+        "g": "net010",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 13,
+      "subckt": "ag_86"
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "p": "VOUT2",
+        "n": "net010"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 14,
+      "subckt": "ag_86"
+    },
+    {
+      "id": "R0",
+      "type": "resistor",
+      "pins": {
+        "p": "net010",
+        "n": "VOUT1"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 15,
+      "subckt": "ag_86"
+    }
+  ],
+  "nets": {
+    "VB1": {
+      "pins": [
+        [
+          "M1",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "bias",
+        "confidence": 0.7
+      }
+    },
+    "VDD": {
+      "pins": [
+        [
+          "M3",
+          "b"
+        ],
+        [
+          "M3",
+          "s"
+        ],
+        [
+          "M4",
+          "b"
+        ],
+        [
+          "M4",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VIN1": {
+      "pins": [
+        [
+          "M0",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VIN2": {
+      "pins": [
+        [
+          "M2",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VOUT1": {
+      "pins": [
+        [
+          "M0",
+          "d"
+        ],
+        [
+          "M3",
+          "d"
+        ],
+        [
+          "R0",
+          "n"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VOUT2": {
+      "pins": [
+        [
+          "M2",
+          "d"
+        ],
+        [
+          "M4",
+          "d"
+        ],
+        [
+          "R1",
+          "p"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VSS": {
+      "pins": [
+        [
+          "M0",
+          "b"
+        ],
+        [
+          "M1",
+          "b"
+        ],
+        [
+          "M1",
+          "s"
+        ],
+        [
+          "M2",
+          "b"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    },
+    "net010": {
+      "pins": [
+        [
+          "M3",
+          "g"
+        ],
+        [
+          "M4",
+          "g"
+        ],
+        [
+          "R0",
+          "p"
+        ],
+        [
+          "R1",
+          "n"
+        ]
+      ]
+    },
+    "net08": {
+      "pins": [
+        [
+          "M0",
+          "s"
+        ],
+        [
+          "M1",
+          "d"
+        ],
+        [
+          "M2",
+          "s"
+        ]
+      ]
+    }
+  },
+  "warnings": [
+    {
+      "code": "value_missing",
+      "line": 14,
+      "device": "R1",
+      "message": "R1: no value given"
+    },
+    {
+      "code": "value_missing",
+      "line": 15,
+      "device": "R0",
+      "message": "R0: no value given"
+    }
+  ]
+}

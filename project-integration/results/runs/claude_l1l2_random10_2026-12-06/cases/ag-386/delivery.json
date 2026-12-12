@@ -1,0 +1,41 @@
+{
+  "delivered_from": "final",
+  "drawing": "drawing.svg",
+  "ir_status": "pass",
+  "svg_status": "pass",
+  "attempts": [
+    {
+      "origin": "final",
+      "overlaps_merged": 1,
+      "ir_status": "pass",
+      "svg_status": "pass",
+      "reason": null,
+      "report": "attempt-00-final.json"
+    }
+  ],
+  "pipeline": {
+    "blocked_stage": null,
+    "notes": []
+  },
+  "model_run": {
+    "l1_attempts": 0,
+    "l1_accepted": 0,
+    "l1_stop": "targets met: no Level 1 problem left",
+    "l2_attempts": 8,
+    "l2_accepted": 0,
+    "l2_stop": "no improvement for 2 rounds",
+    "calls": {
+      "live": 5,
+      "cached": 1
+    },
+    "request_failures": [],
+    "failed_stage": null,
+    "blocked_stage": null,
+    "fallback_reason": null
+  },
+  "source": "ag-386.sp",
+  "optimized": false,
+  "optimization_attempted": true,
+  "optimization_mode": "model",
+  "elapsed_seconds": 46.869
+}

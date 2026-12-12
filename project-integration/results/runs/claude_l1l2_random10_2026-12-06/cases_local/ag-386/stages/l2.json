@@ -1,0 +1,188 @@
+{
+  "schema_version": "0.1",
+  "circuit": "ag_386",
+  "placements": [
+    {
+      "device": "M1",
+      "x": 0,
+      "y": 0,
+      "rotation": 90,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "M2",
+      "x": 0,
+      "y": 6,
+      "rotation": 90,
+      "mirror": "horizontal",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "C0",
+      "x": 7,
+      "y": 6,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    }
+  ],
+  "ports": [
+    {
+      "net": "VIN1",
+      "x": -5,
+      "y": 1,
+      "side": "left",
+      "style": "open"
+    },
+    {
+      "net": "VOUT1",
+      "x": 10,
+      "y": 1,
+      "side": "right",
+      "style": "open"
+    },
+    {
+      "net": "VCLK1",
+      "x": 0,
+      "y": -5,
+      "side": "top",
+      "style": "open"
+    },
+    {
+      "net": "VCLK2",
+      "x": 0,
+      "y": 11,
+      "side": "bottom",
+      "style": "open"
+    }
+  ],
+  "rails": [
+    {
+      "net": "VSS",
+      "y": 14,
+      "x_min": -3,
+      "x_max": 9
+    }
+  ],
+  "labels": [],
+  "wires": [
+    {
+      "net": "VCLK1",
+      "points": [
+        [
+          0,
+          -5
+        ],
+        [
+          0,
+          -2
+        ]
+      ]
+    },
+    {
+      "net": "VCLK2",
+      "points": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "net": "VIN1",
+      "points": [
+        [
+          -5,
+          1
+        ],
+        [
+          -2,
+          1
+        ]
+      ]
+    },
+    {
+      "net": "VIN1",
+      "points": [
+        [
+          -2,
+          1
+        ],
+        [
+          -2,
+          5
+        ]
+      ]
+    },
+    {
+      "net": "VOUT1",
+      "points": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "net": "VOUT1",
+      "points": [
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          7,
+          4
+        ]
+      ]
+    },
+    {
+      "net": "VOUT1",
+      "points": [
+        [
+          7,
+          4
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "net": "VSS",
+      "points": [
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          14
+        ]
+      ]
+    }
+  ],
+  "grid": 10,
+  "produced_by": "baseline_placement"
+}

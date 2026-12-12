@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.1",
+  "name": "ag_386",
+  "devices": [
+    {
+      "id": "M1",
+      "type": "nmos",
+      "pins": {
+        "D": "VOUT1",
+        "G": "VCLK1",
+        "S": "VIN1",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M2",
+      "type": "pmos",
+      "pins": {
+        "D": "VIN1",
+        "G": "VCLK2",
+        "S": "VOUT1",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "C0",
+      "type": "capacitor",
+      "pins": {
+        "P": "VOUT1",
+        "N": "VSS"
+      },
+      "params": {},
+      "model": null
+    }
+  ],
+  "ports": [
+    "VSS",
+    "VIN1",
+    "VOUT1",
+    "VCLK1",
+    "VCLK2"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "ag-386.sp",
+  "hierarchy": []
+}

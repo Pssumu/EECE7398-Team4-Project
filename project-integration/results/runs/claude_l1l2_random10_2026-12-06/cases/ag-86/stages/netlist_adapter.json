@@ -1,0 +1,103 @@
+{
+  "schema_version": "0.1",
+  "name": "ag_86",
+  "devices": [
+    {
+      "id": "M2",
+      "type": "nmos",
+      "pins": {
+        "D": "VOUT2",
+        "G": "VIN2",
+        "S": "net08",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M0",
+      "type": "nmos",
+      "pins": {
+        "D": "VOUT1",
+        "G": "VIN1",
+        "S": "net08",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M1",
+      "type": "nmos",
+      "pins": {
+        "D": "net08",
+        "G": "VB1",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M4",
+      "type": "pmos",
+      "pins": {
+        "D": "VOUT2",
+        "G": "net010",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M3",
+      "type": "pmos",
+      "pins": {
+        "D": "VOUT1",
+        "G": "net010",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "P": "VOUT2",
+        "N": "net010"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "R0",
+      "type": "resistor",
+      "pins": {
+        "P": "net010",
+        "N": "VOUT1"
+      },
+      "params": {},
+      "model": null
+    }
+  ],
+  "ports": [
+    "VDD",
+    "VSS",
+    "VIN1",
+    "VIN2",
+    "VOUT1",
+    "VOUT2",
+    "VB1"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "ag-86.sp",
+  "hierarchy": []
+}

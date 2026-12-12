@@ -1,0 +1,166 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "ag-386.sp",
+    "sha256": "0362d13038aa94b6daf53e37b827a24b2e2a1f70e83dcae86d96a29f0186fc44"
+  },
+  "title": "* ag-386: AnalogGenie #386 - CMOS transmission-gate sampler",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "ag_386",
+  "ports": [
+    "VSS",
+    "VIN1",
+    "VOUT1",
+    "VCLK1",
+    "VCLK2"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "M1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "VOUT1",
+        "g": "VCLK1",
+        "s": "VIN1",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 9,
+      "subckt": "ag_386"
+    },
+    {
+      "id": "M2",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "VIN1",
+        "g": "VCLK2",
+        "s": "VOUT1",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 10,
+      "subckt": "ag_386"
+    },
+    {
+      "id": "C0",
+      "type": "capacitor",
+      "pins": {
+        "p": "VOUT1",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 11,
+      "subckt": "ag_386"
+    }
+  ],
+  "nets": {
+    "VCLK1": {
+      "pins": [
+        [
+          "M1",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VCLK2": {
+      "pins": [
+        [
+          "M2",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VDD": {
+      "pins": [
+        [
+          "M2",
+          "b"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VIN1": {
+      "pins": [
+        [
+          "M1",
+          "s"
+        ],
+        [
+          "M2",
+          "d"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VOUT1": {
+      "pins": [
+        [
+          "C0",
+          "p"
+        ],
+        [
+          "M1",
+          "d"
+        ],
+        [
+          "M2",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VSS": {
+      "pins": [
+        [
+          "C0",
+          "n"
+        ],
+        [
+          "M1",
+          "b"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    }
+  },
+  "warnings": [
+    {
+      "code": "value_missing",
+      "line": 11,
+      "device": "C0",
+      "message": "C0: no value given"
+    }
+  ]
+}

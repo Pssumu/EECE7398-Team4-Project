@@ -1,0 +1,88 @@
+{
+  "schema_version": "0.1",
+  "name": "ag_867",
+  "devices": [
+    {
+      "id": "Q1",
+      "type": "pnp",
+      "pins": {
+        "C": "VSS",
+        "B": "VSS",
+        "E": "net48"
+      },
+      "params": {},
+      "model": "pnp"
+    },
+    {
+      "id": "Q0",
+      "type": "pnp",
+      "pins": {
+        "C": "VSS",
+        "B": "VSS",
+        "E": "net49"
+      },
+      "params": {},
+      "model": "pnp"
+    },
+    {
+      "id": "M5",
+      "type": "nmos",
+      "pins": {
+        "D": "net43",
+        "G": "net43",
+        "S": "net49",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M3",
+      "type": "nmos",
+      "pins": {
+        "D": "net45",
+        "G": "net43",
+        "S": "net48",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M1",
+      "type": "pmos",
+      "pins": {
+        "D": "net43",
+        "G": "net45",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M0",
+      "type": "pmos",
+      "pins": {
+        "D": "net45",
+        "G": "net45",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    }
+  ],
+  "ports": [
+    "VDD",
+    "VSS"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "ag-867.sp",
+  "hierarchy": []
+}

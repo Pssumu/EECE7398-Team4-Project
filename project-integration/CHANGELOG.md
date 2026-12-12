@@ -24,6 +24,16 @@ Entry template:
 
 ## Log
 
+### 2026-12-12 · Zhaoting Zhou (with Claude Code)
+- Final sync after the report: commit three run folders that were only on the local machine.
+  `results/runs/claude_l1l2_random10_2026-12-06/` (Claude L1+L2 on 10 random circuits: inputs, cases, logs,
+  scripts), `results/runs/judge_calibration_2026-12-07/pictures/` (our own original/broken renders used to
+  calibrate the judge) and `results/runs/repro_2026-12-06_yaohui/` (reproduction of Yaohui's 1edd830 vs 497769a).
+  The random10 textbook reference figures and the HTML page that embeds them stay local (`.gitignore`).
+  Results only; no code change.
+- Files: `results/runs/claude_l1l2_random10_2026-12-06/`, `results/runs/judge_calibration_2026-12-07/pictures/`,
+  `results/runs/repro_2026-12-06_yaohui/`, `.gitignore`
+
 ### 2026-12-08 · Zhaoting Zhou (with Claude Code)
 - Chinese version of the project map, `docs/STRUCTURE_CN.md` (same content as `docs/STRUCTURE.md`);
   both link each other and README links both. Documentation only.

@@ -1,0 +1,85 @@
+{
+  "report_version": "0.2",
+  "ir_status": "pass",
+  "svg_status": "pass",
+  "ir_reason": null,
+  "svg_reason": null,
+  "metrics": {
+    "ir": {
+      "nets_total": 12,
+      "nets_matched": 12,
+      "net_match_rate": 1.0
+    },
+    "svg": {
+      "nets_total": 12,
+      "nets_matched": 12,
+      "net_match_rate": 1.0,
+      "text_measure": {
+        "font": "DejaVu Sans",
+        "file": "DejaVuSans.ttf",
+        "font_version": "Version 2.35",
+        "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+        "tool_version": "matplotlib 3.11.2"
+      }
+    }
+  },
+  "diffs": [
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--AVDD"
+      ],
+      "message": "wire rail--AVDD ends on nothing",
+      "at": [
+        50,
+        -4
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--AGND"
+      ],
+      "message": "wire rail--AGND ends on nothing",
+      "at": [
+        50,
+        22
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "rail--AVDD~1"
+      ],
+      "message": "wire rail--AVDD~1 ends on nothing",
+      "at": [
+        50,
+        -4
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "rail--AGND~1"
+      ],
+      "message": "wire rail--AGND~1 ends on nothing",
+      "at": [
+        50,
+        22
+      ]
+    }
+  ],
+  "summary": "IR PASS: 12/12 nets match exactly; SVG PASS, 12/12 nets; 0 error(s), 4 warning(s)."
+}
