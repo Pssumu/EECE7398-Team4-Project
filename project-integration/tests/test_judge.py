@@ -16,6 +16,7 @@ from agents.llm.claude_cli import LLMResult  # noqa: E402
 from agents.loop.gate import gate  # noqa: E402
 from agents.loop.interfaces import VerifyResult  # noqa: E402
 from agents.loop.mocks import HARD, MockEnv  # noqa: E402
+from agents.rubric.l2_rules import l2_checks  # noqa: E402
 from agents.rubric.structural import ALL_CHECKS  # noqa: E402
 from agents.rubric.structure_lite import analyze  # noqa: E402
 
@@ -119,6 +120,69 @@ def test_loop_accepts_what_only_the_judge_sees():
         assert r.accepted and j.asked == 1 and '"judge": {"winner": "A"}' in log.read_text(encoding="utf-8")
 
 
+def test_delivery_judge_budget_and_failures():
+    """The delivery's judge (decision D4): at most max_comparisons, then the loop stops asking; a failed
+    request counts as no preference instead of dropping the L2 result."""
+    from agents.formal_support import DeliveryJudge, ModelUnavailable
+    from agents.loop.interfaces import Critique
+    from agents.loop.loop import LoopConfig, run
+    n, _, l = five_t_ota()
+    s = analyze(n)
+
+    class Inner:
+        last, asked, fail = None, 0, False
+
+        def prefers(self, n_, s_, cand, cur):
+            self.asked += 1
+            if self.fail:
+                raise ModelUnavailable("model failed after 3 attempts")
+            self.last = type("V", (), {"summary": lambda self_: {"winner": "A"}})()
+            return True
+    inner = Inner()
+    j = DeliveryJudge(inner, max_comparisons=1)
+    assert j.prefers(n, s, l, l) and j.exhausted and j.stats()["preferred"] == 1
+    assert not j.prefers(n, s, l, l) and inner.asked == 1 and j.last is None      # spent: not asked
+
+    class OneCritic:
+        def critique(self, n_, l_, s_):
+            return [Critique("R10", ["BIAS"], "bias port too far from M5")]
+
+    class MovePort:
+        def propose(self, c, n_, l_, s_):
+            return [[{"op": "MOVE", "items": ["port:BIAS"], "dx": 1, "dy": 0}]]
+    flat = lambda n_, l_, s_: (0.5, {})   # noqa: E731
+    cfg = LoopConfig(max_rounds=1, patience=1)
+    j.last = "stale"
+    with tempfile.TemporaryDirectory() as tmp:
+        log = Path(tmp) / "log.jsonl"
+        r = run(n, l, s, MockEnv(), OneCritic(), MovePort(), cfg, log_path=log, score_fn=flat, judge=j)
+        assert '"judge"' not in log.read_text(encoding="utf-8")                     # no stale verdict logged
+    assert not r.accepted and inner.asked == 1                                      # budget spent before the loop
+    inner2 = Inner()
+    inner2.fail = True
+    j2 = DeliveryJudge(inner2, max_comparisons=5)
+    r = run(n, l, s, MockEnv(), OneCritic(), MovePort(), cfg, score_fn=flat, judge=j2)
+    assert not r.accepted and j2.stats() == {"comparisons": 1, "max_comparisons": 5, "preferred": 0, "failures": 1}
+
+
+def test_l2_r14_break_uses_the_l2_target():
+    """Level 2 draws clocks filled: its R14 break turns a filled clock open, the rubric's does the reverse."""
+    from agents.eval.perturb import BREAKS, L2_BREAKS
+    from agents.ir import PortStyle
+    from agents.spice import read_spice
+    from agents.place.initial import place
+    n = read_spice("* t\n.subckt t VDD VSS VIN VCLK VOUT\nM0 VOUT VIN X VSS nmos\nM1 X VCLK VSS VSS nmos\n"
+                   "R0 VDD VOUT\n.ends t\n.end\n")
+    s = analyze(n)
+    l = place(n, s)
+    for p in l.ports:
+        p.style = PortStyle.FILLED if p.net == "VCLK" else PortStyle.OPEN
+    l2 = L2_BREAKS["R14"](n, l, s)
+    assert l2 is not None and l2_checks()["R14"](n, l, s).score == 1 > l2_checks()["R14"](n, l2, s).score
+    l1 = BREAKS["R14"](n, l, s)
+    assert l1 is None or ALL_CHECKS["R14"](n, l1, s).score < 1 or ALL_CHECKS["R14"](n, l, s).score < 1
+
+
 def test_known_answer_pairs_are_real_breaks():
     pairs = known_answer_pairs(per_rule=1, ids=["ag-84", "ag-364"])
     assert pairs and {"R2", "SYM"} <= {p["rule"] for p in pairs}
@@ -126,7 +190,8 @@ def test_known_answer_pairs_are_real_breaks():
     for p in pairs:
         n, s = p["netlist"], p["structure"]
         assert env.verify(n, p["original"]).ok and env.verify(n, p["broken"]).ok
-        assert ALL_CHECKS[p["rule"]](n, p["original"], s).score == 1 > ALL_CHECKS[p["rule"]](n, p["broken"], s).score
+        checks = {**ALL_CHECKS, **l2_checks()}
+        assert checks[p["rule"]](n, p["original"], s).score == 1 > checks[p["rule"]](n, p["broken"], s).score
 
 
 def test_summary_counts():

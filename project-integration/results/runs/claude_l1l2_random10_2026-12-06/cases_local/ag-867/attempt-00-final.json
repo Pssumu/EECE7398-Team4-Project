@@ -1,0 +1,57 @@
+{
+  "report_version": "0.2",
+  "ir_status": "pass",
+  "svg_status": "pass",
+  "ir_reason": null,
+  "svg_reason": null,
+  "metrics": {
+    "ir": {
+      "nets_total": 6,
+      "nets_matched": 6,
+      "net_match_rate": 1.0
+    },
+    "svg": {
+      "nets_total": 6,
+      "nets_matched": 6,
+      "net_match_rate": 1.0,
+      "text_measure": {
+        "font": "DejaVu Sans",
+        "file": "DejaVuSans.ttf",
+        "font_version": "Version 2.35",
+        "tool": "matplotlib.textpath.TextPath (glyph ink box)",
+        "tool_version": "matplotlib 3.11.2"
+      }
+    }
+  },
+  "diffs": [
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VSS"
+      ],
+      "message": "wire rail--VSS ends on nothing",
+      "at": [
+        14,
+        16
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "svg",
+      "severity": "warning",
+      "stage": "render",
+      "wires": [
+        "rail--VSS~1"
+      ],
+      "message": "wire rail--VSS~1 ends on nothing",
+      "at": [
+        14,
+        16
+      ]
+    }
+  ],
+  "summary": "IR PASS: 6/6 nets match exactly; SVG PASS, 6/6 nets; 0 error(s), 2 warning(s)."
+}

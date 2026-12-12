@@ -5,6 +5,7 @@ import copy
 from agents.ir import NetLabel
 from agents.loop.mocks import _boxes, visible_pins
 from agents.rubric.structure_lite import rails
+from circuitviz.formal_svg import unnamed_ground
 from circuitviz.local_ground import _bounds as ground_bounds, regions_clear
 from circuitviz.quality import _text_size
 
@@ -42,9 +43,10 @@ def local_supply_candidate(n, layout, ground_points=frozenset()):
     if not points:
         return None, frozenset()
     regions = [_bounds(net, x, y) for net, x, y in sorted(points)]
-    reserved = [ground_bounds(net, x, y) for net, x, y in ground_points]
-    if not regions_clear(n, out, points, regions, reserved):
+    named = not unnamed_ground(n)
+    reserved = [ground_bounds(net, x, y, named) for net, x, y in ground_points]
+    if not regions_clear(n, out, points, regions, reserved, ground_points=ground_points):
         return None, frozenset()
-    if ground_points and not regions_clear(n, out, ground_points, reserved, regions):
+    if ground_points and not regions_clear(n, out, ground_points, reserved, regions, ground_points=ground_points):
         return None, frozenset()
     return out, frozenset(points)

@@ -1,0 +1,9 @@
+id,check,confidence,note
+ag-877,ok,medium,"All 6 MOS (M3 PMOS bias, M4/M5 diode level shifters, M1/M2 source-follower push-pull, M6 input) and RL match; only nuance is that the figure returns RL to ground while the netlist ties it to VSS, which the ground-name rule treats as one net although the figure draws a separate -VSS rail."
+ag-907,ok,high,"6 MOS (PMOS pair, NMOS mirror, M11 folded cascode, M6) and C match; I1->port IB1, top I2->port IB2, bottom I2 at node 1->port IB3, and I3 written as resistor R0 VDD-VOUT1."
+ag-844,ok,high,"8 MOS match: M5 diode with M3/M4 PMOS loads, NMOS pair M1/M2, M6 diode with M7/M8 parallel tail; IREF1 and IREF2 sources->ports IREF1/IREF2."
+ag-886,ok,high,"16 MOS and Cc match (M8/M5/M7 PMOS bias, M1/M2 pair with diode M9 and M1A/M2A cascodes, M3/M3A/M4/M4A cascode mirror, M10 follower, M11 sink, M6 output); IBIAS->port IB1 and IC->port IB2."
+ag-836,ok,high,"6 NMOS triple-stacked mirror (M4-M6 diodes, M1-M3 output) matches exactly; IIN source->port IIN1 and IOUT->port IOUT1."
+ag-908,ok,high,"7 MOS (PMOS pair, NMOS cascodes on VBB, mirror, M output) and C to cascode source match; I1->port IB1 and I3 written as resistor R0 VDD-VOUT1."
+ag-912,ok,high,"16 MOS match including the cross-coupled class-AB input (M1/M5, M2/M7, M3/M6, M4/M8 with in+/in- polarity preserved) and M9-M16 cascode mirrors/output; the two I1 sources->ports IB1 and IB2."
+ag-848,ok,high,"6 MOS (T1/T2 pair, T3/T4 PMOS mirror, T5 tail mirrored from diode T6) match; IBIAS->port IB1."

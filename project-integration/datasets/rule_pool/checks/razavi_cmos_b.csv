@@ -1,0 +1,13 @@
+id,check,confidence,note
+ag-406,ok,high,"Six R1 loads and three NMOS pairs M1-M6 match the figure's ring cross-connections (X->M4 gate, Y->M3 gate, M3/M4 drains->M6/M5 gates, M5/M6 drains->M1/M2 gates); the three ISS tail sources are ports IB1-IB3."
+ag-422,ok,high,"LP, RP, CP in parallel from VDD to the M1 gate/M2 drain node, M1 follower with drain at VDD, and M2 (gate Vb) source tied to the M1 source all match; the tail current source is port IB1."
+ag-275,ok,high,"4 MOS (M2 PMOS load with gate Vb1, M1/M4 pair, M3 PMOS output) and 3 R (RS1 to Vb2, RF feedback, RD2 to ground) match the figure; the tail current source is port IB1."
+ag-323,ok,high,"Telescopic cascode with 10 MOS (M1-M8 plus input pair) and 2 CL matches the figure, with the bias gates as ports VB1-VB3; the ISS tail source is port IB1."
+ag-125,ok,high,"M1 with RD, CB from Vin to X, MR (gate VG) between X and the diode-connected MB drain all match; the IB source from VDD into the MB drain is port IB1."
+ag-172,ok,medium,"M1, PMOS M2 (gate Vb) between X and Vout, and RS match; I1 (VDD to Vout) is written as resistor R1 and I2 (X to ground) as port IB1, both of the allowed source kind."
+ag-324,ok,medium,"All 11 MOS (M1, grayed M2 with gate at Vout, M3-M10 folded cascode with M7/M8 gates at the M3 drain) and CL match; the step-input symbol is only an input waveform (port VIN1) and the ISS tail is port IB1, so no device differs."
+ag-215,ok,high,"Input pair M1/M2 with diode loads M5/M6 and cross-coupled M3/M4 on the two output nodes match the 6 MOS in the netlist; the ISS tail at P is port IB1."
+ag-437,ok,high,"Cross-coupled PMOS pair, two LP inductors to ground and varactor diodes D1/D2 (anode at X/Y, cathode at Vcont) match; the tail current source from VDD is port IB1."
+ag-434,ok,medium,"15 MOS and 4 R match: M5/M6 preamp drives M3/M4, M1/M2 inputs and M10/M11 latch share R1/R2; the left Vcont diode biases the ISS2/ISS3 tails and the right one the 2W/L ISS1 tail as in the netlist; the preamp tail and Vcont-pair sources are ports IB1/IB2."
+ag-289,ok,high,"PMOS M1 (gate Vin, source VDD) and NMOS M2 (gate Vb) match; I2 is port IB1 and I1 is resistor R0 (both allowed source substitutions); the clipped triangle at the left edge belongs to a neighbouring figure."
+ag-138,ok,high,"Diode-connected MB mirroring to M2, follower M1 with Rin bias from VDD and Cin from Vin all match; the IB source from VDD into MB is port IB1."

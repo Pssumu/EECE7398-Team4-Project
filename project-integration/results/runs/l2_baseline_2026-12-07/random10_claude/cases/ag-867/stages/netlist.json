@@ -1,0 +1,231 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "ag-867.sp",
+    "sha256": "40ad03f0fee4994ce60ca1b2252138cb82ead7ebbab2131c91eaeac4a8eedf16"
+  },
+  "title": "* ag-867: AnalogGenie #867 - PTAT bias with self-biased MOS loop and 1x/10x PNPs",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "ag_867",
+  "ports": [
+    "VDD",
+    "VSS"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "Q1",
+      "type": "bjt",
+      "polarity": "pnp",
+      "model": "pnp",
+      "pins": {
+        "c": "VSS",
+        "b": "VSS",
+        "e": "net48"
+      },
+      "params": {},
+      "line": 10,
+      "subckt": "ag_867"
+    },
+    {
+      "id": "Q0",
+      "type": "bjt",
+      "polarity": "pnp",
+      "model": "pnp",
+      "pins": {
+        "c": "VSS",
+        "b": "VSS",
+        "e": "net49"
+      },
+      "params": {},
+      "line": 11,
+      "subckt": "ag_867"
+    },
+    {
+      "id": "M5",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "net43",
+        "g": "net43",
+        "s": "net49",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 12,
+      "subckt": "ag_867"
+    },
+    {
+      "id": "M3",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "net45",
+        "g": "net43",
+        "s": "net48",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 13,
+      "subckt": "ag_867"
+    },
+    {
+      "id": "M1",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net43",
+        "g": "net45",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 14,
+      "subckt": "ag_867"
+    },
+    {
+      "id": "M0",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net45",
+        "g": "net45",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 15,
+      "subckt": "ag_867"
+    }
+  ],
+  "nets": {
+    "VDD": {
+      "pins": [
+        [
+          "M0",
+          "b"
+        ],
+        [
+          "M0",
+          "s"
+        ],
+        [
+          "M1",
+          "b"
+        ],
+        [
+          "M1",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VSS": {
+      "pins": [
+        [
+          "M3",
+          "b"
+        ],
+        [
+          "M5",
+          "b"
+        ],
+        [
+          "Q0",
+          "b"
+        ],
+        [
+          "Q0",
+          "c"
+        ],
+        [
+          "Q1",
+          "b"
+        ],
+        [
+          "Q1",
+          "c"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    },
+    "net43": {
+      "pins": [
+        [
+          "M1",
+          "d"
+        ],
+        [
+          "M3",
+          "g"
+        ],
+        [
+          "M5",
+          "d"
+        ],
+        [
+          "M5",
+          "g"
+        ]
+      ]
+    },
+    "net45": {
+      "pins": [
+        [
+          "M0",
+          "d"
+        ],
+        [
+          "M0",
+          "g"
+        ],
+        [
+          "M1",
+          "g"
+        ],
+        [
+          "M3",
+          "d"
+        ]
+      ]
+    },
+    "net48": {
+      "pins": [
+        [
+          "M3",
+          "s"
+        ],
+        [
+          "Q1",
+          "e"
+        ]
+      ]
+    },
+    "net49": {
+      "pins": [
+        [
+          "M5",
+          "s"
+        ],
+        [
+          "Q0",
+          "e"
+        ]
+      ]
+    }
+  },
+  "warnings": []
+}

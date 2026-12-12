@@ -1,0 +1,81 @@
+{
+  "schema_version": "0.1",
+  "name": "reference",
+  "devices": [
+    {
+      "id": "M1",
+      "type": "nmos",
+      "pins": {
+        "D": "P",
+        "G": "Vin",
+        "S": "0",
+        "B": "0"
+      },
+      "params": {},
+      "model": "nmos"
+    },
+    {
+      "id": "M2",
+      "type": "nmos",
+      "pins": {
+        "D": "Vout",
+        "G": "G",
+        "S": "P",
+        "B": "0"
+      },
+      "params": {},
+      "model": "nmos"
+    },
+    {
+      "id": "M3",
+      "type": "pmos",
+      "pins": {
+        "D": "G",
+        "G": "P",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos"
+    },
+    {
+      "id": "I1",
+      "type": "isource",
+      "pins": {
+        "P": "G",
+        "N": "0"
+      },
+      "params": {
+        "value": "DC 1u"
+      },
+      "model": null
+    },
+    {
+      "id": "I2",
+      "type": "isource",
+      "pins": {
+        "P": "VDD",
+        "N": "Vout"
+      },
+      "params": {
+        "value": "DC 1u"
+      },
+      "model": null
+    }
+  ],
+  "ports": [
+    "VDD",
+    "Vin",
+    "Vout",
+    "G",
+    "P"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "0"
+  ],
+  "source_file": "l2_reference_style.sp",
+  "hierarchy": []
+}

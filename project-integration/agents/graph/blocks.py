@@ -54,6 +54,14 @@ LIBRARY = (
               ("T", "src", (("D|T", "t"),))),
              (("t", "internal"), ("da", "any"), ("db", "nonrail"), ("ga", "nonrail")),
              exact=("t",), roles=(("A", "input"), ("B", "input"), ("T", "tail")), halves=(("A", "B"),), tail="T"),
+    # ... on a tail written as a port: the netlist has no current source device, the tail current is a
+    # port (IB1, IBIAS) that only the two sources touch ("Source as port", 105 of the 395 rule-pool
+    # netlists; none in the development set). No tail device, so nothing on the axis
+    Template("diff_pair_port_tail", BlockKind.DIFF_PAIR,
+             (("A", "X", (("D", "da"), ("G", "ga"), ("S", "t"))),
+              ("B", "X", (("D", "db"), ("G", "gb"), ("S", "t")))),
+             (("t", "current_port"), ("da", "any"), ("db", "any"), ("ga", "nonrail"), ("gb", "nonrail")),
+             exact=("t",), roles=(("A", "input"), ("B", "input")), halves=(("A", "B"),)),
     # a split differential pair: two devices on each input, all four on one tail, each feeding its
     # own branch (Allen's class-B op amps, ag-1006); which device pairs with which is decided by the
     # symmetry it leads to (analysis.py)
@@ -127,6 +135,8 @@ def _node_ok(X: DeviceType):
             return g["rail"] is None and not g["port"] and g["role"] not in (NetRole.INPUT, NetRole.OUTPUT)
         if need == "nonrail":
             return g["rail"] is None
+        if need == "current_port":
+            return g["rail"] is None and g.get("current_port", False)
         if need == "srail":
             return g["rail"] == srail
         return True

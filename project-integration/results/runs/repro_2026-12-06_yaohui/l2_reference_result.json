@@ -1,0 +1,40 @@
+{
+ "first": {
+  "accepted_edits": 1,
+  "score": 0.9391,
+  "wire_length": 136.0,
+  "crossings": 1.0,
+  "bends": 4.0,
+  "area": 652.9643409937502,
+  "ir_status": "pass",
+  "svg_status": "pass",
+  "ir_net_match": 1.0,
+  "svg_net_match": 1.0,
+  "summary": "IR PASS: 6/6 nets match exactly; SVG PASS, 6/6 nets; 0 error(s), 4 warning(s).",
+  "warnings": [
+   "ir:dangling_wire_end:rail--0",
+   "ir:dangling_wire_end:rail--VDD",
+   "svg:dangling_wire_end:rail--0~1",
+   "svg:dangling_wire_end:rail--VDD~1"
+  ]
+ },
+ "best": {
+  "accepted_edits": 1,
+  "score": 0.9917,
+  "wire_length": 112.0,
+  "crossings": 1.0,
+  "bends": 4.0,
+  "area": 652.9643409937502,
+  "ir_status": "pass",
+  "svg_status": "pass",
+  "ir_net_match": 1.0,
+  "svg_net_match": 1.0,
+  "summary": "IR PASS: 6/6 nets match exactly; SVG PASS, 6/6 nets; 0 error(s), 4 warning(s).",
+  "warnings": [
+   "ir:dangling_wire_end:rail--0",
+   "ir:dangling_wire_end:rail--VDD",
+   "svg:dangling_wire_end:rail--0~1",
+   "svg:dangling_wire_end:rail--VDD~1"
+  ]
+ }
+}

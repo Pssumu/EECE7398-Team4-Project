@@ -12,6 +12,9 @@ code from sibling repository folders. See [the change record](docs/项目整合�
 `requirements.txt` are installed separately; live Claude mode additionally needs Claude Code and account
 access, and the optional dataset download scripts need network access.
 
+**Project map:** [docs/STRUCTURE.md](docs/STRUCTURE.md) (中文：[docs/STRUCTURE_CN.md](docs/STRUCTURE_CN.md)) lists where the code, workflow, results, reports and
+documents are, and what is kept outside the repository. Start there.
+
 ## Install
 
     pip install -r requirements.txt
@@ -66,6 +69,38 @@ The old stand-in reader stays for the dataset scripts:
 
     python -m agents.spice datasets/verified93/spice/ag-142.sp -o netlist.json
 
+## L2 baseline (2026-12-07)
+
+The current L2 is the **base implementation (human made)**: the frozen L2 v1 rules plus the textbook
+drawing changes. Rules, their origin and every change: [L2 rules (EN)](docs/L2_RULES_EN.md) /
+[L2 规则（中文）](docs/L2_RULES_CN.md); full discussion: [docs/L2_RULES_DISCUSSION_CN.md](docs/L2_RULES_DISCUSSION_CN.md).
+Results: `results/runs/l2_baseline_2026-12-07/` (dev 189 and random10) and `results/runs/final-2026-12-07/`
+(held-out test set).
+
+    PYTHONHASHSEED=0 python scripts/delivery/deliver_schematic.py IN.sp --out DIR --optimize --recover-congestion
+                     # rule agents; --model for Claude L1/L2 (add --judge for the L2 tie-breaking judge)
+    python scripts/pipeline/final_eval.py run --code . --mode rule --out OUT   # needs TEAM4_FINAL_EVAL (test set)
+    python scripts/pipeline/final_eval.py score OUT --report REPORT.json
+
+- Rules: `agents/rubric/rubric.yaml` (R1-R15, read by L1 and L2) and `agents/rubric/l2_rules.yaml` (L2 only,
+  merged by id; loaded by `agents/rubric/l2_rules.py`, which also holds L2's check registry). Both files are
+  hash-frozen in `datasets/subsets/final_eval_freeze.json`.
+- Data split (frozen 2026-12-06): `datasets/subsets/l2_rule_split.json` - development 189, test 56 (final
+  evaluation only; `agents/llm/split_guard.py` keeps test ids out of model prompts), rule pool 401 (textbook
+  figures the rules are induced from). Figures and netlist caches stay local (`datasets/rule_pool/figures/`,
+  `datasets/sources/`, git-ignored).
+- Delivery defaults: compact placement first (`--compact`), textbook ground symbols (`--local-ground`) and
+  short supply rails (`--short-rails`), each falling back when acceptance fails.
+
+## L2 learned rules (experiment, off by default)
+
+A second, separate experiment: L2 rules learned automatically from rule-pool textbook figures, in
+`agents/rubric/l2_auto_rules.yaml`, beside the baseline rules, which stay unchanged. Off unless switched on
+(`TEAM4_L2_AUTO_RULES=on` or `=<file>`; `final_eval.py run --auto-rules on`). Compare both on the same
+circuits with `scripts/pipeline/compare_l2_experiments.py`. Design, hooks and results:
+[docs/L2_AUTO_RULES.md](docs/L2_AUTO_RULES.md); results in `results/runs/l2_auto_rules_2026-12-08/`
+(no measurable similarity gain over the baseline in rule mode).
+
 ## Tests
 
     python -m pytest tests                  # or run each file: python tests/test_verify.py
@@ -83,7 +118,8 @@ the paths of their time.
     README.md  CHANGELOG.md  requirements.txt
     agents/            the pipeline: spice.py (stage 1), graph/ (2), place/ (3), loop/ (4: router, metrics,
                        evaluation; and the L2 loop), l1/ (5), verify/ (6), critic/ refiner/ judge/ (7),
-                       dsl/ (the edit language), rubric/ (R1-R15, SYM/GRP), ir.py (netlist/structure/layout JSON),
+                       dsl/ (the edit language), rubric/ (R1-R15, L2 rules l2_rules.yaml/.py, SYM/GRP; learned-rule experiment
+                       l2_auto_rules.yaml/.py), ir.py (netlist/structure/layout JSON),
                        junctions.py (the one shared junction-dot rule), export.py, delivery.py (stage chain),
                        pipeline.py, formal_support.py, eval/ (metrics, reports, subsets), llm/ (Claude CLI)
     circuitviz/        Schemdraw routing, metrics, formal SVG rendering and local power symbols
@@ -92,7 +128,9 @@ the paths of their time.
     acceptance/        final acceptance, report 0.2: IR layer + SVG layer (svg.py), delivery.py, acceptance.yaml
     scripts/
       pipeline/        run the stages on a subset: check_l1, check_l1_claude, check_verify,
-                       check_text_clearance, ab_l1_variants, integration_ir_half, diff_parsers
+                       check_text_clearance, ab_l1_variants, integration_ir_half, diff_parsers;
+                       final_eval (test-set evaluation), compare_l2_experiments (baseline vs learned rules)
+      l2_auto/         learn_rules: the learned-rule loop (select / run / status / prune)
       delivery/        formal drawings: deliver_schematic (one circuit), batch_schematics, run_batch (locked batch)
       reports/         pages and documents from the results: make_l1_page, make_l1_claude_page,
                        make_l1_summary, make_status_report, make_methods_report, report_figs, make_repo_bundle
@@ -103,14 +141,23 @@ the paths of their time.
     datasets/          inputs
       verified93/        93 human-made circuits (netlist + textbook figure), SPICE in spice/
       razavi_cmos96/     96 circuits from Razavi's CMOS book
-      subsets/           proto20.json (the 20-circuit set) and proto20/ (the same as a dataset folder)
+      subsets/           proto20.json (the 20-circuit set) and proto20/ (the same as a dataset folder),
+                         l2_rule_split.json (development / test / rule pool), final_eval_freeze.json
+                         (baseline freezes), l2_auto_freeze.json (learned-rule experiment freezes)
+      rule_pool/         L2 rule learning: candidate audit, pilot, induction/ (24 figures), checks/,
+                         auto_rules_ledger.json (rule-pool circuits the learned-rule loop used, never reused)
+                         (figures/ and pairs/ stay local)
       gallery-download/  entries/: the 189 gallery entries the datasets point to
       SOURCES.md  gallery_known_issues.json
     results/           outputs: review pages (*.html, self-contained), their JSON, status_report.docx, report_figs/
       runs/              one folder per run (pictures, sessions), llm_cache/ (Claude sessions, replayed for free),
                          repro_2026-12-04_l1_claude_proto20/ and ..._run2/ (two L1 reproductions of Alessio's
-                         result; llm_cache/ holds run 2's sessions, run 1's are in its folder's llm_cache/)
-    docs/              DEVELOPMENT_PLAN.md (plan and status per stage), PROGRESS.md (work log),
+                         result; llm_cache/ holds run 2's sessions, run 1's are in its folder's llm_cache/),
+                         final-2026-12-07/ (L2 test-set evaluation), l2_baseline_2026-12-07/ (L2 baseline),
+                         l2_auto_rules_2026-12-08/ (learned-rule batches 1-3 and test rounds 1-3)
+    docs/              STRUCTURE.md / STRUCTURE_CN.md (project map), L2_RULES_EN.md / L2_RULES_CN.md (L2 rules and changes),
+                       L2_RULES_DISCUSSION_CN.md, L2_AUTO_RULES.md (learned-rule experiment),
+                       DEVELOPMENT_PLAN.md (plan and status per stage), PROGRESS.md (work log),
                        MODEL_TESTING_EN.md and the three Chinese guides, contracts/ (agreed formats),
                        change_logs/ (detailed logs per piece of work)
 

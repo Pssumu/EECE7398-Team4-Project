@@ -1,0 +1,57 @@
+id,book,delivered_A,delivered_B,delivered_C,l2_A,l2_B,l2_C,score_A,score_B,score_C,best,A_vs_B,n1,n2,main_difference,gap
+ag-1010,Allen,label_recovery,label_recovery,label_recovery,0.8229,0.8229,0.8229,2,2,2,tie,same,na,na,"all three identical label_recovery output: one wide flat band, folded-cascode stack order and CMFB block lost","label_recovery layout; long buses, pairs not mirrored"
+ag-993,Allen,final,final,final,0.9239,0.9239,0.8711,1,1,1,tie,same,no,na,22-device op amp squeezed into flat wide band; buffer block not separated,unreadable at page size; block grouping lost
+ag-954,Allen,label_recovery,label_recovery,final,0.8354,0.8354,0.9446,2,2,3,C,same,na,na,A/B label_recovery: M5/M4 pushed far right with long crossing wires,label_recovery layout
+ag-1033,Allen,final,final,final,0.9817,0.9817,0.9971,4,4,4,tie,same,na,yes,"close: M0 top, two complementary pairs left/right, M1 bottom, load cap right",minor: input pairs offset from centre
+ag-966,Allen,final,final,final,1.0,1.0,1.0,3,3,4,C,same,na,na,A/B mirror image: input device right of cascode stack; C input left,flow direction reversed
+ag-985,Allen,final,final,final,0.9882,0.9882,0.9908,2,2,3,C,same,na,yes,input pair spread with port overlapping bias label; second stage OK,port/label overlap; pair spread
+ag-1018,Allen,final,final,final,0.9831,0.9831,0.9937,3,3,3,tie,same,no,yes,"close in spirit: PMOS row top, pair, cascode, mirror bottom; M5 tail moved into top row, bias wiring loops",bias/gate wiring loops; C uses dangling net labels
+ag-960,Allen,final,final,final,0.9871,0.9871,0.9871,3,3,3,tie,same,na,yes,push-pull not stacked as a column; feedback R vertical beside PMOS,stack broken
+ag-942,Allen,final,label_recovery,final,0.9891,0.9074,0.9963,3,2,2,A,better,na,na,"A: mirror row top, M3/R column, M6/M4 bottom right; C uses many dangling net labels; B label_recovery",ref and output split; C net labels
+ag-706,Chan Carusone,final,final,final,1.0,1.0,1.0,3,3,4,C,same,na,na,A/B Miller RC drawn as loop beside drain; C closer,RC loop wiring
+ag-678,Chan Carusone,final,final,final,1.0,1.0,1.0,3,3,3,tie,same,na,na,stack same but gate tie wire crosses input wire,crossing at input
+ag-675,Chan Carusone,final,final,final,0.9622,0.8704,0.9622,5,3,5,"tie(A,C)",better,na,na,"A/C match; B pair not mirrored, port between devices",B symmetry
+ag-676,Chan Carusone,final,final,final,0.8889,0.8889,0.8889,3,3,3,tie,same,na,na,R placed beside M1 instead of above; loop wiring,R position; C cramped
+ag-741,Chan Carusone,final,label_recovery,final,0.8379,0.8027,0.7962,2,1,2,"tie(A,C)",better,yes,na,three blocks not separated; dense wiring,block grouping lost; crossings
+ag-687,Chan Carusone,final,final,final,0.8882,0.7918,0.9,4,2,3,A,better,na,na,"A: loads row top, pair below, near symmetric; B crossings and asymmetric pair; C cramped",B crossings
+ag-682,Chan Carusone,final,final,final,0.9554,0.9554,1.0,4,4,4,tie,same,na,na,"bias column left, output stack right, similar",Ibias sources shown as ports
+ag-668,Chan Carusone,final,final,final,0.989,0.989,1.0,4,4,5,C,same,na,na,close; A/B route mirror gate via loop,mirror gate loop
+ag-671,Chan Carusone,final,final,final,0.9996,0.9996,1.0,3,3,5,C,same,na,na,"A/B swap diode and output device left-right, output port at top middle",mirror orientation swapped
+ag-717,Chan Carusone,final,final,final,0.8842,0.7794,0.8844,3,2,3,"tie(A,C)",better,na,na,"two pairs on top row, diodes below; wide loop wire",loop wire; B pairs ungrouped
+ag-714,Chan Carusone,final,final,final,0.9508,0.9215,0.9924,3,2,3,C,better,yes,yes,stacks kept as columns but gate interconnect tangled; C uses net labels,many crossings; net labels
+ag-844,Gray,final,final,final,0.953,0.953,0.9944,3,3,3,tie,same,na,na,"pair stack right, bias devices far left; C compact but cramped",bias devices displaced
+ag-886,Gray,final,final,final,0.9512,0.9512,0.8911,2,2,2,"tie(A,B)",same,no,yes,"two-stage cascode: columns kept but pair not mirrored, Cc tucked top, long verticals; C labels overlap",symmetry lost; long wires
+ag-836,Gray,final,final,final,1.0,1.0,1.0,2,2,5,C,same,na,na,A/B swap columns and loop every gate wire; C matches cascode mirror,gate loops; orientation
+ag-912,Gray,final,final,label_recovery,0.9996,0.9996,0.8616,2,2,1,"tie(A,B)",same,na,na,"class-AB input: dense grid, cross-coupling not visible; C label_recovery tiny",crossings; C label_recovery
+ag-848,Gray,final,final,final,0.9806,0.9806,1.0,4,4,5,C,same,na,na,close; tail mirror offset under M1 in A/B,tail off-centre
+ag-367,Razavi,final,label_recovery,final,0.8257,0.7897,0.8961,2,1,2,"tie(A,C)",better,yes,na,"dense: centre cascode kept but RC CMFB networks pushed aside, many crossings",crossings; CMFB resistors not beside outputs
+ag-248,Razavi,final,final,final,0.9444,0.8889,0.9444,4,3,5,C,better,na,yes,"close: mirror over pair, divider R0/R1 right of output; B adds a crossing feedback wire",B: crossing feedback wire
+ag-163,Razavi,final,final,final,0.9608,0.8608,0.9667,4,2,4,"tie(A,C)",better,na,yes,"A/C close: mirror loads top, pair below, CL each side; B squashes pair and puts both caps right","B: asymmetric caps, port inside"
+ag-294,Razavi,final,label_recovery,final,0.9483,0.813,0.9778,4,2,4,C,better,na,na,A/C: symmetric cascode columns with input pair between them at bottom; B pushes pair off to the right,"B label_recovery: pair off-axis, tiny"
+ag-358,Razavi,final,final,final,0.9792,0.9792,1.0,3,3,4,C,same,na,na,"A/B split pair M1/M3 far apart with bias loop; C puts pair over tail, bias right",pair split apart; loop wires
+ag-378,Razavi,final,label_recovery,final,0.9672,0.8567,0.9722,2,1,2,"tie(A,C)",better,na,na,"mirror and pair moved to upper left, BJTs bottom right; no left-right symmetry",symmetry lost; long wires
+ag-436,Razavi,label_recovery,label_recovery,final,0.7851,0.7851,0.8571,2,2,4,C,same,na,na,"A/B label_recovery: varactors pushed far right, cramped cross-coupled loops; C flanks pair with varactors like original",label_recovery layout
+ag-327,Razavi,final,label_recovery,final,0.9625,0.8593,0.9319,2,1,2,"tie(A,C)",better,na,na,"flat wide band; cross-coupled loads and pairs interleaved, not mirrored",many crossings; symmetry lost
+ag-430,Razavi,final,final,final,0.8626,0.8626,0.8859,2,2,2,tie,same,na,na,pairs interleaved (M0 M4 M5 M1) and control pair split; C compact but devices overlap,pair interleaving; overlapping labels
+ag-71,Razavi,final,final,final,0.9626,0.87,0.963,5,3,5,"tie(A,C)",better,na,na,A/C identical to original; B pair mirrored wrong (ports inside),B symmetry
+ag-406,Razavi,label_recovery,label_recovery,label_recovery,0.8049,0.7415,0.8049,3,2,3,"tie(A,C)",better,no,na,"ring of 3 diff stages in a row with R loads above, but one device offset and ring wires overlap",overlapping ring wires; B order reversed
+ag-422,Razavi,final,final,final,0.8498,0.8498,0.8571,3,3,3,tie,same,na,na,tank L/R/C in a row like original but mirrored; M1 source loop to bias,awkward source/bias loop; C net label
+ag-275,Razavi,final,final,final,0.8785,0.8555,0.9446,3,3,3,tie,same,yes,yes,A moves M2 bias device to top centre; B stacks it but routes M4 with crossing loops; C stacks but uses net labels,feedback stage routing; dangling net labels in C
+ag-323,Razavi,final,label_recovery,final,0.9794,0.8827,0.9841,5,2,5,"tie(A,C)",better,na,yes,A/C match telescopic stack with CL outside each side; B label_recovery wide and asymmetric,"B: caps far right, long buses"
+ag-125,Razavi,final,final,final,0.9008,0.9008,0.9375,2,2,3,C,same,na,na,"A/B: cap, R0 and MR crowded at top with long drops to M0; C keeps bias left and CS stage right",input coupling cap and load not in signal-flow order
+ag-324,Razavi,final,label_recovery,final,0.9266,0.8313,0.9694,3,1,3,"tie(A,C)",better,na,yes,A/C: PMOS input pair in middle of cascode columns rather than left; output cap right,long cross wires from pair to folding nodes; B tangled
+ag-215,Razavi,final,final,final,0.8942,0.8942,0.9,4,4,3,"tie(A,B)",same,na,na,"close: four PMOS loads in a row, cross-coupled pair centre, NMOS pair below",C: device labels collide
+ag-437,Razavi,label_recovery,label_recovery,label_recovery,0.7851,0.7851,0.7851,2,2,2,tie,same,na,na,"all identical label_recovery: pair and varactors in one row, cross-couple loops cramped",label_recovery layout
+ag-597,Razavi,label_recovery,label_recovery,label_recovery,0.7848,0.7287,0.7848,1,1,1,tie,same,no,na,label_recovery: LNA and I/Q mixers flattened into one tiny row,unreadable; stage blocks lost
+ag-451,Razavi,final,final,final,0.9996,0.9996,0.9996,5,5,5,tie,same,na,na,same stack,-
+ag-447,Razavi,final,final,final,0.9969,0.9969,0.9969,3,3,3,tie,same,na,no,input device and diode load swapped left-right; VIN port between devices,load left of driver; port inside
+ag-449,Razavi,final,final,final,0.8722,0.8722,0.963,2,2,5,C,same,na,na,A/B put R0 beside M3 and drop M4 far left with long wire; C stacks M3-R0-M4 like original,stack broken in rule mode
+ag-503,Razavi,final,final,final,0.983,0.9385,1.0,4,4,5,C,same,na,yes,"close: RD top, LO pair, RF device bottom, caps outside; C tighter",A/B wide spacing
+ag-446,Razavi,final,final,final,1.0,1.0,1.0,5,5,5,tie,same,na,yes,same arrangement,-
+ag-483,Razavi,final,label_recovery,final,0.9998,0.8606,0.9998,4,2,5,C,better,na,na,A two symmetric columns but gate wires loop over columns; C clean; B label_recovery asymmetric,A gate loops; B asymmetric
+ag-452,Razavi,final,final,final,1.0,1.0,1.0,5,5,5,tie,same,na,na,same stack,-
+ag-507,Razavi,final,final,final,0.8805,0.8389,0.8389,2,2,3,C,same,na,na,RF device moved to right column under M4 instead of under pair; pair not mirrored,tail/RF device misplaced; ports inside
+ag-481,Razavi,final,final,final,0.9866,0.9866,1.0,3,3,4,C,same,na,na,cascode column same; LG drawn vertical with input entering at top in A/B; C brings input nearer M0,input inductor routing
+ag-495,Razavi,label_recovery,label_recovery,label_recovery,0.7602,0.7602,0.7602,1,1,1,tie,same,na,na,"all identical label_recovery: devices scattered, duplicated floating VOUT2 labels",label_recovery layout; unreadable
+ag-450,Razavi,final,final,final,1.0,1.0,1.0,5,5,5,tie,same,na,na,same stack,-
+ag-491,Razavi,final,label_recovery,final,0.9902,0.8125,1.0,3,2,5,C,better,na,yes,A puts input device right of the folded column with long RS wire; C matches original,input device side swapped in A

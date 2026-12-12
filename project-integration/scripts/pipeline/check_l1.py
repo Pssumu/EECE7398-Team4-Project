@@ -46,6 +46,7 @@ from agents.loop.mocks import HARD, SOFT, MockEnv  # noqa: E402
 from agents.loop.rule_agents import RuleCritic, RuleRefiner  # noqa: E402
 from agents.pipeline import run_pipeline  # noqa: E402
 from agents.rubric.checks import score_all  # noqa: E402
+from agents.rubric.l2_rules import l2_score_all  # noqa: E402
 from agents.rubric.structural import faults  # noqa: E402
 from agents.rubric.structure_lite import analyze  # noqa: E402
 from agents.spice import read_spice  # noqa: E402
@@ -67,6 +68,7 @@ def paths(subset: str | None) -> tuple[Path, Path]:
 def measure(env, n, layout, s) -> dict:
     m = env.metrics(n, layout)
     return {"metrics": m, "problems": problems(m), "rubric": score_all(n, layout, s)[1],
+            "l2_rubric": l2_score_all(n, layout, s)[1],
             "faults": faults(n, layout, s), "verify": (v := env.verify(n, layout)).ok,
             "shorts": v.shorts, "netlist_matches": not v.mismatches,
             "mismatches": [x.text() for x in v.mismatches],
@@ -206,6 +208,7 @@ def main() -> None:
                       "problems": sum(row[st]["problems"] for row in rows),
                       "circuits_without_problems": sum(row[st]["problems"] == 0 for row in rows),
                       "rubric_mean": round(sum(row[st]["rubric"] or 0 for row in rows) / len(rows), 4),
+                      "l2_rubric_mean": round(sum(row[st]["l2_rubric"] or 0 for row in rows) / len(rows), 4),
                       "verify_ok": sum(row[st]["verify"] for row in rows)}
     checks = {"l1_structure_not_worse": sum(all(r["l1"]["faults"][k] <= r["placed"]["faults"][k] for k in ("SYM", "GRP")) for r in rows),
               "l1_problems_not_more": sum(r["l1"]["problems"] <= r["placed"]["problems"] for r in rows),
@@ -213,6 +216,8 @@ def main() -> None:
     if not args.no_l2:
         checks["l2_level1_not_worse"] = sum(all(r["l2"]["metrics"][k] <= r["l1"]["metrics"][k] for k in HARD) for r in rows)
         checks["l2_rubric_not_lower"] = sum((r["l2"]["rubric"] or 0) >= (r["l1"]["rubric"] or 0) - 1e-9 for r in rows)
+        # the same on the score the L2 gate uses (L2 rules; differs from `rubric` once L2 overrides a check)
+        checks["l2_l2rubric_not_lower"] = sum((r["l2"]["l2_rubric"] or 0) >= (r["l1"]["l2_rubric"] or 0) - 1e-9 for r in rows)
 
     review, simple = choose_review(rows, args.subset)
     if not args.ids:

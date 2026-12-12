@@ -1,0 +1,143 @@
+{
+  "report_version": "0.2",
+  "ir_status": "fail",
+  "svg_status": "unverifiable",
+  "ir_reason": null,
+  "svg_reason": "not_requested",
+  "metrics": {
+    "ir": {
+      "nets_total": 11,
+      "nets_matched": 10,
+      "net_match_rate": 0.9090909090909091
+    },
+    "svg": null
+  },
+  "diffs": [
+    {
+      "kind": "pin_at_crossing",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "M7",
+          "pin": "s"
+        }
+      ],
+      "message": "pin anchored where wires cross without a dot",
+      "at": [
+        24,
+        4
+      ]
+    },
+    {
+      "kind": "open",
+      "layer": "ir",
+      "severity": "error",
+      "stage": "route",
+      "pins": [
+        {
+          "device": "C0",
+          "pin": "n"
+        },
+        {
+          "device": "M1",
+          "pin": "d"
+        },
+        {
+          "device": "M10",
+          "pin": "d"
+        },
+        {
+          "device": "M2",
+          "pin": "g"
+        },
+        {
+          "device": "M3",
+          "pin": "g"
+        },
+        {
+          "device": "M4",
+          "pin": "g"
+        },
+        {
+          "device": "M5",
+          "pin": "g"
+        },
+        {
+          "device": "M7",
+          "pin": "s"
+        }
+      ],
+      "actual": [
+        [
+          {
+            "device": "C0",
+            "pin": "n"
+          },
+          {
+            "device": "M1",
+            "pin": "d"
+          },
+          {
+            "device": "M10",
+            "pin": "d"
+          },
+          {
+            "device": "M2",
+            "pin": "g"
+          },
+          {
+            "device": "M3",
+            "pin": "g"
+          },
+          {
+            "device": "M4",
+            "pin": "g"
+          },
+          {
+            "device": "M5",
+            "pin": "g"
+          }
+        ],
+        [
+          {
+            "device": "M7",
+            "pin": "s"
+          }
+        ]
+      ],
+      "net": "net15",
+      "message": "net 'net15' is drawn as 2 separate pieces"
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VDD"
+      ],
+      "message": "wire rail--VDD ends on nothing",
+      "at": [
+        58,
+        -4
+      ]
+    },
+    {
+      "kind": "dangling_wire_end",
+      "layer": "ir",
+      "severity": "warning",
+      "stage": "route",
+      "wires": [
+        "rail--VSS"
+      ],
+      "message": "wire rail--VSS ends on nothing",
+      "at": [
+        58,
+        16
+      ]
+    }
+  ],
+  "summary": "IR FAIL: 10/11 nets match exactly; SVG UNVERIFIABLE (not_requested); 2 error(s), 2 warning(s).\n- [ir] pin_at_crossing [route]: pin anchored where wires cross without a dot at (24, 4)\n- [ir] open [route]: net 'net15' is drawn as 2 separate pieces"
+}

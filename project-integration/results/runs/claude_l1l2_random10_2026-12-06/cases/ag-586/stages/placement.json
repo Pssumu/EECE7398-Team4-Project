@@ -1,0 +1,121 @@
+{
+  "schema_version": "0.1",
+  "circuit": "ag_586",
+  "placements": [
+    {
+      "device": "R2",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "L0",
+      "x": 7,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "M1",
+      "x": 6,
+      "y": 6,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "C2",
+      "x": 14,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "C1",
+      "x": 20,
+      "y": 0,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "R1",
+      "x": 20,
+      "y": 6,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "M0",
+      "x": 26,
+      "y": 6,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": false
+    },
+    {
+      "device": "C0",
+      "x": 34,
+      "y": 6,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    },
+    {
+      "device": "R0",
+      "x": 40,
+      "y": 6,
+      "rotation": 0,
+      "mirror": "none",
+      "group": null,
+      "show_body": null
+    }
+  ],
+  "ports": [
+    {
+      "net": "VIN1",
+      "x": 11,
+      "y": -2,
+      "side": "left",
+      "style": "open"
+    },
+    {
+      "net": "VB1",
+      "x": -3,
+      "y": 2,
+      "side": "left",
+      "style": "filled"
+    }
+  ],
+  "rails": [
+    {
+      "net": "VDD",
+      "y": -5,
+      "x_min": -2,
+      "x_max": 42
+    },
+    {
+      "net": "VSS",
+      "y": 10,
+      "x_min": -2,
+      "x_max": 42
+    }
+  ],
+  "labels": [],
+  "wires": [],
+  "grid": 10,
+  "produced_by": "baseline_placement"
+}

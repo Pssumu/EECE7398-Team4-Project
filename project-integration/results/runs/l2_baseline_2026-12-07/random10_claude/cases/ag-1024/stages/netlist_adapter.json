@@ -1,0 +1,166 @@
+{
+  "schema_version": "0.1",
+  "name": "ag_1024",
+  "devices": [
+    {
+      "id": "M5",
+      "type": "pmos",
+      "pins": {
+        "D": "VOUT1",
+        "G": "net15",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M4",
+      "type": "pmos",
+      "pins": {
+        "D": "net15",
+        "G": "net15",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M3",
+      "type": "pmos",
+      "pins": {
+        "D": "net12",
+        "G": "net15",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M2",
+      "type": "pmos",
+      "pins": {
+        "D": "VOUT2",
+        "G": "net8",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M1",
+      "type": "pmos",
+      "pins": {
+        "D": "net21",
+        "G": "net8",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M0",
+      "type": "pmos",
+      "pins": {
+        "D": "net8",
+        "G": "net8",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M6",
+      "type": "nmos",
+      "pins": {
+        "D": "net8",
+        "G": "net12",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "Q1",
+      "type": "npn",
+      "pins": {
+        "C": "net15",
+        "B": "net21",
+        "E": "net25"
+      },
+      "params": {},
+      "model": "npn"
+    },
+    {
+      "id": "Q0",
+      "type": "npn",
+      "pins": {
+        "C": "net12",
+        "B": "net21",
+        "E": "VSS"
+      },
+      "params": {},
+      "model": "npn"
+    },
+    {
+      "id": "R3",
+      "type": "resistor",
+      "pins": {
+        "P": "VOUT2",
+        "N": "VSS"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "pins": {
+        "P": "VOUT1",
+        "N": "VSS"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "pins": {
+        "P": "net25",
+        "N": "VSS"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "R0",
+      "type": "resistor",
+      "pins": {
+        "P": "net21",
+        "N": "VSS"
+      },
+      "params": {},
+      "model": null
+    }
+  ],
+  "ports": [
+    "VDD",
+    "VSS",
+    "VOUT1",
+    "VOUT2"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "ag-1024.sp",
+  "hierarchy": []
+}

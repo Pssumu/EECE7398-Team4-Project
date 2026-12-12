@@ -1,0 +1,6 @@
+{"event": "start", "score": 0.9071418254402713, "faults": {"SYM": 0, "GRP": 0}, "metrics": {"crossings": 1.0, "net_contacts": 0.0, "through_symbols": 0.0, "device_overlaps": 0.0, "wire_length": 137.0, "bends": 5.0, "label_clashes": 0.0, "text_clashes": 0.0, "area": 652.9643409937502, "congested_tiles": 0, "detour_ratio": 1.026}, "verify": {"ok": true, "differences": [], "shorts": 0, "mismatches": [], "exact": true}}
+{"event": "attempt", "iteration": 1, "edits": [{"op": "REORDER", "scope": "S1"}], "rejected": [], "decision": "Level 1: no gain (problems 1 -> 2, length/bends/area 1.000 -> 1.202)"}
+{"event": "iteration", "iteration": 1, "accepted": false, "problems": 1.0, "open": 1}
+{"event": "attempt", "iteration": 2, "edits": [{"op": "MOVE", "items": ["port:G"], "dx": 0, "dy": 2}], "rejected": [], "decision": "Level 1: no gain (problems 1 -> 1, length/bends/area 1.000 -> 1.044)"}
+{"event": "iteration", "iteration": 2, "accepted": false, "problems": 1.0, "open": 1}
+{"event": "stop", "reason": "no accepted edit for 2 iterations", "score": 0.9071418254402713, "faults": {"SYM": 0, "GRP": 0}, "metrics": {"crossings": 1.0, "net_contacts": 0.0, "through_symbols": 0.0, "device_overlaps": 0.0, "wire_length": 137.0, "bends": 5.0, "label_clashes": 0.0, "text_clashes": 0.0, "area": 652.9643409937502, "congested_tiles": 0, "detour_ratio": 1.026}, "accepted": []}

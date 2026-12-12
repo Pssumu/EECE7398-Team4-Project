@@ -1,0 +1,26 @@
+{
+  "structure": {
+    "status": "completed",
+    "file": "structure.json"
+  },
+  "placement": {
+    "status": "completed",
+    "file": "placement.json"
+  },
+  "baseline": {
+    "status": "completed",
+    "file": "baseline.json"
+  },
+  "l1": {
+    "status": "completed",
+    "file": "l1.json"
+  },
+  "l2": {
+    "status": "completed",
+    "file": "l2.json"
+  },
+  "final": {
+    "status": "completed",
+    "file": "final.json"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "ag-52.sp",
+    "sha256": "83160642c207adfced2178dcbf1f943d08d42a1af75418c9f5e10e86ca8d4573"
+  },
+  "title": "* ag-52: AnalogGenie #52 - Cascode amplifier with PMOS current-source load",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "ag_52",
+  "ports": [
+    "VDD",
+    "VSS",
+    "VIN1",
+    "VOUT1",
+    "VB1",
+    "VB2"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "M0",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "net18",
+        "g": "VIN1",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 9,
+      "subckt": "ag_52"
+    },
+    {
+      "id": "M1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "VOUT1",
+        "g": "VB1",
+        "s": "net18",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 10,
+      "subckt": "ag_52"
+    },
+    {
+      "id": "M2",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "VOUT1",
+        "g": "VB2",
+        "s": "VDD",
+        "b": "VDD"
+      },
+      "params": {},
+      "line": 11,
+      "subckt": "ag_52"
+    }
+  ],
+  "nets": {
+    "VB1": {
+      "pins": [
+        [
+          "M1",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "bias",
+        "confidence": 0.7
+      }
+    },
+    "VB2": {
+      "pins": [
+        [
+          "M2",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "bias",
+        "confidence": 0.7
+      }
+    },
+    "VDD": {
+      "pins": [
+        [
+          "M2",
+          "b"
+        ],
+        [
+          "M2",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VIN1": {
+      "pins": [
+        [
+          "M0",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VOUT1": {
+      "pins": [
+        [
+          "M1",
+          "d"
+        ],
+        [
+          "M2",
+          "d"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VSS": {
+      "pins": [
+        [
+          "M0",
+          "b"
+        ],
+        [
+          "M0",
+          "s"
+        ],
+        [
+          "M1",
+          "b"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    },
+    "net18": {
+      "pins": [
+        [
+          "M0",
+          "d"
+        ],
+        [
+          "M1",
+          "s"
+        ]
+      ]
+    }
+  },
+  "warnings": []
+}

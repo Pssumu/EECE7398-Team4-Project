@@ -185,16 +185,19 @@ def unname_node(n: Netlist, layout: Layout, s: Structure | None) -> Layout | Non
     return out
 
 
-def swap_port_style(n: Netlist, layout: Layout, s: Structure | None) -> Layout | None:
-    """One port drawn in the wrong style: a signal port filled, or a bias port open (R14)."""
-    from agents.ir import NetRole, PortStyle
-    from agents.rubric.checks import port_roles
+def swap_port_style(n: Netlist, layout: Layout, s: Structure | None, target=None) -> Layout | None:
+    """One port drawn in the wrong style (R14): a port in its role's target style turned to the other.
+    target: style per role, the rubric's (checks.PORT_STYLE: clocks open) by default; Level 2 passes
+    l2_rules.L2_PORT_STYLE (clocks filled)."""
+    from agents.ir import PortStyle
+    from agents.rubric.checks import PORT_STYLE, port_roles
+    target = target or PORT_STYLE
     roles = port_roles(n, s)
     out = copy.deepcopy(layout)
     for p in out.ports:
         role = roles.get(p.net)
-        want = PortStyle.FILLED if role is NetRole.BIAS else PortStyle.OPEN
-        if p.style is want and role in (NetRole.INPUT, NetRole.OUTPUT, NetRole.CLOCK, NetRole.BIAS):
+        want = target.get(role)
+        if want is not None and p.style is want:
             p.style = PortStyle.OPEN if want is PortStyle.FILLED else PortStyle.FILLED
             return out
     return None
@@ -261,5 +264,14 @@ BREAKS = {
     "R14": swap_port_style, "R15": toggle_body,
     "SYM": break_matched_row, "GRP": device_into_stage,
 }
+
+
+def _l2_swap_port_style(n: Netlist, layout: Layout, s: Structure | None) -> Layout | None:
+    from agents.rubric.l2_rules import L2_PORT_STYLE
+    return swap_port_style(n, layout, s, L2_PORT_STYLE)
+
+
+# the same breaks against Level 2's targets (agents/rubric/l2_rules.py): only R14 differs
+L2_BREAKS = {**BREAKS, "R14": _l2_swap_port_style}
 CONTROLS = {"translate": (translate, None),
             "mirror_drawing": (mirror_drawing, ("R4", "R6", "R7", "R9", "R11", "R14", "R15", "SYM", "GRP"))}

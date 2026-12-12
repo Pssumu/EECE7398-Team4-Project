@@ -1,0 +1,443 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "i2n-1889.sp",
+    "sha256": "feec0c0bc2f288e1a011d3011ee2b2d6af9356c13d7a0875b8ade0d421239770"
+  },
+  "title": "* i2n-1889: Image2Net #1889 - PMOS-input two-stage amplifier with enable switch",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": null,
+  "ports": [],
+  "globals": [],
+  "devices": [
+    {
+      "id": "M0",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "net6",
+        "g": "net2",
+        "s": "AGND",
+        "b": "AGND"
+      },
+      "params": {},
+      "line": 9,
+      "subckt": null
+    },
+    {
+      "id": "M1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "net1",
+        "g": "net5",
+        "s": "AGND",
+        "b": "AGND"
+      },
+      "params": {},
+      "line": 10,
+      "subckt": null
+    },
+    {
+      "id": "M2",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "net5",
+        "g": "net5",
+        "s": "AGND",
+        "b": "AGND"
+      },
+      "params": {},
+      "line": 11,
+      "subckt": null
+    },
+    {
+      "id": "M3",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "net2",
+        "g": "net2",
+        "s": "AGND",
+        "b": "AGND"
+      },
+      "params": {},
+      "line": 12,
+      "subckt": null
+    },
+    {
+      "id": "I0",
+      "type": "isource",
+      "pins": {
+        "p": "AVDD",
+        "n": "net3"
+      },
+      "value": {
+        "raw": "",
+        "number": 0.0
+      },
+      "params": {},
+      "line": 13,
+      "subckt": null
+    },
+    {
+      "id": "R0",
+      "type": "resistor",
+      "pins": {
+        "p": "VOUT",
+        "n": "AGND"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 14,
+      "subckt": null
+    },
+    {
+      "id": "M4",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net1",
+        "g": "net1",
+        "s": "AVDD",
+        "b": "AVDD"
+      },
+      "params": {},
+      "line": 15,
+      "subckt": null
+    },
+    {
+      "id": "M5",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net6",
+        "g": "net1",
+        "s": "AVDD",
+        "b": "AVDD"
+      },
+      "params": {},
+      "line": 16,
+      "subckt": null
+    },
+    {
+      "id": "M6",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "VOUT",
+        "g": "net6",
+        "s": "AVDD",
+        "b": "AVDD"
+      },
+      "params": {},
+      "line": 17,
+      "subckt": null
+    },
+    {
+      "id": "M7",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net4",
+        "g": "enb",
+        "s": "net3",
+        "b": "net3"
+      },
+      "params": {},
+      "line": 18,
+      "subckt": null
+    },
+    {
+      "id": "M8",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net5",
+        "g": "vp",
+        "s": "net4",
+        "b": "net4"
+      },
+      "params": {},
+      "line": 19,
+      "subckt": null
+    },
+    {
+      "id": "M9",
+      "type": "mosfet",
+      "polarity": "p",
+      "model": "pmos4",
+      "pins": {
+        "d": "net2",
+        "g": "vn",
+        "s": "net4",
+        "b": "net4"
+      },
+      "params": {},
+      "line": 20,
+      "subckt": null
+    }
+  ],
+  "nets": {
+    "AGND": {
+      "pins": [
+        [
+          "M0",
+          "b"
+        ],
+        [
+          "M0",
+          "s"
+        ],
+        [
+          "M1",
+          "b"
+        ],
+        [
+          "M1",
+          "s"
+        ],
+        [
+          "M2",
+          "b"
+        ],
+        [
+          "M2",
+          "s"
+        ],
+        [
+          "M3",
+          "b"
+        ],
+        [
+          "M3",
+          "s"
+        ],
+        [
+          "R0",
+          "n"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    },
+    "AVDD": {
+      "pins": [
+        [
+          "I0",
+          "p"
+        ],
+        [
+          "M4",
+          "b"
+        ],
+        [
+          "M4",
+          "s"
+        ],
+        [
+          "M5",
+          "b"
+        ],
+        [
+          "M5",
+          "s"
+        ],
+        [
+          "M6",
+          "b"
+        ],
+        [
+          "M6",
+          "s"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VOUT": {
+      "pins": [
+        [
+          "M6",
+          "d"
+        ],
+        [
+          "R0",
+          "p"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.5
+      }
+    },
+    "enb": {
+      "pins": [
+        [
+          "M7",
+          "g"
+        ]
+      ]
+    },
+    "net1": {
+      "pins": [
+        [
+          "M1",
+          "d"
+        ],
+        [
+          "M4",
+          "d"
+        ],
+        [
+          "M4",
+          "g"
+        ],
+        [
+          "M5",
+          "g"
+        ]
+      ]
+    },
+    "net2": {
+      "pins": [
+        [
+          "M0",
+          "g"
+        ],
+        [
+          "M3",
+          "d"
+        ],
+        [
+          "M3",
+          "g"
+        ],
+        [
+          "M9",
+          "d"
+        ]
+      ]
+    },
+    "net3": {
+      "pins": [
+        [
+          "I0",
+          "n"
+        ],
+        [
+          "M7",
+          "b"
+        ],
+        [
+          "M7",
+          "s"
+        ]
+      ]
+    },
+    "net4": {
+      "pins": [
+        [
+          "M7",
+          "d"
+        ],
+        [
+          "M8",
+          "b"
+        ],
+        [
+          "M8",
+          "s"
+        ],
+        [
+          "M9",
+          "b"
+        ],
+        [
+          "M9",
+          "s"
+        ]
+      ]
+    },
+    "net5": {
+      "pins": [
+        [
+          "M1",
+          "g"
+        ],
+        [
+          "M2",
+          "d"
+        ],
+        [
+          "M2",
+          "g"
+        ],
+        [
+          "M8",
+          "d"
+        ]
+      ]
+    },
+    "net6": {
+      "pins": [
+        [
+          "M0",
+          "d"
+        ],
+        [
+          "M5",
+          "d"
+        ],
+        [
+          "M6",
+          "g"
+        ]
+      ]
+    },
+    "vn": {
+      "pins": [
+        [
+          "M9",
+          "g"
+        ]
+      ]
+    },
+    "vp": {
+      "pins": [
+        [
+          "M8",
+          "g"
+        ]
+      ]
+    }
+  },
+  "warnings": [
+    {
+      "code": "value_missing",
+      "line": 14,
+      "device": "R0",
+      "message": "R0: no value given"
+    }
+  ]
+}

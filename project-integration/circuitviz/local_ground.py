@@ -10,6 +10,7 @@ from agents.ir import NetLabel
 from agents.loop.mocks import _boxes, _segments, visible_pins
 from agents.loop.text_place import _overlap, _seg_hits
 from agents.rubric.structure_lite import rails
+from circuitviz.formal_svg import text_layout, unnamed_ground
 from circuitviz.quality import labels, net_label_leaders, _text_size
 
 
@@ -17,19 +18,23 @@ def _signature(layout):
     return frozenset((lb.net, lb.x, lb.y) for lb in layout.labels)
 
 
-def _bounds(net, x, y):
+def _bounds(net, x, y, named=True):
+    if not named:   # lead and three bars only (formal_svg GROUND_LEAD, GROUND_BARS), small clearance
+        return (x-.9, y+.2, x+.9, y+1.9)
     width, _ = _text_size(net)
     # Includes the lead, three bars and net name, with a small visual clearance.
     return (x-.9, y+.2, x+max(1.8, .95+width*.55/.7), y+2.1)
 
 
-def regions_clear(n, layout, points, regions, reserved=()):
-    """Conservative clearance against final text, wiring and symbol geometry."""
+def regions_clear(n, layout, points, regions, reserved=(), ground_points=frozenset()):
+    """Conservative clearance against final text, wiring and symbol geometry. ground_points: the
+    ground symbols of the same drawing (the points themselves when they are ground symbols)."""
     boxes = dict(_boxes(n, layout))
-    texts, _ = labels(n, layout)
+    placed = text_layout(n, layout, frozenset(ground_points))      # texts as render_svg places them
+    texts, _ = labels(n, placed)
     names = {p[0] for p in points}
     other_texts = [t.box for t in texts if not (t.kind == 'net' and t.owner in names)]
-    other_leaders = [(a, b) for net, a, b in net_label_leaders(layout, texts)
+    other_leaders = [(a, b) for net, a, b in net_label_leaders(placed, texts)
                      if (net, *a) not in points]
     for i, region in enumerate(regions):
         if any(_overlap(region, box) for box in boxes.values()):
@@ -45,38 +50,66 @@ def regions_clear(n, layout, points, regions, reserved=()):
     return True
 
 
+def _at_pins(net, layout, pins, boxes):
+    """Symbols right under the pins: rail and every wire of the net go (None if a pin is not on its
+    own position or does not face down)."""
+    if len({pos for _, _, pos in pins}) != len(pins):
+        return None
+    if any(pos[1] < boxes[dev][3] for dev, _, pos in pins):     # side- or upward-facing pin
+        return None
+    return [w for w in layout.wires if w.net != net], [pos for _, _, pos in pins]
+
+
+def _at_rail_taps(net, layout, pins):
+    """Symbols where the net reaches its rail (2026-12-07): the rail goes, its wires stay, and each
+    point where a wire ends on the rail, or a pin sits on it, gets a symbol. Works wherever the rail
+    drawing worked (side-facing pins, other nets' wires just under the pins); the wires are the routed
+    ones, so nothing new crosses."""
+    taps = set()
+    for r in (r for r in layout.rails if r.net == net):
+        on = lambda x, y: y == r.y and r.x_min <= x <= r.x_max
+        taps |= {tuple(p) for w in layout.wires if w.net == net for p in (w.points[0], w.points[-1]) if on(*p)}
+        taps |= {pos for _, _, pos in pins if on(*pos)}
+    return (layout.wires, sorted(taps)) if taps else None
+
+
 def local_ground_candidate(n, layout):
     """Return (candidate, symbols) or (None, empty set) when placement is unsafe.
 
-    Only convert a whole ground net: every visible pin must have a clear space
-    below it, and external ground ports/existing labels are left to the normal
-    renderer. No placement or signal wire is changed. The caller must still
-    perform both original-netlist and actual-SVG acceptance before delivery.
+    Only convert a whole ground net. Symbols go right under the pins when every
+    visible pin faces down and has a clear space below it; else where the net's
+    wires reach its rail (the rail goes, the wires stay). External ground
+    ports/existing labels are left to the normal renderer. No placement or
+    signal wire is changed. The caller must still perform both
+    original-netlist and actual-SVG acceptance before delivery.
     """
     _, grounds = rails(n)
     visible = visible_pins(n, layout)
     out = copy.deepcopy(layout)
-    points = set()
+    points, regions = set(), []
     boxes = dict(_boxes(n, layout))
+    named = not unnamed_ground(n)
     for net in sorted(grounds):
         pins = visible.get(net, [])
-        if len(pins) < 2 or not any(r.net == net for r in layout.rails):
+        # one pin is enough: a textbook draws a ground symbol under a single grounded pin too
+        if not pins or not any(r.net == net for r in layout.rails):
             continue
         if any(p.net == net for p in layout.ports) or any(lb.net == net for lb in layout.labels):
             continue
-        if len({pos for _, _, pos in pins}) != len(pins):
-            continue
-        # Side-facing and upward-facing pins need a different symbol direction.
-        if any(pos[1] < boxes[dev][3] for dev, _, pos in pins):
-            continue
-        out.rails = [r for r in out.rails if r.net != net]
-        out.wires = [w for w in out.wires if w.net != net]
-        out.labels.extend(NetLabel(net, *pos) for _, _, pos in pins)
-        points.update((net, *pos) for _, _, pos in pins)
+        for way in (_at_pins(net, out, pins, boxes), _at_rail_taps(net, out, pins)):
+            if way is None:
+                continue
+            wires, anchors = way
+            trial = copy.deepcopy(out)
+            trial.rails = [r for r in trial.rails if r.net != net]
+            trial.wires = list(wires)
+            trial.labels.extend(NetLabel(net, *pos) for pos in anchors)
+            pts = points | {(net, *pos) for pos in anchors}
+            mine = [_bounds(net, x, y, named) for x, y in anchors]
+            if regions_clear(n, trial, pts, [*regions, *mine], ground_points=pts):
+                out, points, regions = trial, pts, [*regions, *mine]
+                break
     if not points:
-        return None, frozenset()
-    regions = [_bounds(net, x, y) for net, x, y in sorted(points)]
-    if not regions_clear(n, out, points, regions):
         return None, frozenset()
     return out, frozenset(points)
 

@@ -1,0 +1,252 @@
+{
+  "schema_version": "0.1",
+  "circuit": "dut",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "diff_pair",
+      "devices": [
+        "X1.XM1",
+        "X1.XM2"
+      ],
+      "roles": {
+        "X1.XM1": "input",
+        "X1.XM2": "input"
+      }
+    },
+    {
+      "id": "B2",
+      "kind": "tail_source",
+      "devices": [
+        "X1.XM5"
+      ],
+      "roles": {
+        "X1.XM5": "tail"
+      }
+    },
+    {
+      "id": "B3",
+      "kind": "current_mirror",
+      "devices": [
+        "X1.XM14",
+        "X1.XM15"
+      ],
+      "roles": {
+        "X1.XM14": "output",
+        "X1.XM15": "reference"
+      }
+    },
+    {
+      "id": "B4",
+      "kind": "current_mirror",
+      "devices": [
+        "X1.XM13",
+        "X1.XM5"
+      ],
+      "roles": {
+        "X1.XM13": "reference",
+        "X1.XM5": "output"
+      }
+    },
+    {
+      "id": "B5",
+      "kind": "current_mirror",
+      "devices": [
+        "X1.XM8",
+        "X1.XM9"
+      ],
+      "roles": {
+        "X1.XM8": "output",
+        "X1.XM9": "reference"
+      }
+    },
+    {
+      "id": "B6",
+      "kind": "current_mirror",
+      "devices": [
+        "X1.XM3",
+        "X1.XM7"
+      ],
+      "roles": {
+        "X1.XM3": "reference",
+        "X1.XM7": "output"
+      }
+    },
+    {
+      "id": "B7",
+      "kind": "current_mirror",
+      "devices": [
+        "X1.XM4",
+        "X1.XM6"
+      ],
+      "roles": {
+        "X1.XM4": "reference",
+        "X1.XM6": "output"
+      }
+    },
+    {
+      "id": "B8",
+      "kind": "current_mirror",
+      "devices": [
+        "X1.XM10",
+        "X1.XM11",
+        "X1.XM12"
+      ],
+      "roles": {
+        "X1.XM10": "output",
+        "X1.XM11": "reference",
+        "X1.XM12": "output"
+      }
+    },
+    {
+      "id": "B9",
+      "kind": "active_load",
+      "devices": [
+        "X1.XM3"
+      ],
+      "roles": {
+        "X1.XM3": "diode load"
+      }
+    },
+    {
+      "id": "B10",
+      "kind": "active_load",
+      "devices": [
+        "X1.XM4"
+      ],
+      "roles": {
+        "X1.XM4": "diode load"
+      }
+    },
+    {
+      "id": "B11",
+      "kind": "bias",
+      "devices": [
+        "R1",
+        "R2",
+        "R3",
+        "X1.XM1",
+        "X1.XM10",
+        "X1.XM11",
+        "X1.XM12",
+        "X1.XM13",
+        "X1.XM14",
+        "X1.XM15",
+        "X1.XM2",
+        "X1.XM3",
+        "X1.XM4",
+        "X1.XM5",
+        "X1.XM6",
+        "X1.XM7",
+        "X1.XM8",
+        "X1.XM9",
+        "XQ1",
+        "XQ2"
+      ],
+      "roles": {
+        "R1": "bias",
+        "R2": "bias",
+        "R3": "bias",
+        "X1.XM1": "bias",
+        "X1.XM10": "bias",
+        "X1.XM11": "bias",
+        "X1.XM12": "bias",
+        "X1.XM13": "bias",
+        "X1.XM14": "bias",
+        "X1.XM15": "bias",
+        "X1.XM2": "bias",
+        "X1.XM3": "bias",
+        "X1.XM4": "bias",
+        "X1.XM5": "bias",
+        "X1.XM6": "bias",
+        "X1.XM7": "bias",
+        "X1.XM8": "bias",
+        "X1.XM9": "bias",
+        "XQ1": "bias",
+        "XQ2": "bias"
+      }
+    }
+  ],
+  "stages": [],
+  "symmetry": [
+    {
+      "id": "AX1",
+      "pairs": [
+        [
+          "X1.XM1",
+          "X1.XM2"
+        ],
+        [
+          "X1.XM4",
+          "X1.XM3"
+        ]
+      ],
+      "on_axis": [
+        "X1.XM5"
+      ]
+    }
+  ],
+  "cascode_chains": [],
+  "bias_devices": [
+    "R1",
+    "R2",
+    "R3",
+    "X1.XM1",
+    "X1.XM10",
+    "X1.XM11",
+    "X1.XM12",
+    "X1.XM13",
+    "X1.XM14",
+    "X1.XM15",
+    "X1.XM2",
+    "X1.XM3",
+    "X1.XM4",
+    "X1.XM5",
+    "X1.XM6",
+    "X1.XM7",
+    "X1.XM8",
+    "X1.XM9",
+    "XQ1",
+    "XQ2"
+  ],
+  "net_roles": {
+    "VSS": "ground",
+    "Vout": "output",
+    "VDD": "supply"
+  },
+  "differential": false,
+  "coupled": [
+    [
+      "XQ1",
+      "XQ2",
+      "R1",
+      "R2",
+      "R3",
+      "X1.XM7",
+      "X1.XM8"
+    ],
+    [
+      "X1.XM1",
+      "X1.XM2",
+      "X1.XM3",
+      "X1.XM4",
+      "X1.XM5"
+    ],
+    [
+      "X1.XM10",
+      "X1.XM13"
+    ],
+    [
+      "X1.XM11",
+      "X1.XM14"
+    ],
+    [
+      "X1.XM12",
+      "X1.XM15"
+    ],
+    [
+      "X1.XM6",
+      "X1.XM9"
+    ]
+  ]
+}

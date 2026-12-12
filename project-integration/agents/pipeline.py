@@ -19,7 +19,8 @@ teammate's module does not exist yet:
 
 Each stage starts from the previous one's layout: the L1 gate keeps the structure and the
 conventions the placement got right; the L2 gate keeps every Level 1 metric at least as good as the
-L1 output. `l1_agent=None` or `l2=None` skips that stage.
+L1 output. `l1_agent=None` or `l2=None` skips that stage. `l2_judge` (None by default) goes to the
+L2 loop's gate (agents/loop/gate.py step 6).
 
 Stage 6 also checks each agent stage's output (agents/verify/verifier.py): if it breaks connectivity
 or shorts more nets than its input, the stage's input is kept instead, and after Fallback.limit
@@ -56,7 +57,7 @@ class PipelineResult:
 def run_pipeline(n: Netlist, env, l1_agent=None, l2=None, l1_cfg: L1Config = L1Config(),
                  l2_cfg: LoopConfig = LoopConfig(), picture: str | None = None,
                  l1_log=None, l2_log=None, l1_recommend=None, stage_callback=None,
-                 fallback_on_model_error=False, strict_stage_outputs=False) -> PipelineResult:
+                 fallback_on_model_error=False, strict_stage_outputs=False, l2_judge=None) -> PipelineResult:
     from agents.formal_support import ModelUnavailable
     emit = stage_callback or (lambda name, value: None)
     s = analyze(n)
@@ -90,7 +91,7 @@ def run_pipeline(n: Netlist, env, l1_agent=None, l2=None, l1_cfg: L1Config = L1C
             failed_stage = 'L2'
             critic, refiner = l2
             start, start_v = cur, verify(n, cur)
-            r2 = run(n, cur, s, env, critic, refiner, l2_cfg, log_path=l2_log)
+            r2 = run(n, cur, s, env, critic, refiner, l2_cfg, log_path=l2_log, judge=l2_judge)
             checks["l2"] = verify(n, r2.layout)
             if strict_stage_outputs and not env.verify(n, r2.layout).ok:
                 fb.log.append('L2: stage output failed formal acceptance; kept its input')

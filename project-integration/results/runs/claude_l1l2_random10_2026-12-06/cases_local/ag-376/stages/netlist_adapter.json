@@ -1,0 +1,111 @@
+{
+  "schema_version": "0.1",
+  "name": "ag_376",
+  "devices": [
+    {
+      "id": "R0",
+      "type": "resistor",
+      "pins": {
+        "P": "net019",
+        "N": "net015"
+      },
+      "params": {},
+      "model": null
+    },
+    {
+      "id": "M3",
+      "type": "nmos",
+      "pins": {
+        "D": "net03",
+        "G": "net03",
+        "S": "net011",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "M1",
+      "type": "nmos",
+      "pins": {
+        "D": "net014",
+        "G": "net03",
+        "S": "net019",
+        "B": "VSS"
+      },
+      "params": {},
+      "model": "nmos4"
+    },
+    {
+      "id": "Q1",
+      "type": "pnp",
+      "pins": {
+        "C": "VSS",
+        "B": "VSS",
+        "E": "net015"
+      },
+      "params": {},
+      "model": "pnp"
+    },
+    {
+      "id": "Q0",
+      "type": "pnp",
+      "pins": {
+        "C": "VSS",
+        "B": "VSS",
+        "E": "net011"
+      },
+      "params": {},
+      "model": "pnp"
+    },
+    {
+      "id": "M4",
+      "type": "pmos",
+      "pins": {
+        "D": "net014",
+        "G": "net014",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M6",
+      "type": "pmos",
+      "pins": {
+        "D": "IOUT1",
+        "G": "net014",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    },
+    {
+      "id": "M5",
+      "type": "pmos",
+      "pins": {
+        "D": "net03",
+        "G": "net014",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {},
+      "model": "pmos4"
+    }
+  ],
+  "ports": [
+    "VDD",
+    "VSS",
+    "IOUT1"
+  ],
+  "supply_nets": [
+    "VDD"
+  ],
+  "ground_nets": [
+    "VSS"
+  ],
+  "source_file": "ag-376.sp",
+  "hierarchy": []
+}

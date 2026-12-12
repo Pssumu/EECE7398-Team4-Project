@@ -1,0 +1,158 @@
+{
+  "ir_version": "0.2",
+  "source": {
+    "file": "ag-20.sp",
+    "sha256": "293c1d71ebcd202af53c6aa203ef222ff1e4a5f6c1f02b1991c950e01f026224"
+  },
+  "title": "* ag-20: AnalogGenie #20 - Source follower with NMOS current source and load resistor",
+  "dialect": {
+    "name": "spice",
+    "gnd_is_0": false
+  },
+  "top": "ag_20",
+  "ports": [
+    "VDD",
+    "VSS",
+    "VIN1",
+    "VOUT1",
+    "VB1"
+  ],
+  "globals": [],
+  "devices": [
+    {
+      "id": "M0",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "VOUT1",
+        "g": "VB1",
+        "s": "VSS",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 9,
+      "subckt": "ag_20"
+    },
+    {
+      "id": "M1",
+      "type": "mosfet",
+      "polarity": "n",
+      "model": "nmos4",
+      "pins": {
+        "d": "VDD",
+        "g": "VIN1",
+        "s": "VOUT1",
+        "b": "VSS"
+      },
+      "params": {},
+      "line": 10,
+      "subckt": "ag_20"
+    },
+    {
+      "id": "R0",
+      "type": "resistor",
+      "pins": {
+        "p": "VOUT1",
+        "n": "VSS"
+      },
+      "value": {
+        "raw": "",
+        "number": null
+      },
+      "params": {},
+      "line": 11,
+      "subckt": "ag_20"
+    }
+  ],
+  "nets": {
+    "VB1": {
+      "pins": [
+        [
+          "M0",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "bias",
+        "confidence": 0.7
+      }
+    },
+    "VDD": {
+      "pins": [
+        [
+          "M1",
+          "d"
+        ]
+      ],
+      "role": {
+        "kind": "supply",
+        "confidence": 0.9
+      }
+    },
+    "VIN1": {
+      "pins": [
+        [
+          "M1",
+          "g"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VOUT1": {
+      "pins": [
+        [
+          "M0",
+          "d"
+        ],
+        [
+          "M1",
+          "s"
+        ],
+        [
+          "R0",
+          "p"
+        ]
+      ],
+      "role": {
+        "kind": "io",
+        "confidence": 0.8
+      }
+    },
+    "VSS": {
+      "pins": [
+        [
+          "M0",
+          "b"
+        ],
+        [
+          "M0",
+          "s"
+        ],
+        [
+          "M1",
+          "b"
+        ],
+        [
+          "R0",
+          "n"
+        ]
+      ],
+      "role": {
+        "kind": "ground",
+        "confidence": 0.9
+      }
+    }
+  },
+  "warnings": [
+    {
+      "code": "value_missing",
+      "line": 11,
+      "device": "R0",
+      "message": "R0: no value given"
+    }
+  ]
+}
